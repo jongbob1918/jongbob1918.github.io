@@ -11,6 +11,7 @@ env.reset()
 scenes=json.load(open('/workspace/cyclo_lab/scripts/tools/fixed40_capture/scenes.json'))
 stage=get_current_stage()
 out='/tmp/cp_obj'; os.makedirs(out,exist_ok=True)
+ONLY=[x for x in os.environ.get('CAPTURE_ONLY','').split(',') if x]   # 예: CAPTURE_ONLY=can,chestnut
 base=env.scene.get_state(is_relative=False)
 def decode(v,t):
     if isinstance(t,dict): return {k:decode(v[k],t[k]) for k in t}
@@ -64,17 +65,19 @@ def add_usb(xy):
         c.CreateDisplayColorAttr([Gf.Vec3f(*col)])
     x=UsdGeom.Xformable(stage.GetPrimAtPath('/World/bowl_vis')); x.ClearXformOpOrder()
     x.AddTranslateOp().Set(Gf.Vec3d(xy[0],xy[1],table+0.0005))
-def add_usd(xy,path):
-    # 쇼룸 에셋 USD를 시각 전용으로 참조: 쇼룸과 같은 +90° X 회전 뒤 앞면이 카메라를 보게 Z +90°, 바닥을 테이블 높이에 맞춤
+def add_usd(xy,path,orient=(0.5,0.5,0.5,0.5)):
+    # 쇼룸 에셋 USD를 시각 전용으로 참조: Y-up 봉지는 쇼룸과 같은 +90° X 회전 뒤 앞면이 카메라를 보게 Z +90°(기본값),
+    # Z-up 커피캔은 orient로 따로 준다. 바닥을 테이블 높이에 맞춤
     outer=UsdGeom.Xform.Define(stage,'/World/bowl_vis'); rot=UsdGeom.Xform.Define(stage,'/World/bowl_vis/rot')
-    rot.AddOrientOp().Set(Gf.Quatf(0.5,0.5,0.5,0.5))
+    rot.AddOrientOp().Set(Gf.Quatf(*orient))
     obj=stage.DefinePrim('/World/bowl_vis/rot/obj'); obj.GetReferences().AddReference(path)
     for q in Usd.PrimRange(obj):
         if q.HasAPI(UsdPhysics.RigidBodyAPI): UsdPhysics.RigidBodyAPI(q).CreateRigidBodyEnabledAttr(False)
     b=UsdGeom.BBoxCache(Usd.TimeCode.Default(),['default','render']).ComputeWorldBound(rot.GetPrim()).ComputeAlignedRange()
     lo_,hi_=np.array(b.GetMin()),np.array(b.GetMax())
     outer.AddTranslateOp().Set(Gf.Vec3d(xy[0]-(lo_[0]+hi_[0])/2,xy[1]-(lo_[1]+hi_[1])/2,table-lo_[2]+0.0005))
-def capture(name,pose=None,bowl=False):
+def capture(name,pose=None,bowl=False,orient=(0.5,0.5,0.5,0.5)):
+    if ONLY and name not in ONLY: return
     env.scene.reset_to(st,is_relative=False)
     for path,val in snap['lighting'].items():
         p=stage.GetPrimAtPath(path)
@@ -84,7 +87,7 @@ def capture(name,pose=None,bowl=False):
         bottle.write_root_velocity_to_sim(torch.zeros((1,6),device=bottle.device))
     stage.RemovePrim('/World/bowl_vis')
     if bowl=='usb': add_usb(p0[:2])
-    elif bowl and bowl.endswith('.usd'): add_usd(p0[:2],bowl)
+    elif bowl and bowl.endswith('.usd'): add_usd(p0[:2],bowl,orient)
     elif bowl: add_bowl(p0[:2],bowl)
     env.scene.write_data_to_sim()
     env.sim.step(render=True); env.scene.update(env.sim.get_physics_dt())
@@ -112,5 +115,10 @@ capture('upright')
 hide=[p0[0],p0[1]+3.0,-2.0,p0[3],p0[4],p0[5],p0[6]]
 capture('bowl',hide,bowl='/tmp/bowl')
 capture('mug',hide,bowl='/tmp/mug')
-capture('bag',hide,bowl='/workspace/cyclo_lab/source/cyclo_lab/data/object/peanut_mix_bag.usd')
+obj='/workspace/cyclo_lab/source/cyclo_lab/data/object'
+capture('bag',hide,bowl=f'{obj}/peanut_mix_bag.usd')
+capture('chestnut',hide,bowl=f'{obj}/roasted_chestnut_bag.usd')
+capture('jelly',hide,bowl=f'{obj}/jelly_bag.usd')
+cz=R.from_euler('z',float(os.environ.get('CAN_YAW','0')),degrees=True).as_quat()   # Z-up 원통, 앞면 방향만 Z축 회전
+capture('can',hide,bowl=f'{obj}/beverages/TOP_The_Black_275ml.usd',orient=(cz[3],cz[0],cz[1],cz[2]))
 env.close(); m['simulation_app'].close()

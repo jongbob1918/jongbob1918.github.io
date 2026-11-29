@@ -61,7 +61,7 @@
 <p><img src="../assets/images/ai-worker-centerpose-output.webp" alt="CenterPose 출력 예시 두 장. 왼쪽 시리얼 상자와 오른쪽 손에 든 병 위에 빨간 3D 박스와 빨강·초록·파랑 자세 축이 겹쳐 그려져, RGB 영상 한 장에서 물체의 3D 박스와 자세를 추정함을 보여준다"></p>
 <h4>2. 수집 데이터 분석</h4>
 <p><img src="../assets/images/ai-worker-grasp-success-grid.webp" alt="40개 위치별 성공 횟수를 5줄 × 8열 격자로 나타낸 두 개의 히트맵. GraspNet 310/400은 가장 먼 줄 X=0.295m에서 양 끝 위치만 6·3·9회 성공하고 X=0.340m 줄 가운데가 0~6회다. CenterPose 319/400은 가장 먼 줄에서 한 위치만 9회 성공하고 X=0.340m 줄은 한 위치를 빼고 모두 10회다. X=0.385m 이후 줄은 두 방식 모두 거의 10회다"></p>
-<p>실패 171건 중 169건은 목표 자세에 맞는 팔 관절 각도를 구하는 역기구학(Inverse Kinematics, IK) 단계에서 후보가 모두 탈락한 사례입니다. </p>
+<p>실패 171건 중 169건은 목표 자세에 맞는 팔 관절 각도를 구하는 역기구학(Inverse Kinematics, IK) 단계에서 후보가 모두 실패한 사례입니다. </p>
 <p>두 방식에서 성공률이 갈린 위치를 시각화해보았습니다. 1<del>4는 CenterPose만 모두 성공한 위치, 5</del>7은 GraspNet만 성공한 위치입니다.<br>분석 결과 ai worker의 팔의 안정적인 범위에는 centerpose가 성공률이 좋았고 애매한 범위는 centerpose가 아예못잡고 graspnet은 다양한 포즈에서 ik가 성공했습니다. </p>
 <p><img src="../assets/images/ai-worker-grasp-direction-reach.webp" alt="히트맵 17 위치를 한 행씩, 14는 왼쪽 묶음·57은 오른쪽 묶음에 배치하고, 각 묶음을 CenterPose와 GraspNet으로 나누고 각각 그리퍼 뒤(로봇 쪽) 정면 45°와 사선의 두 시점으로 본 파지 자세. 병 원통에 그리퍼를 두꺼운 선으로, 다가오는 방향을 가는 선으로 그렸다. CenterPose의 수평 자세는 14에서 초록, 5~7에서 빨강이다. GraspNet은 3을 빼고 아래로 기운 자세만 초록이고 나머지 두 자세는 빨강이며, 3은 세 자세 모두 빨강이다"></p>
 <h4>3. 장단점</h4>
@@ -70,14 +70,13 @@
 <p><img src="../assets/images/ai-worker-centerpose-camera-cloud.webp" alt="두 위치를 한 행씩, 왼쪽 머리 카메라 영상과 오른쪽 컬러 포인트클라우드에 CenterPose 추정 박스와 자세 축을 겹쳤다. 가운데 앞 줄(카메라 0.62m)은 영상에서 박스가 병에 맞고 기울기 7.9°이며, 포인트클라우드에서는 박스가 병보다 조금 위에 떠 있다. 가장 먼 줄 끝(0.79m)은 영상에서 박스가 35.7° 기울었고, 포인트클라우드에서는 박스가 병에서 크게 떨어진 공중에 떠 있다"></p>
 <p>자세도 고정된 자세가 잡기 좋은 자세로 안놓입니다. 그래서 위치는 depth로 보정하고, 그리퍼 방향은 추정 회전 대신 로봇베이스자세에 맞춘 고정 자세를 썼습니다.</p>
 <p><img src="../assets/images/ai-worker-centerpose-corrected.webp" alt="위 그림과 같은 두 위치에 보정 전 PnP 박스를 회색 점선, 보정 후 박스를 주황 실선으로 겹쳤다. 보정 후 박스는 depth로 다시 잡은 위치에 로봇 베이스 축에 맞춰 똑바로 서 있고, 빨강·초록·파랑 축은 고정 그리퍼 자세다. 포인트클라우드에서 공중에 떠 기울어 있던 회색 박스와 달리 주황 박스는 테이블 위 병 표면 바로 뒤에 선다. 병 중심과의 수평 거리는 가운데 앞 줄에서 3.7cm에서 0.5cm로, 가장 먼 줄 끝에서 18.3cm에서 2.6cm로 줄었다"></p>
-<p><strong>2. 물체 종류마다 모델이 따로 필요하고, 점수로 종류를 가리지 못함.</strong> CenterPose는 병·시리얼 상자처럼 범주별로 모델이 나뉩니다. 쇼룸 에셋 11종 × 회전 3개로 시험했을 때(추가 학습 없음, 임계값 0.3) 병 모델은 플라스틱 병뿐 아니라 커피캔 5종(15/15장)과 과자 봉지(땅콩 3/3, 군밤 2/3)에도 병으로 반응했습니다.</p>
-<p>같은 자리에 물체만 바꿔 넣으면 그릇(0.62), 머그컵(0.74), 땅콩 봉지(0.37)도 병으로 잡힙니다.<br>이때 RViz 박스는 병 크기 그대로 기울어져 테이블 아래까지 내려갑니다.<br>누운 병은 점수 0.01로 걸러지고, 박스도 세운 병 모양으로 병 한쪽 끝에만 걸칩니다.</p>
-<p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="같은 테이블 자리에 물체만 바꾼 다섯 장면. 위 줄은 머리 카메라 확대 화면에 CenterPose 박스를, 아래 줄은 depth 포인트클라우드에 RViz에 띄우던 depth 보정 박스를 겹쳤다. 서 있는 녹차병은 0.84로 박스가 병을 감싼다. 흰 그릇 0.62, 머그컵 0.74, 땅콩 봉지 0.37도 병으로 검출되며, 포인트클라우드에서 박스가 병 크기로 기울어 테이블 아래까지 뚫고 내려간다. 누운 녹차병은 0.01로 임계값 0.3 미만이고, 점선 박스는 세운 병 모양으로 병 바닥 쪽 끝에 서 있다"></p>
+<p><strong>2. 병 전용 모델이라 서 있는 원통형 밖의 물체는 자세를 맞추지 못함.</strong><br>CenterPose는 오브젝트마다 네트워크를 따로 학습하며, 공개 가중치도 Objectron 9개 카테고리별로 나뉩니다.<br>같은 자리에 물체만 바꾸거나 병을 눕혀 시험했습니다.</p>
+<p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="같은 테이블 자리에 물체만 바꾼 여덟 장면을 네 장씩 두 묶음으로 배치했다. 묶음마다 위 줄은 머리 카메라 확대 화면에 CenterPose 키포인트 박스를, 아래 줄은 같은 키포인트를 물체별 실제 크기로 PnP한 위치·회전 그대로의 3D 박스를 포인트클라우드 위에 겹쳤다. 빨강·초록·파랑 선은 추정 자세의 x축·세로축·z축이다. 각 칸 제목에 bottle 점수와 실제 세로축 대비 박스 세로축 각도를 적었다. 서 있는 녹차병 0.84·7°, 커피캔 0.88·3°, 머그컵 0.74·7°는 박스가 물체와 같은 방향으로 서 있다. 땅콩 봉지 0.37·25°, 군밤 봉지 0.44·21°는 박스가 기울고, 젤리 봉지는 0.23·26°로 임계값 미만이다. 흰 그릇 0.62·66°는 박스가 그릇 위 공중에 기울어 뜨고, 누운 녹차병 0.01·83°의 점선 박스는 테이블 아래로 들어가 있다"><br>각 물체에 따른 자세가 대부분 기울어져있고 자세축도 로봇과 정면이지 않아 파지수집이 정확성이 떨어진다는 판단이 들었습니다.</p>
 </div>
 </details>
 <details class="case-subdisclosure" id="ko-pipeline-gr00t-학습">
 <summary><h3>GR00T 학습</h3></summary>
-<div class="case-subdisclosure-body"><p>GraspNet 시연 310개와 CenterPose 시연 319개로 GR00T N1.7 정책을 각각 학습했습니다. 언어·영상 백본은 고정하고, 연결부와 동작 생성부만 미세 조정했습니다(약 16.2억 파라미터).</p>
+<div class="case-subdisclosure-body"><p>GraspNet 시연 310개와 CenterPose 시연 319개로 GR00T N1.7 정책을 각각 학습했습니다. 언어·영상 백본은 고정하고, 연결부와 동작 생성부만 미세 조정했습니다</p>
 <p>첫 학습 단계에서 GPU 메모리가 부족해 고정한 백본을 16비트(BF16)로 불러오고 fused AdamW를 적용했습니다. RTX 5090(32 GB) 한 장에서 배치 크기 8, 학습률 0.0001로 정책마다 15만 스텝을 학습했습니다.</p>
 <p><img src="../assets/images/ai-worker-training-loss.webp" alt="GraspNet 시연 310개와 CenterPose 시연 319개로 학습한 GR00T N1.7의 손실 곡선. 150,000스텝까지 두 정책의 손실이 감소하며, 세로축은 로그 스케일이고 각 점은 1,000스텝 구간 평균이다"></p>
 </div>
@@ -85,7 +84,7 @@
 <details class="case-subdisclosure" id="ko-pipeline-inference">
 <summary><h3>Inference</h3></summary>
 <div class="case-subdisclosure-body"><p><img src="../assets/images/ai-worker-inference-setup.webp" alt="GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 16스텝 청크를 30 Hz로 출력한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다"></p>
-<p>GR00T는 30 Hz로 16스텝 청크를 내고, 로봇은 100 Hz로 명령을 받습니다. 추론하는 동안에도 팔은 이전 청크대로 움직이므로, 새 청크를 첫 스텝부터 이으면 경계에서 명령이 튑니다.<br>그래서 새 청크에서 직전 명령(anchor)과 가장 가까운 스텝 다음부터 잇고(L2 정렬), 100 Hz로 선형 보간한 뒤, 첫 0.2초를 anchor와 섞었습니다(블렌딩).</p>
+<p>GR00T는 30 Hz로 16스텝 청크를 내고 새 청크에서 직전 명령(anchor)과 가장 가까운 스텝 다음부터 잇고(L2 정렬), 100 Hz로 선형 보간한 뒤, 첫 0.2초를 anchor와 섞었습니다</p>
 <p><img src="../assets/images/ai-worker-chunk-join.webp" alt="실제 추론 로그의 청크 경계 한 곳. 위 그래프는 새 청크 16스텝과 anchor 사이의 L2 거리이며, 가장 가까운 6번 스텝이 주황 원으로 표시되고 그 다음 스텝부터 사용한다. 아래 그래프는 오른팔 7번 관절 명령으로, 회색 이전 청크가 anchor에서 끝나고, 버린 스텝은 회색 원, 선형 보간만 한 경우는 하늘색 점선, 블렌딩 후 실제 명령은 파란 실선이다. 파란 실선은 처음 0.2초 동안 anchor에서 출발해 점선으로 서서히 합류한다"></p>
 </div>
 </details></div>
@@ -95,10 +94,10 @@
           <summary class="case-heading"><h2>Results and Analysis</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><details class="case-subdisclosure" id="ko-results-and-analysis-sim-to-sim-vla">
 <summary><h3>Sim-to-Sim VLA</h3></summary>
-<div class="case-subdisclosure-body"><p>각 데이터로 별도로 학습한 정책을 같은 40개 위치에서 위치당 3회 평가했습니다. 시도당 제한 시간은 30초이며 성공 기준은 수집과 같습니다.</p>
+<div class="case-subdisclosure-body"><p>각 데이터로 별도로 학습한 정책을 같은 40개 위치에서 위치당 3회 평가했습니다.</p>
 <p><img src="../assets/images/ai-worker-policy-success-grid.webp" alt="수집 히트맵과 같은 5줄 × 8열 격자에 정책 평가 위치별 성공 횟수(03)를 나타낸 두 개의 히트맵. 두 정책 모두 75/120이다. 가장 먼 줄 X=0.295m는 GraspNet 시연 정책이 Y=-0.92m에서 3회를 성공하고 나머지는 01회, CenterPose 시연 정책은 한 위치만 1회다. X=0.340m 줄 가운데는 두 정책 모두 0~1회다. 수집에서 모두 성공한 가장 가까운 줄 X=0.475m에서도 GraspNet 시연 정책은 Y=-0.62m에서 0회, CenterPose 시연 정책은 왼쪽 세 위치에서 1회씩만 성공했다"></p>
-<p>두 정책 모두 120회 중 75회 성공했습니다. 실패 45회 중 32~33회가 가장 먼 두 줄에 몰렸지만, 수집에서 10회 모두 성공한 가장 가까운 줄에서도 정책별로 6회씩 실패했습니다.<br>위치당 3회라 위치별 차이로 두 데이터의 우열을 판단하지는 않았습니다.</p>
-<p>팔 떨림이 일부 시도에 영향을 줬지만, 실패 원인을 떨림·도달 범위·충돌로 분류하지 않아 그 영향은 수치로 분리하지 못했습니다.</p>
+<p>두 정책 모두 120회 중 75회 성공했습니다.<br>실패 45회 중 32~33회가 데이터취득이 안된 가장 먼 두 줄에 몰렸습니다.</p>
+<p>하지만 테스트 중 엔드이펙터 지터 현상으로 인한 테스트 정확성이 낫앗습니다.</p>
 </div>
 </details>
 <details class="case-subdisclosure" id="ko-results-and-analysis-action-chunking-jitter-reduction">
@@ -138,17 +137,14 @@
 </details>
 <details class="case-subdisclosure" id="ko-results-and-analysis-sim-to-real-transfer">
 <summary><h3>Sim-to-Real Transfer</h3></summary>
-<div class="case-subdisclosure-body"><p>Phase 3에서 실물 AI Worker로 정책을 옮기고, 센서·좌표계·제어 주기 차이가 파지에 미치는 영향을 검증할 계획입니다.</p>
+<div class="case-subdisclosure-body"><p>실물 AI Worker로 테스트를 진행할 예정입니다.</p>
 </div>
 </details></div>
         </details>
 
         <details class="case-section case-disclosure" id="ko-next-steps">
           <summary class="case-heading"><h2>Next Steps</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><p>가장 먼 줄에 집중된 역기구학 탈락은 관절 한계와 충돌 중 어느 쪽이 원인인지 구분하지 못했습니다.</p>
-<p>학습에 사용하지 않은 위치, 누운 병과 다른 형상, 실물 로봇은 추가 검증이 필요합니다.</p>
-<p>다음 실험에서는 역기구학 탈락을 관절 한계와 충돌로 구분하고, 미학습 위치·다른 형상으로 평가를 확장합니다. 청크 블렌딩과 스무딩으로 떨림을 줄인 뒤 실물 AI Worker에서 전이를 검증할 계획입니다.</p>
-</div>
+          <div class="case-disclosure-body"></div>
         </details>
       </article>
     </div>
@@ -311,10 +307,10 @@
 <p><img src="../assets/images/ai-worker-centerpose-camera-cloud.webp" alt="Each row shows one position, with the head-camera image on the left and a colored point cloud on the right, both overlaid with the CenterPose box and pose axes. At the center of the closest row (0.62 m from the camera), the box fits the bottle in the image with 7.9° tilt and floats slightly above the bottle in the point cloud. At the end of the farthest row (0.79 m), the box tilts 35.7° in the image and floats in the air far from the bottle in the point cloud"></p>
 <p>Farther positions are also viewed from a shallower angle, so the effects of distance and viewing angle could not be separated. For this reason, the final grasp did not use the CenterPose rotation. It used the estimated center with a fixed orientation rule for upright bottles.</p>
 <p><img src="../assets/images/ai-worker-centerpose-corrected.webp" alt="The same two positions as above, with the raw PnP box as a gray dashed line and the corrected box in solid orange. The corrected box sits at the depth-corrected position and stands upright along the robot base axes, and the red, green, and blue axes show the fixed gripper orientation. Unlike the gray box floating and tilted in the air, the orange box stands on the table right behind the visible bottle surface. The horizontal distance to the bottle center drops from 3.7 cm to 0.5 cm at the center of the closest row and from 18.3 cm to 2.6 cm at the end of the farthest row"></p>
-<p><strong>The bottle model also responded to cans and bags.</strong> CenterPose uses separate models for different object categories. At a threshold of 0.3, I tested 11 showroom assets at three rotations each without additional training. The bottle model detected five coffee can designs as bottles in all 15 views. It also responded to a peanut snack bag in three of three views and a chestnut snack bag in two of three.</p>
+<p><strong>A bottle-only model cannot fit poses beyond standing cylinders.</strong> CenterPose trains a separate network for each category, and the released weights are split by the nine Objectron categories.<br>The model I used is bottle-only weights trained on bottle videos. I swapped only the object at the same spot, or laid the bottle down.</p>
+<p>Standing cylinders got a correct box height axis even from the bottle model (coffee can 0.88 at 3°, mug 0.74 at 7°, green tea bottle 7°).<br>Bags were detected as bottles but their axis tilted 21–26°, and the bowl was off by 66°. The jelly bag (0.23) and the lying bottle (0.01) fell below the 0.3 threshold.</p>
+<p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="Eight scenes with only the object swapped at the same table spot, in two groups of four. In each group the top row overlays the CenterPose keypoint box on head-camera crops, and the bottom row draws the 3D box from PnP on the same keypoints with each object&#39;s real size, using the PnP position and rotation as is, on the point cloud. Red, green and blue lines are the estimated pose&#39;s x axis, height axis and z axis. Each title gives the bottle score and the angle between the box height axis and the true vertical axis. The standing bottle (0.84, 7°), coffee can (0.88, 3°) and mug (0.74, 7°) have boxes standing in the same direction as the object. The peanut bag (0.37, 25°) and roasted chestnut bag (0.44, 21°) have tilted boxes, and the jelly bag (0.23, 26°) is below threshold. The white bowl&#39;s box (0.62, 66°) floats tilted above the bowl, and the lying bottle&#39;s dashed box (0.01, 83°) sinks below the table"></p>
 <p><strong>Small bottles in the image were missed.</strong> With the full 672 × 376 image as input, the bottle model detected zero of nine bottle views. Cropping around the bottle raised detection to nine of nine. During collection at 1280 × 720, the bottle was approximately 160–180 px tall and was detected.</p>
-<p>With the object swapped at the same spot, a bowl (0.62), a mug (0.74) and a peanut snack bag (0.37) were also detected as bottles.<br>In RViz, their boxes kept the bottle size, tilted, and reached below the table.<br>A lying bottle scored 0.01 and was filtered out, and its box still had the shape of a standing bottle.</p>
-<p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="Five scenes with only the object swapped at the same table spot. The top row overlays the CenterPose box on head-camera crops, and the bottom row overlays the depth-corrected box shown in RViz on the depth point cloud. The standing green tea bottle scores 0.84 and its box wraps the bottle. A white bowl (0.62), a mug (0.74) and a peanut snack bag (0.37) are also detected as bottles, and in the point cloud their bottle-sized boxes tilt and pass below the table. The lying green tea bottle scores 0.01, below the 0.3 threshold, and its dashed box stands like an upright bottle at the bottom end"></p>
 <p><img src="../assets/images/ai-worker-centerpose-camera-check.webp" alt="The projected centers of nine markers align with the rendered positions within 0.52–0.90 px"></p>
 </div>
 </details>

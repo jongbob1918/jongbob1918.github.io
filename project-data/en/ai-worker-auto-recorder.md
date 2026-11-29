@@ -104,15 +104,15 @@ Farther positions are also viewed from a shallower angle, so the effects of dist
 
 ![The same two positions as above, with the raw PnP box as a gray dashed line and the corrected box in solid orange. The corrected box sits at the depth-corrected position and stands upright along the robot base axes, and the red, green, and blue axes show the fixed gripper orientation. Unlike the gray box floating and tilted in the air, the orange box stands on the table right behind the visible bottle surface. The horizontal distance to the bottle center drops from 3.7 cm to 0.5 cm at the center of the closest row and from 18.3 cm to 2.6 cm at the end of the farthest row](../assets/images/ai-worker-centerpose-corrected.webp)
 
-**The bottle model also responded to cans and bags.** CenterPose uses separate models for different object categories. At a threshold of 0.3, I tested 11 showroom assets at three rotations each without additional training. The bottle model detected five coffee can designs as bottles in all 15 views. It also responded to a peanut snack bag in three of three views and a chestnut snack bag in two of three.
+**A bottle-only model cannot fit poses beyond standing cylinders.** CenterPose trains a separate network for each category, and the released weights are split by the nine Objectron categories.
+The model I used is bottle-only weights trained on bottle videos. I swapped only the object at the same spot, or laid the bottle down.
+
+Standing cylinders got a correct box height axis even from the bottle model (coffee can 0.88 at 3°, mug 0.74 at 7°, green tea bottle 7°).
+Bags were detected as bottles but their axis tilted 21–26°, and the bowl was off by 66°. The jelly bag (0.23) and the lying bottle (0.01) fell below the 0.3 threshold.
+
+![Eight scenes with only the object swapped at the same table spot, in two groups of four. In each group the top row overlays the CenterPose keypoint box on head-camera crops, and the bottom row draws the 3D box from PnP on the same keypoints with each object's real size, using the PnP position and rotation as is, on the point cloud. Red, green and blue lines are the estimated pose's x axis, height axis and z axis. Each title gives the bottle score and the angle between the box height axis and the true vertical axis. The standing bottle (0.84, 7°), coffee can (0.88, 3°) and mug (0.74, 7°) have boxes standing in the same direction as the object. The peanut bag (0.37, 25°) and roasted chestnut bag (0.44, 21°) have tilted boxes, and the jelly bag (0.23, 26°) is below threshold. The white bowl's box (0.62, 66°) floats tilted above the bowl, and the lying bottle's dashed box (0.01, 83°) sinks below the table](../assets/images/ai-worker-centerpose-objects.webp)
 
 **Small bottles in the image were missed.** With the full 672 × 376 image as input, the bottle model detected zero of nine bottle views. Cropping around the bottle raised detection to nine of nine. During collection at 1280 × 720, the bottle was approximately 160–180 px tall and was detected.
-
-With the object swapped at the same spot, a bowl (0.62), a mug (0.74) and a peanut snack bag (0.37) were also detected as bottles.
-In RViz, their boxes kept the bottle size, tilted, and reached below the table.
-A lying bottle scored 0.01 and was filtered out, and its box still had the shape of a standing bottle.
-
-![Five scenes with only the object swapped at the same table spot. The top row overlays the CenterPose box on head-camera crops, and the bottom row overlays the depth-corrected box shown in RViz on the depth point cloud. The standing green tea bottle scores 0.84 and its box wraps the bottle. A white bowl (0.62), a mug (0.74) and a peanut snack bag (0.37) are also detected as bottles, and in the point cloud their bottle-sized boxes tilt and pass below the table. The lying green tea bottle scores 0.01, below the 0.3 threshold, and its dashed box stands like an upright bottle at the bottom end](../assets/images/ai-worker-centerpose-objects.webp)
 
 ![The projected centers of nine markers align with the rendered positions within 0.52–0.90 px](../assets/images/ai-worker-centerpose-camera-check.webp)
 

@@ -92,24 +92,15 @@ I grouped the target grasp poses from successful attempts by location. I measure
 
 In 169 of the 171 failed attempts, inverse kinematics rejected every candidate while computing arm joint angles for the target pose. Failures clustered in the farthest row (27 successes in 160 attempts). Every attempt at X = 0.430 m and X = 0.475 m succeeded. I could not isolate joint limits from collisions as the cause.
 
-<details class="validation-appendix">
-<summary>Detailed CenterPose validation</summary>
+### Detailed CenterPose Validation
 
-**Estimated tilt increased at farther positions.** Across the 400 CenterPose attempts, I measured the angle between the estimated vertical axis and the true upright axis for each row.
+**The pose of an upright bottle came out tilted.** The bottle always stood upright, yet the height axis estimated by CenterPose leaned away from vertical. I measured this angle by position across 398 CenterPose attempts in the experiment above.
 
-| Row | Distance to camera | Downward viewing angle | Tilt (median / 90th percentile) | Median horizontal center error | Successful grasps |
-| --- | --- | --- | --- | --- | --- |
-| X = 0.295 m | 0.78 m | 44° | 25.7° / 35.4° | 17 mm | 9/80 |
-| X = 0.340 m | 0.74 m | 46° | 24.4° / 33.3° | 19 mm | 70/80 |
-| X = 0.385 m | 0.71 m | 48° | 19.9° / 31.9° | 11 mm | 80/80 |
-| X = 0.430 m | 0.69 m | 51° | 17.7° / 24.0° | 10 mm | 80/80 |
-| X = 0.475 m | 0.66 m | 54° | 13.6° / 20.9° | 10 mm | 80/80 |
+The center of the closest row had a median tilt of 7.9°, and the end of the farthest row had the largest, 35.7°. Tilt also grew toward both ends of the same row (closest row: 7.9° at the center, 21.0° at the end). Over all 398 attempts, the correlation between tilt and distance to the camera was 0.87. The two scenes below are the median attempts at each position. The left column shows the head-camera image. The right column shows a colored point cloud built from depth after re-rendering the same scene in the simulator. Both overlay the CenterPose pose (the PnP result) without depth correction.
 
-![Distribution of estimated bottle tilt by row. Median tilt rises from 13.6° in the closest row to 25.7° in the farthest row. The bottle was upright throughout](../assets/images/ai-worker-centerpose-tilt.webp)
+![Each row shows one position, with the head-camera image on the left and a colored point cloud on the right, both overlaid with the CenterPose box and pose axes. At the center of the closest row (0.62 m from the camera), the box fits the bottle in the image with 7.9° tilt and floats slightly above the bottle in the point cloud. At the end of the farthest row (0.79 m), the box tilts 35.7° in the image and floats in the air far from the bottle in the point cloud](../assets/images/ai-worker-centerpose-camera-cloud.webp)
 
-![CenterPose bounding boxes overlaid on two head-camera views. The yellow estimated vertical axis departs from the white ground-truth axis by 14.8° at 0.66 m and 26.7° at 0.78 m](../assets/images/ai-worker-centerpose-near-far.webp)
-
-The farther rows generally showed larger tilt and center errors. As the bottle moved farther away, the camera also viewed it from a shallower angle, so the effects of distance and angle could not be separated. I checked the projection by comparing nine markers over six frames with the rendered positions. The mean difference was 0.66 px. I used CenterPose's estimated center and set the grasp orientation with a rule for upright bottles.
+Farther positions are also viewed from a shallower angle, so the effects of distance and viewing angle could not be separated. For this reason, the final grasp did not use the CenterPose rotation. It used the estimated center with a fixed orientation rule for upright bottles.
 
 **The bottle model also responded to cans and bags.** CenterPose uses separate models for different object categories. At a threshold of 0.3, I tested 11 showroom assets at three rotations each without additional training. The bottle model detected five coffee can designs as bottles in all 15 views. It also responded to a peanut snack bag in three of three views and a chestnut snack bag in two of three.
 
@@ -118,8 +109,6 @@ The farther rows generally showed larger tilt and center errors. As the bottle m
 ![Head-camera images and crops at three rotations show the bottle model drawing 3D boxes around green tea bottles, coffee cans and snack bags](../assets/images/ai-worker-centerpose-categories.webp)
 
 ![The projected centers of nine markers align with the rendered positions within 0.52–0.90 px](../assets/images/ai-worker-centerpose-camera-check.webp)
-
-</details>
 
 ### Sim-to-Sim VLA Baseline
 

@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공한 에피소드만 저장하는 자율 데이터 수집 파이프라인입니다. Isaac Lab에서 400회 시도해 성공 데모 319개를 모았고, 이 데이터로만 학습한 VLA(Vision Language Action) 정책은 40개 위치 평가에서 62.5%의 파지 성공률을 냈습니다.">
+  <meta name="description" content="모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터를 자동으로 수집하도록 딥러닝 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공 데이터를 저장하는 자율 데이터 수집 파이프라인을 구축했습니다.">
   <title>AI Worker Auto Recorder — Jongmyung Kim</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=20261126-3">
 </head>
-<body data-page="project-detail" data-title-ko="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-title-en="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-description-ko="파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공한 에피소드만 저장하는 자율 데이터 수집 파이프라인입니다. Isaac Lab에서 400회 시도해 성공 데모 319개를 모았고, 이 데이터로만 학습한 VLA(Vision Language Action) 정책은 40개 위치 평가에서 62.5%의 파지 성공률을 냈습니다." data-description-en="I combined grasp estimation with rule-based motion planning so the ROBOTIS AI Worker can pick up objects and save successful episodes automatically. I collected 319 successful demonstrations in 400 attempts in Isaac Lab. A Vision-Language-Action (VLA) policy trained on that dataset achieved a 62.5% grasp success rate in a 40-position evaluation.">
+<body data-page="project-detail" data-title-ko="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-title-en="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-description-ko="모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터를 자동으로 수집하도록 딥러닝 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공 데이터를 저장하는 자율 데이터 수집 파이프라인을 구축했습니다." data-description-en="I combined grasp estimation with rule-based motion planning so the ROBOTIS AI Worker can pick up objects and save successful episodes automatically. I collected 319 successful demonstrations in 400 attempts in Isaac Lab. A Vision-Language-Action (VLA) policy trained on that dataset achieved a 62.5% grasp success rate in a 40-position evaluation.">
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header"><div class="wrap header-inner"><a class="name" href="../index.html">Jongmyung Kim</a><button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button><nav class="nav" aria-label="주요 메뉴"><a href="../index.html#profile" data-copy-ko="소개" data-copy-en="About">About</a><a href="../index.html#key-projects">Projects</a><a href="../index.html#about">Background</a></nav></div></header>
 
@@ -37,197 +37,51 @@
       <article class="case-study">
         <details class="case-section case-disclosure" id="ko-pipeline">
           <summary class="case-heading"><h2>Pipeline</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><h3>Data Collection</h3>
-<p>개인 프로젝트로 ROBOTIS 오픈소스 위에 후보 선택부터 녹화 저장까지 이어지는 8단계 자동 수집 파이프라인을 구현했습니다. 데이터 수집과 관리는 Cyclo Intelligence, 경로 계획과 제어는 Cyclo Control을 사용했습니다.</p>
-<p>브라우저에서 병을 클릭하면 주변 점군으로 파지 후보를 만들고, 접근·파지·들어 올리기·녹화를 이어서 실행합니다. 병을 3.5 cm 이상 들어 0.5초간 유지하고 녹화까지 완료된 시도만 학습용 시연으로 저장합니다.</p>
-<div class="media-grid media-grid-natural"><figure class="feature-media"><img src="../assets/images/ai-worker-cyclo-intelligence.webp" alt="ROBOTIS Cyclo 소프트웨어 구성 중 데이터 수집·정제·모델 추론을 맡는 Cyclo Intelligence를 강조한 화면" loading="lazy"></figure><figure class="feature-media"><img src="../assets/images/ai-worker-cyclo-control.webp" alt="ROBOTIS Cyclo 소프트웨어 구성 중 TCP 제어·MoveJ 관절 제어·충돌 회피를 맡는 Cyclo Control을 강조한 화면" loading="lazy"></figure></div><p><img src="../assets/images/ai-worker-auto-record-pipeline.webp" alt="대상 선택, 파지 추론, 파지 동작 생성, 실행·리코딩의 4단계와 카메라 이미지·관절 상태가 cyclo_data를 거쳐 저장되는 자동 녹화 흐름"></p>
-<h4>상세 시스템 흐름도</h4>
-<p><img src="../assets/images/ai-worker-auto-record-architecture.webp" alt="웹 화면 클릭이 cyclo_intelligence의 auto_recorder_node로 전달되고, grasp_server의 GraspNet 추론 결과로 ai_worker 컨트롤러가 8단계 파지 동작을 실행하며 cyclo_data가 센서·명령을 기록하는 상세 구조"></p>
-<h4>병 파지 시연 수집</h4>
+          <div class="case-disclosure-body"><hr>
+<p>ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는 자동 수집 파이프라인을 추가했습니다. </p>
+<p><img src="../assets/images/ai-worker-auto-record-pipeline.webp" alt="위쪽 파란 영역은 직접 구현한 4단계다. 웹 화면 캡처에서 병을 클릭하는 대상 선택, 점군 위 그리퍼로 표시한 파지 자세 결정, 경로 선으로 표시한 파지 동작 생성, 녹화 표시가 붙은 문서로 표시한 데이터 기록·저장이 이어진다. 아래 회색 영역은 ROBOTIS 기존 Cyclo Control·AI Worker·Cyclo Intelligence다. 파지 동작 생성이 Cyclo Control에 목표 자세를, 데이터 기록·저장이 Cyclo Intelligence에 녹화 시작·종료를 명령하며, 기존 입력이던 텔레오퍼레이션은 흐린 점선으로 표시했다"></p>
+<details>
+<summary>ROS 2 노드·토픽 상세 구조</summary>
+<img src="../assets/images/ai-worker-auto-record-architecture.webp" alt="웹 화면 클릭이 cyclo_intelligence의 auto_recorder_node로 전달되고, grasp_server의 GraspNet 추론 결과로 ai_worker 컨트롤러가 8단계 파지 동작을 실행하며 cyclo_data가 센서·명령을 기록하는 상세 구조" loading="lazy">
+</details><h3>Data Collection</h3>
+<h4>Task : Pick up the plastic bottle</h4>
+<p>environment :아이작랩에서 플라스틱병은 아래 배치로 10회씩 반복하여 총 400회 수집 </p>
 <p><video controls autoplay muted loop playsinline preload="metadata" aria-label="8배속 연속 자동 수집. Isaac Lab 정면 시점에서 AI Worker가 테이블 위 여러 위치에 놓인 병을 차례로 집어 드는 시도를 반복한다"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video></p>
-<p>병 위치를 5줄 × 8열 격자로 고정하고, 각 위치에서 파지 후보 생성기마다 10회씩 반복했습니다.</p>
 <p><img src="../assets/images/ai-worker-fixed40-locations.webp" alt="Isaac Lab에서 5줄 × 8열 격자로 놓은 병 40개를 위에서 내려다본 장면. 위치를 보여주려고 한꺼번에 놓았고, 평가는 한 번에 병 1개로 진행했다"></p>
-<p>GraspNet으로 모은 수집 결과가 고르지 않다는 피드백을 받았습니다. 클릭한 병을 어떤 자세로 잡을지 후보를 만드는 단계에 CenterPose 방식을 붙여 같은 조건에서 비교했습니다.</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>GraspNet (GSNet)</th>
-<th>CenterPose + 고정 파지 규칙</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>입력</td>
-<td>클릭 주변 점군</td>
-<td>RGB 이미지 + depth</td>
-</tr>
-<tr>
-<td>출력</td>
-<td>6자유도 파지 후보 여러 개와 점수</td>
-<td>병 3D 박스 → 중심 위치</td>
-</tr>
-<tr>
-<td>파지 방향</td>
-<td>모델이 후보마다 추정</td>
-<td>고정 규칙 (추정 자세는 쓰지 않음)</td>
-</tr>
-<tr>
-<td>물체 가정</td>
-<td>없음</td>
-<td>서 있는 병</td>
-</tr>
-<tr>
-<td>충돌 검사</td>
-<td>점군 기준 필터</td>
-<td>없음 (IK 검증만)</td>
-</tr>
-<tr>
-<td>연산</td>
-<td>GPU (CUDA)</td>
-<td>CPU (ONNX Runtime)</td>
-</tr>
-</tbody></table>
-<p>서 있는 병 수집에는 CenterPose의 중심 위치와 고정된 파지 방향 규칙을 사용했습니다. 추정 방향의 기울어짐과 반복 파지 편차를 확인한 결과에 따른 결정입니다.</p>
+<h3>Data Quality: GraspNet vs CenterPose</h3>
+<h4>1. 비교모델</h4>
+<p><strong>GraspNet (GSNet)</strong><br>3D point cloude 입력으로부터 물체를 안정적으로 집기 위한 최적의 6자유도그리퍼 자세를 예측하는 딥러닝 파지 추정 모델<br>![[Pasted image 20261128003231.png]]</p>
+<p><strong>CenterPose</strong><br>rgb이미지를 넣으면 해당 3d박스 자세와 포즈를 출력하는 딥러닝 모델</p>
+<p>![[Pasted image 20261128003640.png]]</p>
+<h4>2. 수집 데이터 분석</h4>
+<p><img src="../assets/images/ai-worker-grasp-success-grid.webp" alt="40개 위치별 성공 횟수를 5줄 × 8열 격자로 나타낸 두 개의 히트맵. GraspNet 310/400은 가장 먼 줄 X=0.295m에서 양 끝 위치만 6·3·9회 성공하고 X=0.340m 줄 가운데가 0~6회다. CenterPose 319/400은 가장 먼 줄에서 한 위치만 9회 성공하고 X=0.340m 줄은 한 위치를 빼고 모두 10회다. X=0.385m 이후 줄은 두 방식 모두 거의 10회다"></p>
+<p>실패 171건 중 169건은 목표 자세에 맞는 팔 관절 각도를 구하는 역기구학(Inverse Kinematics, IK) 단계에서 후보가 모두 탈락한 사례입니다. </p>
+<p>두 방식에서 성공률이 갈린 위치를 시각화해보았습니다. 1<del>4는 CenterPose만 모두 성공한 위치, 5</del>7은 GraspNet만 성공한 위치입니다.<br>분석 결과 ai worker의 팔의 안정적인 범위에는 centerpose가 성공률이 좋았고 애매한 범위는 centerpose가 아예못잡고 graspnet은 다양한 포즈에서 ik가 성공했습니다. </p>
+<p><img src="../assets/images/ai-worker-grasp-direction-reach.webp" alt="히트맵 17 위치를 한 행씩, 왼쪽 CenterPose와 오른쪽 GraspNet으로 나누고 각각 그리퍼 뒤(로봇 쪽) 정면 45°와 사선의 두 시점으로 본 파지 자세. 병 원통에 그리퍼를 두꺼운 선으로, 다가오는 방향을 가는 선으로 그렸다. CenterPose의 수평 자세는 14에서 초록, 5~7에서 빨강이다. GraspNet은 3을 빼고 아래로 기운 자세만 초록이고 나머지 두 자세는 빨강이며, 3은 세 자세 모두 빨강이다"></p>
+<h4>3. 장단점</h4>
+<h4>CenterPose 분석</h4>
+<p><strong>1. 서 있는 병인데 추정 자세가 기울어 나옴.</strong><br>병은 항상 세워 두었지만, CenterPose가 추정한 높이축은 수직에서 기울어 나왔습니다. 수집 실험의 CenterPose 시도 398회에서 이 각도를 위치별로 쟀습니다.</p>
+<p>가장 가까운 줄 가운데는 기울기 중앙값이 7.9°였고, 가장 먼 줄 끝은 35.7°로 가장 컸습니다. 같은 줄에서도 양 끝으로 갈수록 커졌습니다(가장 가까운 줄 가운데 7.9°, 끝 21.0°). 398회 전체에서 기울기와 카메라까지 거리의 상관계수는 0.87입니다. 다만 먼 위치일수록 카메라가 낮은 각도로 보게 되어, 거리와 보는 각도 중 무엇이 원인인지는 나누지 못했습니다.</p>
+<p>아래는 위치마다 기울기가 중앙값인 시도입니다. 주황 박스는 CenterPose 추정 박스, 초록 선은 추정 높이축입니다. 오른쪽은 같은 장면을 시뮬레이터에서 다시 렌더링해 depth로 만든 포인트클라우드이고, 박스는 depth 보정 전 PnP 위치입니다.</p>
+<p><img src="../assets/images/ai-worker-centerpose-camera-cloud.webp" alt="두 위치를 한 행씩, 왼쪽 머리 카메라 영상과 오른쪽 컬러 포인트클라우드에 CenterPose 추정 박스와 자세 축을 겹쳤다. 가운데 앞 줄(카메라 0.62m)은 영상에서 박스가 병에 맞고 기울기 7.9°이며, 포인트클라우드에서는 박스가 병보다 조금 위에 떠 있다. 가장 먼 줄 끝(0.79m)은 영상에서 박스가 35.7° 기울었고, 포인트클라우드에서는 박스가 병에서 크게 떨어진 공중에 떠 있다"></p>
+<p>그래서 파지에는 CenterPose의 회전을 쓰지 않고 위치만 썼습니다. 그리퍼 방향은 로봇 베이스 축에 맞춘 고정 자세로 두었습니다.</p>
+<p>위치도 PnP 결과를 그대로 쓰지 않았습니다. PnP는 병 크기를 평균값(0.068 × 0.220 × 0.068 m)으로 고정해 풀기 때문에, 실제 병과 크기가 다르면 거리가 그 비율만큼 틀립니다. 그래서 PnP 중심을 영상에 투영한 픽셀 주변 5×5 depth의 중앙값으로 병 표면까지 거리를 구하고, 고정 크기 치수 평균의 절반(약 6 cm)을 더해 중심 위치를 다시 정했습니다.</p>
+<p>고정 자세는 서 있는 병만 가정한 휴리스틱입니다. 같은 위치에서 늘 같은 자세가 나와 같은 위치 성공 시연끼리 파지 위치 편차 중앙값은 0.3 mm, 방향 편차는 0.0°였지만, 그 자세로 팔이 닿지 않는 위치에서는 다른 방향을 시도할 수 없었습니다. 앞의 히트맵에서 CenterPose가 가장 먼 줄에서 80회 중 9회만 성공하고, 5~7 위치에서 수평 자세가 IK를 통과하지 못한 것이 이 경우입니다.</p>
+<p><strong>2. 물체 종류마다 모델이 따로 필요하고, 점수로 종류를 가리지 못함.</strong> CenterPose는 병·시리얼 상자처럼 범주별로 모델이 나뉩니다. 쇼룸 에셋 11종 × 회전 3개로 시험했을 때(추가 학습 없음, 임계값 0.3) 병 모델은 플라스틱 병뿐 아니라 커피캔 5종(15/15장)과 과자 봉지(땅콩 3/3, 군밤 2/3)에도 병으로 반응했습니다.</p>
+<p><strong>3. 화면에서 작게 보이면 검출하지 못함.</strong> 같은 시험에서 카메라 전체 화면(672×376)을 넣으면 병 9장 중 0장, 병 주변을 잘라 넣으면 9장 모두 검출했습니다. 수집 실험은 1280×720에서 병이 약 160~180px 높이로 보여 검출됐습니다.</p>
+<p><img src="../assets/images/ai-worker-centerpose-categories.webp" alt="CenterPose 병 모델 검출 결과. 각 줄 왼쪽은 머리 카메라 전체 화면이고 오른쪽 세 칸은 물체 주변을 확대한 0°·90°·180° 입력이다. 녹차병, 커피캔 TOP 더 블랙, 땅콩 믹스 봉지 모두 확대 입력에서 bottle 점수 0.4~0.93으로 3D 박스가 그려지고, 젤리 봉지는 90°에서만 검출된다"></p>
 <h3>GR00T 학습</h3>
 <p>GraspNet 시연 310개와 CenterPose 시연 319개로 GR00T N1.7 정책을 각각 학습했습니다. 언어·영상 백본은 고정하고, 연결부와 동작 생성부만 미세 조정했습니다(약 16.2억 파라미터).</p>
 <p>첫 학습 단계에서 GPU 메모리가 부족해 고정한 백본을 16비트(BF16)로 불러오고 fused AdamW를 적용했습니다. RTX 5090(32 GB) 한 장에서 배치 크기 8, 학습률 0.0001로 정책마다 15만 스텝을 학습했습니다.</p>
 <p><img src="../assets/images/ai-worker-training-loss.webp" alt="GraspNet 시연 310개와 CenterPose 시연 319개로 학습한 GR00T N1.7의 손실 곡선. 150,000스텝까지 두 정책의 손실이 감소하며, 세로축은 로그 스케일이고 각 점은 1,000스텝 구간 평균이다"></p>
 <h3>Inference</h3>
-<p>GR00T는 머리와 양쪽 손목의 카메라 영상, 로봇 상태, 작업 지시를 받아 여러 시점의 동작을 한 번에 예측합니다.</p>
-<div class="inference-setup" role="img" aria-label="Isaac Lab의 AI Worker가 머리·양손목 카메라 영상과 로봇 상태를 ROS 2로 전달한다. GR00T N1.7은 작업 지시와 관측값으로 30 Hz 간격의 관절 목표값을 예측하고, 제어 루프가 선형 보간한 명령을 100 Hz로 돌려보낸다.">
-  <div class="sim-terminal">
-    <div class="terminal-heading">Isaac Lab <small>시뮬레이터</small></div>
-    <div class="sim-viewport"><img src="../assets/images/ai-worker-inference-scene.webp" alt=""><b>AI Worker</b></div>
-  </div>
-  <div class="ros-link">
-    <strong>ROS 2</strong>
-    <span class="signal observation">카메라 영상 · 로봇 상태</span>
-    <span class="signal command">제어 명령 · 100 Hz</span>
-  </div>
-  <div class="runtime-terminal">
-    <div class="terminal-heading">정책 런타임</div>
-    <div class="runtime-stack"><small>작업 지시 + 관측값</small><b>GR00T N1.7</b><span>↓ 관절 목표값 · 30 Hz</span><b>제어 루프 <small>선형 보간</small></b></div>
-  </div>
-</div></div>
+<p><img src="../assets/images/ai-worker-inference-setup.webp" alt="GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 16스텝 청크를 30 Hz로 출력한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다"></p>
+</div>
         </details>
 
         <details class="case-section case-disclosure" id="ko-results-and-analysis">
           <summary class="case-heading"><h2>Results and Analysis</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><h3>Data Quality: GraspNet vs CenterPose</h3>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>GraspNet</th>
-<th>CenterPose</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>성공</td>
-<td>310/400 (77.5%)</td>
-<td>319/400 (79.8%)</td>
-</tr>
-<tr>
-<td>X=0.295m (가장 먼 줄)</td>
-<td><strong>18/80</strong></td>
-<td>9/80</td>
-</tr>
-<tr>
-<td>X=0.340m</td>
-<td>53/80</td>
-<td><strong>70/80</strong></td>
-</tr>
-<tr>
-<td>X=0.385·0.430·0.475m</td>
-<td>239/240</td>
-<td>240/240</td>
-</tr>
-<tr>
-<td>같은 위치 반복 시 파지 위치 편차 (중앙값 / 상위 10%)</td>
-<td>3.5mm / 8.5mm</td>
-<td><strong>0.3mm / 0.9mm</strong></td>
-</tr>
-<tr>
-<td>같은 위치 반복 시 파지 방향 편차 (중앙값 / 상위 10%)</td>
-<td>2.6° / 8.9°</td>
-<td><strong>0.0° / 0.0°</strong></td>
-</tr>
-<tr>
-<td>최대 들기 높이 중앙값</td>
-<td>5.3cm</td>
-<td>5.4cm</td>
-</tr>
-<tr>
-<td>시도당 소요 시간 중앙값</td>
-<td>28.6초</td>
-<td>27.6초</td>
-</tr>
-</tbody></table>
-<p>편차는 성공한 시도의 Grasp 목표 자세를 위치별로 모아, 위치 표준편차와 평균 방향으로부터의 각도 차이로 계산했습니다(2회 이상 성공한 위치만: GraspNet 34곳, CenterPose 32곳).</p>
-<p><img src="../assets/images/ai-worker-grasp-success-grid.webp" alt="40개 위치별 성공 횟수를 5줄 × 8열 격자로 나타낸 두 개의 히트맵. GraspNet 310/400은 가장 먼 줄 X=0.295m에서 양 끝 위치만 6·3·9회 성공하고 X=0.340m 줄 가운데가 0~6회다. CenterPose 319/400은 가장 먼 줄에서 한 위치만 9회 성공하고 X=0.340m 줄은 한 위치를 빼고 모두 10회다. X=0.385m 이후 줄은 두 방식 모두 거의 10회다"></p>
-<p>실패 171건 중 169건은 목표 자세에 맞는 팔 관절 각도를 구하는 역기구학(Inverse Kinematics, IK) 단계에서 후보가 모두 탈락한 경우였고, 가장 먼 줄(X=0.295m)에 몰렸습니다(성공 27/160). X=0.430·0.475m 줄은 모두 성공했습니다. 관절 한계 때문인지 충돌 때문인지는 분리하지 못했습니다.</p>
-<details class="validation-appendix">
-<summary>CenterPose 상세 검증</summary><p><strong>1. 자세가 기울어 나오고, 멀수록 더 기울어짐.</strong> 위 실험 400회에서 서 있는 병의 추정 높이축이 수직에서 벗어난 각도를 줄별로 계산했습니다.</p>
-<table>
-<thead>
-<tr>
-<th>줄</th>
-<th>카메라까지 거리</th>
-<th>내려다보는 각도</th>
-<th>기울기 중앙값 (상위 10%)</th>
-<th>수평 중심 오차 중앙값</th>
-<th>수집 성공</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>X=0.295m</td>
-<td>0.78m</td>
-<td>44°</td>
-<td>25.7° (35.4°)</td>
-<td>17mm</td>
-<td>9/80</td>
-</tr>
-<tr>
-<td>X=0.340m</td>
-<td>0.74m</td>
-<td>46°</td>
-<td>24.4° (33.3°)</td>
-<td>19mm</td>
-<td>70/80</td>
-</tr>
-<tr>
-<td>X=0.385m</td>
-<td>0.71m</td>
-<td>48°</td>
-<td>19.9° (31.9°)</td>
-<td>11mm</td>
-<td>80/80</td>
-</tr>
-<tr>
-<td>X=0.430m</td>
-<td>0.69m</td>
-<td>51°</td>
-<td>17.7° (24.0°)</td>
-<td>10mm</td>
-<td>80/80</td>
-</tr>
-<tr>
-<td>X=0.475m</td>
-<td>0.66m</td>
-<td>54°</td>
-<td>13.6° (20.9°)</td>
-<td>10mm</td>
-<td>80/80</td>
-</tr>
-</tbody></table>
-<p><img src="../assets/images/ai-worker-centerpose-tilt.webp" alt="줄별 CenterPose 추정 병 축 기울기 분포. 카메라에서 가까운 X=0.475m 줄 중앙값 13.6°에서 가장 먼 X=0.295m 줄 25.7°까지 멀어질수록 커진다. 실제 병 기울기는 0°다"></p>
-<p><img src="../assets/images/ai-worker-centerpose-near-far.webp" alt="머리 카메라 영상 위에 CenterPose 추정 3D 박스를 겹친 두 장면. 가까운 줄(카메라 0.66m)은 추정 기울기 14.8°, 가장 먼 줄(0.78m)은 26.7°다. 흰 선은 시뮬레이션 정답으로 투영한 실제 수직축이고, 노란 추정 높이 방향이 이 선에서 벗어나 있다"></p>
-<p>카메라에서 멀수록 기울기와 중심 오차가 커졌습니다. 다만 멀수록 카메라가 덜 내려다보게 되므로, 거리 때문인지 보는 각도 때문인지는 나누지 못했습니다. 표식 9개를 6프레임에서 투영해 렌더링 영상과의 평균 차이가 0.66 px임을 확인했습니다. 최종 파지 자세는 CenterPose가 추정한 중심 위치와 서 있는 병 전용 방향 규칙으로 정했습니다.</p>
-<p><strong>2. 물체 종류마다 모델이 따로 필요하고, 점수로 종류를 가리지 못함.</strong> CenterPose는 병·시리얼 상자처럼 범주별로 모델이 나뉩니다. 쇼룸 에셋 11종 × 회전 3개로 시험했을 때(추가 학습 없음, 임계값 0.3) 병 모델은 플라스틱 병뿐 아니라 커피캔 5종(15/15장)과 과자 봉지(땅콩 3/3, 군밤 2/3)에도 병으로 반응했습니다.</p>
-<p><strong>3. 화면에서 작게 보이면 검출하지 못함.</strong> 같은 시험에서 카메라 전체 화면(672×376)을 넣으면 병 9장 중 0장, 병 주변을 잘라 넣으면 9장 모두 검출했습니다. 수집 실험은 1280×720에서 병이 약 160~180px 높이로 보여 검출됐습니다.</p>
-<p><img src="../assets/images/ai-worker-centerpose-categories.webp" alt="CenterPose 병 모델 검출 결과. 각 줄 왼쪽은 머리 카메라 전체 화면이고 오른쪽 세 칸은 물체 주변을 확대한 0°·90°·180° 입력이다. 녹차병, 커피캔 TOP 더 블랙, 땅콩 믹스 봉지 모두 확대 입력에서 bottle 점수 0.4~0.93으로 3D 박스가 그려지고, 젤리 봉지는 90°에서만 검출된다"></p>
-<p><img src="../assets/images/ai-worker-centerpose-camera-check.webp" alt="카메라 투영 검증. 렌더 화면의 표식 9개 중심과 CameraInfo로 투영한 위치가 0.52~0.90px 차이로 겹친다"></p>
-</details><h3>Sim-to-Sim VLA Baseline</h3>
+          <div class="case-disclosure-body"><h3>Sim-to-Sim VLA</h3>
 <p>각 데이터로 별도로 학습한 정책을 같은 40개 위치에서 위치당 3회 평가했습니다. 시도당 제한 시간은 30초이며 성공 기준은 수집과 같습니다.</p>
 <table>
 <thead>
@@ -274,13 +128,6 @@
           <div class="case-disclosure-body"><p>로봇 팔 떨림이 일부 시험에 영향을 줬습니다. 가장 먼 줄에 집중된 역기구학 탈락은 관절 한계와 충돌 중 어느 쪽이 원인인지 구분하지 못했습니다.</p>
 <p>학습에 사용하지 않은 위치, 누운 병과 다른 형상, 실물 로봇은 추가 검증이 필요합니다.</p>
 <p>다음 실험에서는 역기구학 탈락을 관절 한계와 충돌로 구분하고, 미학습 위치·다른 형상으로 평가를 확장합니다. 청크 블렌딩과 스무딩으로 떨림을 줄인 뒤 실물 AI Worker에서 전이를 검증할 계획입니다.</p>
-</div>
-        </details>
-
-        <details class="case-section case-disclosure" id="ko-code">
-          <summary class="case-heading"><h2>Code</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><p>자동 수집 파이프라인의 기반으로 사용한 ROBOTIS 소프트웨어입니다.</p>
-<p><a href="https://github.com/ROBOTIS-GIT/cyclo_intelligence">GitHub · Cyclo Intelligence</a></p>
 </div>
         </details>
       </article>
@@ -423,68 +270,16 @@
 <p>I grouped the target grasp poses from successful attempts by location. I measured position variation using standard deviation and orientation variation as the angular deviation from the mean orientation. The analysis used locations with at least two successes, covering 34 for GraspNet and 32 for CenterPose.</p>
 <p><img src="../assets/images/ai-worker-grasp-success-grid.webp" alt="Two heatmaps compare successful grasps across 40 positions. GraspNet does better in the farthest row at X = 0.295 m, CenterPose does better at X = 0.340 m, and both are nearly perfect across the three closest rows"></p>
 <p>In 169 of the 171 failed attempts, inverse kinematics rejected every candidate while computing arm joint angles for the target pose. Failures clustered in the farthest row (27 successes in 160 attempts). Every attempt at X = 0.430 m and X = 0.475 m succeeded. I could not isolate joint limits from collisions as the cause.</p>
-<details class="validation-appendix">
-<summary>Detailed CenterPose validation</summary><p><strong>Estimated tilt increased at farther positions.</strong> Across the 400 CenterPose attempts, I measured the angle between the estimated vertical axis and the true upright axis for each row.</p>
-<table>
-<thead>
-<tr>
-<th>Row</th>
-<th>Distance to camera</th>
-<th>Downward viewing angle</th>
-<th>Tilt (median / 90th percentile)</th>
-<th>Median horizontal center error</th>
-<th>Successful grasps</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>X = 0.295 m</td>
-<td>0.78 m</td>
-<td>44°</td>
-<td>25.7° / 35.4°</td>
-<td>17 mm</td>
-<td>9/80</td>
-</tr>
-<tr>
-<td>X = 0.340 m</td>
-<td>0.74 m</td>
-<td>46°</td>
-<td>24.4° / 33.3°</td>
-<td>19 mm</td>
-<td>70/80</td>
-</tr>
-<tr>
-<td>X = 0.385 m</td>
-<td>0.71 m</td>
-<td>48°</td>
-<td>19.9° / 31.9°</td>
-<td>11 mm</td>
-<td>80/80</td>
-</tr>
-<tr>
-<td>X = 0.430 m</td>
-<td>0.69 m</td>
-<td>51°</td>
-<td>17.7° / 24.0°</td>
-<td>10 mm</td>
-<td>80/80</td>
-</tr>
-<tr>
-<td>X = 0.475 m</td>
-<td>0.66 m</td>
-<td>54°</td>
-<td>13.6° / 20.9°</td>
-<td>10 mm</td>
-<td>80/80</td>
-</tr>
-</tbody></table>
-<p><img src="../assets/images/ai-worker-centerpose-tilt.webp" alt="Distribution of estimated bottle tilt by row. Median tilt rises from 13.6° in the closest row to 25.7° in the farthest row. The bottle was upright throughout"></p>
-<p><img src="../assets/images/ai-worker-centerpose-near-far.webp" alt="CenterPose bounding boxes overlaid on two head-camera views. The yellow estimated vertical axis departs from the white ground-truth axis by 14.8° at 0.66 m and 26.7° at 0.78 m"></p>
-<p>The farther rows generally showed larger tilt and center errors. As the bottle moved farther away, the camera also viewed it from a shallower angle, so the effects of distance and angle could not be separated. I checked the projection by comparing nine markers over six frames with the rendered positions. The mean difference was 0.66 px. I used CenterPose&#39;s estimated center and set the grasp orientation with a rule for upright bottles.</p>
+<h3>Detailed CenterPose Validation</h3>
+<p><strong>The pose of an upright bottle came out tilted.</strong> The bottle always stood upright, yet the height axis estimated by CenterPose leaned away from vertical. I measured this angle by position across 398 CenterPose attempts in the experiment above.</p>
+<p>The center of the closest row had a median tilt of 7.9°, and the end of the farthest row had the largest, 35.7°. Tilt also grew toward both ends of the same row (closest row: 7.9° at the center, 21.0° at the end). Over all 398 attempts, the correlation between tilt and distance to the camera was 0.87. The two scenes below are the median attempts at each position. The left column shows the head-camera image. The right column shows a colored point cloud built from depth after re-rendering the same scene in the simulator. Both overlay the CenterPose pose (the PnP result) without depth correction.</p>
+<p><img src="../assets/images/ai-worker-centerpose-camera-cloud.webp" alt="Each row shows one position, with the head-camera image on the left and a colored point cloud on the right, both overlaid with the CenterPose box and pose axes. At the center of the closest row (0.62 m from the camera), the box fits the bottle in the image with 7.9° tilt and floats slightly above the bottle in the point cloud. At the end of the farthest row (0.79 m), the box tilts 35.7° in the image and floats in the air far from the bottle in the point cloud"></p>
+<p>Farther positions are also viewed from a shallower angle, so the effects of distance and viewing angle could not be separated. For this reason, the final grasp did not use the CenterPose rotation. It used the estimated center with a fixed orientation rule for upright bottles.</p>
 <p><strong>The bottle model also responded to cans and bags.</strong> CenterPose uses separate models for different object categories. At a threshold of 0.3, I tested 11 showroom assets at three rotations each without additional training. The bottle model detected five coffee can designs as bottles in all 15 views. It also responded to a peanut snack bag in three of three views and a chestnut snack bag in two of three.</p>
 <p><strong>Small bottles in the image were missed.</strong> With the full 672 × 376 image as input, the bottle model detected zero of nine bottle views. Cropping around the bottle raised detection to nine of nine. During collection at 1280 × 720, the bottle was approximately 160–180 px tall and was detected.</p>
 <p><img src="../assets/images/ai-worker-centerpose-categories.webp" alt="Head-camera images and crops at three rotations show the bottle model drawing 3D boxes around green tea bottles, coffee cans and snack bags"></p>
 <p><img src="../assets/images/ai-worker-centerpose-camera-check.webp" alt="The projected centers of nine markers align with the rendered positions within 0.52–0.90 px"></p>
-</details><h3>Sim-to-Sim VLA Baseline</h3>
+<h3>Sim-to-Sim VLA Baseline</h3>
 <p>I evaluated each policy three times at each of the same 40 positions. Each trial lasted up to 30 seconds and used the same success criterion as collection.</p>
 <table>
 <thead>

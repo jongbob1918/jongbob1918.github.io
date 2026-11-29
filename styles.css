@@ -527,3 +527,23 @@ html[data-theme="dark"] .organization-title { color: var(--category-dark-color, 
   .profile-identity h1 { font-size: 1.4rem; }
   .profile-identity .profile-role { font-size: .78rem; }
 }
+
+/* Project detail table of contents: a sticky right column on wide screens. */
+.project-language[hidden] { display: none; }
+.case-toc { display: none; }
+.case-section[id], .case-subdisclosure[id], .case-section h3[id], .project-overview[id] { scroll-margin-top: 84px; }
+@media (min-width: 1200px) {
+  .case-page { --max: 1176px; }
+  .project-language { display: grid; grid-template-columns: minmax(0, 1fr) 220px; column-gap: 56px; align-items: start; }
+  .project-main { min-width: 0; }
+  .case-toc { position: sticky; top: 96px; display: block; max-height: calc(100vh - 128px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 4px 2px; font-size: .78rem; line-height: 1.5; scrollbar-width: thin; transition: top .22s ease, max-height .22s ease; }
+  .header-hidden .case-toc { top: 32px; max-height: calc(100vh - 64px); }
+  .case-toc-title { margin: 0 0 10px; color: var(--ink); font-size: .72rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+  .case-toc ol { margin: 0; padding: 0; list-style: none; }
+  .case-toc > ol { border-left: 1px solid var(--line); }
+  .case-toc a { display: block; margin-left: -1px; padding: 5px 0 5px 14px; border-left: 2px solid transparent; color: var(--muted); transition: color .15s ease, border-color .15s ease; }
+  .case-toc a:hover { color: var(--ink); }
+  .case-toc li li a { padding: 3px 0 3px 26px; font-size: .74rem; }
+  .case-toc a.is-active { border-left-color: var(--accent); color: var(--accent); font-weight: 700; }
+  .case-toc li.is-current > a:not(.is-active) { color: var(--ink); font-weight: 650; }
+}

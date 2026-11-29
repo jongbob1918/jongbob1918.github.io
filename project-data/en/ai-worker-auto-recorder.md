@@ -102,11 +102,17 @@ The center of the closest row had a median tilt of 7.9°, and the end of the far
 
 Farther positions are also viewed from a shallower angle, so the effects of distance and viewing angle could not be separated. For this reason, the final grasp did not use the CenterPose rotation. It used the estimated center with a fixed orientation rule for upright bottles.
 
+![The same two positions as above, with the raw PnP box as a gray dashed line and the corrected box in solid orange. The corrected box sits at the depth-corrected position and stands upright along the robot base axes, and the red, green, and blue axes show the fixed gripper orientation. Unlike the gray box floating and tilted in the air, the orange box stands on the table right behind the visible bottle surface. The horizontal distance to the bottle center drops from 3.7 cm to 0.5 cm at the center of the closest row and from 18.3 cm to 2.6 cm at the end of the farthest row](../assets/images/ai-worker-centerpose-corrected.webp)
+
 **The bottle model also responded to cans and bags.** CenterPose uses separate models for different object categories. At a threshold of 0.3, I tested 11 showroom assets at three rotations each without additional training. The bottle model detected five coffee can designs as bottles in all 15 views. It also responded to a peanut snack bag in three of three views and a chestnut snack bag in two of three.
 
 **Small bottles in the image were missed.** With the full 672 × 376 image as input, the bottle model detected zero of nine bottle views. Cropping around the bottle raised detection to nine of nine. During collection at 1280 × 720, the bottle was approximately 160–180 px tall and was detected.
 
-![Head-camera images and crops at three rotations show the bottle model drawing 3D boxes around green tea bottles, coffee cans and snack bags](../assets/images/ai-worker-centerpose-categories.webp)
+With the object swapped at the same spot, a bowl (0.62), a mug (0.74) and a peanut snack bag (0.37) were also detected as bottles.
+In RViz, their boxes kept the bottle size, tilted, and reached below the table.
+A lying bottle scored 0.01 and was filtered out, and its box still had the shape of a standing bottle.
+
+![Five scenes with only the object swapped at the same table spot. The top row overlays the CenterPose box on head-camera crops, and the bottom row overlays the depth-corrected box shown in RViz on the depth point cloud. The standing green tea bottle scores 0.84 and its box wraps the bottle. A white bowl (0.62), a mug (0.74) and a peanut snack bag (0.37) are also detected as bottles, and in the point cloud their bottle-sized boxes tilt and pass below the table. The lying green tea bottle scores 0.01, below the 0.3 threshold, and its dashed box stands like an upright bottle at the bottom end](../assets/images/ai-worker-centerpose-objects.webp)
 
 ![The projected centers of nine markers align with the rendered positions within 0.52–0.90 px](../assets/images/ai-worker-centerpose-camera-check.webp)
 

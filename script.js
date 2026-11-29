@@ -289,20 +289,98 @@ if (categoryRoot) {
 bindMediaSequences();
 
 const progress = document.querySelector('.reading-progress');
-const sections = [...document.querySelectorAll('.case-section[id]')];
-const tocLinks = [...document.querySelectorAll('.toc a')];
+const tocs = [...document.querySelectorAll('.case-toc')].map(toc => {
+  const links = [...toc.querySelectorAll('a[href^="#"]')];
+  return { toc, links, targets: links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))) };
+});
 
-if (progress) {
+// Open every collapsed section around (and including) a target so it can be shown.
+const revealTarget = target => {
+  for (let element = target; element; element = element.parentElement?.closest('details')) {
+    if (element.tagName === 'DETAILS') element.open = true;
+  }
+};
+
+// Headings inside a closed section still report a layout position, so check the ancestors.
+const isShown = target => {
+  if (!target) return false;
+  for (let details = target.parentElement?.closest('details'); details; details = details.parentElement?.closest('details')) {
+    if (!details.open) return false;
+  }
+  return true;
+};
+
+// A clicked item stays highlighted until the reader scrolls on their own,
+// because a short last section can never reach the top of the window.
+let pinnedTarget = null;
+['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach(type => window.addEventListener(type, () => { pinnedTarget = null; }, { passive: true }));
+
+const updateToc = () => {
+  const entry = tocs.find(({ toc }) => !toc.closest('[hidden]'));
+  if (!entry || !entry.toc.offsetParent) return;
+  const threshold = 120;
+  const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+  let current = pinnedTarget ? entry.targets.indexOf(pinnedTarget) : -1;
+  if (current < 0) {
+    entry.targets.forEach((target, index) => {
+      if (!isShown(target)) return;
+      if (atBottom || target.getBoundingClientRect().top <= threshold) current = index;
+    });
+  }
+  if (current < 0) current = entry.targets.findIndex(isShown);
+  entry.links.forEach((link, index) => {
+    const active = index === current;
+    link.classList.toggle('is-active', active);
+    if (active) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+  entry.toc.querySelectorAll('li').forEach(item => item.classList.toggle('is-current', item.contains(entry.links[current] ?? null)));
+  const activeLink = entry.links[current];
+  if (activeLink) {
+    const box = entry.toc.getBoundingClientRect();
+    const link = activeLink.getBoundingClientRect();
+    if (link.top < box.top + 24) entry.toc.scrollTop -= box.top + 24 - link.top;
+    else if (link.bottom > box.bottom - 24) entry.toc.scrollTop += link.bottom - box.bottom + 24;
+  }
+};
+
+tocs.forEach(({ links, targets }) => links.forEach((link, index) => link.addEventListener('click', event => {
+  const target = targets[index];
+  if (!target) return;
+  event.preventDefault();
+  revealTarget(target);
+  pinnedTarget = target;
+  target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  history.replaceState(null, '', link.hash);
+})));
+
+if (tocs.length && window.location.hash) {
+  let target;
+  try { target = document.getElementById(decodeURIComponent(window.location.hash.slice(1))); } catch { target = null; }
+  if (target) {
+    revealTarget(target);
+    if (tocs.some(({ targets }) => targets.includes(target))) pinnedTarget = target;
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+  }
+}
+
+if (progress || tocs.length) {
+  let frame = 0;
   const updateReadingState = () => {
-    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = `${scrollable > 0 ? Math.min(100, window.scrollY / scrollable * 100) : 0}%`;
-    const visibleSections = sections.filter(section => !section.closest('[hidden]'));
-    let current = visibleSections[0]?.id;
-    visibleSections.forEach(section => { if (section.getBoundingClientRect().top <= 150) current = section.id; });
-    tocLinks.forEach(link => link.classList.toggle('active', link.hash === `#${current}`));
+    frame = 0;
+    if (progress) {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${scrollable > 0 ? Math.min(100, window.scrollY / scrollable * 100) : 0}%`;
+    }
+    updateToc();
   };
+  const scheduleUpdate = () => { if (!frame) frame = requestAnimationFrame(updateReadingState); };
   updateReadingState();
-  window.addEventListener('scroll', updateReadingState, { passive: true });
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  // Opening or closing a section and switching languages change which headings are visible.
+  document.addEventListener('toggle', scheduleUpdate, true);
+  document.querySelector('.language-toggle')?.addEventListener('click', scheduleUpdate);
 }
 
 if (!document.querySelector('.site-footer')) {

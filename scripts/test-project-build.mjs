@@ -29,7 +29,7 @@ test('categories, optional content, validation and generated-page lifecycle', as
     const lateProject = join(fixture, 'project-data/late.md');
     const lateSource = await readFile(lateProject, 'utf8');
     await writeFile(lateProject, lateSource.replace('title: 제목\n', 'title: 제목\ncollapsibleSections: true\n'));
-    const sections = '\n## System Setup\n\nImplementation details.\n\n## Result\n\nVerified outcome.\n';
+    const sections = '\n## System Setup\n\nImplementation details.\n\n### Sensor Mount\n\nBracket.\n\n## Result\n\nVerified outcome.\n';
     await appendFile(lateProject, sections);
     await appendFile(join(fixture, 'project-data/en/late.md'), sections);
     await saveProject('early', 'new-category', 1);
@@ -53,6 +53,8 @@ test('categories, optional content, validation and generated-page lifecycle', as
       assert.ok(html.includes(resultSection));
       assert.ok(html.includes(setupSection));
       assert.ok(html.indexOf(setupSection) < html.indexOf(resultSection));
+      assert.ok(html.includes(`<details class="case-subdisclosure" id="${language}-system-setup-sensor-mount">`));
+      assert.ok(html.includes(`<li><a href="#${language}-system-setup">System Setup</a><ol><li><a href="#${language}-system-setup-sensor-mount">Sensor Mount</a></li></ol></li>`));
     }
 
     categories[0].priority = 1;

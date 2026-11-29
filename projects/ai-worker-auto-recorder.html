@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261126-3">
+  <link rel="stylesheet" href="../styles.css?v=20261129-1">
 </head>
 <body data-page="project-detail" data-title-ko="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-title-en="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-description-ko="모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터를 자동으로 수집하도록 딥러닝 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공 데이터를 저장하는 자율 데이터 수집 파이프라인을 구축했습니다." data-description-en="I combined grasp estimation with rule-based motion planning so the ROBOTIS AI Worker can pick up objects and save successful episodes automatically. I collected 319 successful demonstrations in 400 attempts in Isaac Lab. A Vision-Language-Action (VLA) policy trained on that dataset achieved a 62.5% grasp success rate in a 40-position evaluation.">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -19,6 +19,7 @@
   <main class="wrap case-page">
     <a class="back" href="../index.html#physical-ai-projects" aria-label="프로젝트 목록으로 돌아가기" data-label-ko="프로젝트 목록으로 돌아가기" data-label-en="Back to project list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg></a>
     <div class="project-language" data-language-content="ko">
+    <div class="project-main">
     <header class="project-header">
       <h1>ROBOTIS AI Worker: Autonomous Data Collection Pipeline</h1>
       <div class="meta"><span><strong>팀:</strong> 개인 프로젝트</span><span><strong>기간:</strong> 2026.09–11</span></div>
@@ -70,7 +71,8 @@
 <p>자세도 고정된 자세가 잡기 좋은 자세로 안놓입니다. 그래서 위치는 depth로 보정하고, 그리퍼 방향은 추정 회전 대신 로봇베이스자세에 맞춘 고정 자세를 썼습니다.</p>
 <p><img src="../assets/images/ai-worker-centerpose-corrected.webp" alt="위 그림과 같은 두 위치에 보정 전 PnP 박스를 회색 점선, 보정 후 박스를 주황 실선으로 겹쳤다. 보정 후 박스는 depth로 다시 잡은 위치에 로봇 베이스 축에 맞춰 똑바로 서 있고, 빨강·초록·파랑 축은 고정 그리퍼 자세다. 포인트클라우드에서 공중에 떠 기울어 있던 회색 박스와 달리 주황 박스는 테이블 위 병 표면 바로 뒤에 선다. 병 중심과의 수평 거리는 가운데 앞 줄에서 3.7cm에서 0.5cm로, 가장 먼 줄 끝에서 18.3cm에서 2.6cm로 줄었다"></p>
 <p><strong>2. 물체 종류마다 모델이 따로 필요하고, 점수로 종류를 가리지 못함.</strong> CenterPose는 병·시리얼 상자처럼 범주별로 모델이 나뉩니다. 쇼룸 에셋 11종 × 회전 3개로 시험했을 때(추가 학습 없음, 임계값 0.3) 병 모델은 플라스틱 병뿐 아니라 커피캔 5종(15/15장)과 과자 봉지(땅콩 3/3, 군밤 2/3)에도 병으로 반응했습니다.</p>
-<p><img src="../assets/images/ai-worker-centerpose-categories.webp" alt="CenterPose 병 모델 검출 결과. 각 줄 왼쪽은 머리 카메라 전체 화면이고 오른쪽 세 칸은 물체 주변을 확대한 0°·90°·180° 입력이다. 녹차병, 커피캔 TOP 더 블랙, 땅콩 믹스 봉지 모두 확대 입력에서 bottle 점수 0.4~0.93으로 3D 박스가 그려지고, 젤리 봉지는 90°에서만 검출된다"></p>
+<p>같은 자리에 물체만 바꿔 넣으면 그릇(0.62), 머그컵(0.74), 땅콩 봉지(0.37)도 병으로 잡힙니다.<br>이때 RViz 박스는 병 크기 그대로 기울어져 테이블 아래까지 내려갑니다.<br>누운 병은 점수 0.01로 걸러지고, 박스도 세운 병 모양으로 병 한쪽 끝에만 걸칩니다.</p>
+<p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="같은 테이블 자리에 물체만 바꾼 다섯 장면. 위 줄은 머리 카메라 확대 화면에 CenterPose 박스를, 아래 줄은 depth 포인트클라우드에 RViz에 띄우던 depth 보정 박스를 겹쳤다. 서 있는 녹차병은 0.84로 박스가 병을 감싼다. 흰 그릇 0.62, 머그컵 0.74, 땅콩 봉지 0.37도 병으로 검출되며, 포인트클라우드에서 박스가 병 크기로 기울어 테이블 아래까지 뚫고 내려간다. 누운 녹차병은 0.01로 임계값 0.3 미만이고, 점선 박스는 세운 병 모양으로 병 바닥 쪽 끝에 서 있다"></p>
 </div>
 </details>
 <details class="case-subdisclosure" id="ko-pipeline-gr00t-학습">
@@ -150,8 +152,11 @@
         </details>
       </article>
     </div>
+    </div>
+    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data Collection</a></li><li><a href="#ko-pipeline-data-quality-graspnet-vs-centerpose">Data Quality: GraspNet vs CenterPose</a></li><li><a href="#ko-pipeline-gr00t-학습">GR00T 학습</a></li><li><a href="#ko-pipeline-inference">Inference</a></li></ol></li><li><a href="#ko-results-and-analysis">Results and Analysis</a><ol><li><a href="#ko-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</a></li><li><a href="#ko-results-and-analysis-action-chunking-jitter-reduction">Action Chunking &amp; Jitter Reduction</a></li><li><a href="#ko-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</a></li></ol></li><li><a href="#ko-next-steps">Next Steps</a></li></ol></nav>
   </div>
     <div class="project-language" data-language-content="en" hidden>
+    <div class="project-main">
     <header class="project-header">
       <h1>ROBOTIS AI Worker: Autonomous Data Collection Pipeline</h1>
       <div class="meta"><span><strong>Team:</strong> Personal project</span><span><strong>Period:</strong> 2026.09–11</span></div>
@@ -305,9 +310,11 @@
 <p>The center of the closest row had a median tilt of 7.9°, and the end of the farthest row had the largest, 35.7°. Tilt also grew toward both ends of the same row (closest row: 7.9° at the center, 21.0° at the end). Over all 398 attempts, the correlation between tilt and distance to the camera was 0.87. The two scenes below are the median attempts at each position. The left column shows the head-camera image. The right column shows a colored point cloud built from depth after re-rendering the same scene in the simulator. Both overlay the CenterPose pose (the PnP result) without depth correction.</p>
 <p><img src="../assets/images/ai-worker-centerpose-camera-cloud.webp" alt="Each row shows one position, with the head-camera image on the left and a colored point cloud on the right, both overlaid with the CenterPose box and pose axes. At the center of the closest row (0.62 m from the camera), the box fits the bottle in the image with 7.9° tilt and floats slightly above the bottle in the point cloud. At the end of the farthest row (0.79 m), the box tilts 35.7° in the image and floats in the air far from the bottle in the point cloud"></p>
 <p>Farther positions are also viewed from a shallower angle, so the effects of distance and viewing angle could not be separated. For this reason, the final grasp did not use the CenterPose rotation. It used the estimated center with a fixed orientation rule for upright bottles.</p>
+<p><img src="../assets/images/ai-worker-centerpose-corrected.webp" alt="The same two positions as above, with the raw PnP box as a gray dashed line and the corrected box in solid orange. The corrected box sits at the depth-corrected position and stands upright along the robot base axes, and the red, green, and blue axes show the fixed gripper orientation. Unlike the gray box floating and tilted in the air, the orange box stands on the table right behind the visible bottle surface. The horizontal distance to the bottle center drops from 3.7 cm to 0.5 cm at the center of the closest row and from 18.3 cm to 2.6 cm at the end of the farthest row"></p>
 <p><strong>The bottle model also responded to cans and bags.</strong> CenterPose uses separate models for different object categories. At a threshold of 0.3, I tested 11 showroom assets at three rotations each without additional training. The bottle model detected five coffee can designs as bottles in all 15 views. It also responded to a peanut snack bag in three of three views and a chestnut snack bag in two of three.</p>
 <p><strong>Small bottles in the image were missed.</strong> With the full 672 × 376 image as input, the bottle model detected zero of nine bottle views. Cropping around the bottle raised detection to nine of nine. During collection at 1280 × 720, the bottle was approximately 160–180 px tall and was detected.</p>
-<p><img src="../assets/images/ai-worker-centerpose-categories.webp" alt="Head-camera images and crops at three rotations show the bottle model drawing 3D boxes around green tea bottles, coffee cans and snack bags"></p>
+<p>With the object swapped at the same spot, a bowl (0.62), a mug (0.74) and a peanut snack bag (0.37) were also detected as bottles.<br>In RViz, their boxes kept the bottle size, tilted, and reached below the table.<br>A lying bottle scored 0.01 and was filtered out, and its box still had the shape of a standing bottle.</p>
+<p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="Five scenes with only the object swapped at the same table spot. The top row overlays the CenterPose box on head-camera crops, and the bottom row overlays the depth-corrected box shown in RViz on the depth point cloud. The standing green tea bottle scores 0.84 and its box wraps the bottle. A white bowl (0.62), a mug (0.74) and a peanut snack bag (0.37) are also detected as bottles, and in the point cloud their bottle-sized boxes tilt and pass below the table. The lying green tea bottle scores 0.01, below the 0.3 threshold, and its dashed box stands like an upright bottle at the bottom end"></p>
 <p><img src="../assets/images/ai-worker-centerpose-camera-check.webp" alt="The projected centers of nine markers align with the rendered positions within 0.52–0.90 px"></p>
 </div>
 </details>
@@ -377,8 +384,10 @@
         </details>
       </article>
     </div>
+    </div>
+    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-pipeline">Pipeline</a><ol><li><a href="#en-pipeline-data-collection">Data Collection</a></li><li><a href="#en-pipeline-training">Training</a></li><li><a href="#en-pipeline-inference-evaluation">Inference &amp; Evaluation</a></li></ol></li><li><a href="#en-results-and-analysis">Results and Analysis</a><ol><li><a href="#en-results-and-analysis-data-quality-graspnet-vs-centerpose">Data Quality: GraspNet vs CenterPose</a></li><li><a href="#en-results-and-analysis-detailed-centerpose-validation">Detailed CenterPose Validation</a></li><li><a href="#en-results-and-analysis-sim-to-sim-vla-baseline">Sim-to-Sim VLA Baseline</a></li><li><a href="#en-results-and-analysis-action-chunking-jitter-reduction">Action Chunking &amp; Jitter Reduction</a></li><li><a href="#en-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</a></li></ol></li><li><a href="#en-next-steps">Next Steps</a></li><li><a href="#en-code">Code</a></li></ol></nav>
   </div>
   </main>
-  <script src="../script.js?v=20261122-1"></script>
+  <script src="../script.js?v=20261129-1"></script>
 </body>
 </html>

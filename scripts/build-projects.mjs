@@ -23,10 +23,14 @@ const slugify = (value, fallback) => {
 
 const renderMarkdown = source => marked.parse(source, { gfm: true, breaks: true });
 
-// collapsibleSections: ## 절 안의 ### 소절도 각각 접는 상자로 감싼다. 첫 ### 앞의 글은 그대로 둔다.
-const renderCollapsibleBody = (source, idPrefix) => {
+const plainText = markdown => marked.parseInline(markdown).replace(/<[^>]+>/g, '')
+  .replace(/&(amp|lt|gt|quot|#39);/g, (_, entity) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[entity]);
+
+// ## 절 본문을 ### 소절 단위로 나눠 목차용 id를 붙인다.
+// collapsible이면 소절마다 접는 상자로 감싸고, 첫 ### 앞의 글은 그대로 둔다.
+const renderSectionBody = (source, idPrefix, collapsible) => {
   const subheadings = [...source.matchAll(/^###\s+(.+?)\s*$/gm)];
-  if (!subheadings.length) return renderMarkdown(source);
+  if (!subheadings.length) return { body: renderMarkdown(source), subsections: [] };
   const usedIds = new Set();
   const preamble = source.slice(0, subheadings[0].index).trim();
   const subsections = subheadings.map((heading, index) => {
@@ -38,12 +42,18 @@ const renderCollapsibleBody = (source, idPrefix) => {
     let suffix = 2;
     while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
     usedIds.add(id);
-    return `<details class="case-subdisclosure" id="${id}">
+    const content = renderMarkdown(source.slice(start, end).trim());
+    const html = collapsible ? `<details class="case-subdisclosure" id="${id}">
 <summary><h3>${marked.parseInline(title)}</h3></summary>
-<div class="case-subdisclosure-body">${renderMarkdown(source.slice(start, end).trim())}</div>
-</details>`;
+<div class="case-subdisclosure-body">${content}</div>
+</details>` : `<h3 id="${id}">${marked.parseInline(title)}</h3>
+${content}`;
+    return { id, title: plainText(title), html };
   });
-  return (preamble ? renderMarkdown(preamble) : '') + subsections.join('\n');
+  return {
+    body: (preamble ? renderMarkdown(preamble) : '') + subsections.map(subsection => subsection.html).join('\n'),
+    subsections: subsections.map(({ id, title }) => ({ id, title })),
+  };
 };
 
 const parseSections = (markdown, collapsible = false, language = 'ko') => {
@@ -63,7 +73,7 @@ const parseSections = (markdown, collapsible = false, language = 'ko') => {
     while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
     usedIds.add(id);
 
-    return { id, title, body: collapsible ? renderCollapsibleBody(source, `${language}-${id}`) : renderMarkdown(source) };
+    return { id, title, ...renderSectionBody(source, `${language}-${id}`, collapsible) };
   });
 };
 

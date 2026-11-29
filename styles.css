@@ -275,6 +275,18 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 .case-disclosure-body { padding-bottom: 26px; }
 .case-disclosure-body > :first-child { margin-top: 0; }
 .case-disclosure-body > :last-child { margin-bottom: 0; }
+.case-subdisclosure { border-top: 1px solid var(--line); }
+.case-subdisclosure:last-child { border-bottom: 1px solid var(--line); }
+.case-subdisclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; cursor: pointer; list-style: none; }
+.case-subdisclosure > summary::-webkit-details-marker { display: none; }
+.case-subdisclosure > summary::after { content: '+'; flex-shrink: 0; color: var(--muted); font-size: 1.1rem; }
+.case-subdisclosure[open] > summary::after { content: '−'; }
+.case-subdisclosure > summary h3 { margin: 0; min-width: 0; }
+.case-subdisclosure > summary:hover h3 { color: var(--accent); }
+.case-subdisclosure > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.case-subdisclosure-body { padding-bottom: 20px; }
+.case-subdisclosure-body > :first-child { margin-top: 0; }
+.case-subdisclosure-body > :last-child { margin-bottom: 0; }
 .role-grid, .metric-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
 .info-card { padding: 17px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
 .info-card strong { display: block; margin-bottom: 4px; font-size: .9rem; }

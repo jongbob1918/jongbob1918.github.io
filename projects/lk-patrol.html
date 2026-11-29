@@ -47,66 +47,115 @@
 
         <details class="case-section case-disclosure" id="ko-challenge-1-야외환경에서의-위치-추정-틀어짐">
           <summary class="case-heading"><h2>Challenge 1: 야외환경에서의 위치 추정 틀어짐</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><h3>Problem</h3>
-<p>센서 데이터를 사전 지도와 맞추는 로컬 정합(Local Matching)이 수 m 앞의 위치에 잘못 맞거나 실패하는 경우가 있었습니다. 실패 후 지도 전체에서 위치를 다시 찾는 전역 위치 추정(Global Localization)도 올바른 후보를 찾기 어려웠고, 계산 부하가 커졌습니다.</p>
-<h3>Root Cause</h3>
-<p>순찰 구역에는 위치를 구분할 만한 특징이 부족한 수림·잔디 구간이 있었습니다. 여기에 수만 평 규모의 사전 지도 전체를 탐색하면서 후보 위치를 구분하기 어려워지고 처리 범위도 커졌습니다.</p>
-<h3>Solution</h3>
-<p>순찰 구역을 나눠 각각 지도를 작성하고, 경유점인 웨이포인트(Waypoint)로 연결했습니다. 목표를 지정하면 로봇이 필요한 맵 전환 지점을 거쳐 해당 구역의 지도를 불러오고 목표까지 이동하도록 했습니다.</p>
+          <div class="case-disclosure-body"><details class="case-subdisclosure" id="ko-challenge-1-야외환경에서의-위치-추정-틀어짐-problem">
+<summary><h3>Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>센서 데이터를 사전 지도와 맞추는 로컬 정합(Local Matching)이 수 m 앞의 위치에 잘못 맞거나 실패하는 경우가 있었습니다. 실패 후 지도 전체에서 위치를 다시 찾는 전역 위치 추정(Global Localization)도 올바른 후보를 찾기 어려웠고, 계산 부하가 커졌습니다.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-1-야외환경에서의-위치-추정-틀어짐-root-cause">
+<summary><h3>Root Cause</h3></summary>
+<div class="case-subdisclosure-body"><p>순찰 구역에는 위치를 구분할 만한 특징이 부족한 수림·잔디 구간이 있었습니다. 여기에 수만 평 규모의 사전 지도 전체를 탐색하면서 후보 위치를 구분하기 어려워지고 처리 범위도 커졌습니다.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-1-야외환경에서의-위치-추정-틀어짐-solution">
+<summary><h3>Solution</h3></summary>
+<div class="case-subdisclosure-body"><p>순찰 구역을 나눠 각각 지도를 작성하고, 경유점인 웨이포인트(Waypoint)로 연결했습니다. 목표를 지정하면 로봇이 필요한 맵 전환 지점을 거쳐 해당 구역의 지도를 불러오고 목표까지 이동하도록 했습니다.</p>
 <p>이렇게 한 번에 처리하는 지도 범위를 줄이고, 설정한 허용 범위 안의 로컬 정합 결과만 받아들이도록 제한했습니다.</p>
 <p>알고리즘과 파라미터를 바꿀 때마다 현장을 방문하기에는 날씨와 배터리 제약이 컸습니다. 일주일 동안 현장 센서 데이터를 ROS 메시지 기록 도구인 rosbag으로 수집하고, 데이터를 재생하며 비교하는 실험 환경을 구축했습니다.</p>
 <p>통과 기준과 알고리즘 후보·파라미터 조합을 정한 뒤 에이전트를 활용해 재생 실험을 병렬로 실행했습니다. 정합 후보가 잘못 선택되는 구간은 직접 시각화해 비교하며, 자동 실험에서 놓칠 수 있는 오정합을 확인했습니다.</p>
-<h3>Result</h3>
-<p>지도 분할로 처리 범위와 리소스 사용량을 줄였습니다. 수집한 여러 기록 데이터에서 위치 추정이 틀어지지 않는 설정을 확인하고 현장 주행에 적용했습니다.</p>
 </div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-1-야외환경에서의-위치-추정-틀어짐-result">
+<summary><h3>Result</h3></summary>
+<div class="case-subdisclosure-body"><p>지도 분할로 처리 범위와 리소스 사용량을 줄였습니다. 수집한 여러 기록 데이터에서 위치 추정이 틀어지지 않는 설정을 확인하고 현장 주행에 적용했습니다.</p>
+</div>
+</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="ko-challenge-2-맵-전환-후-초기-위치-틀어짐">
           <summary class="case-heading"><h2>Challenge 2: 맵 전환 후 초기 위치 틀어짐</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><h3>Problem</h3>
-<p>지도를 분할한 뒤, 맵 전환 후 초기 위치를 정확히 지정하지 않으면 위치 추정이 어긋나는 문제가 발생했습니다.</p>
-<h3>Root Cause</h3>
-<p>각 지도에서 따로 지정한 전환 위치가 같은 실제 위치를 가리키도록 맞춰져 있지 않았습니다. 새 지도의 좌표계에 맞는 초기 위치를 설정할 필요가 있었습니다.</p>
-<h3>Solution</h3>
-<p>분할된 사전 지도들을 점군 정합 알고리즘인 ICP(Iterative Closest Point)로 맞추고, 지도 사이의 좌표 변환을 구해 공통 인터페이스에 저장했습니다. 전환 웨이포인트가 두 지도에서 같은 실제 위치를 가리키도록 연결하고, 이 정보를 전환 후 초기 위치 설정에 사용했습니다.</p>
-<h3>Result</h3>
-<p>맵마다 따로 지정하던 전환 위치의 불일치를 줄이고, 두 지도의 좌표 관계를 이용해 초기 위치를 설정하도록 변경했습니다.</p>
+          <div class="case-disclosure-body"><details class="case-subdisclosure" id="ko-challenge-2-맵-전환-후-초기-위치-틀어짐-problem">
+<summary><h3>Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>지도를 분할한 뒤, 맵 전환 후 초기 위치를 정확히 지정하지 않으면 위치 추정이 어긋나는 문제가 발생했습니다.</p>
 </div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-2-맵-전환-후-초기-위치-틀어짐-root-cause">
+<summary><h3>Root Cause</h3></summary>
+<div class="case-subdisclosure-body"><p>각 지도에서 따로 지정한 전환 위치가 같은 실제 위치를 가리키도록 맞춰져 있지 않았습니다. 새 지도의 좌표계에 맞는 초기 위치를 설정할 필요가 있었습니다.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-2-맵-전환-후-초기-위치-틀어짐-solution">
+<summary><h3>Solution</h3></summary>
+<div class="case-subdisclosure-body"><p>분할된 사전 지도들을 점군 정합 알고리즘인 ICP(Iterative Closest Point)로 맞추고, 지도 사이의 좌표 변환을 구해 공통 인터페이스에 저장했습니다. 전환 웨이포인트가 두 지도에서 같은 실제 위치를 가리키도록 연결하고, 이 정보를 전환 후 초기 위치 설정에 사용했습니다.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-2-맵-전환-후-초기-위치-틀어짐-result">
+<summary><h3>Result</h3></summary>
+<div class="case-subdisclosure-body"><p>맵마다 따로 지정하던 전환 위치의 불일치를 줄이고, 두 지도의 좌표 관계를 이용해 초기 위치를 설정하도록 변경했습니다.</p>
+</div>
+</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="ko-challenge-3-경사-단차-구간의-장애물-인지-한계">
           <summary class="case-heading"><h2>Challenge 3: 경사·단차 구간의 장애물 인지 한계</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><h3>Problem</h3>
-<p>경사로나 단차 구간에서 주행 가능한 지면까지 장애물로 인식하는 문제가 있었습니다.</p>
-<h3>Root Cause</h3>
-<p>기존 실내 주행용 인식은 로봇 기준 좌표계의 z축 높이로 장애물을 판별했습니다. 서오릉은 평탄해 보이는 구간도 고도가 다르고 강우로 지형이 변해, 고정된 높이 기준으로는 지면과 장애물을 구분하기 어려웠습니다.</p>
-<h3>Solution</h3>
-<p>3D LiDAR 데이터에 지면 분리 알고리즘(Ground Segmentation)을 적용했습니다. 지면과 장애물을 구분한 결과를 내비게이션에 반영해, 지형의 높이 변화를 고려하며 장애물을 회피하도록 수정했습니다.</p>
+          <div class="case-disclosure-body"><details class="case-subdisclosure" id="ko-challenge-3-경사-단차-구간의-장애물-인지-한계-problem">
+<summary><h3>Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>경사로나 단차 구간에서 주행 가능한 지면까지 장애물로 인식하는 문제가 있었습니다.</p>
 </div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-3-경사-단차-구간의-장애물-인지-한계-root-cause">
+<summary><h3>Root Cause</h3></summary>
+<div class="case-subdisclosure-body"><p>기존 실내 주행용 인식은 로봇 기준 좌표계의 z축 높이로 장애물을 판별했습니다. 서오릉은 평탄해 보이는 구간도 고도가 다르고 강우로 지형이 변해, 고정된 높이 기준으로는 지면과 장애물을 구분하기 어려웠습니다.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-3-경사-단차-구간의-장애물-인지-한계-solution">
+<summary><h3>Solution</h3></summary>
+<div class="case-subdisclosure-body"><p>3D LiDAR 데이터에 지면 분리 알고리즘(Ground Segmentation)을 적용했습니다. 지면과 장애물을 구분한 결과를 내비게이션에 반영해, 지형의 높이 변화를 고려하며 장애물을 회피하도록 수정했습니다.</p>
+</div>
+</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="ko-challenge-4-네비게이션-가감속-불안정">
           <summary class="case-heading"><h2>Challenge 4: 네비게이션 가감속 불안정</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><h3>Problem</h3>
-<p>강화학습 기반 하위 제어기는 로봇의 과거·현재 상태에 따라 반응하므로, 실제 속도가 상위 주행 모듈의 속도 명령과 다르게 나타났습니다. 특히 출발 시 로봇이 기울어지면서 급격하게 가속하는 현상이 있었습니다.</p>
-<h3>First Approach</h3>
-<p>지수 이동 평균 필터(EMA, Exponential Moving Average)를 적용해 속도 명령의 급격한 변화를 완화했습니다.</p>
-<h3>Remaining Problem</h3>
-<p>장애물 비용이 반영된 지도에서 통과 공간이 좁아지는 조건에서는 MPPI가 과도한 속도 명령을 출력하는 문제가 남았습니다. 출력에 필터를 적용하는 것만으로는 충분하지 않아 제어기 구현을 분석했습니다.</p>
-<h3>Solution</h3>
-<p>Humble 버전의 MPPI 구현을 분석해 좁은 구간에서 과도한 속도 명령이 출력되는 문제를 확인했습니다. 이후 Kilted 버전의 MPPI를 분석·포팅해 가속도를 제한하고, 좁은 구간의 과도한 속도 출력을 개선했습니다.</p>
-<h3>Result</h3>
-<p>출발 시 가속과 좁은 구간의 과도한 속도 출력을 개선했습니다.</p>
+          <div class="case-disclosure-body"><details class="case-subdisclosure" id="ko-challenge-4-네비게이션-가감속-불안정-problem">
+<summary><h3>Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>강화학습 기반 하위 제어기는 로봇의 과거·현재 상태에 따라 반응하므로, 실제 속도가 상위 주행 모듈의 속도 명령과 다르게 나타났습니다. 특히 출발 시 로봇이 기울어지면서 급격하게 가속하는 현상이 있었습니다.</p>
 </div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-4-네비게이션-가감속-불안정-first-approach">
+<summary><h3>First Approach</h3></summary>
+<div class="case-subdisclosure-body"><p>지수 이동 평균 필터(EMA, Exponential Moving Average)를 적용해 속도 명령의 급격한 변화를 완화했습니다.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-4-네비게이션-가감속-불안정-remaining-problem">
+<summary><h3>Remaining Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>장애물 비용이 반영된 지도에서 통과 공간이 좁아지는 조건에서는 MPPI가 과도한 속도 명령을 출력하는 문제가 남았습니다. 출력에 필터를 적용하는 것만으로는 충분하지 않아 제어기 구현을 분석했습니다.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-4-네비게이션-가감속-불안정-solution">
+<summary><h3>Solution</h3></summary>
+<div class="case-subdisclosure-body"><p>Humble 버전의 MPPI 구현을 분석해 좁은 구간에서 과도한 속도 명령이 출력되는 문제를 확인했습니다. 이후 Kilted 버전의 MPPI를 분석·포팅해 가속도를 제한하고, 좁은 구간의 과도한 속도 출력을 개선했습니다.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-4-네비게이션-가감속-불안정-result">
+<summary><h3>Result</h3></summary>
+<div class="case-subdisclosure-body"><p>출발 시 가속과 좁은 구간의 과도한 속도 출력을 개선했습니다.</p>
+</div>
+</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="ko-challenge-5-방문객을-고려한-안전-규칙">
           <summary class="case-heading"><h2>Challenge 5: 방문객을 고려한 안전 규칙</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><h3>Problem</h3>
-<p>기존 내비게이션 로직은 장애물이 많아도 회피 경로를 만들어 주행을 이어갔습니다. 서오릉에 방문객이 많은 시간대에는 로봇에 관심을 보이며 가까이 다가오거나 둘러싸는 사람들이 있었습니다. 사람의 움직임은 예측하기 어려워, 회피 주행을 하더라도 충돌할 수 있다고 판단했습니다.</p>
-<h3>Solution</h3>
-<p>로봇 주변에 안전 범위를 설정해 사람이 들어오면 정지하고, 범위 안에 사람이 없어지면 주행을 재개하도록 했습니다.</p>
+          <div class="case-disclosure-body"><details class="case-subdisclosure" id="ko-challenge-5-방문객을-고려한-안전-규칙-problem">
+<summary><h3>Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>기존 내비게이션 로직은 장애물이 많아도 회피 경로를 만들어 주행을 이어갔습니다. 서오릉에 방문객이 많은 시간대에는 로봇에 관심을 보이며 가까이 다가오거나 둘러싸는 사람들이 있었습니다. 사람의 움직임은 예측하기 어려워, 회피 주행을 하더라도 충돌할 수 있다고 판단했습니다.</p>
 </div>
+</details>
+<details class="case-subdisclosure" id="ko-challenge-5-방문객을-고려한-안전-규칙-solution">
+<summary><h3>Solution</h3></summary>
+<div class="case-subdisclosure-body"><p>로봇 주변에 안전 범위를 설정해 사람이 들어오면 정지하고, 범위 안에 사람이 없어지면 주행을 재개하도록 했습니다.</p>
+</div>
+</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="ko-result">
@@ -147,66 +196,115 @@
 
         <details class="case-section case-disclosure" id="en-challenge-1-localization-errors-in-outdoor-environments">
           <summary class="case-heading"><h2>Challenge 1: Localization errors in outdoor environments</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
-          <div class="case-disclosure-body"><h3>Problem</h3>
-<p>Local matching, which aligns sensor data with a prebuilt map, could incorrectly place the robot several meters ahead or fail entirely. The fallback global localization searched the entire map, but struggled to find the correct candidate and increased computational load.</p>
-<h3>Root Cause</h3>
-<p>Some woodland and grass-covered sections lacked distinctive features for localization. Searching a large prebuilt map made candidate positions difficult to distinguish and increased the area to process.</p>
-<h3>Solution</h3>
-<p>I mapped each section separately and connected the maps with waypoints. Given a goal, the robot travels through the required transition points, loads the relevant map, and continues to the destination.</p>
+          <div class="case-disclosure-body"><details class="case-subdisclosure" id="en-challenge-1-localization-errors-in-outdoor-environments-problem">
+<summary><h3>Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>Local matching, which aligns sensor data with a prebuilt map, could incorrectly place the robot several meters ahead or fail entirely. The fallback global localization searched the entire map, but struggled to find the correct candidate and increased computational load.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-1-localization-errors-in-outdoor-environments-root-cause">
+<summary><h3>Root Cause</h3></summary>
+<div class="case-subdisclosure-body"><p>Some woodland and grass-covered sections lacked distinctive features for localization. Searching a large prebuilt map made candidate positions difficult to distinguish and increased the area to process.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-1-localization-errors-in-outdoor-environments-solution">
+<summary><h3>Solution</h3></summary>
+<div class="case-subdisclosure-body"><p>I mapped each section separately and connected the maps with waypoints. Given a goal, the robot travels through the required transition points, loads the relevant map, and continues to the destination.</p>
 <p>This reduced the map area processed at once. I also restricted acceptance of local matching results to a configured tolerance.</p>
 <p>Weather and battery constraints made it difficult to revisit the site for every algorithm or parameter change. I collected field sensor data over a week using rosbag, a ROS message recording tool, and built a workflow for replaying and comparing data.</p>
 <p>I defined acceptance criteria, candidate algorithms, and parameter combinations, then used agents to run replay experiments in parallel. I visualized and compared intervals with incorrect matching candidates to check mismatches the automated experiments could miss.</p>
-<h3>Result</h3>
-<p>Map splitting reduced the processing area and resource usage. I identified settings that avoided localization jumps across multiple recordings and applied them to field navigation.</p>
 </div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-1-localization-errors-in-outdoor-environments-result">
+<summary><h3>Result</h3></summary>
+<div class="case-subdisclosure-body"><p>Map splitting reduced the processing area and resource usage. I identified settings that avoided localization jumps across multiple recordings and applied them to field navigation.</p>
+</div>
+</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="en-challenge-2-initial-pose-misalignment-after-map-transitions">
           <summary class="case-heading"><h2>Challenge 2: Initial-pose misalignment after map transitions</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
-          <div class="case-disclosure-body"><h3>Problem</h3>
-<p>After splitting the maps, localization could shift if the initial pose was not specified accurately when switching maps.</p>
-<h3>Root Cause</h3>
-<p>Transition positions specified separately in each map were not aligned to the same physical location. The initial pose needed to be set in the new map’s coordinate frame.</p>
-<h3>Solution</h3>
-<p>I aligned the prebuilt maps using Iterative Closest Point (ICP), a point-cloud registration algorithm, and stored the resulting inter-map coordinate transforms in a shared interface. I linked transition waypoints to the same physical location in both maps and used this correspondence to set the initial pose after switching.</p>
-<h3>Result</h3>
-<p>This reduced inconsistencies between independently specified transition positions. Initial poses were set using the coordinate relationship between the maps.</p>
+          <div class="case-disclosure-body"><details class="case-subdisclosure" id="en-challenge-2-initial-pose-misalignment-after-map-transitions-problem">
+<summary><h3>Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>After splitting the maps, localization could shift if the initial pose was not specified accurately when switching maps.</p>
 </div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-2-initial-pose-misalignment-after-map-transitions-root-cause">
+<summary><h3>Root Cause</h3></summary>
+<div class="case-subdisclosure-body"><p>Transition positions specified separately in each map were not aligned to the same physical location. The initial pose needed to be set in the new map’s coordinate frame.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-2-initial-pose-misalignment-after-map-transitions-solution">
+<summary><h3>Solution</h3></summary>
+<div class="case-subdisclosure-body"><p>I aligned the prebuilt maps using Iterative Closest Point (ICP), a point-cloud registration algorithm, and stored the resulting inter-map coordinate transforms in a shared interface. I linked transition waypoints to the same physical location in both maps and used this correspondence to set the initial pose after switching.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-2-initial-pose-misalignment-after-map-transitions-result">
+<summary><h3>Result</h3></summary>
+<div class="case-subdisclosure-body"><p>This reduced inconsistencies between independently specified transition positions. Initial poses were set using the coordinate relationship between the maps.</p>
+</div>
+</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="en-challenge-3-limits-of-obstacle-perception-on-slopes-and-height-discontinuities">
           <summary class="case-heading"><h2>Challenge 3: Limits of obstacle perception on slopes and height discontinuities</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
-          <div class="case-disclosure-body"><h3>Problem</h3>
-<p>Traversable ground was classified as an obstacle on slopes and uneven sections.</p>
-<h3>Root Cause</h3>
-<p>The existing indoor navigation system detected obstacles using z-axis height in the robot’s reference frame. At Seooreung, even apparently flat sections differ in elevation, and rain changes the surface. A fixed height threshold could not reliably distinguish ground from obstacles.</p>
-<h3>Solution</h3>
-<p>I applied ground segmentation to 3D LiDAR data. Navigation used the distinction between ground and obstacles so that obstacle avoidance accounted for changes in terrain height.</p>
+          <div class="case-disclosure-body"><details class="case-subdisclosure" id="en-challenge-3-limits-of-obstacle-perception-on-slopes-and-height-discontinuities-problem">
+<summary><h3>Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>Traversable ground was classified as an obstacle on slopes and uneven sections.</p>
 </div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-3-limits-of-obstacle-perception-on-slopes-and-height-discontinuities-root-cause">
+<summary><h3>Root Cause</h3></summary>
+<div class="case-subdisclosure-body"><p>The existing indoor navigation system detected obstacles using z-axis height in the robot’s reference frame. At Seooreung, even apparently flat sections differ in elevation, and rain changes the surface. A fixed height threshold could not reliably distinguish ground from obstacles.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-3-limits-of-obstacle-perception-on-slopes-and-height-discontinuities-solution">
+<summary><h3>Solution</h3></summary>
+<div class="case-subdisclosure-body"><p>I applied ground segmentation to 3D LiDAR data. Navigation used the distinction between ground and obstacles so that obstacle avoidance accounted for changes in terrain height.</p>
+</div>
+</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="en-challenge-4-unstable-acceleration-and-deceleration-during-navigation">
           <summary class="case-heading"><h2>Challenge 4: Unstable acceleration and deceleration during navigation</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
-          <div class="case-disclosure-body"><h3>Problem</h3>
-<p>The reinforcement-learning-based low-level controller responds to the robot’s past and current states, so its actual velocity differed from the command sent by the upper-level navigation module. In particular, the robot would tilt and accelerate abruptly at startup.</p>
-<h3>First Approach</h3>
-<p>I applied an exponential moving average (EMA) filter to smooth abrupt changes in velocity commands.</p>
-<h3>Remaining Problem</h3>
-<p>Excessive MPPI velocity commands remained when obstacle costs left little traversable space in the map. Filtering the output alone was insufficient, so I investigated the controller implementation.</p>
-<h3>Solution</h3>
-<p>I analyzed the Humble MPPI implementation and confirmed the issue causing excessive velocity commands in narrow spaces. I then analyzed and ported the Kilted MPPI controller to constrain acceleration and improve excessive velocity output in narrow spaces.</p>
-<h3>Result</h3>
-<p>I improved startup acceleration handling and excessive velocity output in narrow spaces.</p>
+          <div class="case-disclosure-body"><details class="case-subdisclosure" id="en-challenge-4-unstable-acceleration-and-deceleration-during-navigation-problem">
+<summary><h3>Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>The reinforcement-learning-based low-level controller responds to the robot’s past and current states, so its actual velocity differed from the command sent by the upper-level navigation module. In particular, the robot would tilt and accelerate abruptly at startup.</p>
 </div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-4-unstable-acceleration-and-deceleration-during-navigation-first-approach">
+<summary><h3>First Approach</h3></summary>
+<div class="case-subdisclosure-body"><p>I applied an exponential moving average (EMA) filter to smooth abrupt changes in velocity commands.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-4-unstable-acceleration-and-deceleration-during-navigation-remaining-problem">
+<summary><h3>Remaining Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>Excessive MPPI velocity commands remained when obstacle costs left little traversable space in the map. Filtering the output alone was insufficient, so I investigated the controller implementation.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-4-unstable-acceleration-and-deceleration-during-navigation-solution">
+<summary><h3>Solution</h3></summary>
+<div class="case-subdisclosure-body"><p>I analyzed the Humble MPPI implementation and confirmed the issue causing excessive velocity commands in narrow spaces. I then analyzed and ported the Kilted MPPI controller to constrain acceleration and improve excessive velocity output in narrow spaces.</p>
+</div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-4-unstable-acceleration-and-deceleration-during-navigation-result">
+<summary><h3>Result</h3></summary>
+<div class="case-subdisclosure-body"><p>I improved startup acceleration handling and excessive velocity output in narrow spaces.</p>
+</div>
+</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="en-challenge-5-safety-rules-for-visitors">
           <summary class="case-heading"><h2>Challenge 5: Safety rules for visitors</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
-          <div class="case-disclosure-body"><h3>Problem</h3>
-<p>The existing navigation logic kept driving by planning a path around obstacles, even when many were present. During busy visiting hours at Seooreung, some visitors approached the robot or surrounded it out of curiosity. Because people move unpredictably, I judged that the robot could still collide with someone while driving around them.</p>
-<h3>Solution</h3>
-<p>I set a safety zone around the robot so that it stops when a person enters the zone and resumes driving when the zone is clear.</p>
+          <div class="case-disclosure-body"><details class="case-subdisclosure" id="en-challenge-5-safety-rules-for-visitors-problem">
+<summary><h3>Problem</h3></summary>
+<div class="case-subdisclosure-body"><p>The existing navigation logic kept driving by planning a path around obstacles, even when many were present. During busy visiting hours at Seooreung, some visitors approached the robot or surrounded it out of curiosity. Because people move unpredictably, I judged that the robot could still collide with someone while driving around them.</p>
 </div>
+</details>
+<details class="case-subdisclosure" id="en-challenge-5-safety-rules-for-visitors-solution">
+<summary><h3>Solution</h3></summary>
+<div class="case-subdisclosure-body"><p>I set a safety zone around the robot so that it stops when a person enters the zone and resumes driving when the zone is clear.</p>
+</div>
+</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="en-result">

@@ -1,0 +1,48 @@
+{
+ "shared_geometry_default": {
+  "events": 298,
+  "naive": {
+   "median": 2.29,
+   "p95": 16.96,
+   "max": 25.5
+  },
+  "l2": {
+   "median": 1.56,
+   "p95": 4.02,
+   "max": 9.43
+  },
+  "full": {
+   "median": 0.52,
+   "p95": 1.44,
+   "max": 2.93
+  },
+  "inner": {
+   "median": 0.52,
+   "p95": 1.37,
+   "max": 1.85
+  }
+ },
+ "shared_geometry_repeat": {
+  "events": 349,
+  "naive": {
+   "median": 4.89,
+   "p95": 19.24,
+   "max": 23.87
+  },
+  "l2": {
+   "median": 1.72,
+   "p95": 4.27,
+   "max": 5.99
+  },
+  "full": {
+   "median": 0.65,
+   "p95": 1.49,
+   "max": 2.64
+  },
+  "inner": {
+   "median": 0.55,
+   "p95": 1.03,
+   "max": 1.21
+  }
+ }
+}

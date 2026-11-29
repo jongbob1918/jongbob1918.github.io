@@ -21,7 +21,32 @@ const slugify = (value, fallback) => {
   return slug || fallback;
 };
 
-const parseSections = markdown => {
+const renderMarkdown = source => marked.parse(source, { gfm: true, breaks: true });
+
+// collapsibleSections: ## 절 안의 ### 소절도 각각 접는 상자로 감싼다. 첫 ### 앞의 글은 그대로 둔다.
+const renderCollapsibleBody = (source, idPrefix) => {
+  const subheadings = [...source.matchAll(/^###\s+(.+?)\s*$/gm)];
+  if (!subheadings.length) return renderMarkdown(source);
+  const usedIds = new Set();
+  const preamble = source.slice(0, subheadings[0].index).trim();
+  const subsections = subheadings.map((heading, index) => {
+    const title = heading[1].trim();
+    const start = heading.index + heading[0].length;
+    const end = subheadings[index + 1]?.index ?? source.length;
+    const baseId = `${idPrefix}-${slugify(title, `sub-${index + 1}`)}`;
+    let id = baseId;
+    let suffix = 2;
+    while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
+    usedIds.add(id);
+    return `<details class="case-subdisclosure" id="${id}">
+<summary><h3>${marked.parseInline(title)}</h3></summary>
+<div class="case-subdisclosure-body">${renderMarkdown(source.slice(start, end).trim())}</div>
+</details>`;
+  });
+  return (preamble ? renderMarkdown(preamble) : '') + subsections.join('\n');
+};
+
+const parseSections = (markdown, collapsible = false, language = 'ko') => {
   const headingPattern = /^##\s+(.+?)\s*$/gm;
   const headings = [...markdown.matchAll(headingPattern)];
   const usedIds = new Set();
@@ -38,7 +63,7 @@ const parseSections = markdown => {
     while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
     usedIds.add(id);
 
-    return { id, title, body: marked.parse(source, { gfm: true, breaks: true }) };
+    return { id, title, body: collapsible ? renderCollapsibleBody(source, `${language}-${id}`) : renderMarkdown(source) };
   });
 };
 
@@ -116,8 +141,8 @@ for (const file of files) {
     if (!Number.isFinite(item.duration) || item.duration <= 0) throw new Error(`${file}: sequence duration must be positive`);
   }
   const defaults = { description: '', period: '', team: '', role: '', overview: '', skills: [], repository: '' };
-  const project = { ...defaults, ...data, shortName: data.shortName || data.title, sections: parseSections(content) };
-  const englishProject = { ...defaults, ...englishData, sections: parseSections(englishContent) };
+  const project = { ...defaults, ...data, shortName: data.shortName || data.title, sections: parseSections(content, data.collapsibleSections === true) };
+  const englishProject = { ...defaults, ...englishData, sections: parseSections(englishContent, data.collapsibleSections === true, 'en') };
   const hasDetail = data.detail !== false;
   if (hasDetail) generatedPages.set(`${project.slug}.html`, renderProjectDetail(project, { ko: project, en: englishProject }, file));
   catalog.push({

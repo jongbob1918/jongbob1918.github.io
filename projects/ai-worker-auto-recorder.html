@@ -50,11 +50,8 @@
 <p><strong>environment</strong> : Isaac lab에서 플라스틱병은 아래 배치로 10회씩 반복하여 총 400회 수집 </p>
 <p><video controls autoplay muted loop playsinline preload="metadata" aria-label="8배속 연속 자동 수집. Isaac Lab 정면 시점에서 AI Worker가 테이블 위 여러 위치에 놓인 병을 차례로 집어 드는 시도를 반복한다"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video></p>
 <p><img src="../assets/images/ai-worker-fixed40-locations.webp" alt="Isaac Lab에서 5줄 × 8열 격자로 놓은 병 40개를 위에서 내려다본 장면. 위치를 보여주려고 한꺼번에 놓았고, 평가는 한 번에 병 1개로 진행했다"></p>
-</div>
-</details>
-<details class="case-subdisclosure" id="ko-pipeline-data-quality-graspnet-vs-centerpose">
-<summary><h3>Data Quality: GraspNet vs CenterPose</h3></summary>
-<div class="case-subdisclosure-body"><h4>1. 비교모델</h4>
+<h4>Data Quality: GraspNet vs CenterPose</h4>
+<h4>1. 비교모델</h4>
 <p><strong>GraspNet (GSNet)</strong><br>3D point cloud 입력으로부터 물체를 안정적으로 집기 위한 최적의 6자유도 그리퍼 자세를 예측하는 딥러닝 파지 추정 모델<br>(그림 출처: GraspNet-1Billion 논문, Fang et al., CVPR 2020)</p>
 <p><img src="../assets/images/ai-worker-graspnet-architecture.webp" alt="GraspNet 구조도. 왼쪽 N×3 점군 입력이 Point Encoder·Decoder를 거쳐 M개 샘플 특징이 되고, ApproachNet이 물체 여부와 접근 방향 점수를 낸다. Group and Align으로 묶은 K개 원통 영역을 OperationNet과 ToleranceNet이 처리해 그리퍼 회전·폭·깊이와 허용 범위를 예측하고, Filtering 뒤 오른쪽 점군 위에 K′개 그리퍼 자세가 출력된다"></p>
 <p><strong>CenterPose</strong><br>rgb이미지를 넣으면 해당 3d박스 자세와 포즈를 출력하는 딥러닝 모델<br>(그림 출처: NVIDIA Isaac ROS CenterPose 문서)</p>
@@ -149,7 +146,7 @@
       </article>
     </div>
     </div>
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data Collection</a></li><li><a href="#ko-pipeline-data-quality-graspnet-vs-centerpose">Data Quality: GraspNet vs CenterPose</a></li><li><a href="#ko-pipeline-gr00t-학습">GR00T 학습</a></li><li><a href="#ko-pipeline-inference">Inference</a></li></ol></li><li><a href="#ko-results-and-analysis">Results and Analysis</a><ol><li><a href="#ko-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</a></li><li><a href="#ko-results-and-analysis-action-chunking-jitter-reduction">Action Chunking &amp; Jitter Reduction</a></li><li><a href="#ko-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</a></li></ol></li><li><a href="#ko-next-steps">Next Steps</a></li></ol></nav>
+    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data Collection</a></li><li><a href="#ko-pipeline-gr00t-학습">GR00T 학습</a></li><li><a href="#ko-pipeline-inference">Inference</a></li></ol></li><li><a href="#ko-results-and-analysis">Results and Analysis</a><ol><li><a href="#ko-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</a></li><li><a href="#ko-results-and-analysis-action-chunking-jitter-reduction">Action Chunking &amp; Jitter Reduction</a></li><li><a href="#ko-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</a></li></ol></li><li><a href="#ko-next-steps">Next Steps</a></li></ol></nav>
   </div>
     <div class="project-language" data-language-content="en" hidden>
     <div class="project-main">

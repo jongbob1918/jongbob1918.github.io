@@ -166,7 +166,9 @@ save(fig,'alignment')
 raw=np.array(d['raw_deg'])[d['k_star']+1:]
 interp=np.array(d['interpolated_deg'])
 blend=np.array(d['blended_deg'])
-fig,axes=board('선형 보간',2)
+fig,axes=board('',2)
+fig.set_size_inches(12,4.8)
+fig.subplots_adjust(top=.96)
 x0,x1=3,12
 y0,y1=.25,1.15
 for n,ax in enumerate(axes):
@@ -201,9 +203,8 @@ weight=np.minimum((np.arange(len(t))+1)/21,1)
 out=(1-weight)*anchor+weight*new_q
 previous_t=np.arange(-12,0)/CONTROL_HZ
 previous_q=np.linspace(18,anchor,len(previous_t))
-fig=plt.figure(figsize=(12,5.2),facecolor=BG)
-fig.text(.06,.91,'청크 경계의 선형 블렌딩',fontsize=23,weight='bold')
-ax=fig.add_axes([.09,.17,.86,.61])
+fig=plt.figure(figsize=(12,4.5),facecolor=BG)
+ax=fig.add_axes([.09,.19,.86,.75])
 ax.spines[['top','right']].set_visible(False)
 ax.axvspan(0,.2,color=BLUE,alpha=.09)
 ax.axvline(0,color=MUTED,lw=1.2,ls=':')

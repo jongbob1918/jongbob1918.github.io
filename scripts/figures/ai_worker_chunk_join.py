@@ -123,41 +123,41 @@ def save(fig, suffix):
     print(dest)
 
 
-def sequence(ax, fade=False):
+def sequence(ax, fade=False, offset=0):
     for i in range(16):
         color = '#394252' if fade and i <= d['k_star'] else BLUE
-        ax.scatter(i, .2, s=65, color=color, zorder=3)
+        ax.scatter(offset+i, .2, s=65, color=color, zorder=3)
         if i < 15:
-            ax.plot([i, i+1], [.2, .2], color=color, lw=1.2, alpha=.6)
+            ax.plot([offset+i, offset+i+1], [.2, .2], color=color, lw=1.2, alpha=.6)
     for i in [0, 6, 7, 15]:
-        ax.text(i, -.22, str(i), color=MUTED, ha='center', fontsize=12)
+        ax.text(offset+i, -.22, str(i), color=MUTED, ha='center', fontsize=12)
 
 
 # Positions encode execution order, not L2 distance.
 fig, axes = plt.subplots(2, 1, figsize=(12, 4.8), facecolor=BG)
 fig.subplots_adjust(left=.045, right=.96, top=.96, bottom=.04, hspace=.16)
 for n,ax in enumerate(axes):
-    ax.set(xlim=(-3.7, 16), ylim=(-.35, 2.2))
+    ax.set(xlim=(-4.5, 23), ylim=(-.35, 2.2))
     ax.axis('off')
-    ax.text(-3.3, 1.9, f'{n+1:02d}', color=BLUE, fontsize=14, weight='bold')
-    ax.text(-2.3, 1.9, ['가까운 명령 찾기','다음부터 연결'][n], fontsize=17, weight='bold')
-    ax.text(-3.3, 1.2, '이전 청크', color=GOLD, fontsize=14, va='center')
-    ax.text(-3.3, .2, '다음 청크', color=BLUE, fontsize=14, va='center')
+    ax.text(-4.1, 1.9, f'{n+1:02d}', color=BLUE, fontsize=14, weight='bold')
+    ax.text(-2.7, 1.9, ['가까운 명령 찾기','다음부터 연결'][n], fontsize=17, weight='bold')
+    ax.text(-4.1, 1.2, '이전 청크', color=GOLD, fontsize=14, va='center')
+    ax.text(-4.1, .2, '다음 청크', color=BLUE, fontsize=14, va='center')
     # Show the tail of the previous chunk leading into its last command.
     ax.plot([0,6], [1.2,1.2], color=GOLD, lw=1.5, alpha=.5)
     ax.scatter(np.arange(6), np.full(6,1.2), s=55, color=GOLD, alpha=.6, zorder=4)
-    sequence(ax,fade=bool(n))
+    sequence(ax,fade=bool(n),offset=7)
     ax.scatter(6,1.2,s=105,color=GOLD,zorder=5)
-    ax.text(6.45,1.17,'마지막 명령',color=GOLD,fontsize=14)
+    ax.text(6.45,1.42,'마지막 명령',color=GOLD,fontsize=14)
     if n==0:
         for i in range(16):
-            ax.plot([6,i],[1.2,.2],color=MUTED,alpha=.12,lw=1)
-        ax.plot([6,6],[1.2,.2],color=GOLD,lw=2)
-        ax.scatter(6,.2,s=210,facecolors=BG,edgecolors=GOLD,lw=2.5,zorder=6)
-        ax.text(7,.58,'가장 가까움',color=GOLD,fontsize=14)
+            ax.plot([6,7+i],[1.2,.2],color=MUTED,alpha=.12,lw=1)
+        ax.plot([6,13],[1.2,.2],color=GOLD,lw=2)
+        ax.scatter(13,.2,s=210,facecolors=BG,edgecolors=GOLD,lw=2.5,zorder=6)
+        ax.text(14,.58,'가장 가까움',color=GOLD,fontsize=14)
     else:
-        ax.annotate('',(7,.28),(6,1.15),arrowprops=dict(arrowstyle='->',color=BLUE,lw=2.5,connectionstyle='arc3,rad=-.35'))
-        ax.text(2,.55,'건너뜀',color=MUTED,fontsize=14)
+        ax.annotate('',(14,.28),(6,1.15),arrowprops=dict(arrowstyle='->',color=BLUE,lw=2.5,connectionstyle='arc3,rad=-.12'))
+        ax.text(9,.55,'건너뜀',color=MUTED,fontsize=14)
 save(fig,'alignment')
 
 raw=np.array(d['raw_deg'])[d['k_star']+1:]

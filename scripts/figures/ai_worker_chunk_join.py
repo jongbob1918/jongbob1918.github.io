@@ -89,64 +89,103 @@ elif len(sys.argv) != 1:
     raise SystemExit(__doc__)
 
 d = json.loads(DATA.read_text())
-BLUE, LIGHT, GRAY, INK, ORANGE = '#2563eb', '#93c5fd', '#94a3b8', '#334155', '#ea580c'
-# 파이프라인 그림과 같은 Noto Sans CJK. ttc의 첫 글꼴 이름은 JP지만 한글 글리프는 같다.
+BG, FG, MUTED = '#10141e', '#edf2f7', '#8590a3'
+BLUE, GOLD, GREEN = '#58c4dd', '#ffcf64', '#83c98a'
 for weight in ('Regular', 'Bold'):
     font_manager.fontManager.addfont(f'/usr/share/fonts/opentype/noto/NotoSansCJK-{weight}.ttc')
-plt.rcParams.update({'font.family': 'Noto Sans CJK JP', 'font.size': 12, 'axes.edgecolor': '#cbd5e1'})
-fig, (top, ax) = plt.subplots(2, 1, figsize=(11, 7.2), sharex=True, layout='constrained',
-                              gridspec_kw={'height_ratios': [1, 2.2]})
+plt.rcParams.update({'font.family': 'Noto Sans CJK JP', 'font.size': 13,
+                     'text.color': FG, 'axes.labelcolor': MUTED,
+                     'xtick.color': MUTED, 'ytick.color': MUTED,
+                     'axes.edgecolor': '#465065', 'axes.facecolor': BG})
 
+
+def canvas(number, title, subtitle):
+    fig = plt.figure(figsize=(12, 6), facecolor=BG)
+    fig.text(.065, .91, number, color=BLUE, fontsize=21, weight='bold')
+    fig.text(.12, .91, title, fontsize=23, weight='bold')
+    fig.text(.065, .835, subtitle, color=MUTED, fontsize=13)
+    ax = fig.add_axes([.10, .16, .84, .57])
+    ax.spines[['top', 'right']].set_visible(False)
+    ax.grid(axis='y', color='#252d3d', lw=.8)
+    ax.set_axisbelow(True)
+    return fig, ax
+
+
+def save(fig, suffix):
+    buffer = BytesIO()
+    fig.savefig(buffer, format='png', dpi=160, facecolor=BG)
+    dest = IMAGE.with_name(f'ai-worker-chunk-{suffix}.webp')
+    Image.open(buffer).convert('RGB').save(dest, 'WEBP', quality=94)
+    plt.close(fig)
+    print(dest)
+
+
+ks = d['k_star']
+start = ks + 1
 k = np.arange(len(d['raw_deg']))
-lo, hi = d['search']
-ks, start = d['k_star'], d['k_star'] + 1
-# 가로축: 새 청크로 전환되는 순간 = 0. 런타임은 청크의 k*+1번 스텝을 이 순간에 실행하므로
-# k번 스텝은 (k - k* - 1) / 30 초에 놓이고, 버린 스텝은 이미 지나간 음수 시간에 들어간다.
-t_raw = (k - start) / INFERENCE_HZ * 1000
-expected = (round(d['scheduled_delay_s'] * INFERENCE_HZ) - start) / INFERENCE_HZ * 1000
-kept = k >= start
-col = np.where(kept, BLUE, GRAY)
+distance = np.array(d['distance'])
+fig, ax = canvas('01', '새 계획의 어디부터 이어 갈까?',
+                 '한 번의 예측 = 시간순 명령 16개     ·     이전 마지막 명령과의 L2 거리 비교')
+colors = [MUTED if i < start else BLUE for i in k]
+ax.vlines(k, 0, distance, color=colors, lw=2, alpha=.65)
+ax.plot(k, distance, color=MUTED, lw=1, alpha=.4)
+ax.scatter(k, distance, c=colors, s=50, zorder=3)
+ax.scatter([ks], [distance[ks]], s=200, facecolors=BG, edgecolors=GOLD, lw=2.5, zorder=4)
+ax.annotate('가장 가까운 6번', (ks, distance[ks]), xytext=(3.8, .20),
+            color=GOLD, fontsize=16, weight='bold',
+            arrowprops=dict(arrowstyle='->', color=GOLD, connectionstyle='arc3,rad=-.15'))
+ax.annotate('7번부터 이어 붙임', (start, distance[start]), xytext=(8.2, .135),
+            color=BLUE, fontsize=16, weight='bold',
+            arrowprops=dict(arrowstyle='->', color=BLUE))
+ax.plot([0, ks], [-.025, -.025], color=MUTED, lw=3)
+ax.plot([start, 15], [-.025, -.025], color=BLUE, lw=3)
+ax.set(xlim=(-.5, 15.5), ylim=(-.04, .33), xticks=k,
+       yticks=[0, .1, .2, .3], xlabel='새 청크의 스텝 번호 (0부터 시작) → 시간순',
+       ylabel='이전 마지막 명령과의 거리')
+save(fig, 'alignment')
 
-# ① L2 정렬: anchor와 각 스텝의 거리
-dist = np.array(d['distance'])
-top.axvspan(t_raw[lo] - 12, t_raw[hi - 1] + 12, color='#eff6ff', zorder=0)
-top.vlines(t_raw, 0, dist, color=col, linewidth=2)
-top.scatter(t_raw, dist, s=28, color=col, zorder=3)
-top.scatter([t_raw[ks]], [dist[ks]], s=150, facecolor='none', edgecolor=ORANGE, linewidth=2, zorder=4)
-top.annotate(f'k* = {ks}: anchor와 가장 가까운 스텝 → 다음 스텝부터 사용', (t_raw[ks], dist[ks]),
-             xytext=(t_raw[0], dist.max() * 0.86), textcoords='data', color=ORANGE, fontweight='bold',
-             arrowprops=dict(arrowstyle='-', color=ORANGE, lw=1.2, shrinkB=8))
-top.text(t_raw[lo] - 6, dist.max() * 1.24, '① L2 정렬: 예상 시점 ±0.3초 안에서 탐색 (이 예시는 16스텝 전체)',
-         color=BLUE, fontweight='bold', va='top')
-top.set(ylabel='anchor와의\nL2 거리', ylim=(0, dist.max() * 1.32))
-
-# ②③ 보간·블렌딩: 관절 하나의 명령
-prev = np.array(d['previous_deg'])
-t_prev = -(np.arange(len(prev))[::-1] + 1) * 10
-blend = np.array(d['blended_deg'])
+raw = np.array(d['raw_deg'])[start:]
 interp = np.array(d['interpolated_deg'])
-t_out = np.arange(len(blend)) * 10
-raw = np.array(d['raw_deg'])
-ax.axvspan(0, 200, color='#eff6ff', zorder=0)
-ax.axvline(0, color='#cbd5e1', linewidth=1, zorder=1)
-ax.text(6, 0.97, '③ 블렌딩 0.2초', transform=ax.get_xaxis_transform(), color=BLUE, fontweight='bold', va='top')
-ax.plot(t_prev, prev, color=GRAY, linewidth=2.4, label='이전 청크 명령 (100 Hz)')
-ax.scatter(t_raw[~kept], raw[~kept], s=46, facecolor='white', edgecolor=GRAY, linewidth=1.6, zorder=4, label='새 청크: 버린 스텝')
-ax.scatter(t_raw[kept], raw[kept], s=46, facecolor='white', edgecolor=BLUE, linewidth=1.8, zorder=4, label='새 청크: 사용한 스텝 (30 Hz)')
-ax.plot(t_out, interp, color=LIGHT, linewidth=2, linestyle='--', label='② 선형 보간만 한 경우')
-ax.plot(t_out, blend, color=BLUE, linewidth=2.6, label='블렌딩 후 실제 명령 (100 Hz)')
-ax.scatter([-10], [d['anchor_deg']], s=64, color=INK, zorder=5)
-ax.annotate('anchor', (-10, d['anchor_deg']), xytext=(-70, -22), textcoords='offset points', color=INK, fontweight='bold')
-ax.set(xlabel='새 청크로 전환된 뒤 시간 (ms)', ylabel=f'{d["joint"]} 명령 (°)')
-ax.legend(frameon=False, loc='upper right', fontsize=11)
+blend = np.array(d['blended_deg'])
+t_raw = np.arange(len(raw)) / INFERENCE_HZ * 1000
+t_out = np.arange(len(interp)) / CONTROL_HZ * 1000
+fig, ax = canvas('02', '명령 사이를 직선으로 채우기',
+                 '같은 청크의 오른팔 7번 관절     ·     연결할 위치를 정한 뒤, 앞 100 ms 확대')
+ax.plot(t_raw, raw, color=BLUE, lw=2)
+ax.scatter(t_raw, raw, s=120, facecolors=BG, edgecolors=BLUE, lw=2.5, zorder=4)
+mask = (t_out <= 100) & (t_out > 0)
+ax.scatter(t_out[mask], interp[mask], color=GREEN, s=36, zorder=5)
+ax.annotate('원래 명령 · 33.3 ms 간격', (t_raw[1], raw[1]), xytext=(3, 31.25),
+            color=BLUE, fontsize=16, weight='bold',
+            arrowprops=dict(arrowstyle='->', color=BLUE))
+ax.annotate('채운 명령 · 10 ms 간격', (60, interp[6]), xytext=(43, 30.4),
+            color=GREEN, fontsize=16, weight='bold',
+            arrowprops=dict(arrowstyle='->', color=GREEN))
+ax.set(xlim=(-3, 104), ylim=(25, 32), xticks=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+       xlabel='새 청크 시작 후 시간 (ms)', ylabel='관절 명령 (°)')
+save(fig, 'interpolation')
 
-for a in (top, ax):
-    a.grid(color='#e2e8f0')
-    a.set_axisbelow(True)
-    a.spines[['top', 'right']].set_visible(False)
-
-buffer = BytesIO()
-fig.savefig(buffer, format='png', dpi=180, facecolor='white')
-Image.open(buffer).convert('RGB').save(IMAGE, 'WEBP', quality=92)
-plt.close(fig)
-print(json.dumps(d['stats'], ensure_ascii=False))
+fig, ax = canvas('03', '첫 0.2초는 이전 마지막 명령과 섞기',
+                 '노랑은 고정된 이전 마지막 값     ·     새 명령의 비중을 점점 늘림')
+a = d['anchor_deg']
+ax.axvspan(0, 200, color=BLUE, alpha=.065)
+ax.axvline(200, color=MUTED, lw=1, ls=':')
+ax.axhline(a, color=GOLD, lw=1.6, ls='--', alpha=.9)
+ax.plot(t_out, interp, color=GREEN, lw=1.8, ls='--', alpha=.85)
+ax.plot(t_out, blend, color=BLUE, lw=3)
+ax.scatter([0], [blend[0]], s=45, color=BLUE, zorder=5)
+ax.text(7, 31.3, f'이전 마지막 값  {a:.2f}°', color=GOLD, fontsize=14)
+ax.text(209, 31.3, '이후 새 명령 그대로', color=FG, fontsize=12, ha='center')
+ax.annotate('섞은 뒤 출력', (100, blend[10]), xytext=(127, 28.5),
+            color=BLUE, fontsize=16, weight='bold',
+            arrowprops=dict(arrowstyle='->', color=BLUE))
+ax.annotate('보간한 새 명령', (100, interp[10]), xytext=(17, 22),
+            color=GREEN, fontsize=15,
+            arrowprops=dict(arrowstyle='->', color=GREEN))
+# 실제 로그의 10번째 출력: 새 값 비중 10/21. 두 값 사이에서 출력이 이동한다.
+i = 9
+ax.plot([t_out[i], t_out[i]], [interp[i], a], color=FG, alpha=.5, lw=1.5)
+ax.scatter([t_out[i]], [blend[i]], s=65, color=BLUE, edgecolor=FG, zorder=5)
+ax.set(xlim=(-5, 270), ylim=(15, 33), xticks=[0, 50, 100, 150, 200, 250],
+       xlabel='새 청크 시작 후 시간 (ms)', ylabel='관절 명령 (°)')
+save(fig, 'blending')

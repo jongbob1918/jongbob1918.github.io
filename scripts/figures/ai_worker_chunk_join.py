@@ -99,93 +99,118 @@ plt.rcParams.update({'font.family': 'Noto Sans CJK JP', 'font.size': 13,
                      'axes.edgecolor': '#465065', 'axes.facecolor': BG})
 
 
-def canvas(number, title, subtitle):
-    fig = plt.figure(figsize=(12, 6), facecolor=BG)
-    fig.text(.065, .91, number, color=BLUE, fontsize=21, weight='bold')
-    fig.text(.12, .91, title, fontsize=23, weight='bold')
-    fig.text(.065, .835, subtitle, color=MUTED, fontsize=13)
-    ax = fig.add_axes([.10, .16, .84, .57])
-    ax.spines[['top', 'right']].set_visible(False)
-    ax.grid(axis='y', color='#252d3d', lw=.8)
-    ax.set_axisbelow(True)
-    return fig, ax
+def board(title, count):
+    fig, axes = plt.subplots(count, 1, figsize=(12, count * 2.35 + 1), facecolor=BG)
+    fig.subplots_adjust(left=.055, right=.96, top=1 - .85/(count*2.35+1), bottom=.025, hspace=.12)
+    fig.text(.055, 1-.48/(count*2.35+1), title, fontsize=23, weight='bold')
+    for ax in axes:
+        ax.set(xlim=(-1, 16), ylim=(-.35, 2.2))
+        ax.axis('off')
+    return fig, axes
+
+
+def heading(ax, n, text):
+    ax.text(-.9, 1.9, f'{n:02d}', color=BLUE, fontsize=14, weight='bold')
+    ax.text(.1, 1.9, text, fontsize=17, weight='bold')
 
 
 def save(fig, suffix):
     buffer = BytesIO()
-    fig.savefig(buffer, format='png', dpi=160, facecolor=BG)
+    fig.savefig(buffer, format='png', dpi=140, facecolor=BG)
     dest = IMAGE.with_name(f'ai-worker-chunk-{suffix}.webp')
     Image.open(buffer).convert('RGB').save(dest, 'WEBP', quality=94)
     plt.close(fig)
     print(dest)
 
 
-ks = d['k_star']
-start = ks + 1
-k = np.arange(len(d['raw_deg']))
-distance = np.array(d['distance'])
-fig, ax = canvas('01', '새 계획의 어디부터 이어 갈까?',
-                 '한 번의 예측 = 시간순 명령 16개     ·     이전 마지막 명령과의 L2 거리 비교')
-colors = [MUTED if i < start else BLUE for i in k]
-ax.vlines(k, 0, distance, color=colors, lw=2, alpha=.65)
-ax.plot(k, distance, color=MUTED, lw=1, alpha=.4)
-ax.scatter(k, distance, c=colors, s=50, zorder=3)
-ax.scatter([ks], [distance[ks]], s=200, facecolors=BG, edgecolors=GOLD, lw=2.5, zorder=4)
-ax.annotate('가장 가까운 6번', (ks, distance[ks]), xytext=(3.8, .20),
-            color=GOLD, fontsize=16, weight='bold',
-            arrowprops=dict(arrowstyle='->', color=GOLD, connectionstyle='arc3,rad=-.15'))
-ax.annotate('7번부터 이어 붙임', (start, distance[start]), xytext=(8.2, .135),
-            color=BLUE, fontsize=16, weight='bold',
-            arrowprops=dict(arrowstyle='->', color=BLUE))
-ax.plot([0, ks], [-.025, -.025], color=MUTED, lw=3)
-ax.plot([start, 15], [-.025, -.025], color=BLUE, lw=3)
-ax.set(xlim=(-.5, 15.5), ylim=(-.04, .33), xticks=k,
-       yticks=[0, .1, .2, .3], xlabel='새 청크의 스텝 번호 (0부터 시작) → 시간순',
-       ylabel='이전 마지막 명령과의 거리')
-save(fig, 'alignment')
+def sequence(ax, fade=False):
+    for i in range(16):
+        color = '#394252' if fade and i <= d['k_star'] else BLUE
+        ax.scatter(i, .2, s=65, color=color, zorder=3)
+        if i < 15:
+            ax.plot([i, i+1], [.2, .2], color=color, lw=1.2, alpha=.6)
+    for i in [0, 6, 7, 15]:
+        ax.text(i, -.22, str(i), color=MUTED, ha='center', fontsize=12)
 
-raw = np.array(d['raw_deg'])[start:]
-interp = np.array(d['interpolated_deg'])
-blend = np.array(d['blended_deg'])
-t_raw = np.arange(len(raw)) / INFERENCE_HZ * 1000
-t_out = np.arange(len(interp)) / CONTROL_HZ * 1000
-fig, ax = canvas('02', '명령 사이를 직선으로 채우기',
-                 '같은 청크의 오른팔 7번 관절     ·     연결할 위치를 정한 뒤, 앞 100 ms 확대')
-ax.plot(t_raw, raw, color=BLUE, lw=2)
-ax.scatter(t_raw, raw, s=120, facecolors=BG, edgecolors=BLUE, lw=2.5, zorder=4)
-mask = (t_out <= 100) & (t_out > 0)
-ax.scatter(t_out[mask], interp[mask], color=GREEN, s=36, zorder=5)
-ax.annotate('원래 명령 · 33.3 ms 간격', (t_raw[1], raw[1]), xytext=(3, 31.25),
-            color=BLUE, fontsize=16, weight='bold',
-            arrowprops=dict(arrowstyle='->', color=BLUE))
-ax.annotate('채운 명령 · 10 ms 간격', (60, interp[6]), xytext=(43, 30.4),
-            color=GREEN, fontsize=16, weight='bold',
-            arrowprops=dict(arrowstyle='->', color=GREEN))
-ax.set(xlim=(-3, 104), ylim=(25, 32), xticks=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
-       xlabel='새 청크 시작 후 시간 (ms)', ylabel='관절 명령 (°)')
-save(fig, 'interpolation')
 
-fig, ax = canvas('03', '첫 0.2초는 이전 마지막 명령과 섞기',
-                 '노랑은 고정된 이전 마지막 값     ·     새 명령의 비중을 점점 늘림')
-a = d['anchor_deg']
-ax.axvspan(0, 200, color=BLUE, alpha=.065)
-ax.axvline(200, color=MUTED, lw=1, ls=':')
-ax.axhline(a, color=GOLD, lw=1.6, ls='--', alpha=.9)
-ax.plot(t_out, interp, color=GREEN, lw=1.8, ls='--', alpha=.85)
-ax.plot(t_out, blend, color=BLUE, lw=3)
-ax.scatter([0], [blend[0]], s=45, color=BLUE, zorder=5)
-ax.text(7, 31.3, f'이전 마지막 값  {a:.2f}°', color=GOLD, fontsize=14)
-ax.text(209, 31.3, '이후 새 명령 그대로', color=FG, fontsize=12, ha='center')
-ax.annotate('섞은 뒤 출력', (100, blend[10]), xytext=(127, 28.5),
-            color=BLUE, fontsize=16, weight='bold',
-            arrowprops=dict(arrowstyle='->', color=BLUE))
-ax.annotate('보간한 새 명령', (100, interp[10]), xytext=(17, 22),
-            color=GREEN, fontsize=15,
-            arrowprops=dict(arrowstyle='->', color=GREEN))
-# 실제 로그의 10번째 출력: 새 값 비중 10/21. 두 값 사이에서 출력이 이동한다.
-i = 9
-ax.plot([t_out[i], t_out[i]], [interp[i], a], color=FG, alpha=.5, lw=1.5)
-ax.scatter([t_out[i]], [blend[i]], s=65, color=BLUE, edgecolor=FG, zorder=5)
-ax.set(xlim=(-5, 270), ylim=(15, 33), xticks=[0, 50, 100, 150, 200, 250],
-       xlabel='새 청크 시작 후 시간 (ms)', ylabel='관절 명령 (°)')
-save(fig, 'blending')
+# L2 is computed on the full action vector. Horizontal position below encodes
+# time order only; connector lengths do not represent action-space distances.
+fig, axes = board('L2 정렬 · 새 계획을 어디부터 이을까?', 4)
+ax=axes[0]
+heading(ax, 1, '한 번의 예측은 시간순 명령 16개')
+sequence(ax)
+ax.annotate('점 하나 = 모든 관절의 목표값', (2, .2), xytext=(.5, 1.1),
+            color=BLUE, fontsize=14, arrowprops=dict(arrowstyle='->', color=BLUE))
+ax.annotate('실행 순서', (14.7, 1.05), xytext=(11, 1.05), color=MUTED,
+            arrowprops=dict(arrowstyle='->', color=MUTED))
+ax=axes[1]
+heading(ax, 2, '이전 마지막 명령과 각 스텝의 값을 비교')
+sequence(ax)
+ax.scatter(6, 1.25, s=105, color=GOLD, zorder=5)
+ax.text(6.45, 1.22, '이전 마지막 명령', color=GOLD, fontsize=14)
+for i in range(16):
+    ax.plot([6, i], [1.25, .2], color=MUTED, alpha=.18, lw=1)
+ax.text(-.5, 1.0, '전체 관절값의 차이\n→ L2 거리', fontsize=13, color=MUTED, va='center')
+ax=axes[2]
+heading(ax, 3, '차이가 가장 작은 스텝을 찾음')
+sequence(ax, fade=True)
+ax.scatter(6, 1.25, s=105, color=GOLD, zorder=5)
+ax.text(6.45, 1.22, '이전 마지막 명령', color=GOLD, fontsize=14)
+ax.plot([6,6], [.2,1.25], color=GOLD, lw=2)
+ax.scatter(6,.2,s=210,facecolors=BG,edgecolors=GOLD,lw=2.5,zorder=6)
+ax.text(7, .65, '이 로그에서는 6번', color=GOLD, fontsize=15)
+ax=axes[3]
+heading(ax, 4, '그다음인 7번부터 이어 붙임')
+sequence(ax, fade=True)
+ax.scatter(6,1.25,s=105,color=GOLD,zorder=5)
+ax.text(6.45,1.22,'이전 마지막 명령',color=GOLD,fontsize=14)
+ax.annotate('', (7,.28), (6,1.2), arrowprops=dict(arrowstyle='->',color=BLUE,lw=2.5,connectionstyle='arc3,rad=-.35'))
+ax.text(1.5, .8, '0~6번은 건너뜀',color=MUTED,fontsize=14)
+ax.text(10, .8, '7 → 8 → … → 15',color=BLUE,fontsize=15)
+save(fig,'alignment')
+
+# Actual adjacent retained samples, enlarged identically in all three panels.
+raw=np.array(d['raw_deg'])[d['k_star']+1:]
+interp=np.array(d['interpolated_deg'])
+blend=np.array(d['blended_deg'])
+fig,axes=board('선형 보간 · 두 명령 사이를 채우기',3)
+x0,x1=3,12
+y0,y1=1.15,.25
+for n,ax in enumerate(axes):
+    heading(ax,n+1,['원래 명령 두 개 · 약 33.3 ms 간격','두 점을 직선으로 연결','10 ms마다 직선 위의 값을 읽음'][n])
+    for x,y,val,t in [(x0,y0,raw[1],33.3),(x1,y1,raw[2],66.7)]:
+        ax.scatter(x,y,s=130,facecolors=BG,edgecolors=BLUE,lw=2.5,zorder=5)
+        ax.text(x-.55,y+.23,f'{val:.2f}°',color=BLUE,ha='right',fontsize=14)
+        ax.text(x,-.2,f'{t} ms',color=MUTED,ha='center',fontsize=12)
+    if n>=1:
+        ax.plot([x0,x1],[y0,y1],color=BLUE,lw=2,alpha=.65)
+    if n==2:
+        for i in [4,5,6]:
+            fraction=(i*10-1000/30)/(1000/30)
+            x=x0+fraction*(x1-x0); y=y0+fraction*(y1-y0)
+            ax.scatter(x,y,s=65,color=GREEN,zorder=6)
+            ax.plot([x,x],[-.02,y],color=GREEN,alpha=.25,lw=1)
+            ax.text(x,-.2,f'{i*10}',ha='center',color=GREEN,fontsize=12)
+        ax.text(12.8,1.0,'100 Hz',color=GREEN,fontsize=16)
+save(fig,'interpolation')
+
+# A mixing ruler, not a joint-angle axis: its position encodes new-command
+# weight. Endpoint values change with time, while the previous command stays fixed.
+a=d['anchor_deg']
+fig,axes=board('블렌딩 · 새 명령의 비중을 늘리기',3)
+for n,(ax,i) in enumerate(zip(axes,[0,10,20])):
+    alpha=(blend[i]-a)/(interp[i]-a)
+    heading(ax,n+1,['시작 · 이전 마지막 값에 가깝게','0.1초 · 두 값을 섞어서','0.2초 · 새 명령 그대로'][n])
+    left,right=2,13
+    output=left+alpha*(right-left)
+    ax.text(left,1.24,f'이전 마지막 값  {a:.2f}°',color=GOLD,ha='center',fontsize=13)
+    ax.text(right,1.24,f'새 명령  {interp[i]:.2f}°',color=GREEN,ha='center',fontsize=13)
+    ax.plot([left,right],[.45,.45],color=MUTED,lw=2,alpha=.5)
+    ax.plot([left,output],[.45,.45],color=BLUE,lw=4,alpha=.65)
+    ax.scatter([left,right],[.45,.45],s=95,c=[GOLD,GREEN],zorder=4)
+    ax.scatter(output,.45,s=190,facecolors=BG,edgecolors=BLUE,lw=3,zorder=5)
+    ax.annotate(f'출력 {blend[i]:.2f}°', (output,.45),
+                xytext=(min(11.8,max(4,output)),.9),ha='center',color=BLUE,fontsize=14,
+                arrowprops=dict(arrowstyle='-',color=BLUE))
+    ax.text(7.5,-.17,f'새 명령 비중  {alpha:.0%}',ha='center',color=BLUE,fontsize=13)
+save(fig,'blending')

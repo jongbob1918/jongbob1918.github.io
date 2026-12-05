@@ -1,5 +1,5 @@
 """GR00T 청크 처리 설명: 정렬은 과거 로그, 보간은 현재 15 Hz 설명용 예시.
-블렌딩 그림은 과거 로그에서 확인한 혼합 비율을 사용한다.
+블렌딩 그림은 현재 주기의 설명용 궤적에 과거 로그에서 확인한 혼합 비율을 적용한다.
 
 로그: 2026-11-10 Isaac Lab 추론 실행(task653_graspnet_150000, 30 Hz 추론 · 100 Hz 제어,
 L2 정렬 탐색 0.3초)의 raw_chunks.jsonl. 각 줄에 모델이 낸 16스텝 청크, anchor, 시작 지연이 있다.
@@ -189,24 +189,35 @@ for n,ax in enumerate(axes):
         ax.text(sum(positions[:2])/2,-.31,'10 ms',ha='center',color=GREEN,fontsize=12)
 save(fig,'interpolation')
 
-# Horizontal position is mixing weight, not joint angle.
-a=d['anchor_deg']
-fig,axes=board('선형 블렌딩 · 새 명령 비중 늘리기',2)
-# Use one compact diagram area with three successive weight bars.
-for ax in axes: ax.remove()
-ax=fig.add_axes([.055,.08,.905,.71]);ax.set(xlim=(-1,16),ylim=(-.3,3.3));ax.axis('off')
-left,right=3,13
-ax.text(left,3.05,'이전 마지막 값',ha='center',color=GOLD,fontsize=14)
-ax.text(right,3.05,'새 명령',ha='center',color=GREEN,fontsize=14)
-for i,y,label in [(0,2.5,'시작'),(10,1.3,'0.1초'),(20,.1,'0.2초')]:
-    alpha=(blend[i]-a)/(interp[i]-a)
-    x=left+alpha*(right-left)
-    ax.text(.1,y,label,va='center',color=FG,fontsize=15)
-    ax.plot([left,right],[y,y],color=MUTED,lw=2,alpha=.4)
-    ax.plot([left,x],[y,y],color=BLUE,lw=4,alpha=.65)
-    ax.scatter([left,right],[y,y],s=85,c=[GOLD,GREEN],zorder=4)
-    ax.scatter(x,y,s=190,facecolors=BG,edgecolors=BLUE,lw=3,zorder=5)
-    if i==0:
-        ax.annotate('출력',(x,y),xytext=(x+1.4,y+.28),color=BLUE,fontsize=14,
-                    arrowprops=dict(arrowstyle='-',color=BLUE))
+# Explanatory trajectory at the current 15 Hz / 100 Hz setting.
+# It is not a measured trajectory. Preserve the replayed blend's discrete ramp:
+# the first output already contains 1/21 new command; at 0.2 s it is fully new.
+t=np.arange(31)/CONTROL_HZ
+model_t=np.arange(6)/DISPLAY_ACTION_HZ
+model_q=24+10*model_t
+new_q=np.interp(t,model_t,model_q)
+anchor=20.0
+weight=np.minimum((np.arange(len(t))+1)/21,1)
+out=(1-weight)*anchor+weight*new_q
+previous_t=np.arange(-12,0)/CONTROL_HZ
+previous_q=np.linspace(18,anchor,len(previous_t))
+fig=plt.figure(figsize=(12,5.2),facecolor=BG)
+fig.text(.06,.91,'청크 경계의 선형 블렌딩',fontsize=23,weight='bold')
+ax=fig.add_axes([.09,.17,.86,.61])
+ax.spines[['top','right']].set_visible(False)
+ax.axvspan(0,.2,color=BLUE,alpha=.09)
+ax.axvline(0,color=MUTED,lw=1.2,ls=':')
+ax.axvline(.2,color=MUTED,lw=1,ls=':',alpha=.6)
+ax.plot(previous_t,previous_q,color=GOLD,lw=3)
+ax.scatter([previous_t[-1]],[anchor],s=65,color=GOLD,zorder=5)
+ax.plot(t,new_q,color=GREEN,lw=2,ls='--',alpha=.9)
+ax.plot(np.r_[previous_t[-1],t],np.r_[anchor,out],color=BLUE,lw=3,zorder=4)
+ax.text(-.12,19.8,'이전 청크',color=GOLD,fontsize=15)
+ax.text(.025,25.1,'새 명령',color=GREEN,fontsize=15)
+ax.annotate('실제 보낼 명령',(.10,out[10]),xytext=(.14,20.5),
+            color=BLUE,fontsize=15,arrowprops=dict(arrowstyle='->',color=BLUE,lw=1.2))
+ax.text(.10,28.0,'0.2초 블렌딩',color=BLUE,fontsize=16,ha='center',weight='bold')
+ax.set(xlim=(-.14,.32),ylim=(17,29),xticks=[0,.2,.3],
+       xticklabels=['0 · 청크 경계','0.2','0.3'],yticks=[20,24,28],
+       xlabel='시간 (초)',ylabel='관절 명령 (°)')
 save(fig,'blending')

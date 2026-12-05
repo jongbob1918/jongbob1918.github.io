@@ -17,7 +17,7 @@
 <text x="610.0" y="206.0" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">선형 보간</text>
 <text x="610.0" y="235.0" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">100 Hz로</text>
 <rect x="721.0" y="170" width="150" height="100" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-<text x="796.0" y="206.0" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">블렌딩</text>
+<text x="796.0" y="206.0" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#1e3a8a">선형 블렌딩</text>
 <text x="796.0" y="235.0" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="400" fill="#475569">첫 0.2초</text>
 <rect x="1031.0" y="170" width="150" height="100" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.6"/>
 <text x="1106.0" y="206.0" dominant-baseline="central" text-anchor="middle" font-size="19" font-weight="700" fill="#334155">AI Worker</text>

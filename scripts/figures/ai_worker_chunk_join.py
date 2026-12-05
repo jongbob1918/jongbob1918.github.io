@@ -191,7 +191,7 @@ save(fig,'interpolation')
 
 # Horizontal position is mixing weight, not joint angle.
 a=d['anchor_deg']
-fig,axes=board('블렌딩 · 새 명령 비중 늘리기',2)
+fig,axes=board('선형 블렌딩 · 새 명령 비중 늘리기',2)
 # Use one compact diagram area with three successive weight bars.
 for ax in axes: ax.remove()
 ax=fig.add_axes([.055,.08,.905,.71]);ax.set(xlim=(-1,16),ylim=(-.3,3.3));ax.axis('off')

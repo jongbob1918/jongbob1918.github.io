@@ -1,6 +1,6 @@
 """AI Worker GR00T 추론 흐름도를 draw.io 원본(.drawio)과 SVG로 만든다.
 
-GR00T N1.7 → 제어 루프(L2 정렬 → 선형 보간 → 블렌딩) → AI Worker.
+GR00T N1.7 → 제어 루프(L2 정렬 → 선형 보간 → 선형 블렌딩) → AI Worker.
 제어 단계는 cyclo_intelligence ActionChunkProcessor, 주기는 현재 15 Hz / 100 Hz 설정을 따른다.
 스타일은 ai-worker-auto-record-pipeline.drawio와 맞춘다.
 
@@ -112,7 +112,7 @@ arrow(xs[0] + BW / 2, 122, xs[0] + BW / 2, BY, MUTED, 1.8)
 node(xs[0], "GR00T N1.7", "VLA", BLUE_FILL, BLUE, BLUE_DARK)
 node(xs[1], "L2 정렬", "접합 지점", "#ffffff", BLUE, BLUE_DARK)
 node(xs[2], "선형 보간", "100 Hz로", "#ffffff", BLUE, BLUE_DARK)
-node(xs[3], "블렌딩", "첫 0.2초", "#ffffff", BLUE, BLUE_DARK)
+node(xs[3], "선형 블렌딩", "첫 0.2초", "#ffffff", BLUE, BLUE_DARK)
 node(xs[4], "AI Worker", "Isaac Lab", GRAY_FILL, GRAY, INK, 1.6)
 
 flow_label(xs[0] + BW, xs[1], xs[0] + BW, xs[1] - pad, "16스텝 청크", "15 Hz")

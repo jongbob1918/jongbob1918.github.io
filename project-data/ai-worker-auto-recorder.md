@@ -115,7 +115,7 @@ GraspNet 시연 310개와 CenterPose 시연 319개로 GR00T N1.7 정책을 각�
 ### Inference
 **기존 cyclo intelligence inference pipeline**
 
-![GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 15 Hz 간격의 관절 명령 16개를 한 청크로 예측한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다](../assets/images/ai-worker-inference-setup.webp)
+![GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 15 Hz 간격의 관절 명령 16개를 한 청크로 예측한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 선형 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다](../assets/images/ai-worker-inference-setup.webp)
 
 #### L2 정렬 작동방식
 
@@ -129,9 +129,9 @@ GraspNet 시연 310개와 CenterPose 시연 319개로 GR00T N1.7 정책을 각�
 
 ![15 Hz 선형 보간 설명용 예시. 66.7 ms 동안 20도에서 30도로 변하는 두 명령 사이에 10 ms 간격의 값을 초록 점으로 채운다](../assets/images/ai-worker-chunk-interpolation.webp)
 
-#### 첫 0.2초 블렌딩
+#### 첫 0.2초 선형 블렌딩
 
-새 청크의 처음 0.2초는 이전 마지막 명령과 보간한 새 명령을 가중 평균하며, 새 명령의 비중을 점점 늘립니다.
+새 청크의 처음 0.2초는 이전 마지막 명령과 보간한 새 명령을 가중 평균하며, 새 명령의 비중을 일정한 속도로 늘립니다.
 
 ![혼합 비율을 나타내는 선 위에서 출력 점이 시작, 0.1초, 0.2초에 따라 이전 마지막 값 쪽에서 새 명령 쪽으로 이동한다](../assets/images/ai-worker-chunk-blending.webp)
 

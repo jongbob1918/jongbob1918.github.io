@@ -214,7 +214,7 @@ ax.scatter([previous_t[-1]],[anchor],s=65,color=GOLD,zorder=5)
 ax.plot(t,new_q,color=GREEN,lw=2,ls='--',alpha=.9)
 ax.plot(np.r_[previous_t[-1],t],np.r_[anchor,out],color=BLUE,lw=3,zorder=4)
 ax.text(-.12,19.8,'이전 청크',color=GOLD,fontsize=15)
-ax.text(.025,25.1,'새 명령',color=GREEN,fontsize=15)
+ax.text(.025,25.1,'다음 청크',color=GREEN,fontsize=15)
 ax.annotate('실제 보낼 명령',(.10,out[10]),xytext=(.14,20.5),
             color=BLUE,fontsize=15,arrowprops=dict(arrowstyle='->',color=BLUE,lw=1.2))
 ax.text(.10,28.0,'0.2초 블렌딩',color=BLUE,fontsize=16,ha='center',weight='bold')

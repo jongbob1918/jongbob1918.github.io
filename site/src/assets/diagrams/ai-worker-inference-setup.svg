@@ -25,7 +25,7 @@
 <line x1="209.0" y1="220.0" x2="338.7" y2="220.0" stroke="#2563eb" stroke-width="2.2"/>
 <polygon points="349.0,220.0 338.7,226.2 338.7,213.8" fill="#2563eb"/>
 <text x="270.0" y="198.0" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">16스텝 청크</text>
-<text x="270.0" y="242.0" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">30 Hz</text>
+<text x="270.0" y="242.0" dominant-baseline="central" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">15 Hz</text>
 <line x1="499.0" y1="220.0" x2="524.7" y2="220.0" stroke="#2563eb" stroke-width="2.2"/>
 <polygon points="535.0,220.0 524.7,226.2 524.7,213.8" fill="#2563eb"/>
 <line x1="685.0" y1="220.0" x2="710.7" y2="220.0" stroke="#2563eb" stroke-width="2.2"/>

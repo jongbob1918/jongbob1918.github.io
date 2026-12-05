@@ -113,26 +113,25 @@ GraspNet 시연 310개와 CenterPose 시연 319개로 GR00T N1.7 정책을 각�
 ![GraspNet 시연 310개와 CenterPose 시연 319개로 학습한 GR00T N1.7의 손실 곡선. 150,000스텝까지 두 정책의 손실이 감소하며, 세로축은 로그 스케일이고 각 점은 1,000스텝 구간 평균이다](../assets/images/ai-worker-training-loss.webp)
 
 ### Inference
+**기존 cyclo intelligence inference pipeline**
 
-![GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 16스텝 청크를 30 Hz로 출력한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다](../assets/images/ai-worker-inference-setup.webp)
+![GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 15 Hz 간격의 관절 명령 16개를 한 청크로 예측한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다](../assets/images/ai-worker-inference-setup.webp)
 
-GR00T는 약 33.3 ms 간격의 명령 16개를 한 청크로 예측합니다. 아래는 실제 로그의 처리 예시입니다.
+#### L2 정렬 작동방식
 
-#### 이어 붙일 위치 찾기
-
-점 하나는 한 시점의 전체 관절 명령입니다. 탐색 범위에서 이전 마지막 명령과 가장 비슷한 스텝을 찾아, 그다음부터 연결합니다.
+각 점은 청크 안의 한 시점에 실행할 관절 명령입니다. 새 청크를 처음부터 쓰지 않고, 이전 청크의 마지막 명령과 관절값이 가장 가까운 스텝을 찾아 그다음부터 연결합니다
 
 ![시간순 명령 16개 중 이전 마지막 명령과 L2 거리가 가장 작은 6번을 찾고, 앞부분을 건너뛴 뒤 7번부터 연결하는 두 장면](../assets/images/ai-worker-chunk-alignment.webp)
 
-#### 명령 사이 채우기
+#### 선형 보간 작동방식
 
-두 명령 사이를 직선으로 채워 10 ms마다 보낼 값을 만듭니다.
+15 Hz 명령 사이(약 66.7 ms)를 선형 보간해, 로봇에 100 Hz(10 ms 간격)로 보냅니다.
 
-![오른팔 7번 관절의 두 명령 사이를 직선으로 연결하고 10 ms 간격의 중간값을 초록 점으로 채운다](../assets/images/ai-worker-chunk-interpolation.webp)
+![15 Hz 선형 보간 설명용 예시. 66.7 ms 동안 20도에서 30도로 변하는 두 명령 사이에 10 ms 간격의 값을 초록 점으로 채운다](../assets/images/ai-worker-chunk-interpolation.webp)
 
-#### 새 명령으로 서서히 전환
+#### 첫 0.2초 블렌딩
 
-처음 0.2초는 이전 마지막 값과 새 명령을 섞고, 새 명령의 비중을 점점 늘립니다.
+새 청크의 처음 0.2초는 이전 마지막 명령과 보간한 새 명령을 가중 평균하며, 새 명령의 비중을 점점 늘립니다.
 
 ![혼합 비율을 나타내는 선 위에서 출력 점이 시작, 0.1초, 0.2초에 따라 이전 마지막 값 쪽에서 새 명령 쪽으로 이동한다](../assets/images/ai-worker-chunk-blending.webp)
 

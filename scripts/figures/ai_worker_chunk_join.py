@@ -1,4 +1,5 @@
-"""GR00T 청크 이음매(L2 정렬 → 선형 보간 → 블렌딩)를 실제 추론 로그로 그린다.
+"""GR00T 청크 처리 설명: 정렬은 과거 로그, 보간은 현재 15 Hz 설명용 예시.
+블렌딩 그림은 과거 로그에서 확인한 혼합 비율을 사용한다.
 
 로그: 2026-11-10 Isaac Lab 추론 실행(task653_graspnet_150000, 30 Hz 추론 · 100 Hz 제어,
 L2 정렬 탐색 0.3초)의 raw_chunks.jsonl. 각 줄에 모델이 낸 16스텝 청크, anchor, 시작 지연이 있다.
@@ -27,7 +28,9 @@ IMAGE = ROOT / 'assets/images/ai-worker-chunk-join.webp'
 
 EVENT = 12        # 그림에 쓸 정렬 이벤트(첫 시도 안에서 팔이 크게 움직이는 구간)
 JOINT = 14        # 22차원 행동 벡터의 arm_r_joint7
-INFERENCE_HZ, CONTROL_HZ, WINDOW_S = 30.0, 100.0, 0.3
+# Historical replay settings must stay matched to the archived log.
+LOG_INFERENCE_HZ, CONTROL_HZ, WINDOW_S = 30.0, 100.0, 0.3
+DISPLAY_ACTION_HZ = 15.0
 
 
 def export(raw_path, processor_dir):
@@ -37,7 +40,7 @@ def export(raw_path, processor_dir):
     rows = [json.loads(line) for line in Path(raw_path).read_text().splitlines() if line.strip()]
     aligns = [r for r in rows if r['kind'] == 'align']
     pushes = [r for r in rows if r['kind'] == 'push']
-    proc = ActionChunkProcessor(inference_hz=INFERENCE_HZ, control_hz=CONTROL_HZ, chunk_align_window_s=WINDOW_S)
+    proc = ActionChunkProcessor(inference_hz=LOG_INFERENCE_HZ, control_hz=CONTROL_HZ, chunk_align_window_s=WINDOW_S)
 
     def run(a):
         raw = np.array(a['raw'])
@@ -56,8 +59,8 @@ def export(raw_path, processor_dir):
     if not np.allclose(prev_out[-1], anchor):
         raise ValueError('Anchor should be the last queued command of the previous chunk')
     delay = aligns[EVENT]['scheduled_delay']
-    expected = int(round(delay * INFERENCE_HZ))
-    window = max(1, int(round(WINDOW_S * INFERENCE_HZ)))
+    expected = int(round(delay * LOG_INFERENCE_HZ))
+    window = max(1, int(round(WINDOW_S * LOG_INFERENCE_HZ)))
     lo, hi = max(0, expected - window), min(len(raw), expected + window + 1)
     start = len(raw) - len(aligned)
     remaining = np.array([a['remaining'] for a in aligns[1:]])
@@ -165,19 +168,20 @@ interp=np.array(d['interpolated_deg'])
 blend=np.array(d['blended_deg'])
 fig,axes=board('선형 보간',2)
 x0,x1=3,12
-y0,y1=1.15,.25
+y0,y1=.25,1.15
 for n,ax in enumerate(axes):
-    heading(ax,n+1,['33.3 ms 간격','직선으로 채워 10 ms 간격'][n])
+    heading(ax,n+1,[f'{1000 / DISPLAY_ACTION_HZ:.1f} ms 간격 · 15 Hz','직선으로 채워 10 ms 간격 · 100 Hz'][n])
     for x,y in [(x0,y0),(x1,y1)]:
         ax.scatter(x,y,s=130,facecolors=BG,edgecolors=BLUE,lw=2.5,zorder=5)
     if n==0:
-        ax.text(x0-.5,y0+.15,f'{raw[1]:.2f}°',color=BLUE,ha='right',fontsize=14)
-        ax.text(x1+.5,y1,f'{raw[2]:.2f}°',color=BLUE,fontsize=14)
+        ax.text(x0-.5,y0+.15,'20°',color=BLUE,ha='right',fontsize=14)
+        ax.text(x1+.5,y1,'30°',color=BLUE,fontsize=14)
     else:
         ax.plot([x0,x1],[y0,y1],color=BLUE,lw=2,alpha=.5)
         positions=[]
-        for i in [4,5,6]:
-            f=(i*10-1000/30)/(1000/30)
+        # Illustrative 20° → 30° interval at the current 15 Hz setting.
+        for i in range(1, 7):
+            f=(i / CONTROL_HZ) / (1 / DISPLAY_ACTION_HZ)
             x=x0+f*(x1-x0);y=y0+f*(y1-y0)
             positions.append(x)
             ax.scatter(x,y,s=70,color=GREEN,zorder=6)

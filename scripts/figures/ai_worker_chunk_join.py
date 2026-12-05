@@ -133,84 +133,68 @@ def sequence(ax, fade=False):
         ax.text(i, -.22, str(i), color=MUTED, ha='center', fontsize=12)
 
 
-# L2 is computed on the full action vector. Horizontal position below encodes
-# time order only; connector lengths do not represent action-space distances.
-fig, axes = board('L2 정렬 · 새 계획을 어디부터 이을까?', 4)
-ax=axes[0]
-heading(ax, 1, '한 번의 예측은 시간순 명령 16개')
-sequence(ax)
-ax.annotate('점 하나 = 모든 관절의 목표값', (2, .2), xytext=(.5, 1.1),
-            color=BLUE, fontsize=14, arrowprops=dict(arrowstyle='->', color=BLUE))
-ax.annotate('실행 순서', (14.7, 1.05), xytext=(11, 1.05), color=MUTED,
-            arrowprops=dict(arrowstyle='->', color=MUTED))
-ax=axes[1]
-heading(ax, 2, '이전 마지막 명령과 각 스텝의 값을 비교')
-sequence(ax)
-ax.scatter(6, 1.25, s=105, color=GOLD, zorder=5)
-ax.text(6.45, 1.22, '이전 마지막 명령', color=GOLD, fontsize=14)
-for i in range(16):
-    ax.plot([6, i], [1.25, .2], color=MUTED, alpha=.18, lw=1)
-ax.text(-.5, 1.0, '전체 관절값의 차이\n→ L2 거리', fontsize=13, color=MUTED, va='center')
-ax=axes[2]
-heading(ax, 3, '차이가 가장 작은 스텝을 찾음')
-sequence(ax, fade=True)
-ax.scatter(6, 1.25, s=105, color=GOLD, zorder=5)
-ax.text(6.45, 1.22, '이전 마지막 명령', color=GOLD, fontsize=14)
-ax.plot([6,6], [.2,1.25], color=GOLD, lw=2)
-ax.scatter(6,.2,s=210,facecolors=BG,edgecolors=GOLD,lw=2.5,zorder=6)
-ax.text(7, .65, '이 로그에서는 6번', color=GOLD, fontsize=15)
-ax=axes[3]
-heading(ax, 4, '그다음인 7번부터 이어 붙임')
-sequence(ax, fade=True)
-ax.scatter(6,1.25,s=105,color=GOLD,zorder=5)
-ax.text(6.45,1.22,'이전 마지막 명령',color=GOLD,fontsize=14)
-ax.annotate('', (7,.28), (6,1.2), arrowprops=dict(arrowstyle='->',color=BLUE,lw=2.5,connectionstyle='arc3,rad=-.35'))
-ax.text(1.5, .8, '0~6번은 건너뜀',color=MUTED,fontsize=14)
-ax.text(10, .8, '7 → 8 → … → 15',color=BLUE,fontsize=15)
+# Positions encode execution order, not L2 distance.
+fig, axes = board('L2 정렬', 2)
+for n,ax in enumerate(axes):
+    heading(ax,n+1,['가까운 명령 찾기','다음부터 연결'][n])
+    sequence(ax,fade=bool(n))
+    ax.scatter(6,1.2,s=105,color=GOLD,zorder=5)
+    ax.text(6.45,1.17,'이전 마지막 명령',color=GOLD,fontsize=14)
+    if n==0:
+        for i in range(16):
+            ax.plot([6,i],[1.2,.2],color=MUTED,alpha=.12,lw=1)
+        ax.plot([6,6],[1.2,.2],color=GOLD,lw=2)
+        ax.scatter(6,.2,s=210,facecolors=BG,edgecolors=GOLD,lw=2.5,zorder=6)
+        ax.text(7,.58,'가장 가까움',color=GOLD,fontsize=14)
+        ax.text(.1,.85,'새 청크 · 16스텝 →',color=BLUE,fontsize=13)
+    else:
+        ax.annotate('',(7,.28),(6,1.15),arrowprops=dict(arrowstyle='->',color=BLUE,lw=2.5,connectionstyle='arc3,rad=-.35'))
+        ax.text(2,.8,'건너뜀',color=MUTED,fontsize=14)
 save(fig,'alignment')
 
-# Actual adjacent retained samples, enlarged identically in all three panels.
 raw=np.array(d['raw_deg'])[d['k_star']+1:]
 interp=np.array(d['interpolated_deg'])
 blend=np.array(d['blended_deg'])
-fig,axes=board('선형 보간 · 두 명령 사이를 채우기',3)
+fig,axes=board('선형 보간',2)
 x0,x1=3,12
 y0,y1=1.15,.25
 for n,ax in enumerate(axes):
-    heading(ax,n+1,['원래 명령 두 개 · 약 33.3 ms 간격','두 점을 직선으로 연결','10 ms마다 직선 위의 값을 읽음'][n])
-    for x,y,val,t in [(x0,y0,raw[1],33.3),(x1,y1,raw[2],66.7)]:
+    heading(ax,n+1,['33.3 ms 간격','직선으로 채워 10 ms 간격'][n])
+    for x,y in [(x0,y0),(x1,y1)]:
         ax.scatter(x,y,s=130,facecolors=BG,edgecolors=BLUE,lw=2.5,zorder=5)
-        ax.text(x-.55,y+.23,f'{val:.2f}°',color=BLUE,ha='right',fontsize=14)
-        ax.text(x,-.2,f'{t} ms',color=MUTED,ha='center',fontsize=12)
-    if n>=1:
-        ax.plot([x0,x1],[y0,y1],color=BLUE,lw=2,alpha=.65)
-    if n==2:
+    if n==0:
+        ax.text(x0-.5,y0+.15,f'{raw[1]:.2f}°',color=BLUE,ha='right',fontsize=14)
+        ax.text(x1+.5,y1,f'{raw[2]:.2f}°',color=BLUE,fontsize=14)
+    else:
+        ax.plot([x0,x1],[y0,y1],color=BLUE,lw=2,alpha=.5)
+        positions=[]
         for i in [4,5,6]:
-            fraction=(i*10-1000/30)/(1000/30)
-            x=x0+fraction*(x1-x0); y=y0+fraction*(y1-y0)
-            ax.scatter(x,y,s=65,color=GREEN,zorder=6)
-            ax.plot([x,x],[-.02,y],color=GREEN,alpha=.25,lw=1)
-            ax.text(x,-.2,f'{i*10}',ha='center',color=GREEN,fontsize=12)
-        ax.text(12.8,1.0,'100 Hz',color=GREEN,fontsize=16)
+            f=(i*10-1000/30)/(1000/30)
+            x=x0+f*(x1-x0);y=y0+f*(y1-y0)
+            positions.append(x)
+            ax.scatter(x,y,s=70,color=GREEN,zorder=6)
+        ax.annotate('',(positions[0],-.08),(positions[1],-.08),arrowprops=dict(arrowstyle='<->',color=GREEN))
+        ax.text(sum(positions[:2])/2,-.31,'10 ms',ha='center',color=GREEN,fontsize=12)
 save(fig,'interpolation')
 
-# A mixing ruler, not a joint-angle axis: its position encodes new-command
-# weight. Endpoint values change with time, while the previous command stays fixed.
+# Horizontal position is mixing weight, not joint angle.
 a=d['anchor_deg']
-fig,axes=board('블렌딩 · 새 명령의 비중을 늘리기',3)
-for n,(ax,i) in enumerate(zip(axes,[0,10,20])):
+fig,axes=board('블렌딩 · 새 명령 비중 늘리기',2)
+# Use one compact diagram area with three successive weight bars.
+for ax in axes: ax.remove()
+ax=fig.add_axes([.055,.08,.905,.71]);ax.set(xlim=(-1,16),ylim=(-.3,3.3));ax.axis('off')
+left,right=3,13
+ax.text(left,3.05,'이전 마지막 값',ha='center',color=GOLD,fontsize=14)
+ax.text(right,3.05,'새 명령',ha='center',color=GREEN,fontsize=14)
+for i,y,label in [(0,2.5,'시작'),(10,1.3,'0.1초'),(20,.1,'0.2초')]:
     alpha=(blend[i]-a)/(interp[i]-a)
-    heading(ax,n+1,['시작 · 이전 마지막 값에 가깝게','0.1초 · 두 값을 섞어서','0.2초 · 새 명령 그대로'][n])
-    left,right=2,13
-    output=left+alpha*(right-left)
-    ax.text(left,1.24,f'이전 마지막 값  {a:.2f}°',color=GOLD,ha='center',fontsize=13)
-    ax.text(right,1.24,f'새 명령  {interp[i]:.2f}°',color=GREEN,ha='center',fontsize=13)
-    ax.plot([left,right],[.45,.45],color=MUTED,lw=2,alpha=.5)
-    ax.plot([left,output],[.45,.45],color=BLUE,lw=4,alpha=.65)
-    ax.scatter([left,right],[.45,.45],s=95,c=[GOLD,GREEN],zorder=4)
-    ax.scatter(output,.45,s=190,facecolors=BG,edgecolors=BLUE,lw=3,zorder=5)
-    ax.annotate(f'출력 {blend[i]:.2f}°', (output,.45),
-                xytext=(min(11.8,max(4,output)),.9),ha='center',color=BLUE,fontsize=14,
-                arrowprops=dict(arrowstyle='-',color=BLUE))
-    ax.text(7.5,-.17,f'새 명령 비중  {alpha:.0%}',ha='center',color=BLUE,fontsize=13)
+    x=left+alpha*(right-left)
+    ax.text(.1,y,label,va='center',color=FG,fontsize=15)
+    ax.plot([left,right],[y,y],color=MUTED,lw=2,alpha=.4)
+    ax.plot([left,x],[y,y],color=BLUE,lw=4,alpha=.65)
+    ax.scatter([left,right],[y,y],s=85,c=[GOLD,GREEN],zorder=4)
+    ax.scatter(x,y,s=190,facecolors=BG,edgecolors=BLUE,lw=3,zorder=5)
+    if i==0:
+        ax.annotate('출력',(x,y),xytext=(x+1.4,y+.28),color=BLUE,fontsize=14,
+                    arrowprops=dict(arrowstyle='-',color=BLUE))
 save(fig,'blending')

@@ -134,22 +134,30 @@ def sequence(ax, fade=False):
 
 
 # Positions encode execution order, not L2 distance.
-fig, axes = board('L2 정렬', 2)
+fig, axes = plt.subplots(2, 1, figsize=(12, 4.8), facecolor=BG)
+fig.subplots_adjust(left=.045, right=.96, top=.96, bottom=.04, hspace=.16)
 for n,ax in enumerate(axes):
-    heading(ax,n+1,['가까운 명령 찾기','다음부터 연결'][n])
+    ax.set(xlim=(-3.7, 16), ylim=(-.35, 2.2))
+    ax.axis('off')
+    ax.text(-3.3, 1.9, f'{n+1:02d}', color=BLUE, fontsize=14, weight='bold')
+    ax.text(-2.3, 1.9, ['가까운 명령 찾기','다음부터 연결'][n], fontsize=17, weight='bold')
+    ax.text(-3.3, 1.2, '이전 청크', color=GOLD, fontsize=14, va='center')
+    ax.text(-3.3, .2, '다음 청크', color=BLUE, fontsize=14, va='center')
+    # Show the tail of the previous chunk leading into its last command.
+    ax.plot([0,6], [1.2,1.2], color=GOLD, lw=1.5, alpha=.5)
+    ax.scatter(np.arange(6), np.full(6,1.2), s=55, color=GOLD, alpha=.6, zorder=4)
     sequence(ax,fade=bool(n))
     ax.scatter(6,1.2,s=105,color=GOLD,zorder=5)
-    ax.text(6.45,1.17,'이전 마지막 명령',color=GOLD,fontsize=14)
+    ax.text(6.45,1.17,'마지막 명령',color=GOLD,fontsize=14)
     if n==0:
         for i in range(16):
             ax.plot([6,i],[1.2,.2],color=MUTED,alpha=.12,lw=1)
         ax.plot([6,6],[1.2,.2],color=GOLD,lw=2)
         ax.scatter(6,.2,s=210,facecolors=BG,edgecolors=GOLD,lw=2.5,zorder=6)
         ax.text(7,.58,'가장 가까움',color=GOLD,fontsize=14)
-        ax.text(.1,.85,'새 청크 · 16스텝 →',color=BLUE,fontsize=13)
     else:
         ax.annotate('',(7,.28),(6,1.15),arrowprops=dict(arrowstyle='->',color=BLUE,lw=2.5,connectionstyle='arc3,rad=-.35'))
-        ax.text(2,.8,'건너뜀',color=MUTED,fontsize=14)
+        ax.text(2,.55,'건너뜀',color=MUTED,fontsize=14)
 save(fig,'alignment')
 
 raw=np.array(d['raw_deg'])[d['k_star']+1:]

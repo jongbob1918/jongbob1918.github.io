@@ -42,3 +42,6 @@ bx.legend(loc='upper left',frameon=False,ncol=2,fontsize=11)
 bx.text(.99,.97,'Illustrative · before postprocessing',ha='right',va='top',transform=bx.transAxes,fontsize=9,color='#6b7280')
 fig.savefig(ROOT/'assets/images/ai-worker-async-chunks.svg',facecolor=fig.get_facecolor())
 fig.savefig('/tmp/ai-worker-async-chunks.png',dpi=140,facecolor=fig.get_facecolor())
+
+svg = ROOT / 'assets/images/ai-worker-async-chunks.svg'
+svg.write_text('\n'.join(line.rstrip() for line in svg.read_text().splitlines()) + '\n')

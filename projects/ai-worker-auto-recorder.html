@@ -75,10 +75,11 @@
 <p><strong>2. 병 전용 모델이라 서 있는 원통형 밖의 물체는 자세를 맞추지 못함.</strong><br>CenterPose모델은 오브젝트마다 따로 모델을 학습합니다. 지금 사용한 모델은 병 카테고리로 학습된 모델을 사용하고있습니다. 다른 물체나 일반화되게 사용하기에는 매번 비슷한 물체로 학습된 모델로 변경해주거나, 같은 모델을 정확도가 낮게 사용해야합니다.  </p>
 <p>&lt;병 카데고리 모델로 다른 물체를 테스트 시각화&gt;<br>각 물체에 따른 자세가 대부분 기울어져있고 자세축도 로봇과 정면이지 않아 파지수집이 정확성이 떨어진다는 판단이 들었습니다.</p>
 <p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="같은 테이블 자리에 물체만 바꾼 여덟 장면을 네 장씩 두 묶음으로 배치했다. 묶음마다 위 줄은 머리 카메라 확대 화면에 CenterPose 키포인트 박스를, 아래 줄은 같은 키포인트를 물체별 실제 크기로 PnP한 위치·회전 그대로의 3D 박스를 포인트클라우드 위에 겹쳤다. 빨강·초록·파랑 선은 추정 자세의 x축·세로축·z축이다. 서 있는 녹차병 0.84·7°, 커피캔 0.88·3°, 머그컵 0.74·7°는 박스가 물체와 같은 방향으로 서 있다. 땅콩 봉지 0.37·25°, 군밤 봉지 0.44·21°는 박스가 기울고, 젤리 봉지는 0.23·26°로 임계값 미만이다. 흰 그릇 0.62·66°는 박스가 그릇 위 공중에 기울어 뜨고, 누운 녹차병 0.01·83°의 점선 박스는 테이블 아래로 들어가 있다"></p>
+<p>더 정확한 성능 비교를 위해 각각 두가지 데이터를 vla모델을 학습시켜 정확도 테스트를 진행하였습니다.</p>
 </div>
 </details>
-<details class="case-subdisclosure" id="ko-pipeline-모델-학습">
-<summary><h3>모델 학습</h3></summary>
+<details class="case-subdisclosure" id="ko-pipeline-model-train">
+<summary><h3>Model Train</h3></summary>
 <div class="case-subdisclosure-body"><p>Dataset : GraspNet 시연 310개, CenterPose 시연 319개 각각<br>Model : Nvidia GR00T N1.7 projector + diffusion action head fine turning<br>Train GPU  : Nvidia RTX 5090</p>
 <p>문제상황 :  모델 파인튜닝시 GPU 메모리 부족현상 발생(Out of Memory, OOM)<br>수정사항 : VLM 백본을 기본 fp32 -&gt; 16비트(BF16)로프리징, 학습 시 AdamW -&gt; fused AdamW를 적용</p>
 <p>배치 크기 8<br>학습률 0.0001<br>Step 150,000</p>
@@ -92,11 +93,9 @@
 <h4>상세 작동방식</h4>
 <p><strong>L2 정렬</strong><br>각 점은 청크 안의 한 시점에 실행할 관절 명령입니다. 새 청크를 처음부터 쓰지 않고, 이전 청크의 마지막 명령과 관절값이 가장 가까운 스텝을 찾아 그다음부터 연결합니다</p>
 <p><img src="../assets/images/ai-worker-chunk-alignment.webp" alt="시간순 명령 16개 중 이전 마지막 명령과 L2 거리가 가장 작은 6번을 찾고, 앞부분을 건너뛴 뒤 7번부터 연결하는 두 장면"></p>
-<p><strong>선형 보간 작동방식</strong></p>
-<p>15 Hz 명령 사이(약 66.7 ms)를 선형 보간해, 로봇에 100 Hz(10 ms 간격)로 보냅니다.</p>
+<p><strong>선형 보간 작동방식</strong><br>15 Hz 명령 사이(약 66.7 ms)를 선형 보간해, 로봇에 100 Hz(10 ms 간격)로 보냅니다.</p>
 <p><img src="../assets/images/ai-worker-chunk-interpolation.webp" alt="15 Hz 선형 보간 설명용 예시. 66.7 ms 동안 20도에서 30도로 변하는 두 명령 사이에 10 ms 간격의 값을 초록 점으로 채운다"></p>
-<p><strong>청크 경계의 선형 블렌딩</strong></p>
-<p>청크가 바뀔 때마다 처음 0.2초 동안 이전 마지막 명령과 보간한 새 명령을 가중 평균합니다. 아래는 한 관절의 명령값을 단순화한 예시입니다.</p>
+<p><strong>청크 경계의 선형 블렌딩</strong><br>청크가 바뀔 때마다 처음 0.2초 동안 이전 마지막 명령과 보간한 새 명령을 가중 평균합니다.</p>
 <p><img src="../assets/images/ai-worker-chunk-blending.webp" alt="설명용 관절 명령 시간 그래프. 이전 청크의 마지막 값에서 파란 출력선이 출발해 초록 점선의 새 명령으로 합류하며, 청크 경계 뒤 0.2초가 강조되어 있다"></p>
 </div>
 </details></div>
@@ -106,29 +105,25 @@
           <summary class="case-heading"><h2>Results and Analysis</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><details class="case-subdisclosure" id="ko-results-and-analysis-sim-to-sim-vla">
 <summary><h3>Sim-to-Sim VLA</h3></summary>
-<div class="case-subdisclosure-body"><p>자동 수집한 시연으로 학습한 정책이 병을 잡고 시작 자세로 돌아오는지 확인했습니다. GraspNet 시연 310개와 CenterPose 시연 319개로 각각 학습한 두 정책을 수집과 같은 40개 위치에서 위치당 3회씩 평가했습니다.</p>
-<p>두 정책 모두 15 Hz 행동 출력을 100 Hz로 제어하며, 청크 평활화 필터(Savitzky–Golay)는 OFF로 설정했습니다. 시도당 제한 시간은 30초입니다.</p>
-<p>성공은 파지 후 시작 자세로 복귀하고 병을 유지했는지를 관절·물체 상태 로그로 자동 판정했습니다. 복귀는 파지한 팔의 마지막 1초 관절값 중앙값이 시작 자세에서 관절별 0.1 rad 이내인 조건입니다. 파지 증거는 그리퍼가 물체에 막혀 닫힌 상태를 유지하거나 병을 1 cm 이상 든 기록을 사용했고, 종료 시 그리퍼 상태·병 높이·기울기로 유지 여부를 확인했습니다.</p>
-<table>
+<div class="case-subdisclosure-body"><table>
 <thead>
 <tr>
-<th>학습에 사용한 시연</th>
-<th>파지·복귀 성공</th>
-<th>성공률</th>
+<th>Training data</th>
+<th>Policy</th>
+<th>Success rate</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>GraspNet</td>
-<td>88/120</td>
-<td>73.3%</td>
+<td>GR00T N1.7</td>
+<td>88/120 (73.3%)</td>
 </tr>
 <tr>
 <td>CenterPose</td>
-<td>95/120</td>
-<td>79.2%</td>
+<td>GR00T N1.7</td>
+<td>95/120 (79.2%)</td>
 </tr>
 </tbody></table>
-<p>이 평가에서는 CenterPose 정책이 7회 더 성공했습니다. 아래 각 칸은 같은 위치에서 3회 시도한 성공 횟수입니다. 두 정책 모두 로봇에서 먼 줄에서 성공 횟수가 적었습니다.</p>
 <p><img src="../assets/images/ai-worker-policy-return-grid.webp" alt="같은 테이블 배경 위 GraspNet과 CenterPose 정책의 위치별 파지·복귀 성공 횟수. 평활화 OFF·100 Hz에서 40개 위치를 각각 3회 평가했으며 GraspNet은 88/120, CenterPose는 95/120이다. 로봇은 그림 아래에 있고 먼 줄의 성공 횟수는 각각 7/24와 8/24이다"></p>
 <p>같은 40개 위치에서 위치당 3회 다시 평가했습니다(평활화 OFF, 제어 100 Hz). 기존 로그 판정 기준으로 GraspNet은 84/120(70.0%), CenterPose는 97/120(80.8%)입니다.</p>
 <p><img src="../assets/images/ai-worker-policy-return-grid-retest.webp" alt="재평가에서 GraspNet과 CenterPose 정책의 40개 위치별 성공 횟수를 같은 테이블 배경에 표시한 히트맵. 각 칸은 3회 중 성공 횟수이며 합계는 각각 84회와 97회다. 로봇은 아래쪽에 있고 CenterPose는 X=0.385m부터 가까운 세 줄에서 모두 3회 성공했다"></p>
@@ -149,23 +144,18 @@
 </details></div>
         </details>
 
-        <details class="case-section case-disclosure" id="ko-conclusions">
-          <summary class="case-heading"><h2>Conclusions</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><p><strong>1. 클릭 위치에 영향을 받는 대상 선택</strong><br>GraspNet은 클릭 지점 주변에서 파지 후보를 찾으므로, 같은 물체라도 클릭 위치에 따라 결과가 달라질 수 있습니다.</p>
+        <details class="case-section case-disclosure" id="ko-conclusions-and-next-steps">
+          <summary class="case-heading"><h2>Conclusions and Next Steps</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <div class="case-disclosure-body"><p><strong>1. 클릭 위치에 영향을 받는 대상 선택</strong><br>GraspNet은 클릭 지점 주변에서 파지 후보를 찾으므로, 같은 물체라도 사람이 클릭한 위치에 따라 결과가 달라질 수 있습니다. 좀더 강건한 기법을 추가할려고합니다.</p>
 <p><strong>2. 파지모델의 한계점</strong><br>GraspNet은 같은 위치·같은 병에서도 시도마다 다른 파지 자세를 생성했습니다. 현재 사용하는 VLA의 기본 추론은 이전에 예측한 청크를 직접 이어받지 않고, 관측과 로봇 상태를 바탕으로 다음 청크를 새로 생성합니다. 따라서 같은 조건에서 여러 파지 방식이 섞인 데이터보다, 일관된 파지 전략을 보여주는 데이터가 동작의 연속성을 학습하는 데 더 유리할 수 있습니다.</p>
 <p><strong>3. 녹차병 한 종류에 한정된 검증</strong><br>수집과 평가 모두 녹차병 한 종류로 진행했습니다. 다음에는 물체 종류와 놓인 자세를 바꿔 적용 범위를 넓히려 합니다.</p>
 <p><strong>4. 직선 이동에 기반한 파지 동작</strong><br>기존 Cyclo Control의 MoveL을 사용해 로봇 끝단이 직선 경로를 따르도록 했습니다. 물체가 밀집하거나 장애물이 있는 환경에서는 충돌 없이 이동할 수 있도록 장애물 회피 경로 계획이 필요합니다.</p>
 </div>
         </details>
-
-        <details class="case-section case-disclosure" id="ko-next-steps">
-          <summary class="case-heading"><h2>Next Steps</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"></div>
-        </details>
       </article>
     </div>
     </div>
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data Collection</a></li><li><a href="#ko-pipeline-모델-학습">모델 학습</a></li><li><a href="#ko-pipeline-inference">Inference</a></li></ol></li><li><a href="#ko-results-and-analysis">Results and Analysis</a><ol><li><a href="#ko-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</a></li><li><a href="#ko-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</a></li></ol></li><li><a href="#ko-conclusions">Conclusions</a></li><li><a href="#ko-next-steps">Next Steps</a></li></ol></nav>
+    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data Collection</a></li><li><a href="#ko-pipeline-model-train">Model Train</a></li><li><a href="#ko-pipeline-inference">Inference</a></li></ol></li><li><a href="#ko-results-and-analysis">Results and Analysis</a><ol><li><a href="#ko-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</a></li><li><a href="#ko-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a></li></ol></nav>
   </div>
     <div class="project-language" data-language-content="en" hidden>
     <div class="project-main">

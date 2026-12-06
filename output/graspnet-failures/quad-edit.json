@@ -1,0 +1,12 @@
+{
+  "sources": [
+    "/home/jm0623/dev_ws/sw_jongbob_secret_repo/cyclo_intelligence/docker/workspace/graspnet_retest_20261206/failure_videos/p00_repeat3.mp4",
+    "/home/jm0623/dev_ws/sw_jongbob_secret_repo/cyclo_intelligence/docker/workspace/graspnet_retest_20261206/failure_videos/p06_repeat1.mp4",
+    "/home/jm0623/dev_ws/sw_jongbob_secret_repo/cyclo_intelligence/docker/workspace/graspnet_retest_20261206/failure_videos/p07_repeat3.mp4",
+    "/home/jm0623/dev_ws/sw_jongbob_secret_repo/cyclo_intelligence/docker/workspace/graspnet_retest_20261206/failure_videos/p22_repeat2.mp4"
+  ],
+  "start_s": 2,
+  "end_s": 9,
+  "speed": 1,
+  "layout": "top-left, top-right, bottom-left, bottom-right"
+}

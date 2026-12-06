@@ -133,8 +133,33 @@
 <h5>비동기 추론에서 청크가 이어지는 지점</h5>
 <p>청크는 한 번의 추론으로 예측한 연속 동작 묶음입니다. 이번 평가에서는 이전 청크를 실행하는 동안 다음 청크를 예측했습니다. <a href="https://docs.robotis.com/docs/software/cyclo/intelligence/model_inference/">ROBOTIS의 비동기 추론 설명</a>과 같은 실행 구조입니다.</p>
 <p>새 청크를 계산하는 동안에도 로봇은 움직입니다. 두 청크가 서로 다른 경로를 예측하면 연결 지점의 명령이 어긋날 수 있습니다. <a href="https://www.pi.website/research/real_time_chunking">Physical Intelligence의 실시간 청크 실행 연구</a>도 이 문제를 다룹니다.</p>
-<p>아래는 후처리 전 예측값의 차이를 설명하는 개념도입니다. 이번 평가는 L2 정렬·선형 보간·0.2초 블렌딩을 적용했으며, 영상의 떨림이 청크 경계에서 발생했는지는 명령 로그와 대조해야 합니다. 해당 연구의 실시간 청킹(Real-Time Chunking, RTC)은 이번 평가에 사용하지 않았습니다.</p>
-<p><img src="../assets/images/ai-worker-async-chunks.svg" alt="위쪽 시간축에서 이전 청크를 실행하는 동안 새 청크를 추론하고, 예측 완료 뒤 연결 지점에서 다음 청크로 넘어간다. 아래쪽은 후처리 전 두 관절 명령 예측이 연결 시점에서 서로 다른 값을 가질 수 있음을 보여주는 설명용 곡선이며 실측 데이터가 아니다"></p>
+<h5>청크 내부 평활화를 켠 100 Hz 평가</h5>
+<p>청크 안의 관절 명령 변화를 완만하게 만들기 위해, L2 정렬 전에 인접한 9개 명령을 2차 다항식으로 근사하는 Savitzky–Golay 필터를 적용했습니다. 그리퍼 개폐 명령은 필터에서 제외했습니다.</p>
+<p>두 정책 모두 기존 OFF 재평가의 저장 장면을 재사용해 40개 위치에서 각각 3회씩 실행했습니다. 정책 명령 15 Hz·제어 100 Hz·시도당 30초·0.2초 블렌딩은 유지하고 청크 평활화만 켰습니다. 아래 성공 횟수는 OFF와 ON 모두 같은 로그 기반 파지·복귀 판정으로 집계했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>학습 데이터</th>
+<th align="right">평활화 OFF</th>
+<th align="right">평활화 ON</th>
+<th align="right">성공률 차이</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GraspNet</td>
+<td align="right">84/120 (70.0%)</td>
+<td align="right">98/120 (81.7%)</td>
+<td align="right">+11.7%p</td>
+</tr>
+<tr>
+<td>CenterPose</td>
+<td align="right">97/120 (80.8%)</td>
+<td align="right">95/120 (79.2%)</td>
+<td align="right">−1.7%p</td>
+</tr>
+</tbody></table>
+<p>이번 비교에서는 GraspNet의 성공 횟수만 늘었습니다. 떨림의 감소량은 별도로 측정하지 않았으므로, 성공률 변화만으로 떨림이 해결됐다고 판단하지는 않았습니다. 아래 각 칸은 같은 위치에서 3회 중 성공한 횟수입니다.</p>
+<p><img src="../assets/images/ai-worker-savgol-100hz.webp" alt="100 Hz에서 청크 평활화 OFF와 ON을 비교한 위치별 파지·복귀 성공 횟수. 위쪽 GraspNet은 84회에서 98회로, 아래쪽 CenterPose는 97회에서 95회로 바뀌었다. 각 칸은 3회 중 성공 횟수이고 로봇은 각 그림 아래쪽에 있다"></p>
 </div>
 </details>
 <details class="case-subdisclosure" id="ko-results-and-analysis-sim-to-real-transfer">

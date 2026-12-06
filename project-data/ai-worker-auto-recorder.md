@@ -209,6 +209,16 @@ Step 150,000
 
 <video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-failures-quad.webp" aria-label="GraspNet 재평가 실패 영상 네 개의 접근과 파지 시도 구간을 정상 속도로 동시에 보여주는 7초 영상. 왼쪽 위부터 p00 3회차, p06 1회차, p07 3회차, p22 2회차"><source src="../assets/videos/ai-worker-grasp-failures-quad.mp4" type="video/mp4"></video>
 
+##### 비동기 추론에서 청크가 이어지는 지점
+
+청크는 한 번의 추론으로 예측한 연속 동작 묶음입니다. 이번 평가에서는 이전 청크를 실행하는 동안 다음 청크를 예측했습니다. [ROBOTIS의 비동기 추론 설명](https://docs.robotis.com/docs/software/cyclo/intelligence/model_inference/)과 같은 실행 구조입니다.
+
+새 청크를 계산하는 동안에도 로봇은 움직입니다. 두 청크가 서로 다른 경로를 예측하면 연결 지점의 명령이 어긋날 수 있습니다. [Physical Intelligence의 실시간 청크 실행 연구](https://www.pi.website/research/real_time_chunking)도 이 문제를 다룹니다.
+
+아래는 후처리 전 예측값의 차이를 설명하는 개념도입니다. 이번 평가는 L2 정렬·선형 보간·0.2초 블렌딩을 적용했으며, 영상의 떨림이 청크 경계에서 발생했는지는 명령 로그와 대조해야 합니다. 해당 연구의 실시간 청킹(Real-Time Chunking, RTC)은 이번 평가에 사용하지 않았습니다.
+
+![위쪽 시간축에서 이전 청크를 실행하는 동안 새 청크를 추론하고, 예측 완료 뒤 연결 지점에서 다음 청크로 넘어간다. 아래쪽은 후처리 전 두 관절 명령 예측이 연결 시점에서 서로 다른 값을 가질 수 있음을 보여주는 설명용 곡선이며 실측 데이터가 아니다](../assets/images/ai-worker-async-chunks.svg)
+
 ### Sim-to-Real Transfer
  실물 AI Worker로 테스트를 진행할 예정입니다.
 

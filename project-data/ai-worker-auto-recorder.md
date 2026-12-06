@@ -200,6 +200,10 @@ Step 150,000
 
 ![같은 테이블 배경 위 GraspNet과 CenterPose 정책의 위치별 파지·복귀 성공 횟수. 평활화 OFF·100 Hz에서 40개 위치를 각각 3회 평가했으며 GraspNet은 88/120, CenterPose는 95/120이다. 로봇은 그림 아래에 있고 먼 줄의 성공 횟수는 각각 7/24와 8/24이다](../assets/images/ai-worker-policy-return-grid.webp)
 
+같은 40개 위치에서 위치당 3회 다시 평가했습니다(평활화 OFF, 제어 100 Hz). 기존 로그 판정 기준으로 GraspNet은 84/120(70.0%), CenterPose는 97/120(80.8%)입니다.
+
+![재평가에서 GraspNet과 CenterPose 정책의 40개 위치별 성공 횟수를 같은 테이블 배경에 표시한 히트맵. 각 칸은 3회 중 성공 횟수이며 합계는 각각 84회와 97회다. 로봇은 아래쪽에 있고 CenterPose는 X=0.385m부터 가까운 세 줄에서 모두 3회 성공했다](../assets/images/ai-worker-policy-return-grid-retest.webp)
+
 ### Sim-to-Real Transfer
  실물 AI Worker로 테스트를 진행할 예정입니다.
 

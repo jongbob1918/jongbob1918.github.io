@@ -49,7 +49,7 @@ for key, label, color in [('graspnet_mean_loss', 'GraspNet · 310 demonstrations
     values = [float(row[key]) for row in rows]
     ax.plot(steps, values, label=label, color=color, linewidth=2)
     print(f'{label}: last 10,000-step mean = {sum(values[-10:]) / 10:.6f}')
-ax.set(title='GR00T N1.7 training loss', xlabel='Training step',
+ax.set(xlabel='Training step',
        ylabel='Training loss (1,000-step mean; log scale)', yscale='log', xlim=(0, 150000))
 ax.set_xticks([0, 30000, 60000, 90000, 120000, 150000])
 ax.xaxis.set_major_formatter(FuncFormatter(lambda x, _: f'{x:,.0f}'))

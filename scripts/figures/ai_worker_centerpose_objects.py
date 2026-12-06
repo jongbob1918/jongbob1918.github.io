@@ -1,4 +1,4 @@
-# CenterPose 병 모델이 무엇을 병으로 잡는지: 서 있는 병 · 커피캔 · 머그컵 · 과자 봉지 3종 · 그릇 · 누운 병
+# CenterPose 병 모델이 무엇을 병으로 잡는지: 서 있는 병 · Coffee can · Mug · 과자 봉지 3종 · 그릇 · 누운 병
 # 0) Isaac Lab(cyclo_lab 컨테이너) 쇼룸 p35 장면에서 물체만 바꿔 머리 카메라 RGB·depth 캡처 -> cp_obj/
 #    docker cp ai_worker_centerpose_objects_capture.py cyclo_lab:/tmp/  (그릇·머그 OBJ는 LIBERO 에셋, 텍스처 1024px로 축소해 /tmp/bowl, /tmp/mug)
 #    docker exec cyclo_lab bash -lc "unset DISPLAY; PYNPUT_BACKEND=dummy /workspace/cyclo_lab/third_party/IsaacLab/isaaclab.sh -p /tmp/ai_worker_centerpose_objects_capture.py"
@@ -21,9 +21,9 @@ r=json.load(open('cp_obj/infer.json'))
 cam0=json.load(open('/home/jm0623/dev_ws/cyclo_lab/scripts/tools/fixed40_capture/scenes.json'))['p35']['reference']['initial_camera']
 w,x,y,z=cam0['quaternion_wxyz']; Rwc=R.from_quat([x,y,z,w]); tc=np.array(cam0['position'])   # 캡처 meta의 pos_w는 갱신 전 값
 K=np.array(json.load(open('cp_obj/upright_meta.json'))['K'])
-cases=[('upright','서 있는 녹차병',(635,495)),('can','커피캔',(633,534)),('mug','머그컵',(634,495)),
-       ('bag','땅콩 봉지',(626,505)),('chestnut','군밤 봉지',(632,521)),('jelly','젤리 봉지',(632,515)),
-       ('bowl','흰 그릇',(625,540)),('lying','누운 녹차병',(660,545))]   # 물체 위 클릭 픽셀
+cases=[('upright','Upright bottle',(635,495)),('can','Coffee can',(633,534)),('mug','Mug',(634,495)),
+       ('bag','Peanut bag',(626,505)),('chestnut','Chestnut bag',(632,521)),('jelly','Jelly bag',(632,515)),
+       ('bowl','Bowl',(625,540)),('lying','Lying bottle',(660,545))]   # 물체 위 클릭 픽셀
 # 정답 세로축: 서 있는 물체는 월드 z, 누운 병은 병 길이축. 박스 세로축(CenterPose y)과의 각도를 제목에 적는다
 HEIGHT={'bowl':0.0707,'mug':0.1349,'bag':0.1931,'chestnut':0.1787,'jelly':0.2032,'can':0.128}
 def axis_err(n,d):
@@ -79,7 +79,7 @@ for k,(n,title,(u,v)) in enumerate(cases):
     g=grids[k//NC]; col=k%NC
     hit=[d for d in r[n]['0.01'] if d['bbox'][0]<=u<=d['bbox'][2] and d['bbox'][1]<=v<=d['bbox'][3]]
     d=hit[0] if hit else None; ok=d is not None and d['score']>=0.3
-    label='검출 없음' if d is None else f"bottle {d['score']:.2f}"+('' if ok else ' · 임계값 미만')+f"\n세로축 {axis_err(n,d):.0f}° 어긋남"
+    label='No detection' if d is None else f"bottle {d['score']:.2f}"+('' if ok else ' · Below threshold')+f"\nAxis error: {axis_err(n,d):.0f}°"
     ax=fig.add_subplot(g[0,col])
     ax.imshow(np.asarray(Image.open(f'cp_obj/{n}_rgb.png').convert('RGB'))[y0:y1,x0:x1],extent=(x0,x1,y1,y0))
     if d is not None:
@@ -87,12 +87,15 @@ for k,(n,title,(u,v)) in enumerate(cases):
         t=np.array(d['sized']['raw_position']); pr=lambda p:(K@p)[:2]/(K@p)[2]; c=pr(t)
         for vv,cc in pose_axes(d['sized']): e2=pr(t+vv); ax.plot([c[0],e2[0]],[c[1],e2[1]],color=cc,lw=2.4,solid_capstyle='round')
     ax.set_xlim(x0,x1); ax.set_ylim(y1,y0); ax.axis('off')
-    ax.set_title(f'{title}\n{label}',loc='left',fontsize=12.5,color='#222',linespacing=1.4)
+    ax.set_title(title, loc='left', fontsize=12, color='#444')
     clouds.append(cloud_panel(n,d,ok))
     ar=fig.add_subplot(g[1,col]); ar.axis('off'); cloud_axes.append(ar)
     if col==0: first+=[ax,ar]
 for ar,im in zip(cloud_axes,crop_all(clouds)): ar.imshow(im)
-for a_,txt in zip(first,['머리 카메라 영상','물체별 크기로 푼 PnP 박스']*2):
+for a_,txt in zip(first,['Head camera','PnP box']*2):
     p=a_.get_position()
     fig.text(p.x0-0.006,(p.y0+p.y1)/2,txt,rotation=90,ha='right',va='center',fontsize=12,color='#444')
-plt.savefig('cp_objects.png',facecolor='white',bbox_inches='tight',pad_inches=0.06)
+from pathlib import Path
+buffer = io.BytesIO()
+fig.savefig(buffer, format='png', facecolor='white', bbox_inches='tight', pad_inches=0.08)
+Image.open(buffer).convert('RGB').save(Path(__file__).resolve().parents[2] / 'assets/images/ai-worker-centerpose-objects.webp', 'WEBP', quality=92)

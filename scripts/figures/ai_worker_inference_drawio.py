@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "site/src/assets/diagrams/ai-worker-inference-setup.drawio"
 SVG = ROOT / "site/src/assets/diagrams/ai-worker-inference-setup.svg"
 
-W, H = 1240, 320
+W, H = 1240, 270
 FONT = "Noto Sans CJK KR"
 BLUE, BLUE_FILL, BLUE_DARK = "#2563eb", "#eff6ff", "#1e3a8a"
 GRAY, GRAY_FILL = "#94a3b8", "#f1f5f9"
@@ -89,9 +89,8 @@ def flow_label(x1, x2, lx1, lx2, above, below):
 
 
 box(0, 0, W, H, "#ffffff", "none", 0, arc=0)
-text(0, 16, W, 40, "GR00T Inference Pipeline", 26, INK, True)
 
-BW, BH, BY = 150, 100, 170
+BW, BH, BY = 150, 100, 120
 MID = BY + BH / 2
 G1, GS, GL = 140, 36, 160
 X0 = (W - (5 * BW + G1 + 2 * GS + GL)) / 2
@@ -102,23 +101,23 @@ for gap in (G1, GS, GS, GL):
 pad = 18
 # 제어 루프 묶음
 box(xs[1] - pad, BY - 48, 3 * BW + 2 * GS + 2 * pad, BH + 48 + pad, BLUE_FILL, BLUE, 1.6, dashed=True)
-text(xs[1] - pad, BY - 44, 3 * BW + 2 * GS + 2 * pad, 30, "제어 루프", 16, BLUE_DARK, True)
+text(xs[1] - pad, BY - 44, 3 * BW + 2 * GS + 2 * pad, 30, "Control loop", 16, BLUE_DARK, True)
 
 # 입력
-box(xs[0], 82, BW, 40, "#ffffff", GRAY, 1.4, dashed=True, arc=8)
-text(xs[0], 82, BW, 40, "작업 지시 + 관측값", 13, TEXT)
-arrow(xs[0] + BW / 2, 122, xs[0] + BW / 2, BY, MUTED, 1.8)
+box(xs[0], 32, BW, 40, "#ffffff", GRAY, 1.4, dashed=True, arc=8)
+text(xs[0], 32, BW, 40, "Task + observations", 13, TEXT)
+arrow(xs[0] + BW / 2, 72, xs[0] + BW / 2, BY, MUTED, 1.8)
 
 node(xs[0], "GR00T N1.7", "VLA", BLUE_FILL, BLUE, BLUE_DARK)
-node(xs[1], "L2 정렬", "접합 지점", "#ffffff", BLUE, BLUE_DARK)
-node(xs[2], "선형 보간", "100 Hz로", "#ffffff", BLUE, BLUE_DARK)
-node(xs[3], "선형 블렌딩", "첫 0.2초", "#ffffff", BLUE, BLUE_DARK)
+node(xs[1], "L2 alignment", "Join point", "#ffffff", BLUE, BLUE_DARK)
+node(xs[2], "Interpolation", "100 Hz", "#ffffff", BLUE, BLUE_DARK)
+node(xs[3], "Blending", "First 0.2 s", "#ffffff", BLUE, BLUE_DARK)
 node(xs[4], "AI Worker", "Isaac Lab", GRAY_FILL, GRAY, INK, 1.6)
 
-flow_label(xs[0] + BW, xs[1], xs[0] + BW, xs[1] - pad, "16스텝 청크", "15 Hz")
+flow_label(xs[0] + BW, xs[1], xs[0] + BW, xs[1] - pad, "16-step chunk", "15 Hz")
 arrow(xs[1] + BW, MID, xs[2], MID)
 arrow(xs[2] + BW, MID, xs[3], MID)
-flow_label(xs[3] + BW, xs[4], xs[3] + BW + pad, xs[4], "관절 명령", "100 Hz (ROS 2)")
+flow_label(xs[3] + BW, xs[4], xs[3] + BW + pad, xs[4], "Joint commands", "100 Hz (ROS 2)")
 
 xml = (
     '<mxfile host="app.diagrams.net">\n  <diagram id="inference-setup" name="Inference">\n'

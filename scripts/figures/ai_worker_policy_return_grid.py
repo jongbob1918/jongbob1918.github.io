@@ -47,7 +47,6 @@ cols = [COL0 + COL_PITCH * j - ox for j in range(len(d['y']))]
 rows = [ROW0 + ROW_PITCH * i - oy for i in range(len(d['x']))]
 
 fig, axes = plt.subplots(1, 2, figsize=(13, 6.6), layout='constrained')
-fig.suptitle(f'위치별 파지·복귀 성공 횟수 (위치당 {d["repeats"]}회)', x=0.02, ha='left', fontsize=16)
 outline = [pe.withStroke(linewidth=3, foreground='white')]
 for ax, (label, grid) in zip(axes, d['grids'].items()):
     grid = np.array(grid)
@@ -63,14 +62,14 @@ for ax, (label, grid) in zip(axes, d['grids'].items()):
     for mark, (i, j) in d.get('marks', {}).items():
         ax.text(cols[j] + COL_PITCH / 2 - 4, rows[i] - ROW_PITCH / 2 + 2, mark, ha='right', va='top',
                 fontsize=12, fontweight='bold', color='#d62828', path_effects=outline)
-    ax.text(background.shape[1] / 2, background.shape[0] - 40, '로봇', ha='center', va='center',
+    ax.text(background.shape[1] / 2, background.shape[0] - 40, 'Robot', ha='center', va='center',
             fontsize=15, color='white')
-    ax.set_title(f'{label}  {grid.sum()}/{grid.size * d["repeats"]} ({grid.sum() / (grid.size * d["repeats"]) * 100:.1f}%)', loc='left', fontsize=15)
+    ax.set_title(label, loc='left', fontsize=15)
     ax.xaxis.tick_top()
     ax.xaxis.set_label_position('top')
     ax.set_xticks(cols, [f'{y:.2f}' for y in d['y']], fontsize=10, color='#4b5563')
     ax.set_yticks(rows, [f'{x:.3f}' for x in d['x']], fontsize=11, color='#4b5563')
-    ax.set(xlabel='Y 위치 (m)', ylabel='X 위치 (m)')
+    ax.set(xlabel='Y (m)', ylabel='X (m)')
     ax.tick_params(length=0)
     ax.spines[:].set_visible(False)
 

@@ -65,7 +65,7 @@
 # for r in rows: by[r['pos']].append(r['tilt'])
 # for p in sorted(by): print(p, len(by[p]), round(np.median(by[p]),1))
 
-# 2) 행마다 [머리 카메라 영상 | 컬러 포인트클라우드] 그림
+# 2) 행마다 [Head camera | 컬러 포인트클라우드] 그림
 import json, numpy as np, matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -77,7 +77,7 @@ plt.rcParams['font.family']=['NanumSquareRound']
 root='/home/jm0623/dev_ws/sw_jongbob_secret_repo/cyclo_intelligence/docker/workspace/automatic_collection/paired_ab_20261116_fixed40_continuation'
 sc=json.load(open('/home/jm0623/dev_ws/cyclo_lab/scripts/tools/fixed40_capture/scenes.json'))
 # 위치별 10회 중 기울기 중앙값에 해당하는 시도(index.py의 cp_rows.json 기준)
-cases=[('p35','466','가운데 앞 줄'),('p07','490','가장 먼 줄 끝')]
+cases=[('p35','466','Near center'),('p07','490','Far edge')]
 fig=plt.figure(figsize=(12,7.4),dpi=160)
 gs=fig.add_gridspec(2,2,width_ratios=[1.6,1],wspace=0.02,hspace=0.18)
 for k,(pos,trial,title) in enumerate(cases):
@@ -101,7 +101,7 @@ for k,(pos,trial,title) in enumerate(cases):
     for v,col in axes3:
         e=proj(t+v); ax.plot([c[0],e[0]],[c[1],e[1]],color=col,lw=2.2,solid_capstyle='round')
     ax.set_xlim(0,1280); ax.set_ylim(720,0); ax.axis('off')
-    ax.set_title(f"{title} · 카메라 {np.linalg.norm(det['center']):.2f}m · 추정 기울기 {tilt:.1f}°",loc='left',fontsize=13,color='#222')
+    ax.set_title(title, loc='left', fontsize=12, color='#444')
     # 오른쪽: 재렌더링 depth 컬러 포인트클라우드 + depth 보정 없는 PnP 박스
     d=np.load(f'cp_viz/{pos}_depth.npy'); rgb=np.asarray(Image.open(f'cp_viz/{pos}_rgb.png').convert('RGB'))/255
     v,u=np.mgrid[0:720,0:1280]
@@ -129,6 +129,9 @@ for k,(pos,trial,title) in enumerate(cases):
     im=Image.open(buf).convert('RGB'); arr=np.asarray(im); ys,xs=np.where(arr.min(2)<245)
     im=im.crop((xs.min()-20,ys.min()-20,xs.max()+20,ys.max()+20))
     ar=fig.add_subplot(gs[k,1]); ar.imshow(im); ar.axis('off')
-for a_,txt in ((fig.axes[0],'머리 카메라 영상'),(fig.axes[1],'포인트클라우드 위 추정 자세')):
+for a_,txt in ((fig.axes[0],'Head camera'),(fig.axes[1],'Estimated pose')):
     p=a_.get_position(); fig.text((p.x0+p.x1)/2,0.955,txt,ha='center',va='bottom',fontsize=12,color='#444')
-plt.savefig('combo.png',facecolor='white',bbox_inches='tight',pad_inches=0.08)
+from pathlib import Path
+buffer = io.BytesIO()
+fig.savefig(buffer, format='png', facecolor='white', bbox_inches='tight', pad_inches=0.08)
+Image.open(buffer).convert('RGB').save(Path(__file__).resolve().parents[2] / 'assets/images/ai-worker-centerpose-camera-cloud.webp', 'WEBP', quality=92)

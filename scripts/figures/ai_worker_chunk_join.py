@@ -143,24 +143,23 @@ for n,ax in enumerate(axes):
     ax.set(xlim=(-4.5, 23), ylim=(-.35, 2.2))
     ax.axis('off')
     ax.text(-4.1, 1.9, f'{n+1:02d}', color=BLUE, fontsize=14, weight='bold')
-    ax.text(-2.7, 1.9, ['가까운 명령 찾기','다음부터 연결'][n], fontsize=17, weight='bold')
-    ax.text(-4.1, 1.2, '이전 청크', color=GOLD, fontsize=14, va='center')
-    ax.text(-4.1, .2, '다음 청크', color=BLUE, fontsize=14, va='center')
+    ax.text(-4.1, 1.2, 'Previous chunk', color=GOLD, fontsize=14, va='center')
+    ax.text(-4.1, .2, 'Next chunk', color=BLUE, fontsize=14, va='center')
     # Show the tail of the previous chunk leading into its last command.
     ax.plot([0,6], [1.2,1.2], color=GOLD, lw=1.5, alpha=.5)
     ax.scatter(np.arange(6), np.full(6,1.2), s=55, color=GOLD, alpha=.6, zorder=4)
     sequence(ax,fade=bool(n),offset=7)
     ax.scatter(6,1.2,s=105,color=GOLD,zorder=5)
-    ax.text(6.45,1.42,'마지막 명령',color=GOLD,fontsize=14)
+    ax.text(6.45,1.42,'Last command',color=GOLD,fontsize=14)
     if n==0:
         for i in range(16):
             ax.plot([6,7+i],[1.2,.2],color=MUTED,alpha=.12,lw=1)
         ax.plot([6,13],[1.2,.2],color=GOLD,lw=2)
         ax.scatter(13,.2,s=210,facecolors=BG,edgecolors=GOLD,lw=2.5,zorder=6)
-        ax.text(14,.58,'가장 가까움',color=GOLD,fontsize=14)
+        ax.text(14,.58,'Nearest',color=GOLD,fontsize=14)
     else:
         ax.annotate('',(14,.28),(6,1.15),arrowprops=dict(arrowstyle='->',color=BLUE,lw=2.5,connectionstyle='arc3,rad=-.12'))
-        ax.text(9,.55,'건너뜀',color=MUTED,fontsize=14)
+        ax.text(9,.55,'Skipped',color=MUTED,fontsize=14)
 save(fig,'alignment')
 
 raw=np.array(d['raw_deg'])[d['k_star']+1:]
@@ -172,7 +171,7 @@ fig.subplots_adjust(top=.96)
 x0,x1=3,12
 y0,y1=.25,1.15
 for n,ax in enumerate(axes):
-    heading(ax,n+1,[f'{1000 / DISPLAY_ACTION_HZ:.1f} ms 간격 · 15 Hz','직선으로 채워 10 ms 간격 · 100 Hz'][n])
+    heading(ax,n+1,[f'{1000 / DISPLAY_ACTION_HZ:.1f} ms · 15 Hz','10 ms · 100 Hz'][n])
     for x,y in [(x0,y0),(x1,y1)]:
         ax.scatter(x,y,s=130,facecolors=BG,edgecolors=BLUE,lw=2.5,zorder=5)
     if n==0:
@@ -213,12 +212,12 @@ ax.plot(previous_t,previous_q,color=GOLD,lw=3)
 ax.scatter([previous_t[-1]],[anchor],s=65,color=GOLD,zorder=5)
 ax.plot(t,new_q,color=GREEN,lw=2,ls='--',alpha=.9)
 ax.plot(np.r_[previous_t[-1],t],np.r_[anchor,out],color=BLUE,lw=3,zorder=4)
-ax.text(-.12,19.8,'이전 청크',color=GOLD,fontsize=15)
-ax.text(.025,25.1,'다음 청크',color=GREEN,fontsize=15)
-ax.annotate('실제 보낼 명령',(.10,out[10]),xytext=(.14,20.5),
+ax.text(-.12,19.8,'Previous chunk',color=GOLD,fontsize=15)
+ax.text(.025,25.1,'Next chunk',color=GREEN,fontsize=15)
+ax.annotate('Output command',(.10,out[10]),xytext=(.14,20.5),
             color=BLUE,fontsize=15,arrowprops=dict(arrowstyle='->',color=BLUE,lw=1.2))
-ax.text(.10,28.0,'0.2초 블렌딩',color=BLUE,fontsize=16,ha='center',weight='bold')
+ax.text(.10,28.0,'Blend: 0.2 s',color=BLUE,fontsize=16,ha='center',weight='bold')
 ax.set(xlim=(-.14,.32),ylim=(17,29),xticks=[0,.2,.3],
-       xticklabels=['0 · 청크 경계','0.2','0.3'],yticks=[20,24,28],
-       xlabel='시간 (초)',ylabel='관절 명령 (°)')
+       xticklabels=['0 · Boundary','0.2','0.3'],yticks=[20,24,28],
+       xlabel='Time (s)',ylabel='Joint command (°)')
 save(fig,'blending')

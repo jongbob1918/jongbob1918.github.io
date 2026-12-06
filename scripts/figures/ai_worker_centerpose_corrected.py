@@ -13,7 +13,7 @@ fm.fontManager.addfont('/usr/share/fonts/truetype/nanum/NanumSquareRoundB.ttf')
 plt.rcParams['font.family']=['NanumSquareRound']
 root='/home/jm0623/dev_ws/sw_jongbob_secret_repo/cyclo_intelligence/docker/workspace/automatic_collection/paired_ab_20261116_fixed40_continuation'
 sc=json.load(open('/home/jm0623/dev_ws/cyclo_lab/scripts/tools/fixed40_capture/scenes.json'))
-cases=[('p35','466','가운데 앞 줄'),('p07','490','가장 먼 줄 끝')]
+cases=[('p35','466','Near center'),('p07','490','Far edge')]
 RAW='#9a9a9a'; COR='#ff7a1a'
 signs=np.array([[a,b,c] for a in(-1,1) for b in(-1,1) for c in(-1,1)])
 def edges(P,plot,**kw):
@@ -35,7 +35,7 @@ for k,(pos,trial,title) in enumerate(cases):
     to_w=lambda p:Rwc.apply(p)+tc
     e_raw=np.linalg.norm((to_w(traw)-bp)[:2]); e_cor=np.linalg.norm((to_w(tcor)-bp)[:2])
     L=0.13; axes3=((rg.apply([L*.6,0,0]),'#ff3b3b'),(rg.apply([0,L*.6,0]),'#22c022'),(rg.apply([0,0,L]),'#3b8bff'))
-    # 왼쪽: 머리 카메라 영상 + 보정 전(회색 점선)·보정 후(주황) 박스, 고정 자세 축
+    # 왼쪽: Head camera + 보정 전(회색 점선)·보정 후(주황) 박스, 고정 자세 축
     ax=fig.add_subplot(gs[k,0])
     ax.imshow(np.asarray(Image.open(f'{root}/{trial}/006_EXECUTING.png').convert('RGB')))
     proj=lambda P:(P@K.T)[...,:2]/(P@K.T)[...,2:]
@@ -45,7 +45,7 @@ for k,(pos,trial,title) in enumerate(cases):
     for v,col in axes3:
         e=proj(tcor+v); ax.plot([c[0],e[0]],[c[1],e[1]],color=col,lw=2.2,solid_capstyle='round')
     ax.set_xlim(0,1280); ax.set_ylim(720,0); ax.axis('off')
-    ax.set_title(f"{title} · 카메라 {np.linalg.norm(tcor):.2f}m · 수평 위치 오차 {e_raw*100:.1f}cm → {e_cor*100:.1f}cm",loc='left',fontsize=13,color='#222')
+    ax.set_title(title, loc='left', fontsize=12, color='#444')
     # 오른쪽: 재렌더링 depth 컬러 포인트클라우드 + 두 박스
     d=np.load(f'cp_viz/{pos}_depth.npy'); rgb=np.asarray(Image.open(f'cp_viz/{pos}_rgb.png').convert('RGB'))/255
     v,u=np.mgrid[0:720,0:1280]
@@ -70,6 +70,9 @@ for k,(pos,trial,title) in enumerate(cases):
     im=Image.open(buf).convert('RGB'); arr=np.asarray(im); ys,xs=np.where(arr.min(2)<245)
     im=im.crop((xs.min()-20,ys.min()-20,xs.max()+20,ys.max()+20))
     ar=fig.add_subplot(gs[k,1]); ar.imshow(im); ar.axis('off')
-for a_,txt in ((fig.axes[0],'머리 카메라 영상'),(fig.axes[1],'포인트클라우드 위 보정 자세')):
+for a_,txt in ((fig.axes[0],'Head camera'),(fig.axes[1],'Corrected pose')):
     p=a_.get_position(); fig.text((p.x0+p.x1)/2,0.955,txt,ha='center',va='bottom',fontsize=12,color='#444')
-plt.savefig('combo_corrected.png',facecolor='white',bbox_inches='tight',pad_inches=0.08)
+from pathlib import Path
+buffer = io.BytesIO()
+fig.savefig(buffer, format='png', facecolor='white', bbox_inches='tight', pad_inches=0.08)
+Image.open(buffer).convert('RGB').save(Path(__file__).resolve().parents[2] / 'assets/images/ai-worker-centerpose-corrected.webp', 'WEBP', quality=92)

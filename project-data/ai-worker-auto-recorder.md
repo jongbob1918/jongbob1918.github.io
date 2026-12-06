@@ -113,16 +113,6 @@ rgb이미지를 넣으면 해당 3d박스 자세와 포즈를 출력하는 딥�
 
 <video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-consistency-rotation.webp" aria-label="A와 B 위치에서 두 모델이 성공한 10회의 파지 목표 자세. 네 장면의 시점이 함께 360도 회전하며, 목표 자세는 고정되어 있다. 주황은 CenterPose, 파랑은 GraspNet이고 병은 크기 비교용 도형이다"><source src="../assets/videos/ai-worker-grasp-consistency-rotation.mp4" type="video/mp4"></video>
 
-**같은 입력에서 시드를 고정하면**
-
-시드는 무작위 샘플링 순서를 재현하는 시작값입니다. A(p30)·B(p38)의 저장된 장면을 복원해 위치마다 점군 하나를 만들고, 같은 입력으로 시드 고정과 변경을 각각 10회 비교했습니다.
-
-매 추론 전에 시드를 655030으로 고정하자 두 위치 모두 반환 후보 전체가 10회 동일했습니다. 시드를 매번 바꾼 경우, 최상위 후보의 평균 자세에 대한 방향 편차는 A에서 11.74°, B에서 2.56°였습니다. 아래는 각 조건의 최상위 후보 10개를 겹친 그림입니다.
-
-최종 후보 위치를 클릭 점으로 옮기는 설정이므로 방향 차이를 비교했습니다. 이 결과는 복원한 동일 입력에서의 추론 반복성이며, 실제 집기 성공률이나 기존 수집 편차 전체의 원인을 뜻하지는 않습니다.
-
-![A(p30)와 B(p38) 위치의 동일 점군에서 10회 생성한 GraspNet 최상위 파지 후보. 왼쪽 파란색은 시드 655030을 매회 고정해 자세가 하나로 겹치고, 오른쪽 주황색은 서로 다른 시드에서 생성된 방향 차이를 보여준다](../assets/images/ai-worker-grasp-fixed-seed.webp)
-
 #### CenterPose 분석
 **1. 서 있는 병인데 추정 자세가 기울어 나옴**
 CenterPose가 추정한 자세는 카메라에서 멀수록 더 기울었습니다.

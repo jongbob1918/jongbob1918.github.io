@@ -67,9 +67,7 @@ The curves show training loss averaged over 1,000-step intervals for the policie
 
 ### Inference & Evaluation
 
-The current policy action rate is 15 Hz, with commands linearly interpolated for the 100 Hz robot control loop. Each policy was evaluated three times at each of the same 40 collection positions, giving 120 trials per policy. Each trial lasted up to 30 seconds. Success required lifting the bottle at least 3.5 cm and holding it for 0.5 seconds.
-
-In the first evaluation, both policies rarely succeeded. The controller that held the arm at a stored pose kept sending commands while paused. I disabled it, verified before each attempt that the arm was receiving no external commands, and ran the evaluation again.
+Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay chunk filter disabled. Evaluation conditions and results are shown below.
 
 ## Results and Analysis
 
@@ -116,22 +114,20 @@ Bags were detected as bottles but their axis tilted 21–26°, and the bowl was 
 
 ![The projected centers of nine markers align with the rendered positions within 0.52–0.90 px](../assets/images/ai-worker-centerpose-camera-check.webp)
 
-### Sim-to-Sim VLA Baseline
+### Sim-to-Sim VLA
 
-I evaluated each policy three times at each of the same 40 positions. Each trial lasted up to 30 seconds and used the same success criterion as collection.
+I tested whether policies trained on automatically collected demonstrations could grasp the bottle and return to the starting pose. The policies trained on 310 GraspNet and 319 CenterPose demonstrations were each evaluated three times at the same 40 collection positions. Each trial lasted 30 seconds, with 15 Hz policy actions, 100 Hz control and the Savitzky–Golay chunk filter disabled.
 
-| Policy training data | Overall | X = 0.295 | X = 0.340 | X = 0.385 | X = 0.430 | X = 0.475 |
-| --- | --- | --- | --- | --- | --- | --- |
-| 310 GraspNet demonstrations | 75/120 | 5/24 | 11/24 | 19/24 | 22/24 | 18/24 |
-| 319 CenterPose demonstrations | 75/120 | 1/24 | 14/24 | 20/24 | 22/24 | 18/24 |
+Success was scored automatically from joint and object state logs. Return required each joint of the grasping arm to be within 0.1 rad of its starting position, using the median over the final second. Grasp evidence came from a stable, obstructed gripper closure or a lift of at least 1 cm; final gripper state, bottle height and tilt were used to check retention.
 
-CenterPose produced more consistent grasp poses at the same position. The two policies achieved the same total number of successful grasps, with differences across rows based on three trials per position. I used CenterPose to collect demonstrations for upright bottles. GraspNet still needs evaluation on objects with other shapes.
+| Training demonstrations | Grasp-and-return successes | Success rate |
+| --- | --- | --- |
+| GraspNet | 88/120 | 73.3% |
+| CenterPose | 95/120 | 79.2% |
 
-Arm jitter affected some trials. Policy failures have yet to be classified by jitter, reachability and collisions, so the effect of jitter on success rate has not been quantified.
+The CenterPose policy succeeded seven more times in this evaluation. Each cell below shows successes out of three attempts. Both policies had fewer successes in the row farthest from the robot.
 
-### Action Chunking & Jitter Reduction
-
-Phase 2 will measure command changes at action chunk boundaries and arm jitter, then compare chunk blending and smoothing against the baseline under the same evaluation conditions.
+![GraspNet and CenterPose grasp-and-return success counts on the same table background, with smoothing OFF and 100 Hz control. Each of 40 positions was tested three times: GraspNet achieved 88/120 and CenterPose 95/120. The robot is at the bottom; the farthest row totals are 7/24 and 8/24](../assets/images/ai-worker-policy-return-grid.webp)
 
 ### Sim-to-Real Transfer
 

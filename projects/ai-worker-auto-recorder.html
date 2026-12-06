@@ -106,39 +106,31 @@
           <summary class="case-heading"><h2>Results and Analysis</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><details class="case-subdisclosure" id="ko-results-and-analysis-sim-to-sim-vla">
 <summary><h3>Sim-to-Sim VLA</h3></summary>
-<div class="case-subdisclosure-body"><p>GraspNet 시연과 CenterPose 시연으로 따로 학습한 두 정책을 수집과 같은 40개 위치에서 위치당 3회씩 평가했습니다. </p>
+<div class="case-subdisclosure-body"><p>자동 수집한 시연으로 학습한 정책이 병을 잡고 시작 자세로 돌아오는지 확인했습니다. GraspNet 시연 310개와 CenterPose 시연 319개로 각각 학습한 두 정책을 수집과 같은 40개 위치에서 위치당 3회씩 평가했습니다.</p>
+<p>두 정책 모두 15 Hz 행동 출력을 100 Hz로 제어하며, 청크 평활화 필터(Savitzky–Golay)는 OFF로 설정했습니다. 시도당 제한 시간은 30초입니다.</p>
+<p>성공은 파지 후 시작 자세로 복귀하고 병을 유지했는지를 관절·물체 상태 로그로 자동 판정했습니다. 복귀는 파지한 팔의 마지막 1초 관절값 중앙값이 시작 자세에서 관절별 0.1 rad 이내인 조건입니다. 파지 증거는 그리퍼가 물체에 막혀 닫힌 상태를 유지하거나 병을 1 cm 이상 든 기록을 사용했고, 종료 시 그리퍼 상태·병 높이·기울기로 유지 여부를 확인했습니다.</p>
 <table>
 <thead>
 <tr>
-<th>실험</th>
-<th>결과</th>
-<th>판단</th>
+<th>학습에 사용한 시연</th>
+<th>파지·복귀 성공</th>
+<th>성공률</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>1차 평가</td>
-<td>GraspNet 정책 1/120, CenterPose 정책 39회 연속 실패 후 중단</td>
-<td>저장 자세 컨트롤러가 평가 중에도 팔 명령을 보내 정책 명령과 겹칠 수 있었음. 무효 처리</td>
+<td>GraspNet</td>
+<td>88/120</td>
+<td>73.3%</td>
 </tr>
 <tr>
-<td>컨트롤러를 끄고 재평가</td>
-<td>두 정책 모두 75/120</td>
-<td>성공 기준: 병을 3.5cm 이상 들어 0.5초 유지</td>
-</tr>
-<tr>
-<td>청크 경계 처리 (L2 정렬·보간·블렌딩)</td>
-<td>경계에서 한 틱 사이 관절 명령 변화 중앙값 2.3° → 0.5°, 상위 5% 17.0° → 1.4° (경계 298개)</td>
-<td>명령은 매끄러워졌지만 일부 시도에서 엔드이펙터 떨림이 남음</td>
+<td>CenterPose</td>
+<td>95/120</td>
+<td>79.2%</td>
 </tr>
 </tbody></table>
-<p>떨림이 남아 있어, 잠깐 들어 올린 높이만 보는 성공 판정이 정확한지 의심스러웠습니다. 그래서 작업을 끝까지 마쳤는지로 기준을 바꿔 다시 평가합니다.</p>
-<p><strong>복귀 기준 평가</strong></p>
-<ul>
-<li>시도당 제한 시간 30초</li>
-<li>병을 잡고 시작 자세까지 돌아오면 성공. 들어 올린 높이는 따지지 않음</li>
-<li>병을 떨어뜨리거나 넘어뜨리면 실패</li>
-</ul>
-<!-- TODO: 복귀 기준 GraspNet / CenterPose 정책 위치별 성공 히트맵 (수집 히트맵과 같은 테이블 배경) --></div>
+<p>이 평가에서는 CenterPose 정책이 7회 더 성공했습니다. 아래 각 칸은 같은 위치에서 3회 시도한 성공 횟수입니다. 두 정책 모두 로봇에서 먼 줄에서 성공 횟수가 적었습니다.</p>
+<p><img src="../assets/images/ai-worker-policy-return-grid.webp" alt="같은 테이블 배경 위 GraspNet과 CenterPose 정책의 위치별 파지·복귀 성공 횟수. 평활화 OFF·100 Hz에서 40개 위치를 각각 3회 평가했으며 GraspNet은 88/120, CenterPose는 95/120이다. 로봇은 그림 아래에 있고 먼 줄의 성공 횟수는 각각 7/24와 8/24이다"></p>
+</div>
 </details>
 <details class="case-subdisclosure" id="ko-results-and-analysis-sim-to-real-transfer">
 <summary><h3>Sim-to-Real Transfer</h3></summary>
@@ -250,8 +242,7 @@
 </details>
 <details class="case-subdisclosure" id="en-pipeline-inference-evaluation">
 <summary><h3>Inference &amp; Evaluation</h3></summary>
-<div class="case-subdisclosure-body"><p>The current policy action rate is 15 Hz, with commands linearly interpolated for the 100 Hz robot control loop. Each policy was evaluated three times at each of the same 40 collection positions, giving 120 trials per policy. Each trial lasted up to 30 seconds. Success required lifting the bottle at least 3.5 cm and holding it for 0.5 seconds.</p>
-<p>In the first evaluation, both policies rarely succeeded. The controller that held the arm at a stored pose kept sending commands while paused. I disabled it, verified before each attempt that the arm was receiving no external commands, and ran the evaluation again.</p>
+<div class="case-subdisclosure-body"><p>Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay chunk filter disabled. Evaluation conditions and results are shown below.</p>
 </div>
 </details></div>
         </details>
@@ -328,47 +319,31 @@
 <p><img src="../assets/images/ai-worker-centerpose-camera-check.webp" alt="The projected centers of nine markers align with the rendered positions within 0.52–0.90 px"></p>
 </div>
 </details>
-<details class="case-subdisclosure" id="en-results-and-analysis-sim-to-sim-vla-baseline">
-<summary><h3>Sim-to-Sim VLA Baseline</h3></summary>
-<div class="case-subdisclosure-body"><p>I evaluated each policy three times at each of the same 40 positions. Each trial lasted up to 30 seconds and used the same success criterion as collection.</p>
+<details class="case-subdisclosure" id="en-results-and-analysis-sim-to-sim-vla">
+<summary><h3>Sim-to-Sim VLA</h3></summary>
+<div class="case-subdisclosure-body"><p>I tested whether policies trained on automatically collected demonstrations could grasp the bottle and return to the starting pose. The policies trained on 310 GraspNet and 319 CenterPose demonstrations were each evaluated three times at the same 40 collection positions. Each trial lasted 30 seconds, with 15 Hz policy actions, 100 Hz control and the Savitzky–Golay chunk filter disabled.</p>
+<p>Success was scored automatically from joint and object state logs. Return required each joint of the grasping arm to be within 0.1 rad of its starting position, using the median over the final second. Grasp evidence came from a stable, obstructed gripper closure or a lift of at least 1 cm; final gripper state, bottle height and tilt were used to check retention.</p>
 <table>
 <thead>
 <tr>
-<th>Policy training data</th>
-<th>Overall</th>
-<th>X = 0.295</th>
-<th>X = 0.340</th>
-<th>X = 0.385</th>
-<th>X = 0.430</th>
-<th>X = 0.475</th>
+<th>Training demonstrations</th>
+<th>Grasp-and-return successes</th>
+<th>Success rate</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>310 GraspNet demonstrations</td>
-<td>75/120</td>
-<td>5/24</td>
-<td>11/24</td>
-<td>19/24</td>
-<td>22/24</td>
-<td>18/24</td>
+<td>GraspNet</td>
+<td>88/120</td>
+<td>73.3%</td>
 </tr>
 <tr>
-<td>319 CenterPose demonstrations</td>
-<td>75/120</td>
-<td>1/24</td>
-<td>14/24</td>
-<td>20/24</td>
-<td>22/24</td>
-<td>18/24</td>
+<td>CenterPose</td>
+<td>95/120</td>
+<td>79.2%</td>
 </tr>
 </tbody></table>
-<p>CenterPose produced more consistent grasp poses at the same position. The two policies achieved the same total number of successful grasps, with differences across rows based on three trials per position. I used CenterPose to collect demonstrations for upright bottles. GraspNet still needs evaluation on objects with other shapes.</p>
-<p>Arm jitter affected some trials. Policy failures have yet to be classified by jitter, reachability and collisions, so the effect of jitter on success rate has not been quantified.</p>
-</div>
-</details>
-<details class="case-subdisclosure" id="en-results-and-analysis-action-chunking-jitter-reduction">
-<summary><h3>Action Chunking &amp; Jitter Reduction</h3></summary>
-<div class="case-subdisclosure-body"><p>Phase 2 will measure command changes at action chunk boundaries and arm jitter, then compare chunk blending and smoothing against the baseline under the same evaluation conditions.</p>
+<p>The CenterPose policy succeeded seven more times in this evaluation. Each cell below shows successes out of three attempts. Both policies had fewer successes in the row farthest from the robot.</p>
+<p><img src="../assets/images/ai-worker-policy-return-grid.webp" alt="GraspNet and CenterPose grasp-and-return success counts on the same table background, with smoothing OFF and 100 Hz control. Each of 40 positions was tested three times: GraspNet achieved 88/120 and CenterPose 95/120. The robot is at the bottom; the farthest row totals are 7/24 and 8/24"></p>
 </div>
 </details>
 <details class="case-subdisclosure" id="en-results-and-analysis-sim-to-real-transfer">
@@ -395,7 +370,7 @@
       </article>
     </div>
     </div>
-    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-pipeline">Pipeline</a><ol><li><a href="#en-pipeline-data-collection">Data Collection</a></li><li><a href="#en-pipeline-training">Training</a></li><li><a href="#en-pipeline-inference-evaluation">Inference &amp; Evaluation</a></li></ol></li><li><a href="#en-results-and-analysis">Results and Analysis</a><ol><li><a href="#en-results-and-analysis-data-quality-graspnet-vs-centerpose">Data Quality: GraspNet vs CenterPose</a></li><li><a href="#en-results-and-analysis-detailed-centerpose-validation">Detailed CenterPose Validation</a></li><li><a href="#en-results-and-analysis-sim-to-sim-vla-baseline">Sim-to-Sim VLA Baseline</a></li><li><a href="#en-results-and-analysis-action-chunking-jitter-reduction">Action Chunking &amp; Jitter Reduction</a></li><li><a href="#en-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</a></li></ol></li><li><a href="#en-next-steps">Next Steps</a></li><li><a href="#en-code">Code</a></li></ol></nav>
+    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-pipeline">Pipeline</a><ol><li><a href="#en-pipeline-data-collection">Data Collection</a></li><li><a href="#en-pipeline-training">Training</a></li><li><a href="#en-pipeline-inference-evaluation">Inference &amp; Evaluation</a></li></ol></li><li><a href="#en-results-and-analysis">Results and Analysis</a><ol><li><a href="#en-results-and-analysis-data-quality-graspnet-vs-centerpose">Data Quality: GraspNet vs CenterPose</a></li><li><a href="#en-results-and-analysis-detailed-centerpose-validation">Detailed CenterPose Validation</a></li><li><a href="#en-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</a></li><li><a href="#en-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</a></li></ol></li><li><a href="#en-next-steps">Next Steps</a></li><li><a href="#en-code">Code</a></li></ol></nav>
   </div>
   </main>
   <script src="../script.js?v=20261129-1"></script>

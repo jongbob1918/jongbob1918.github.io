@@ -111,7 +111,9 @@ rgb이미지를 넣으면 해당 3d박스 자세와 포즈를 출력하는 딥�
 이 기준으로 수집해도 같은 병 위치에서 성공한 파지 목표점과 방향에 차이가 남았습니다.
 아래는 전체 위치의 편차와, 방향 편차가 중간 수준인 A·가장 큰 B에서 각각 성공한 10회의 자세입니다.
 
-![위쪽은 같은 5×8 병 배치의 위치 편차와 방향 편차를 두 모델에 동일한 색상 범위로 표시한다. 회색은 성공 2회 미만이다. A는 GraspNet 방향 편차 중앙값에 가장 가까운 p30, B는 최대인 p38이다. 아래에는 각 위치에서 두 모델이 성공한 10회 목표 자세를 같은 축척과 시점으로 모두 겹쳤다. 주황은 CenterPose, 파랑은 GraspNet이며 특정 시도를 따로 강조하지 않는다](../assets/images/ai-worker-grasp-consistency.webp)
+![5×8 병 배치의 위치·방향 편차를 두 모델에 동일한 색상 범위로 표시한다. 회색은 성공 2회 미만이며, A는 방향 편차가 중앙값에 가장 가까운 p30, B는 최대인 p38이다](../assets/images/ai-worker-grasp-consistency.webp)
+
+<video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-consistency-rotation.webp" aria-label="A와 B 위치에서 두 모델이 성공한 10회의 파지 목표 자세. 네 장면의 시점이 함께 360도 회전하며, 목표 자세는 고정되어 있다. 주황은 CenterPose, 파랑은 GraspNet이고 병은 크기 비교용 도형이다"><source src="../assets/videos/ai-worker-grasp-consistency-rotation.mp4" type="video/mp4"></video>
 
 #### CenterPose 분석
 **1. 서 있는 병인데 추정 자세가 기울어 나옴**

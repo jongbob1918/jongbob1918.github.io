@@ -204,6 +204,11 @@ Step 150,000
 
 ![재평가에서 GraspNet과 CenterPose 정책의 40개 위치별 성공 횟수를 같은 테이블 배경에 표시한 히트맵. 각 칸은 3회 중 성공 횟수이며 합계는 각각 84회와 97회다. 로봇은 아래쪽에 있고 CenterPose는 X=0.385m부터 가까운 세 줄에서 모두 3회 성공했다](../assets/images/ai-worker-policy-return-grid-retest.webp)
 
+##### 문제상황
+떨림발생
+
+<video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-failures-quad.webp" aria-label="GraspNet 재평가 실패 영상 네 개의 접근과 파지 시도 구간을 정상 속도로 동시에 보여주는 7초 영상. 왼쪽 위부터 p00 3회차, p06 1회차, p07 3회차, p22 2회차"><source src="../assets/videos/ai-worker-grasp-failures-quad.mp4" type="video/mp4"></video>
+
 ### Sim-to-Real Transfer
  실물 AI Worker로 테스트를 진행할 예정입니다.
 

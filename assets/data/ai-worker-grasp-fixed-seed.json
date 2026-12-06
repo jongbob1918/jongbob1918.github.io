@@ -1,0 +1,90 @@
+{
+  "scope": "Offline inference on one re-rendered depth cloud per saved location; no robot execution",
+  "fixed_seed": 655030,
+  "positions": {
+    "p30": {
+      "fixed": {
+        "returned_trials": 10,
+        "trials": 10,
+        "mean_rotation_deviation_deg": 3.736305762762959e-14,
+        "position_rms_mm": 0.0,
+        "unique_selected_rotations": 1,
+        "candidate_counts": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "all_candidate_arrays_identical": true
+      },
+      "varying": {
+        "returned_trials": 10,
+        "trials": 10,
+        "mean_rotation_deviation_deg": 11.740823584426495,
+        "position_rms_mm": 0.0,
+        "unique_selected_rotations": 3,
+        "candidate_counts": [
+          4,
+          3,
+          4,
+          2,
+          5,
+          5,
+          3,
+          5,
+          4,
+          3
+        ],
+        "all_candidate_arrays_identical": false
+      }
+    },
+    "p38": {
+      "fixed": {
+        "returned_trials": 10,
+        "trials": 10,
+        "mean_rotation_deviation_deg": 3.5878292161228085e-14,
+        "position_rms_mm": 0.0,
+        "unique_selected_rotations": 1,
+        "candidate_counts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "all_candidate_arrays_identical": true
+      },
+      "varying": {
+        "returned_trials": 10,
+        "trials": 10,
+        "mean_rotation_deviation_deg": 2.562445387410542,
+        "position_rms_mm": 0.0,
+        "unique_selected_rotations": 2,
+        "candidate_counts": [
+          2,
+          5,
+          4,
+          4,
+          4,
+          5,
+          6,
+          5,
+          4,
+          3
+        ],
+        "all_candidate_arrays_identical": false
+      }
+    }
+  }
+}

@@ -3,6 +3,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { marked } from 'marked';
+import katex from 'katex';
 import { renderProjectDetail } from '../templates/project-detail.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
@@ -20,6 +21,20 @@ const slugify = (value, fallback) => {
     .replace(/^-+|-+$/g, '');
   return slug || fallback;
 };
+
+marked.use({ extensions: [{
+  name: 'displayMath',
+  level: 'block',
+  start: source => source.match(/^\$\$\s*\n/m)?.index,
+  tokenizer(source) {
+    const match = /^\$\$[^\S\n]*\n([\s\S]+?)\n\$\$[^\S\n]*(?:\n|$)/.exec(source);
+    if (match) return { type: 'displayMath', raw: match[0], text: match[1] };
+  },
+  renderer(token) {
+    const math = katex.renderToString(token.text, { displayMode: true, output: 'mathml', throwOnError: true });
+    return `<div class="project-equation" style="overflow-x:auto; padding:1rem 0; margin:1rem 0">${math}</div>\n`;
+  },
+}] });
 
 const renderMarkdown = source => marked.parse(source, { gfm: true, breaks: true });
 

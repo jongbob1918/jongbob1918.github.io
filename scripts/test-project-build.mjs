@@ -31,6 +31,7 @@ test('categories, optional content, validation and generated-page lifecycle', as
     await writeFile(lateProject, lateSource.replace('title: 제목\n', 'title: 제목\ncollapsibleSections: true\n'));
     const sections = '\n## System Setup\n\nImplementation details.\n\n### Sensor Mount\n\nBracket.\n\n## Result\n\nVerified outcome.\n';
     await appendFile(lateProject, sections);
+    await appendFile(lateProject, '\nPrice: $9.\n\n$$\n\\widetilde q_i = \\sum_{k=-4}^{4} q_{i+k}\n$$\n');
     await appendFile(join(fixture, 'project-data/en/late.md'), sections);
     await saveProject('early', 'new-category', 1);
     await saveProject('compact', 'first', 9);
@@ -47,6 +48,10 @@ test('categories, optional content, validation and generated-page lifecycle', as
     assert.ok(!html.includes('undefined'));
     assert.ok(!html.includes('class="project-repository"'));
     assert.ok(!html.includes('class="project-overview"'));
+    assert.match(html, /class="project-equation"/);
+    assert.match(html, /<math[^>]+display="block"/);
+    assert.match(html, /<munderover>/);
+    assert.match(html, /Price: \$9\./);
     for (const language of ['ko', 'en']) {
       const resultSection = `<details class="case-section case-disclosure" id="${language}-result">`;
       const setupSection = `<details class="case-section case-disclosure" id="${language}-system-setup">`;

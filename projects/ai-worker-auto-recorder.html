@@ -129,11 +129,18 @@
 <h5>파지 시도 중 발생한 떨림</h5>
 <p>GraspNet 정책의 재평가에서 물체에 접근하고 파지를 시도하는 동안 떨림이 나타났습니다. 아래 영상은 실패한 시도 구간입니다.</p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-failures-quad.webp" aria-label="GraspNet 재평가 실패 영상 네 개의 접근과 파지 시도 구간을 정상 속도로 동시에 보여주는 7초 영상. 왼쪽 위부터 p00 3회차, p06 1회차, p07 3회차, p22 2회차"><source src="../assets/videos/ai-worker-grasp-failures-quad.mp4" type="video/mp4"></video></p>
-<h5>청크 내부의 관절 명령 분석</h5>
-<p>정책 명령 15 Hz·제어 100 Hz 조건의 원본 청크 시각화를 추가할 예정입니다.</p>
-<h5>청크 내부 명령 평활화</h5>
-<p>예측한 관절 명령의 급격한 변화를 줄이기 위해 Savitzky–Golay 필터를 적용했습니다.<br>창 크기 9, 다항식 차수 2로 설정하고 청크 정렬과 보간 전에 적용했습니다.</p>
-<p>적용 순서는 <strong>청크 예측 → 평활화 → L2 정렬 → 100 Hz 보간 → 청크 간 블렌딩</strong>입니다.</p>
+<h5>15 Hz 원본 청크</h5>
+<p>모델이 예측한 관절 명령은 15 Hz이며, 보간 후 100 Hz로 로봇에 전달됩니다.</p>
+<p>[시각화 예정: 15 Hz 원본 청크의 관절 명령]</p>
+<h5>평활화 전후 관절 명령</h5>
+<p>청크에 Savitzky–Golay 필터(창 크기 9, 다항식 차수 2)를 적용했습니다.</p>
+<p>처리 순서 : 청크 예측 → 평활화 → L2 정렬 → 100 Hz 보간 → 청크 간 블렌딩</p>
+<p>[시각화 예정: 같은 15 Hz 원본 청크의 평활화 전후 비교]</p>
+<p>아래는 같은 위치·회차(p39, 2회차)에서 평활화 OFF/ON으로 각각 실행한 100 Hz 손목 관절 명령입니다.</p>
+<p><img src="../assets/images/ai-worker-savgol-wrist.webp" alt="GraspNet의 평활화 OFF와 ON 실행에서 기록한 100 Hz 손목 관절 명령. 전체 구간과 파지 전·복귀 후 확대 구간을 비교한다"></p>
+<h5>시뮬레이션 동작 비교</h5>
+<p>정책 명령 15 Hz·제어 100 Hz 조건에서 평활화 OFF/ON의 움직임을 비교합니다.</p>
+<p>[영상 촬영 예정: 같은 물체 위치·시점에서 평활화 OFF(왼쪽)와 ON(오른쪽)을 정상 속도로 비교]</p>
 <h5>평활화 적용 후 파지·복귀 평가</h5>
 <p>평활화 외 조건(정책 명령 15 Hz, 제어 100 Hz, 같은 40개 위치 × 3회)을 같게 두고 파지·복귀 성공 횟수를 비교했습니다.</p>
 <table>
@@ -158,34 +165,8 @@
 <td align="right">0.0%p</td>
 </tr>
 </tbody></table>
-<p>아래는 평활화 ON의 위치별 성공 횟수입니다.</p>
+<p>평활화 적용 후 위치별 성공 횟수입니다.</p>
 <p><img src="../assets/images/ai-worker-savgol-100hz.webp" alt="100 Hz·청크 평활화 ON에서 위치별 파지·복귀 성공 횟수. 왼쪽 GraspNet은 98/120, 오른쪽 CenterPose는 95/120이다. 각 칸은 3회 중 성공 횟수이고 로봇은 아래쪽에 있다"></p>
-<p>로봇에 보낸 명령이 얼마나 매끄러워졌는지는 명령 jerk로 확인했습니다. 시도마다 활성 팔 7관절의 100 Hz 명령에서 3차 차분 Δ³q/Δt³의 RMS를 구하고, 120회의 중앙값을 비교했습니다.</p>
-<table>
-<thead>
-<tr>
-<th>학습 데이터</th>
-<th align="right">평활화 OFF</th>
-<th align="right">평활화 ON</th>
-<th align="right">변화</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>GraspNet</td>
-<td align="right">2,863 rad/s³</td>
-<td align="right">1,022 rad/s³</td>
-<td align="right">−64%</td>
-</tr>
-<tr>
-<td>CenterPose</td>
-<td align="right">1,943 rad/s³</td>
-<td align="right">947 rad/s³</td>
-<td align="right">−51%</td>
-</tr>
-</tbody></table>
-<p>두 정책 모두 명령 jerk가 줄었지만, 성공 횟수는 GraspNet에서만 늘었습니다.<br>실제 관절 움직임의 jerk는 측정하지 않았습니다.</p>
-<p>아래는 GraspNet의 같은 위치·회차(p39, 2회차)에서 비교한 손목 관절 명령으로, 평활화 후 급격한 변화가 줄었습니다.</p>
-<p><img src="../assets/images/ai-worker-savgol-wrist.webp" alt="GraspNet 정책의 손목 7번 관절 100 Hz 명령. 위는 30초 전체로 OFF와 ON이 같은 경로를 따른다. 아래 왼쪽은 파지 직전 57.3초, 오른쪽은 복귀 후 정지한 1821초 확대이며, OFF는 1~3° 폭으로 꺾이며 흔들리고 ON은 완만하다"></p>
 </div>
 </details>
 <details class="case-subdisclosure" id="ko-results-and-analysis-sim-to-real-transfer">

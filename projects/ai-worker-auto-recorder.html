@@ -132,12 +132,8 @@
 <h5>청크 내부의 관절 명령 분석</h5>
 <p>정책 명령 15 Hz·제어 100 Hz 조건의 원본 청크 시각화를 추가할 예정입니다.</p>
 <h5>청크 내부 명령 평활화</h5>
-<p>청크 안의 관절 명령 변화를 완만하게 만들기 위해 Savitzky–Golay 필터를 적용했습니다. 한 관절의 예측 명령을 qᵢ라 하면, 청크 내부의 i번째 명령을 중심으로 앞뒤 4개씩 총 9개 명령에 가장 잘 맞는 2차 다항식을 구합니다. 아래 k는 중심에서 떨어진 명령 순서이고, aᵢ·bᵢ·cᵢ는 근사 다항식의 계수입니다.</p>
-<div class="project-equation" style="overflow-x:auto; padding:1rem 0; margin:1rem 0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>a</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>b</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>c</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><munder><mo><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">g</mi><mtext> </mtext><mi mathvariant="normal">m</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi></mrow></mo><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi></mrow></munder><mtext>  </mtext><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow><mn>4</mn></munderover><msup><mrow><mo fence="true">[</mo><msub><mi>q</mi><mrow><mi>i</mi><mo>+</mo><mi>k</mi></mrow></msub><mo>−</mo><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>k</mi><mo>+</mo><mi>c</mi><msup><mi>k</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo fence="true">]</mo></mrow><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(a_i,b_i,c_i)=\mathop{\mathrm{arg\,min}}\limits_{a,b,c}\;\sum_{k=-4}^{4}\left[q_{i+k}-(a+bk+ck^2)\right]^2</annotation></semantics></math></span></div>
-<p>중심 k = 0에서의 다항식 값으로 원래 명령을 바꿉니다.</p>
-<div class="project-equation" style="overflow-x:auto; padding:1rem 0; margin:1rem 0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mover accent="true"><mi>q</mi><mo stretchy="true">~</mo></mover><mi>i</mi></msub><mo>=</mo><msub><mi>a</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\widetilde q_i=a_i</annotation></semantics></math></span></div>
-<p>청크 양 끝의 4개 명령은 각각 처음·마지막 9개 명령에 맞춘 다항식을 해당 위치에서 평가합니다(<code>mode=&quot;interp&quot;</code>). 그리퍼 개폐 명령은 그대로 두며, 청크가 9개 명령보다 짧으면 필터를 적용하지 않습니다.</p>
-<p>이 평활화는 <strong>15 Hz로 예측한 청크 → 평활화 → L2 정렬 → 100 Hz 보간 → 청크 간 블렌딩</strong> 순서로 적용합니다.</p>
+<p>예측한 관절 명령의 급격한 변화를 줄이기 위해 Savitzky–Golay 필터를 적용했습니다.<br>연속된 9개 명령을 2차 다항식으로 근사하며, 청크 정렬과 보간 전에 적용했습니다.</p>
+<p>적용 순서는 <strong>청크 예측 → 평활화 → L2 정렬 → 100 Hz 보간 → 청크 간 블렌딩</strong>입니다.</p>
 <h5>같은 청크의 평활화 전후 비교</h5>
 <p>15 Hz 원본 청크와 동일 청크에 평활화를 적용한 결과를 비교하는 시각화를 추가할 예정입니다.</p>
 <h5>평활화 적용 후 파지·복귀 평가</h5>

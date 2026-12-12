@@ -132,12 +132,10 @@
 <h5>청크 내부의 관절 명령 분석</h5>
 <p>정책 명령 15 Hz·제어 100 Hz 조건의 원본 청크 시각화를 추가할 예정입니다.</p>
 <h5>청크 내부 명령 평활화</h5>
-<p>예측한 관절 명령의 급격한 변화를 줄이기 위해 Savitzky–Golay 필터를 적용했습니다.<br>연속된 9개 명령을 2차 다항식으로 근사하며, 청크 정렬과 보간 전에 적용했습니다.</p>
+<p>예측한 관절 명령의 급격한 변화를 줄이기 위해 Savitzky–Golay 필터를 적용했습니다.<br>창 크기 9, 다항식 차수 2로 설정하고 청크 정렬과 보간 전에 적용했습니다.</p>
 <p>적용 순서는 <strong>청크 예측 → 평활화 → L2 정렬 → 100 Hz 보간 → 청크 간 블렌딩</strong>입니다.</p>
-<h5>같은 청크의 평활화 전후 비교</h5>
-<p>15 Hz 원본 청크와 동일 청크에 평활화를 적용한 결과를 비교하는 시각화를 추가할 예정입니다.</p>
 <h5>평활화 적용 후 파지·복귀 평가</h5>
-<p>같은 40개 위치에서 위치당 3회씩 평가했습니다. 정책 명령 15 Hz와 제어 100 Hz를 유지하고 청크 평활화 적용 전후의 파지·복귀 성공 횟수를 비교했습니다.</p>
+<p>평활화 외 조건(정책 명령 15 Hz, 제어 100 Hz, 같은 40개 위치 × 3회)을 같게 두고 파지·복귀 성공 횟수를 비교했습니다.</p>
 <table>
 <thead>
 <tr>
@@ -160,8 +158,34 @@
 <td align="right">0.0%p</td>
 </tr>
 </tbody></table>
-<p>GraspNet은 성공 횟수가 10회 늘었고 CenterPose는 같았습니다. 떨림의 감소량은 별도로 측정하지 않았으므로, 이 결과는 파지·복귀 성공률의 변화로 해석했습니다. 아래는 평활화 적용 후의 위치별 성공 횟수입니다.</p>
+<p>아래는 평활화 ON의 위치별 성공 횟수입니다.</p>
 <p><img src="../assets/images/ai-worker-savgol-100hz.webp" alt="100 Hz·청크 평활화 ON에서 위치별 파지·복귀 성공 횟수. 왼쪽 GraspNet은 98/120, 오른쪽 CenterPose는 95/120이다. 각 칸은 3회 중 성공 횟수이고 로봇은 아래쪽에 있다"></p>
+<p>로봇에 보낸 명령이 얼마나 매끄러워졌는지는 명령 jerk로 확인했습니다. 시도마다 활성 팔 7관절의 100 Hz 명령에서 3차 차분 Δ³q/Δt³의 RMS를 구하고, 120회의 중앙값을 비교했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>학습 데이터</th>
+<th align="right">평활화 OFF</th>
+<th align="right">평활화 ON</th>
+<th align="right">변화</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GraspNet</td>
+<td align="right">2,863 rad/s³</td>
+<td align="right">1,022 rad/s³</td>
+<td align="right">−64%</td>
+</tr>
+<tr>
+<td>CenterPose</td>
+<td align="right">1,943 rad/s³</td>
+<td align="right">947 rad/s³</td>
+<td align="right">−51%</td>
+</tr>
+</tbody></table>
+<p>두 정책 모두 명령 jerk가 줄었지만, 성공 횟수는 GraspNet에서만 늘었습니다.<br>실제 관절 움직임의 jerk는 측정하지 않았습니다.</p>
+<p>아래는 GraspNet의 같은 위치·회차(p39, 2회차)에서 비교한 손목 관절 명령으로, 평활화 후 급격한 변화가 줄었습니다.</p>
+<p><img src="../assets/images/ai-worker-savgol-wrist.webp" alt="GraspNet 정책의 손목 7번 관절 100 Hz 명령. 위는 30초 전체로 OFF와 ON이 같은 경로를 따른다. 아래 왼쪽은 파지 직전 57.3초, 오른쪽은 복귀 후 정지한 1821초 확대이며, OFF는 1~3° 폭으로 꺾이며 흔들리고 ON은 완만하다"></p>
 </div>
 </details>
 <details class="case-subdisclosure" id="ko-results-and-analysis-sim-to-real-transfer">
@@ -177,6 +201,7 @@
 <p><strong>2. 파지모델의 한계점</strong><br>GraspNet은 같은 위치·같은 병에서도 시도마다 다른 파지 자세를 생성했습니다. 현재 사용하는 VLA의 기본 추론은 이전에 예측한 청크를 직접 이어받지 않고, 관측과 로봇 상태를 바탕으로 다음 청크를 새로 생성합니다. 따라서 같은 조건에서 여러 파지 방식이 섞인 데이터보다, 일관된 파지 전략을 보여주는 데이터가 동작의 연속성을 학습하는 데 더 유리할 수 있습니다.</p>
 <p><strong>3. 녹차병 한 종류에 한정된 검증</strong><br>수집과 평가 모두 녹차병 한 종류로 진행했습니다. 다음에는 물체 종류와 놓인 자세를 바꿔 적용 범위를 넓히려 합니다.</p>
 <p><strong>4. 직선 이동에 기반한 파지 동작</strong><br>기존 Cyclo Control의 MoveL을 사용해 로봇 끝단이 직선 경로를 따르도록 했습니다. 물체가 밀집하거나 장애물이 있는 환경에서는 충돌 없이 이동할 수 있도록 장애물 회피 경로 계획이 필요합니다.</p>
+<p><strong>5. 평활화 창 크기 비교</strong><br>현재 창 크기 9로 평가했으며, 창 크기 5·7과의 성공률·명령 jerk 비교는 아직 진행하지 않았습니다.</p>
 </div>
         </details>
       </article>

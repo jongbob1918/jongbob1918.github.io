@@ -204,7 +204,7 @@ GraspNet 정책의 재평가에서 물체에 접근하고 파지를 시도하는
 
 모델이 예측한 관절 명령은 15 Hz이며, 보간 후 100 Hz로 로봇에 전달됩니다.
 
-[시각화 예정: 15 Hz 원본 청크의 관절 명령]
+![15 Hz로 예측한 16개 손목 관절 명령. 실행 시작 5초 이후 첫 청크의 명령을 시간순으로 표시했다](../assets/images/ai-worker-raw-chunk-15hz.webp)
 
 ##### 평활화 전후 관절 명령
 
@@ -212,17 +212,20 @@ GraspNet 정책의 재평가에서 물체에 접근하고 파지를 시도하는
 
 처리 순서 : 청크 예측 → 평활화 → L2 정렬 → 100 Hz 보간 → 청크 간 블렌딩
 
-[시각화 예정: 같은 15 Hz 원본 청크의 평활화 전후 비교]
+위 원본 청크에 같은 필터를 적용해 비교했습니다.
 
-아래는 같은 위치·회차(p39, 2회차)에서 평활화 OFF/ON으로 각각 실행한 100 Hz 손목 관절 명령입니다.
+![같은 15 Hz 손목 관절 청크의 원본과 창 크기 9·2차 평활화 결과. 원본의 스텝별 급격한 변화가 완만해진다](../assets/images/ai-worker-smoothed-chunk-15hz.webp)
 
-![GraspNet의 평활화 OFF와 ON 실행에서 기록한 100 Hz 손목 관절 명령. 전체 구간과 파지 전·복귀 후 확대 구간을 비교한다](../assets/images/ai-worker-savgol-wrist.webp)
+아래는 같은 초기 장면(p39)에서 OFF/ON을 각각 실행한 100 Hz 손목 관절 명령입니다.
+
+![같은 초기 장면에서 각각 실행한 평활화 OFF와 ON의 100 Hz 손목 관절 명령. 첫 명령 시점을 기준으로 약 30초 동안의 명령을 비교한다](../assets/images/ai-worker-savgol-trial-100hz.webp)
 
 ##### 시뮬레이션 동작 비교
 
-정책 명령 15 Hz·제어 100 Hz 조건에서 평활화 OFF/ON의 움직임을 비교합니다.
+정책 명령 15 Hz·제어 100 Hz로 같은 초기 장면에서 30초씩 1회 실행했습니다.
+이번 시도에서는 OFF는 병을 들어 올리지 못했고, ON은 들어 올렸습니다. 영상은 첫 명령 시점을 맞춘 정상 속도 비교입니다.
 
-[영상 촬영 예정: 같은 물체 위치·시점에서 평활화 OFF(왼쪽)와 ON(오른쪽)을 정상 속도로 비교]
+<video controls muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-savgol-trial-poster.webp" aria-label="같은 초기 장면에서 실행한 GraspNet 정책의 시뮬레이션 비교. 왼쪽은 평활화 OFF, 오른쪽은 ON이며 정책 15 Hz·제어 100 Hz 조건으로 각각 한 번 실행했다"><source src="../assets/videos/ai-worker-savgol-trial.mp4" type="video/mp4"></video>
 
 ##### 평활화 적용 후 파지·복귀 평가
 

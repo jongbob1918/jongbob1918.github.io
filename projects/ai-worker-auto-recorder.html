@@ -317,7 +317,7 @@
 <table class="camera-offsets"><thead><tr><th rowspan="2" scope="col">카메라</th><th colspan="3" scope="colgroup">위치 변화 (mm)</th><th colspan="3" scope="colgroup">회전량 (°)</th></tr><tr><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th><th scope="col">Roll</th><th scope="col">Pitch</th><th scope="col">Yaw</th></tr></thead><tbody><tr><th scope="row">머리</th><td>+7.02</td><td>−2.64</td><td>−11.68</td><td>+0.82</td><td>+9.17</td><td>−0.31</td></tr><tr><th scope="row">왼쪽 손목</th><td>0</td><td>0</td><td>0</td><td>−0.90</td><td>+0.76</td><td>+3.13</td></tr><tr><th scope="row">오른쪽 손목</th><td>0</td><td>0</td><td>0</td><td>+2.97</td><td>+0.07</td><td>+3.35</td></tr></tbody></table><p><strong>RViz에서 비교한 카메라 위치와 방향</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-axes.png" alt="왼쪽부터 머리, 왼쪽 손목, 오른쪽 손목 카메라의 보정 전후 좌표축. 머리만 원점이 이동했고 양쪽 손목은 같은 원점에서 방향이 달라졌다."></p>
 <h4>조명과 테이블 색상 보정</h4>
-<p>시뮬레이션의 테이블이 실물보다 붉게 보였습니다. 조명과 화면의 색 균형, 테이블 재질을 조정한 뒤 머리 카메라 영상에서 테이블 일부 영역의 빨강·초록·파랑(RGB) 중앙값을 비교했습니다.</p>
+<p><strong>머리 카메라 영상의 테이블 영역에서 측정한 빨강·초록·파랑(RGB) 중앙값</strong></p>
 <table>
 <thead>
 <tr>
@@ -348,7 +348,6 @@
 </tbody></table>
 <p><span class="table-view"><strong>실물</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="머리 카메라에 보이는 황갈색 실물 테이블"></span></span><span class="table-view"><strong>보정 전</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="붉은 기가 강한 시뮬레이션 테이블"></span></span><span class="table-view"><strong>보정 후</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="실물에 가까운 황갈색으로 바뀐 시뮬레이션 테이블"></span></span></p>
 <h4>병 밝기 조정</h4>
-<p>전체 채도를 높이자 테이블 색도 진해졌습니다. 별도 실험에서 채도를 1.0배로 두고 돔 조명과 배경색을 조정한 뒤, 병 표면의 색상값만 바꿨습니다.</p>
 <p><strong>머리 카메라 영상의 동일 영역에서 측정한 평균 밝기(0~255)</strong></p>
 <table>
 <thead>
@@ -687,7 +686,7 @@
 <table class="camera-offsets"><thead><tr><th rowspan="2" scope="col">Camera</th><th colspan="3" scope="colgroup">Translation (mm)</th><th colspan="3" scope="colgroup">Rotation (°)</th></tr><tr><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th><th scope="col">Roll</th><th scope="col">Pitch</th><th scope="col">Yaw</th></tr></thead><tbody><tr><th scope="row">Head</th><td>+7.02</td><td>−2.64</td><td>−11.68</td><td>+0.82</td><td>+9.17</td><td>−0.31</td></tr><tr><th scope="row">Left wrist</th><td>0</td><td>0</td><td>0</td><td>−0.90</td><td>+0.76</td><td>+3.13</td></tr><tr><th scope="row">Right wrist</th><td>0</td><td>0</td><td>0</td><td>+2.97</td><td>+0.07</td><td>+3.35</td></tr></tbody></table><p><strong>Camera positions and orientations in RViz</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-axes.png" alt="Head, left wrist and right wrist camera axes before and after calibration. Only the head camera origin moved."></p>
 <h4>Lighting and table color</h4>
-<p>The simulated table looked redder than the real one. I adjusted the lighting, color balance and table material, then compared median red, green and blue (RGB) values in corresponding tabletop regions of the head camera images.</p>
+<p><strong>Median red, green and blue (RGB) values in the tabletop region of the head camera images</strong></p>
 <table>
 <thead>
 <tr>
@@ -718,7 +717,6 @@
 </tbody></table>
 <p><span class="table-view"><strong>Real</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="Physical table with a yellow-brown surface"></span></span><span class="table-view"><strong>Before</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="Reddish simulated table before adjustment"></span></span><span class="table-view"><strong>After</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="Simulated table closer to the real table’s yellow-brown color"></span></span></p>
 <h4>Bottle brightness</h4>
-<p>Raising saturation also intensified the colors of the table. For a separate test, I set saturation to 1.0 and adjusted the dome light and background colors. I then varied only the bottle texture multiplier.</p>
 <p><strong>Mean brightness in fixed head camera regions (0–255)</strong></p>
 <table>
 <thead>

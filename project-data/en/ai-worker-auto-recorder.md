@@ -200,7 +200,7 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > #### Lighting and table color
 >
-> The simulated table looked redder than the real one. I adjusted the lighting, color balance and table material, then compared median red, green and blue (RGB) values in corresponding tabletop regions of the head camera images.
+> **Median red, green and blue (RGB) values in the tabletop region of the head camera images**
 >
 > | Tabletop region | R | G | B |
 > | --- | ---: | ---: | ---: |
@@ -211,8 +211,6 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > <span class="table-view"><strong>Real</strong><span>![Physical table with a yellow-brown surface](../assets/images/ai-worker-table-color.png)</span></span><span class="table-view"><strong>Before</strong><span>![Reddish simulated table before adjustment](../assets/images/ai-worker-table-color.png)</span></span><span class="table-view"><strong>After</strong><span>![Simulated table closer to the real table’s yellow-brown color](../assets/images/ai-worker-table-color.png)</span></span>
 >
 > #### Bottle brightness
->
-> Raising saturation also intensified the colors of the table. For a separate test, I set saturation to 1.0 and adjusted the dome light and background colors. I then varied only the bottle texture multiplier.
 >
 > **Mean brightness in fixed head camera regions (0–255)**
 >

@@ -295,7 +295,7 @@ Task : pick up greentea on the table
 >
 > #### 조명과 테이블 색상 보정
 >
-> 시뮬레이션의 테이블이 실물보다 붉게 보였습니다. 조명과 화면의 색 균형, 테이블 재질을 조정한 뒤 머리 카메라 영상에서 테이블 일부 영역의 빨강·초록·파랑(RGB) 중앙값을 비교했습니다.
+> **머리 카메라 영상의 테이블 영역에서 측정한 빨강·초록·파랑(RGB) 중앙값**
 >
 > | 테이블 영역 | R | G | B |
 > | --- | ---: | ---: | ---: |
@@ -306,8 +306,6 @@ Task : pick up greentea on the table
 > <span class="table-view"><strong>실물</strong><span>![머리 카메라에 보이는 황갈색 실물 테이블](../assets/images/ai-worker-table-color.png)</span></span><span class="table-view"><strong>보정 전</strong><span>![붉은 기가 강한 시뮬레이션 테이블](../assets/images/ai-worker-table-color.png)</span></span><span class="table-view"><strong>보정 후</strong><span>![실물에 가까운 황갈색으로 바뀐 시뮬레이션 테이블](../assets/images/ai-worker-table-color.png)</span></span>
 >
 > #### 병 밝기 조정
->
-> 전체 채도를 높이자 테이블 색도 진해졌습니다. 별도 실험에서 채도를 1.0배로 두고 돔 조명과 배경색을 조정한 뒤, 병 표면의 색상값만 바꿨습니다.
 >
 > **머리 카메라 영상의 동일 영역에서 측정한 평균 밝기(0~255)**
 >

@@ -1,13 +1,13 @@
 ---
 slug: ai-worker-auto-recorder
 title: "ROBOTIS AI Worker: Autonomous Data Collection Pipeline"
-description: I combined grasp estimation with rule-based motion planning so the ROBOTIS AI Worker can pick up objects and save successful episodes automatically. I collected 319 successful demonstrations in 400 attempts in Isaac Lab. A Vision-Language-Action (VLA) policy trained on that dataset achieved a 62.5% grasp success rate in a 40-position evaluation.
-period: 2026.09–11
+description: I built a pipeline that records successful bottle grasps in simulation and tested the resulting GR00T policies on a physical ROBOTIS AI Worker.
+period: 2026.09–12
 team: Personal project
 role: ""
 card:
   imageAlt: "An Autonomous Data Collection Pipeline title card, then a click on the target bottle in the web UI that starts Auto Pick, then an 8x-speed Isaac Lab scene where the AI Worker reaches for bottles at different positions"
-overview: Vision-Language-Action (VLA) models and imitation learning have made precise robot control possible, but collecting high-quality training data through manual teleoperation takes considerable time and money. I extended ROBOTIS's open-source software with a grasp estimation model and rule-based motion planning so the AI Worker could pick up objects on its own and save only successful episodes. In about six hours, the pipeline logged 800 attempts and saved 629 successful demonstrations (2.98 hours of recorded footage, a 78.6% success rate). I trained a separate VLA policy on each of the two datasets, and both achieved a 62.5% grasp success rate (75 of 120 attempts) in a custom simulation evaluation across 40 positions.
+overview: I automated bottle picking and recording to reduce manual teleoperation. In about six hours, I collected 629 successful demonstrations from 800 attempts. A vision-language-action (VLA) policy trained in simulation missed the bottle on the physical robot. I adjusted the simulated cameras using real photographs, collected 557 new demonstrations and retrained. The second physical test recorded 10 successes in 16 trials (62.5%) with a nearby bottle and its label facing forward.
 demo:
   type: video
   src: ../assets/videos/ai-worker-auto-record-hero.mp4
@@ -53,6 +53,8 @@ I received feedback that GraspNet produced inconsistent grasps. I added CenterPo
 
 For upright-bottle collection, I used the center estimated by CenterPose with a fixed grasp orientation. This decision followed checks of estimated tilt and repeated grasp variation.
 
+## GR00T training and inference
+
 ### Training
 
 Training NVIDIA GR00T N1.7 on one RTX 5090 (32 GB) ran out of memory at the first optimizer step. Fused AdamW still exceeded available memory with the frozen language and vision backbone in 32-bit floating point (FP32).
@@ -67,9 +69,7 @@ The curves show training loss averaged over 1,000-step intervals for the policie
 
 ### Inference & Evaluation
 
-Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay chunk filter disabled. Evaluation conditions and results are shown below.
-
-## Results and Analysis
+Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay filter disabled for the baseline.
 
 ### Data Quality: GraspNet vs CenterPose
 
@@ -114,7 +114,9 @@ Bags were detected as bottles but their axis tilted 21–26°, and the bowl was 
 
 ![The projected centers of nine markers align with the rendered positions within 0.52–0.90 px](../assets/images/ai-worker-centerpose-camera-check.webp)
 
-### Sim-to-Sim VLA
+## Results 1: Sim-to-Sim and motion smoothing
+
+### Grasp and return
 
 I tested whether policies trained on automatically collected demonstrations could grasp the bottle and return to the starting pose. The policies trained on 310 GraspNet and 319 CenterPose demonstrations were each evaluated three times at the same 40 collection positions. Each trial lasted 30 seconds, with 15 Hz policy actions, 100 Hz control and the Savitzky–Golay chunk filter disabled.
 
@@ -129,17 +131,92 @@ The CenterPose policy succeeded seven more times in this evaluation. Each cell b
 
 ![GraspNet and CenterPose grasp-and-return success counts on the same table background, with smoothing OFF and 100 Hz control. Each of 40 positions was tested three times: GraspNet achieved 88/120 and CenterPose 95/120. The robot is at the bottom; the farthest row totals are 7/24 and 8/24](../assets/images/ai-worker-policy-return-grid.webp)
 
-### Sim-to-Real Transfer
+### Reducing wrist jitter
 
-Phase 3 will transfer the policy to a physical AI Worker and evaluate the effects of sensor, coordinate frame and control timing differences.
+The GraspNet policy sometimes shook as the gripper approached the bottle. I applied a second-order Savitzky–Golay filter with a nine-sample window to each predicted action chunk before alignment and interpolation. I repeated the same 40-position test with three attempts per position.
 
-## Next Steps
+| Demonstrations | Filter off | Filter on |
+| --- | --- | --- |
+| GraspNet | 88/120 (73.3%) | 98/120 (81.7%) |
+| CenterPose | 95/120 (79.2%) | 95/120 (79.2%) |
 
-Arm jitter affected some trials. I could not determine whether joint limits or collisions caused the inverse kinematics rejections concentrated in the farthest row.
+> [!info]- Wrist commands, motion and results by position
+>
+> The filter reduced abrupt changes within the same 15 Hz command sequence.
+>
+> ![Raw and smoothed wrist targets for one chunk](../assets/images/ai-worker-smoothed-chunk-15hz.webp)
+>
+> These two 30-second trials started from the same scene. The unfiltered policy on the left missed the lift. The filtered policy on the right lifted the bottle.
+>
+> ![GraspNet trial without and with smoothing](../assets/videos/ai-worker-savgol-trial.mp4 "../assets/images/ai-worker-savgol-trial-poster.webp")
+>
+> ![Grasp-and-return successes out of three per position with smoothing enabled for each policy](../assets/images/ai-worker-savgol-100hz.webp)
 
-Positions outside the training set, bottles lying on their sides, other object shapes and a physical robot still need testing.
+## Results 2: Sim-to-Real deployment
 
-The next experiments will separate joint-limit failures from collisions and extend evaluation to unseen positions and other object shapes. I plan to evaluate chunk blending and smoothing before testing transfer to a physical AI Worker.
+### First test on the physical robot
+
+The gripper moved down beside the bottle and left it on the table. This clip runs at 4× speed.
+
+![The gripper misses the bottle on the physical AI Worker](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
+
+### Matching the simulated camera views
+
+I compared the table edges and gripper positions in the head and wrist views. I adjusted the simulated camera poses and fields of view using photographs of the physical setup.
+
+> [!info]- Camera geometry and field of view in RViz
+>
+> The physical views are above the adjusted simulation views. The bottle positions differ, so I used the images to compare framing.
+>
+> ![Head view flanked by wrist views on the physical robot and in simulation](../assets/images/ai-worker-real-sim-views.png)
+>
+> In the robot visualization tool RViz, orange shows the original settings and teal shows the adjusted settings at the same joint angles. The horizontal field of view narrowed from 103.5° to 79.2° at the head. It widened from 60.4° to 78.8° at the left wrist and 79.4° at the right.
+>
+> ![Original and adjusted camera frustums in RViz](../assets/images/ai-worker-rviz-frustums.png)
+>
+> The two simulated head camera poses differed by 13.9 mm and 9.2°. I did not measure residual calibration error on the physical robot.
+>
+> ![Original and adjusted head camera axes superimposed](../assets/images/ai-worker-rviz-head.png)
+
+### Retraining on 557 new demonstrations
+
+Moving a camera can reveal parts of the bottle previously hidden by the gripper. Cropping existing frames cannot recover those pixels. I collected new CenterPose demonstrations with the adjusted cameras, recording the head and both wrist views alongside robot states and actions at 15 Hz.
+
+> [!info]- Rendering, data collection and 2D augmentation
+>
+> I compared renderer saturation at 0.9, 1.0, 1.1 and 1.2 under fixed lighting. At 1.2 the table looked too yellow and green. For the brighter bottle trials I used saturation 1.0 and scaled the bottle texture by 1.6.
+>
+> The 557 successful simulations included 348 under four lighting settings, 166 across six changes to robot position or heading and 43 with the brighter bottle. Bottle orientation stayed fixed.
+>
+> During training I padded each view to a square, resized it to 256 × 256, randomly cropped 95% and resized it back. [ColorJitter](https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html) varied saturation between 0.5× and 1.5×. Inference used a center crop with color jitter disabled.
+>
+> The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.
+
+> [!info]- Changing only the simulated camera settings
+>
+> I held lighting and initial poses fixed and ran the same 150,000-step single-dataset policy twice at each of 40 positions. A lift counted if the bottle rose at least 5 mm for at least 0.5 seconds within a 30-second trial.
+>
+> The policy lifted the bottle in 17/80 trials (21.25%) with the original cameras and 56/80 (70%) with the adjusted cameras. This simulation test measured lifting only.
+
+### Second physical test
+
+The robot succeeded in **10 of 16 trials (62.5%)** with a nearby upright bottle and the label facing forward. The video runs at 4× speed. Four views play together for eight seconds, followed by two single-dataset examples and one mixed-policy example. The clips end at the lift.
+
+![Four simultaneous bottle picks followed by three larger views of grasping and lifting](../assets/videos/ai-worker-real-picks.mp4 "../assets/images/ai-worker-real-picks.webp")
+
+## Failure Analysis & Limitations
+
+### Return failures occurred on opposite sides
+
+The single-dataset policy sometimes grasped on the left but failed to return to its starting pose. The mixed policy returned on the left but sometimes failed to return on the right.
+
+> [!info]- Testing the possible causes
+>
+> Mixing demonstrations may have changed the distribution of return paths on each side. Differences in wrist camera alignment could also contribute. I plan to repeat mirrored trials at equal distances, score returns separately after successful grasps and compare commanded and measured joint positions during the return.
+
+### Generalization beyond the test setup
+
+The physical evaluation covered one upright green tea bottle at close range. I plan to vary distance and label direction independently before testing other shapes and orientations. I also plan to separate joint-limit and collision failures in simulation and compare filter windows of five, seven and nine samples.
 
 ## Code
 

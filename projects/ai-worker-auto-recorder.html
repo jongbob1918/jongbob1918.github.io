@@ -4,7 +4,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터를 자동으로 수집하도록 딥러닝 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공 데이터를 저장하는 자율 데이터 수집 파이프라인을 구축했습니다.">
+  <meta name="description" content="ROBOTIS AI Worker가 시뮬레이션에서 병을 집고 성공한 시연만 저장하도록 구현했습니다. 실물 카메라 구도에 맞춰 시연 557개를 다시 수집하고 재학습한 뒤 실물 로봇에서 평가했습니다.">
   <title>AI Worker Auto Recorder — Jongmyung Kim</title>
   <link rel="icon" type="image/png" href="../favicon.png?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../styles.css?v=20261129-1">
 </head>
-<body data-page="project-detail" data-title-ko="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-title-en="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-description-ko="모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터를 자동으로 수집하도록 딥러닝 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공 데이터를 저장하는 자율 데이터 수집 파이프라인을 구축했습니다." data-description-en="I combined grasp estimation with rule-based motion planning so the ROBOTIS AI Worker can pick up objects and save successful episodes automatically. I collected 319 successful demonstrations in 400 attempts in Isaac Lab. A Vision-Language-Action (VLA) policy trained on that dataset achieved a 62.5% grasp success rate in a 40-position evaluation.">
+<body data-page="project-detail" data-title-ko="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-title-en="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-description-ko="ROBOTIS AI Worker가 시뮬레이션에서 병을 집고 성공한 시연만 저장하도록 구현했습니다. 실물 카메라 구도에 맞춰 시연 557개를 다시 수집하고 재학습한 뒤 실물 로봇에서 평가했습니다." data-description-en="I built a pipeline that records successful bottle grasps in simulation and tested the resulting GR00T policies on a physical ROBOTIS AI Worker.">
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header"><div class="wrap header-inner"><a class="name" href="../index.html">Jongmyung Kim</a><button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button><nav class="nav" aria-label="주요 메뉴"><a href="../index.html#profile" data-copy-ko="소개" data-copy-en="About">About</a><a href="../index.html#key-projects">Projects</a><a href="../index.html#about">Background</a></nav></div></header>
 
@@ -22,7 +22,7 @@
     <div class="project-main">
     <header class="project-header">
       <h1>ROBOTIS AI Worker: Autonomous Data Collection Pipeline</h1>
-      <div class="meta"><span><strong>팀:</strong> 개인 프로젝트</span><span><strong>기간:</strong> 2026.09–11</span></div>
+      <div class="meta"><span><strong>팀:</strong> 개인 프로젝트</span><span><strong>기간:</strong> 2026.09–12</span></div>
       <p class="project-skills">ROS 2 · Isaac Sim · GraspNet · CenterPose · GR00T · VLA · AI Worker</p>
       
     </header>
@@ -31,15 +31,14 @@
 
     <section class="project-overview" id="overview-ko">
       <div class="case-heading"><h2>개요</h2></div>
-      <p class="lead">최근 피지컬 AI 분야에서는 VLA 모델과 모방학습을 통해 정교한 로봇 제어가 가능해졌습니다. 하지만 고품질 학습 데이터를 수동 텔레오퍼레이션으로 확보하는 데 막대한 비용과 시간이 소모됩니다. 이 병목을 해결하기 위해, 기존 로보티즈 오픈소스 기반에 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해 ROBOTIS AI Worker가 스스로 물체를 파지하고 성공한 에피소드만 선별·저장하는 자율 데이터 수집 파이프라인을 추가 구축했습니다. 약 6시간 동안 800회 시도를 수행해 629개의 성공 데모(순수 녹화 2.98시간 분량, 성공률 78.6%)를 확보했습니다. 해당 데이터만으로 학습한 VLA 정책은 40개 위치에 대한 자체 시뮬레이션 평가에서 62.5%(75/120회)의 파지 성공률을 달성했습니다.</p>
+      <p class="lead">사람이 로봇을 원격으로 조종해 시연을 만드는 시간을 줄이기 위해, 병을 선택하면 로봇이 스스로 집고 성공한 동작만 저장하는 파이프라인을 구현했습니다. 약 6시간 동안 시뮬레이션에서 800회 시도해 시연 629개를 모았습니다. 영상과 작업 지시로 로봇의 동작을 예측하는 모델(Vision-Language-Action, VLA)을 학습했지만 첫 실물 테스트에서는 병을 놓쳤습니다. 실물 사진을 기준으로 시뮬레이션 카메라를 조정하고 새 시연 557개로 다시 학습했습니다. 가까운 곳에 라벨이 정면을 향하도록 병을 놓은 실물 평가에서 16회 중 10회(62.5%) 성공했습니다.</p>
     </section>
 
     <div class="case-layout">
       <article class="case-study">
         <details class="case-section case-disclosure" id="ko-pipeline">
           <summary class="case-heading"><h2>Pipeline</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><hr>
-<p>ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는 자동 수집 파이프라인을 추가했습니다. </p>
+          <div class="case-disclosure-body"><p>ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는 자동 수집 파이프라인을 추가했습니다. </p>
 <p><img src="../assets/images/ai-worker-auto-record-pipeline.webp" alt="위쪽 파란 영역은 직접 구현한 4단계다. 웹 화면 캡처에서 병을 클릭하는 대상 선택, 점군 위 그리퍼로 표시한 파지 자세 결정, 경로 선으로 표시한 파지 동작 생성, 녹화 표시가 붙은 문서로 표시한 데이터 기록·저장이 이어진다. 아래 회색 영역은 ROBOTIS 기존 Cyclo Control·AI Worker·Cyclo Intelligence다. 파지 동작 생성이 Cyclo Control에 목표 자세를, 데이터 기록·저장이 Cyclo Intelligence에 녹화 시작·종료를 명령하며, 기존 입력이던 텔레오퍼레이션은 흐린 점선으로 표시했다"></p>
 <details class="case-info">
 <summary>ROS 2 노드·토픽 상세 구조</summary>
@@ -47,9 +46,10 @@
 </details>
 <h3 id="ko-pipeline-data-collection">Data Collection</h3>
 <h4>Task : Pick up the plastic bottle</h4>
-<p><strong>environment</strong> : Isaac lab에서 플라스틱병은 아래 배치로 10회씩 반복하여 총 400회 수집 </p>
+<p>Isaac Lab에서 병을 40개 위치에 하나씩 놓고, 파지 모델별로 각 위치에서 10회씩 총 400회 시도했습니다.</p>
 <p><video controls autoplay muted loop playsinline preload="metadata" aria-label="8배속 연속 자동 수집. Isaac Lab 정면 시점에서 AI Worker가 테이블 위 여러 위치에 놓인 병을 차례로 집어 드는 시도를 반복한다"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video></p>
 <p><img src="../assets/images/ai-worker-fixed40-locations.webp" alt="Isaac Lab에서 5줄 × 8열 격자로 놓은 병 40개를 위에서 내려다본 장면. 위치를 보여주려고 한꺼번에 놓았고, 평가는 한 번에 병 1개로 진행했다"></p>
+<p>GraspNet으로 310개, CenterPose로 319개의 성공 시연을 수집했습니다.</p>
 <details class="case-info">
 <summary>Data Quality: GraspNet vs CenterPose</summary>
 <h4>1. 비교모델</h4>
@@ -76,18 +76,20 @@
 <p><strong>2. 병 전용 모델이라 서 있는 원통형 밖의 물체는 자세를 맞추지 못함.</strong><br>CenterPose모델은 오브젝트마다 따로 모델을 학습합니다. 지금 사용한 모델은 병 카테고리로 학습된 모델을 사용하고있습니다. 다른 물체나 일반화되게 사용하기에는 매번 비슷한 물체로 학습된 모델로 변경해주거나, 같은 모델을 정확도가 낮게 사용해야합니다.</p>
 <p>&lt;병 카데고리 모델로 다른 물체를 테스트 시각화&gt;<br>각 물체에 따른 자세가 대부분 기울어져있고 자세축도 로봇과 정면이지 않아 파지수집이 정확성이 떨어진다는 판단이 들었습니다.</p>
 <p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="같은 테이블 자리에 물체만 바꾼 여덟 장면을 네 장씩 두 묶음으로 배치했다. 묶음마다 위 줄은 머리 카메라 확대 화면에 CenterPose 키포인트 박스를, 아래 줄은 같은 키포인트를 물체별 실제 크기로 PnP한 위치·회전 그대로의 3D 박스를 포인트클라우드 위에 겹쳤다. 빨강·초록·파랑 선은 추정 자세의 x축·세로축·z축이다. 서 있는 녹차병 0.84·7°, 커피캔 0.88·3°, 머그컵 0.74·7°는 박스가 물체와 같은 방향으로 서 있다. 땅콩 봉지 0.37·25°, 군밤 봉지 0.44·21°는 박스가 기울고, 젤리 봉지는 0.23·26°로 임계값 미만이다. 흰 그릇 0.62·66°는 박스가 그릇 위 공중에 기울어 뜨고, 누운 녹차병 0.01·83°의 점선 박스는 테이블 아래로 들어가 있다"></p>
-<p>더 정확한 성능 비교를 위해 각각 두가지 데이터를 vla모델을 학습시켜 정확도 테스트를 진행하였습니다.</p>
+<p>파지 자세의 차이가 실제 동작에 어떤 영향을 주는지 확인하기 위해 두 시연 데이터로 각각 정책을 학습했습니다.</p>
 </details>
+</div>
+        </details>
 
-<h3 id="ko-pipeline-model-train">Model Train</h3>
-<p>Dataset : GraspNet 시연 310개, CenterPose 시연 319개 각각<br>Model : Nvidia GR00T N1.7 projector + diffusion action head fine turning<br>Train GPU  : Nvidia RTX 5090</p>
-<p>문제상황 :  모델 파인튜닝시 GPU 메모리 부족현상 발생(Out of Memory, OOM)<br>수정사항 : VLM 백본을 기본 fp32 -&gt; 16비트(BF16)로프리징, 학습 시 AdamW -&gt; fused AdamW를 적용</p>
-<p>배치 크기 8<br>학습률 0.0001<br>Step 150,000</p>
+        <details class="case-section case-disclosure" id="ko-gr00t-학습과-추론">
+          <summary class="case-heading"><h2>GR00T 학습과 추론</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <div class="case-disclosure-body"><h3 id="ko-gr00t-학습과-추론-두-시연-데이터로-정책-학습">두 시연 데이터로 정책 학습</h3>
+<p>GraspNet 시연 310개와 CenterPose 시연 319개로 NVIDIA GR00T N1.7을 각각 학습했습니다. 이미지와 언어를 처리하는 부분은 고정하고, 그 출력을 동작 생성기에 연결하는 층과 동작 생성기만 학습했습니다.</p>
+<p>RTX 5090 한 장에서 학습을 시작하자 메모리가 부족했습니다. 고정한 부분의 가중치를 32비트에서 16비트(BF16)로 바꾸고 fused AdamW를 적용했습니다. 배치 크기 8, 학습률 0.0001로 15만 스텝을 진행했습니다.</p>
 <p><img src="../assets/images/ai-worker-training-loss.webp" alt="GraspNet 시연 310개와 CenterPose 시연 319개로 학습한 GR00T N1.7의 손실 곡선. 150,000스텝까지 두 정책의 손실이 감소하며, 세로축은 로그 스케일이고 각 점은 1,000스텝 구간 평균이다"></p>
 
-<h3 id="ko-pipeline-inference">Inference</h3>
-<p><strong>기존 cyclo intelligence inference pipeline</strong></p>
-<p>청크는 모델이 한 번의 추론으로 예측한 연속 동작 묶음입니다. 이번 평가에서는 이전 청크를 실행하는 동안 다음 청크를 예측하는 비동기 방식으로 동작했습니다.</p>
+<h3 id="ko-gr00t-학습과-추론-예측한-동작을-로봇에-전달하는-과정">예측한 동작을 로봇에 전달하는 과정</h3>
+<p>기존 Cyclo Intelligence는 모델이 한 번에 예측한 관절 명령 16개를 한 묶음(청크)으로 처리합니다. 이전 청크를 실행하는 동안 다음 청크를 예측하고, 두 청크의 명령이 자연스럽게 이어지도록 연결합니다.</p>
 <p><img src="../assets/images/ai-worker-inference-setup.webp" alt="GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 15 Hz 간격의 관절 명령 16개를 한 청크로 예측한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 선형 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다"></p>
 <details class="case-info">
 <summary>상세 작동방식</summary>
@@ -101,47 +103,42 @@
 </div>
         </details>
 
-        <details class="case-section case-disclosure" id="ko-results-and-analysis">
-          <summary class="case-heading"><h2>Results and Analysis</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><h3 id="ko-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</h3>
+        <details class="case-section case-disclosure" id="ko-results-1-sim-to-sim-제어-개선">
+          <summary class="case-heading"><h2>Results 1: Sim-to-Sim &amp; 제어 개선</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <div class="case-disclosure-body"><h3 id="ko-results-1-sim-to-sim-제어-개선-병을-집고-시작-자세로-돌아오기">병을 집고 시작 자세로 돌아오기</h3>
+<p>각 정책을 같은 40개 위치에서 3회씩 실행했습니다. 30초 안에 병을 잡고 유지한 채 팔이 시작 자세로 돌아와야 성공으로 집계했습니다. 평활화를 끈 상태에서 CenterPose 시연으로 학습한 정책이 7회 더 성공했습니다.</p>
 <table>
 <thead>
 <tr>
 <th>Training data</th>
-<th>Policy</th>
 <th>Success rate</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>GraspNet</td>
-<td>GR00T N1.7</td>
 <td>88/120 (73.3%)</td>
 </tr>
 <tr>
 <td>CenterPose</td>
-<td>GR00T N1.7</td>
 <td>95/120 (79.2%)</td>
 </tr>
 </tbody></table>
 <p><img src="../assets/images/ai-worker-policy-return-grid.webp" alt="같은 테이블 배경 위 GraspNet과 CenterPose 정책의 위치별 파지·복귀 성공 횟수. 평활화 OFF·100 Hz에서 40개 위치를 각각 3회 평가했으며 GraspNet은 88/120, CenterPose는 95/120이다. 로봇은 그림 아래에 있고 먼 줄의 성공 횟수는 각각 7/24와 8/24이다"></p>
-<h5>파지 시도 중 발생한 떨림</h5>
-<p>GraspNet 정책의 재평가에서 물체에 접근하고 파지를 시도하는 동안 떨림이 나타났습니다. 아래 영상은 실패한 시도 구간입니다.</p>
+
+<h3 id="ko-results-1-sim-to-sim-제어-개선-파지-직전의-떨림-줄이기">파지 직전의 떨림 줄이기</h3>
+<p>GraspNet 시연으로 학습한 정책은 병에 접근할 때 손목이 떨리는 경우가 있었습니다. 각 청크에 Savitzky–Golay 필터를 적용했습니다. 연속한 명령 9개에 2차 다항식을 맞춰 급격한 변화를 줄였습니다.</p>
+<details class="case-info">
+<summary>떨림이 나타난 장면과 평활화 전후 관절 명령</summary>
+<p>파지에 실패한 네 시도에서 그리퍼가 병에 접근하는 구간입니다. 떨림이 실패에 얼마나 영향을 주었는지는 따로 측정하지 않았습니다.</p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-failures-quad.webp" aria-label="GraspNet 재평가 실패 영상 네 개의 접근과 파지 시도 구간을 정상 속도로 동시에 보여주는 7초 영상. 왼쪽 위부터 p00 3회차, p06 1회차, p07 3회차, p22 2회차"><source src="../assets/videos/ai-worker-grasp-failures-quad.mp4" type="video/mp4"></video></p>
-<h5>15 Hz 원본 청크</h5>
-<p>모델이 예측한 관절 명령은 15 Hz이며, 보간 후 100 Hz로 로봇에 전달됩니다.</p>
-<p><img src="../assets/images/ai-worker-raw-chunk-15hz.webp" alt="15 Hz로 예측한 16개 손목 관절 명령. 실행 시작 5초 이후 첫 청크의 명령을 시간순으로 표시했다"></p>
-<h5>평활화 전후 관절 명령</h5>
-<p>청크에 Savitzky–Golay 필터(창 크기 9, 다항식 차수 2)를 적용했습니다.</p>
-<p>처리 순서 : 청크 예측 → 평활화 → L2 정렬 → 100 Hz 보간 → 청크 간 블렌딩</p>
-<p>위 원본 청크에 같은 필터를 적용해 비교했습니다.</p>
+<p>15 Hz로 예측한 명령을 청크 안에서 먼저 평활화했습니다. 이후 청크를 정렬하고 100 Hz로 보간한 뒤 경계를 블렌딩했습니다.</p>
 <p><img src="../assets/images/ai-worker-smoothed-chunk-15hz.webp" alt="같은 15 Hz 손목 관절 청크의 원본과 창 크기 9·2차 평활화 결과. 원본의 스텝별 급격한 변화가 완만해진다"></p>
-<p>아래는 같은 초기 장면(p39)에서 OFF/ON을 각각 실행한 100 Hz 손목 관절 명령입니다.</p>
+<p>같은 초기 장면에서 평활화를 끄고 켠 두 실행의 손목 명령입니다.</p>
 <p><img src="../assets/images/ai-worker-savgol-trial-100hz.webp" alt="같은 초기 장면에서 각각 실행한 평활화 OFF와 ON의 100 Hz 손목 관절 명령. 첫 명령 시점을 기준으로 약 30초 동안의 명령을 비교한다"></p>
-<h5>시뮬레이션 동작 비교</h5>
-<p>정책 명령 15 Hz·제어 100 Hz로 같은 초기 장면에서 30초씩 1회 실행했습니다.<br>이번 시도에서는 OFF는 병을 들어 올리지 못했고, ON은 들어 올렸습니다. 영상은 첫 명령 시점을 맞춘 정상 속도 비교입니다.</p>
-<p><video controls muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-savgol-trial-poster.webp" aria-label="같은 초기 장면에서 실행한 GraspNet 정책의 시뮬레이션 비교. 왼쪽은 평활화 OFF, 오른쪽은 ON이며 정책 15 Hz·제어 100 Hz 조건으로 각각 한 번 실행했다"><source src="../assets/videos/ai-worker-savgol-trial.mp4" type="video/mp4"></video></p>
-<h5>평활화 적용 후 파지·복귀 평가</h5>
-<p>평활화 외 조건(정책 명령 15 Hz, 제어 100 Hz, 같은 40개 위치 × 3회)을 같게 두고 파지·복귀 성공 횟수를 비교했습니다.</p>
+<p>두 실행을 각각 30초씩 비교했습니다. 왼쪽은 병을 들어 올리지 못했고 오른쪽은 들어 올렸습니다.</p>
+<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-savgol-trial-poster.webp" aria-label="같은 초기 장면에서 실행한 GraspNet 정책의 시뮬레이션 비교. 왼쪽은 평활화 OFF, 오른쪽은 ON이며 정책 15 Hz·제어 100 Hz 조건으로 각각 한 번 실행했다"><source src="../assets/videos/ai-worker-savgol-trial.mp4" type="video/mp4"></video></p>
+</details>
+<p>같은 40개 위치에서 다시 3회씩 평가했습니다. GraspNet 정책은 10회 더 성공했고, CenterPose 정책의 성공 횟수는 같았습니다.</p>
 <table>
 <thead>
 <tr>
@@ -164,33 +161,83 @@
 <td align="right">0.0%p</td>
 </tr>
 </tbody></table>
-<p>평활화 적용 후 위치별 성공 횟수입니다.</p>
+<details class="case-info">
+<summary>평활화 후 위치별 파지·복귀 성공 횟수</summary>
 <p><img src="../assets/images/ai-worker-savgol-100hz.webp" alt="100 Hz·청크 평활화 ON에서 위치별 파지·복귀 성공 횟수. 왼쪽 GraspNet은 98/120, 오른쪽 CenterPose는 95/120이다. 각 칸은 3회 중 성공 횟수이고 로봇은 아래쪽에 있다"></p>
-
-<h3 id="ko-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</h3>
-<p>실물 AI Worker로 테스트를 진행할 예정입니다.</p>
+</details>
 </div>
         </details>
 
-        <details class="case-section case-disclosure" id="ko-conclusions-and-next-steps">
-          <summary class="case-heading"><h2>Conclusions and Next Steps</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><p><strong>1. 클릭 위치에 영향을 받는 대상 선택</strong><br>GraspNet은 클릭 지점 주변에서 파지 후보를 찾으므로, 같은 물체라도 사람이 클릭한 위치에 따라 결과가 달라질 수 있습니다. 좀더 강건한 기법을 추가할려고합니다.</p>
-<p><strong>2. 파지모델의 한계점</strong><br>GraspNet은 같은 위치·같은 병에서도 시도마다 다른 파지 자세를 생성했습니다. 현재 사용하는 VLA의 기본 추론은 이전에 예측한 청크를 직접 이어받지 않고, 관측과 로봇 상태를 바탕으로 다음 청크를 새로 생성합니다. 따라서 같은 조건에서 여러 파지 방식이 섞인 데이터보다, 일관된 파지 전략을 보여주는 데이터가 동작의 연속성을 학습하는 데 더 유리할 수 있습니다.</p>
-<p><strong>3. 녹차병 한 종류에 한정된 검증</strong><br>수집과 평가 모두 녹차병 한 종류로 진행했습니다. 다음에는 물체 종류와 놓인 자세를 바꿔 적용 범위를 넓히려 합니다.</p>
-<p><strong>4. 직선 이동에 기반한 파지 동작</strong><br>기존 Cyclo Control의 MoveL을 사용해 로봇 끝단이 직선 경로를 따르도록 했습니다. 물체가 밀집하거나 장애물이 있는 환경에서는 충돌 없이 이동할 수 있도록 장애물 회피 경로 계획이 필요합니다.</p>
-<p><strong>5. 평활화 창 크기 비교</strong><br>현재 창 크기 9로 평가했으며, 창 크기 5·7과의 성공률·명령 jerk 비교는 아직 진행하지 않았습니다.</p>
+        <details class="case-section case-disclosure" id="ko-results-2-sim-to-real-실물-배포">
+          <summary class="case-heading"><h2>Results 2: Sim-to-Real 실물 배포</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <div class="case-disclosure-body"><h3 id="ko-results-2-sim-to-real-실물-배포-1차-실물-테스트에서-병을-놓친-장면">1차 실물 테스트에서 병을 놓친 장면</h3>
+<p>시뮬레이션에서 병을 집던 정책을 실물 AI Worker에 적용했습니다. 아래 4배속 장면에서는 그리퍼가 병 옆으로 내려가고 병은 테이블에 남았습니다.</p>
+<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-miss.webp" aria-label="1차 실물 테스트에서 그리퍼가 병을 감싸지 못하고 옆으로 내려가는 장면"><source src="../assets/videos/ai-worker-real-miss.mp4" type="video/mp4"></video></p>
+
+<h3 id="ko-results-2-sim-to-real-실물-배포-실물-사진을-기준으로-시뮬레이션-카메라-조정">실물 사진을 기준으로 시뮬레이션 카메라 조정</h3>
+<p>로봇이 보는 화면부터 비교했습니다. 머리 카메라에서는 테이블이 차지하는 폭이, 손목 카메라에서는 그리퍼와 병이 보이는 위치가 달랐습니다. 실물 사진에 맞춰 시뮬레이션 카메라의 위치·방향과 화각을 조정했습니다.</p>
+<details class="case-info">
+<summary>실물·시뮬레이션 영상과 RViz 화각 비교</summary>
+<p>위는 실물, 아래는 조정 후 시뮬레이션입니다. 가운데는 머리, 양옆은 손목 카메라입니다. 병의 위치가 달라 화면 구도를 비교하는 용도로만 사용했습니다.</p>
+<p><img src="../assets/images/ai-worker-real-sim-views.png" alt="실물과 조정 후 시뮬레이션에서 테이블 모서리와 양쪽 그리퍼가 각 카메라에 들어오는 범위"></p>
+<p>로봇 시각화 도구(RViz)에서 같은 관절 자세에 두 설정을 적용했습니다. 주황색은 기존 시야, 청록색은 조정 후 시야입니다. 머리 카메라의 가로 화각은 103.5°에서 79.2°로 좁히고, 왼쪽과 오른쪽 손목은 각각 60.4°에서 78.8°와 79.4°로 넓혔습니다.</p>
+<p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="RViz에서 오른쪽 주황색 로봇의 기존 시야와 왼쪽 청록색 로봇의 조정 후 시야를 원본 센서 기준으로 비교한 화면"></p>
+<p>머리 카메라의 위치는 13.9 mm, 방향은 9.2° 달라졌습니다. 두 시뮬레이션 설정 간 차이이며 실물 카메라의 캘리브레이션 오차는 따로 측정하지 않았습니다.</p>
+<p><img src="../assets/images/ai-worker-rviz-head.png" alt="동일한 로봇 머리에 겹쳐 표시한 기존 카메라의 주황색 광축과 조정 후 청록색 광축"></p>
+</details>
+
+<h3 id="ko-results-2-sim-to-real-실물-배포-시연-557개를-다시-수집해-학습">시연 557개를 다시 수집해 학습</h3>
+<p>카메라를 옮기면 그리퍼에 가려지던 병이 보이기도 합니다. 기존 영상의 색과 크기만 바꿔서는 이 변화를 재현하기 어려워, 조정한 시뮬레이션에서 CenterPose로 다시 수집했습니다. 머리와 양쪽 손목 영상, 로봇 상태와 동작을 초당 15프레임으로 기록했습니다.</p>
+<details class="case-info">
+<summary>채도 조정과 2D 이미지 증강, 재수집의 차이</summary>
+<p><strong>렌더링 단계</strong>에서 조명을 고정하고 채도 배율 0.9, 1.0, 1.1, 1.2를 비교했습니다. 1.2에서는 테이블의 노란색과 녹색이 과해 보였습니다. 병을 밝게 만든 추가 수집에서는 채도를 1.0으로 두고 병 텍스처의 색상값을 1.6배로 조정했습니다.</p>
+<p><strong>재수집 단계</strong>에서는 병의 회전 방향을 고정하고 촬영 조건을 바꿨습니다. 조명 4조건에서 348개, 로봇의 시작 위치·방향 6조건에서 166개, 병을 밝게 한 조건에서 43개를 확보했습니다. 모두 시뮬레이션에서 성공한 시연입니다.</p>
+<p><strong>학습 단계</strong>에서는 같은 시연을 읽을 때마다 화면 일부를 무작위로 잘라 내고 색을 바꿨습니다. 각 영상을 정사각형으로 패딩하고 256×256으로 줄인 뒤 95% 영역을 잘라 원래 입력 크기로 복원했습니다. <a href="https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html">색상 증강(ColorJitter)</a>의 채도 설정값 0.5는 배율을 0.5에서 1.5 사이로 바꿉니다. 추론할 때는 중앙을 자르고 색상 증강은 끕니다.</p>
+<p><strong>단일 모델</strong>은 새 시연 557개만 사용했습니다. <strong>믹스 모델</strong>은 새 시연 557개와 기존 CenterPose 시연 319개를 각각 90%, 10% 확률로 뽑아 학습했습니다.</p>
+</details>
+<details class="case-info">
+<summary>같은 정책으로 시뮬레이션 카메라 설정만 바꾼 결과</summary>
+<p>새 시연으로 15만 스텝 학습한 단일 모델을 사용했습니다. 조명과 초기 자세를 고정하고 40개 위치에서 2회씩 실행했습니다. 30초 안에 병이 5 mm 이상 들린 상태를 0.5초 이상 유지하면 성공으로 셌습니다.</p>
+<p>기존 카메라에서는 80회 중 17회(21.25%), 조정한 카메라에서는 80회 중 56회(70%) 병을 들어 올렸습니다. 이 비교는 학습 때와 카메라 구도가 달라지면 같은 정책의 결과도 달라진다는 점을 보여줍니다. 실물에서의 개선 폭이나 복귀 성능은 이 실험으로 알 수 없습니다.</p>
+</details>
+
+<h3 id="ko-results-2-sim-to-real-실물-배포-재학습-후-2차-실물-테스트">재학습 후 2차 실물 테스트</h3>
+<p>실물 로봇은 <strong>16회 중 10회(62.5%)</strong> 성공했습니다. 병은 로봇 가까이에 세우고 학습 때처럼 라벨이 정면을 향하도록 놓았습니다. 먼 위치나 라벨을 돌린 조건은 이 수치에 포함되지 않습니다.</p>
+<p>영상은 4배속입니다. 처음 8초는 네 위치를 동시에 보여주고, 이어서 단일 모델 두 장면과 믹스 모델 한 장면을 차례로 보여줍니다. 병을 들어 올리는 구간까지만 편집했습니다.</p>
+<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-picks.webp" aria-label="실물 AI Worker가 좌우의 녹차병에 접근해 집어 올리는 네 장면과 그리퍼가 닫히는 과정을 크게 보여주는 세 장면"><source src="../assets/videos/ai-worker-real-picks.mp4" type="video/mp4"></video></p>
+</div>
+        </details>
+
+        <details class="case-section case-disclosure" id="ko-failure-analysis-limitations">
+          <summary class="case-heading"><h2>Failure Analysis &amp; Limitations</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <div class="case-disclosure-body"><h3 id="ko-failure-analysis-limitations-모델에-따라-달라진-복귀-실패-방향">모델에 따라 달라진 복귀 실패 방향</h3>
+<p>새 시연만 학습한 단일 모델은 왼쪽에서 병을 잡고도 팔이 시작 자세로 돌아오지 못하는 경우가 있었습니다. 기존 시연도 섞어 학습한 믹스 모델은 왼쪽에서 복귀했지만 오른쪽에서 같은 문제가 나타났습니다. 이 사례만으로는 어느 모델이 더 안정적인지는 판단하기 어렵습니다.</p>
+<details class="case-info">
+<summary>좌우 복귀 차이에 대한 가설과 검증 계획</summary>
+<p>두 학습 데이터에서 좌우 위치별 복귀 궤적의 분포가 다르면, 데이터를 섞을 때 한쪽 팔이 학습하는 복귀 동작도 달라질 수 있습니다. 실물의 양쪽 손목 카메라가 서로 다른 각도로 그리퍼를 보는 영향도 확인해야 합니다.</p>
+<p>먼저 같은 거리의 좌우 대칭 위치에서 두 모델을 같은 횟수로 테스트하고, 파지 성공 횟수와 그중 복귀한 횟수를 따로 기록할 계획입니다. 복귀에 실패한 구간의 관절 명령과 실제 관절값을 비교해 정책이 복귀를 지시했는지부터 확인하겠습니다.</p>
+</details>
+
+<h3 id="ko-failure-analysis-limitations-다음-평가에서-바꿀-조건">다음 평가에서 바꿀 조건</h3>
+<p>현재 실물 결과는 녹차병 한 종류와 근거리 정면 라벨 조건에 한정됩니다. 다음에는 거리와 라벨 방향을 하나씩 바꾸고, 이후 병의 모양과 놓인 자세를 바꿔 적용 범위를 확인할 계획입니다.</p>
+<details class="case-info">
+<summary>자동 수집과 제어에 남은 한계</summary>
+<p>GraspNet은 클릭 지점 주변에서 파지 후보를 찾습니다. 같은 병을 여러 번 선택했을 때 클릭 위치와 점군 샘플링이 목표 자세에 미치는 영향을 따로 확인할 계획입니다.</p>
+<p>현재 직선 이동 명령(MoveL)은 그리퍼를 목표 지점까지 직선으로 움직입니다. 물체가 밀집한 환경에 적용하려면 경로상의 장애물을 확인하고 우회하는 과정이 필요합니다.</p>
+<p>평활화는 창 크기 9만 평가했습니다. 다음에는 5·7·9에서 성공률과 관절 가속도의 시간당 변화율을 함께 비교할 계획입니다.</p>
+</details>
 </div>
         </details>
       </article>
     </div>
     </div>
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data Collection</a></li><li><a href="#ko-pipeline-model-train">Model Train</a></li><li><a href="#ko-pipeline-inference">Inference</a></li></ol></li><li><a href="#ko-results-and-analysis">Results and Analysis</a><ol><li><a href="#ko-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</a></li><li><a href="#ko-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a></li></ol></nav>
+    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data Collection</a></li></ol></li><li><a href="#ko-gr00t-학습과-추론">GR00T 학습과 추론</a><ol><li><a href="#ko-gr00t-학습과-추론-두-시연-데이터로-정책-학습">두 시연 데이터로 정책 학습</a></li><li><a href="#ko-gr00t-학습과-추론-예측한-동작을-로봇에-전달하는-과정">예측한 동작을 로봇에 전달하는 과정</a></li></ol></li><li><a href="#ko-results-1-sim-to-sim-제어-개선">Results 1: Sim-to-Sim &amp; 제어 개선</a><ol><li><a href="#ko-results-1-sim-to-sim-제어-개선-병을-집고-시작-자세로-돌아오기">병을 집고 시작 자세로 돌아오기</a></li><li><a href="#ko-results-1-sim-to-sim-제어-개선-파지-직전의-떨림-줄이기">파지 직전의 떨림 줄이기</a></li></ol></li><li><a href="#ko-results-2-sim-to-real-실물-배포">Results 2: Sim-to-Real 실물 배포</a><ol><li><a href="#ko-results-2-sim-to-real-실물-배포-1차-실물-테스트에서-병을-놓친-장면">1차 실물 테스트에서 병을 놓친 장면</a></li><li><a href="#ko-results-2-sim-to-real-실물-배포-실물-사진을-기준으로-시뮬레이션-카메라-조정">실물 사진을 기준으로 시뮬레이션 카메라 조정</a></li><li><a href="#ko-results-2-sim-to-real-실물-배포-시연-557개를-다시-수집해-학습">시연 557개를 다시 수집해 학습</a></li><li><a href="#ko-results-2-sim-to-real-실물-배포-재학습-후-2차-실물-테스트">재학습 후 2차 실물 테스트</a></li></ol></li><li><a href="#ko-failure-analysis-limitations">Failure Analysis &amp; Limitations</a><ol><li><a href="#ko-failure-analysis-limitations-모델에-따라-달라진-복귀-실패-방향">모델에 따라 달라진 복귀 실패 방향</a></li><li><a href="#ko-failure-analysis-limitations-다음-평가에서-바꿀-조건">다음 평가에서 바꿀 조건</a></li></ol></li></ol></nav>
   </div>
     <div class="project-language" data-language-content="en" hidden>
     <div class="project-main">
     <header class="project-header">
       <h1>ROBOTIS AI Worker: Autonomous Data Collection Pipeline</h1>
-      <div class="meta"><span><strong>Team:</strong> Personal project</span><span><strong>Period:</strong> 2026.09–11</span></div>
+      <div class="meta"><span><strong>Team:</strong> Personal project</span><span><strong>Period:</strong> 2026.09–12</span></div>
       <p class="project-skills">ROS 2 · Isaac Sim · GraspNet · CenterPose · GR00T · VLA · AI Worker</p>
       
     </header>
@@ -199,7 +246,7 @@
 
     <section class="project-overview" id="overview-en">
       <div class="case-heading"><h2>Overview</h2></div>
-      <p class="lead">Vision-Language-Action (VLA) models and imitation learning have made precise robot control possible, but collecting high-quality training data through manual teleoperation takes considerable time and money. I extended ROBOTIS&#39;s open-source software with a grasp estimation model and rule-based motion planning so the AI Worker could pick up objects on its own and save only successful episodes. In about six hours, the pipeline logged 800 attempts and saved 629 successful demonstrations (2.98 hours of recorded footage, a 78.6% success rate). I trained a separate VLA policy on each of the two datasets, and both achieved a 62.5% grasp success rate (75 of 120 attempts) in a custom simulation evaluation across 40 positions.</p>
+      <p class="lead">I automated bottle picking and recording to reduce manual teleoperation. In about six hours, I collected 629 successful demonstrations from 800 attempts. A vision-language-action (VLA) policy trained in simulation missed the bottle on the physical robot. I adjusted the simulated cameras using real photographs, collected 557 new demonstrations and retrained. The second physical test recorded 10 successes in 16 trials (62.5%) with a nearby bottle and its label facing forward.</p>
     </section>
 
     <div class="case-layout">
@@ -257,22 +304,22 @@
 </tr>
 </tbody></table>
 <p>For upright-bottle collection, I used the center estimated by CenterPose with a fixed grasp orientation. This decision followed checks of estimated tilt and repeated grasp variation.</p>
+</div>
+        </details>
 
-<h3 id="en-pipeline-training">Training</h3>
+        <details class="case-section case-disclosure" id="en-gr00t-training-and-inference">
+          <summary class="case-heading"><h2>GR00T training and inference</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
+          <div class="case-disclosure-body"><h3 id="en-gr00t-training-and-inference-training">Training</h3>
 <p>Training NVIDIA GR00T N1.7 on one RTX 5090 (32 GB) ran out of memory at the first optimizer step. Fused AdamW still exceeded available memory with the frozen language and vision backbone in 32-bit floating point (FP32).</p>
 <p>I loaded the frozen backbone in 16-bit floating point (BF16) and used fused AdamW. Of the model&#39;s 3.14 billion parameters, I trained about 1.62 billion in the connector and action generator.</p>
 <p>Training completed 150,000 steps with a batch size of 8 and a learning rate of 0.0001.</p>
 <p>The curves show training loss averaged over 1,000-step intervals for the policies trained on 310 GraspNet demonstrations and 319 CenterPose demonstrations. Mean loss over the final 10,000 steps was 0.00241 and 0.00224, respectively. These are training losses; grasp performance is measured in the evaluation below.</p>
 <p><img src="../assets/images/ai-worker-training-loss.webp" alt="GR00T N1.7 training loss for 310 GraspNet demonstrations and 319 CenterPose demonstrations. Both curves decrease through 150,000 steps; each point is a 1,000-step mean on a logarithmic vertical axis"></p>
 
-<h3 id="en-pipeline-inference-evaluation">Inference &amp; Evaluation</h3>
-<p>Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay chunk filter disabled. Evaluation conditions and results are shown below.</p>
-</div>
-        </details>
+<h3 id="en-gr00t-training-and-inference-inference-evaluation">Inference &amp; Evaluation</h3>
+<p>Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay filter disabled for the baseline.</p>
 
-        <details class="case-section case-disclosure" id="en-results-and-analysis">
-          <summary class="case-heading"><h2>Results and Analysis</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
-          <div class="case-disclosure-body"><h3 id="en-results-and-analysis-data-quality-graspnet-vs-centerpose">Data Quality: GraspNet vs CenterPose</h3>
+<h3 id="en-gr00t-training-and-inference-data-quality-graspnet-vs-centerpose">Data Quality: GraspNet vs CenterPose</h3>
 <table>
 <thead>
 <tr>
@@ -326,7 +373,7 @@
 <p><img src="../assets/images/ai-worker-grasp-success-grid.webp" alt="Two heatmaps compare successful grasps across 40 positions. GraspNet does better in the farthest row at X = 0.295 m, CenterPose does better at X = 0.340 m, and both are nearly perfect across the three closest rows"></p>
 <p>In 169 of the 171 failed attempts, inverse kinematics rejected every candidate while computing arm joint angles for the target pose. Failures clustered in the farthest row (27 successes in 160 attempts). Every attempt at X = 0.430 m and X = 0.475 m succeeded. I could not isolate joint limits from collisions as the cause.</p>
 
-<h3 id="en-results-and-analysis-detailed-centerpose-validation">Detailed CenterPose Validation</h3>
+<h3 id="en-gr00t-training-and-inference-detailed-centerpose-validation">Detailed CenterPose Validation</h3>
 <p><strong>The pose of an upright bottle came out tilted.</strong> The bottle always stood upright, yet the height axis estimated by CenterPose leaned away from vertical. I measured this angle by position across 398 CenterPose attempts in the experiment above.</p>
 <p>The center of the closest row had a median tilt of 7.9°, and the end of the farthest row had the largest, 35.7°. Tilt also grew toward both ends of the same row (closest row: 7.9° at the center, 21.0° at the end). Over all 398 attempts, the correlation between tilt and distance to the camera was 0.87. The two scenes below are the median attempts at each position. The left column shows the head-camera image. The right column shows a colored point cloud built from depth after re-rendering the same scene in the simulator. Both overlay the CenterPose pose (the PnP result) without depth correction.</p>
 <p><img src="../assets/images/ai-worker-centerpose-camera-cloud.webp" alt="Each row shows one position, with the head-camera image on the left and a colored point cloud on the right, both overlaid with the CenterPose box and pose axes. At the center of the closest row (0.62 m from the camera), the box fits the bottle in the image with 7.9° tilt and floats slightly above the bottle in the point cloud. At the end of the farthest row (0.79 m), the box tilts 35.7° in the image and floats in the air far from the bottle in the point cloud"></p>
@@ -337,8 +384,12 @@
 <p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="Eight scenes with only the object swapped at the same table spot, in two groups of four. In each group the top row overlays the CenterPose keypoint box on head-camera crops, and the bottom row draws the 3D box from PnP on the same keypoints with each object&#39;s real size, using the PnP position and rotation as is, on the point cloud. Red, green and blue lines are the estimated pose&#39;s x axis, height axis and z axis. The standing bottle (0.84, 7°), coffee can (0.88, 3°) and mug (0.74, 7°) have boxes standing in the same direction as the object. The peanut bag (0.37, 25°) and roasted chestnut bag (0.44, 21°) have tilted boxes, and the jelly bag (0.23, 26°) is below threshold. The white bowl&#39;s box (0.62, 66°) floats tilted above the bowl, and the lying bottle&#39;s dashed box (0.01, 83°) sinks below the table"></p>
 <p><strong>Small bottles in the image were missed.</strong> With the full 672 × 376 image as input, the bottle model detected zero of nine bottle views. Cropping around the bottle raised detection to nine of nine. During collection at 1280 × 720, the bottle was approximately 160–180 px tall and was detected.</p>
 <p><img src="../assets/images/ai-worker-centerpose-camera-check.webp" alt="The projected centers of nine markers align with the rendered positions within 0.52–0.90 px"></p>
+</div>
+        </details>
 
-<h3 id="en-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</h3>
+        <details class="case-section case-disclosure" id="en-results-1-sim-to-sim-and-motion-smoothing">
+          <summary class="case-heading"><h2>Results 1: Sim-to-Sim and motion smoothing</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
+          <div class="case-disclosure-body"><h3 id="en-results-1-sim-to-sim-and-motion-smoothing-grasp-and-return">Grasp and return</h3>
 <p>I tested whether policies trained on automatically collected demonstrations could grasp the bottle and return to the starting pose. The policies trained on 310 GraspNet and 319 CenterPose demonstrations were each evaluated three times at the same 40 collection positions. Each trial lasted 30 seconds, with 15 Hz policy actions, 100 Hz control and the Savitzky–Golay chunk filter disabled.</p>
 <p>Success was scored automatically from joint and object state logs. Return required each joint of the grasping arm to be within 0.1 rad of its starting position, using the median over the final second. Grasp evidence came from a stable, obstructed gripper closure or a lift of at least 1 cm; final gripper state, bottle height and tilt were used to check retention.</p>
 <table>
@@ -363,16 +414,88 @@
 <p>The CenterPose policy succeeded seven more times in this evaluation. Each cell below shows successes out of three attempts. Both policies had fewer successes in the row farthest from the robot.</p>
 <p><img src="../assets/images/ai-worker-policy-return-grid.webp" alt="GraspNet and CenterPose grasp-and-return success counts on the same table background, with smoothing OFF and 100 Hz control. Each of 40 positions was tested three times: GraspNet achieved 88/120 and CenterPose 95/120. The robot is at the bottom; the farthest row totals are 7/24 and 8/24"></p>
 
-<h3 id="en-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</h3>
-<p>Phase 3 will transfer the policy to a physical AI Worker and evaluate the effects of sensor, coordinate frame and control timing differences.</p>
+<h3 id="en-results-1-sim-to-sim-and-motion-smoothing-reducing-wrist-jitter">Reducing wrist jitter</h3>
+<p>The GraspNet policy sometimes shook as the gripper approached the bottle. I applied a second-order Savitzky–Golay filter with a nine-sample window to each predicted action chunk before alignment and interpolation. I repeated the same 40-position test with three attempts per position.</p>
+<table>
+<thead>
+<tr>
+<th>Demonstrations</th>
+<th>Filter off</th>
+<th>Filter on</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GraspNet</td>
+<td>88/120 (73.3%)</td>
+<td>98/120 (81.7%)</td>
+</tr>
+<tr>
+<td>CenterPose</td>
+<td>95/120 (79.2%)</td>
+<td>95/120 (79.2%)</td>
+</tr>
+</tbody></table>
+<details class="case-info">
+<summary>Wrist commands, motion and results by position</summary>
+<p>The filter reduced abrupt changes within the same 15 Hz command sequence.</p>
+<p><img src="../assets/images/ai-worker-smoothed-chunk-15hz.webp" alt="Raw and smoothed wrist targets for one chunk"></p>
+<p>These two 30-second trials started from the same scene. The unfiltered policy on the left missed the lift. The filtered policy on the right lifted the bottle.</p>
+<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-savgol-trial-poster.webp" aria-label="GraspNet trial without and with smoothing"><source src="../assets/videos/ai-worker-savgol-trial.mp4" type="video/mp4"></video></p>
+<p><img src="../assets/images/ai-worker-savgol-100hz.webp" alt="Grasp-and-return successes out of three per position with smoothing enabled for each policy"></p>
+</details>
 </div>
         </details>
 
-        <details class="case-section case-disclosure" id="en-next-steps">
-          <summary class="case-heading"><h2>Next Steps</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
-          <div class="case-disclosure-body"><p>Arm jitter affected some trials. I could not determine whether joint limits or collisions caused the inverse kinematics rejections concentrated in the farthest row.</p>
-<p>Positions outside the training set, bottles lying on their sides, other object shapes and a physical robot still need testing.</p>
-<p>The next experiments will separate joint-limit failures from collisions and extend evaluation to unseen positions and other object shapes. I plan to evaluate chunk blending and smoothing before testing transfer to a physical AI Worker.</p>
+        <details class="case-section case-disclosure" id="en-results-2-sim-to-real-deployment">
+          <summary class="case-heading"><h2>Results 2: Sim-to-Real deployment</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
+          <div class="case-disclosure-body"><h3 id="en-results-2-sim-to-real-deployment-first-test-on-the-physical-robot">First test on the physical robot</h3>
+<p>The gripper moved down beside the bottle and left it on the table. This clip runs at 4× speed.</p>
+<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-miss.webp" aria-label="The gripper misses the bottle on the physical AI Worker"><source src="../assets/videos/ai-worker-real-miss.mp4" type="video/mp4"></video></p>
+
+<h3 id="en-results-2-sim-to-real-deployment-matching-the-simulated-camera-views">Matching the simulated camera views</h3>
+<p>I compared the table edges and gripper positions in the head and wrist views. I adjusted the simulated camera poses and fields of view using photographs of the physical setup.</p>
+<details class="case-info">
+<summary>Camera geometry and field of view in RViz</summary>
+<p>The physical views are above the adjusted simulation views. The bottle positions differ, so I used the images to compare framing.</p>
+<p><img src="../assets/images/ai-worker-real-sim-views.png" alt="Head view flanked by wrist views on the physical robot and in simulation"></p>
+<p>In the robot visualization tool RViz, orange shows the original settings and teal shows the adjusted settings at the same joint angles. The horizontal field of view narrowed from 103.5° to 79.2° at the head. It widened from 60.4° to 78.8° at the left wrist and 79.4° at the right.</p>
+<p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="Original and adjusted camera frustums in RViz"></p>
+<p>The two simulated head camera poses differed by 13.9 mm and 9.2°. I did not measure residual calibration error on the physical robot.</p>
+<p><img src="../assets/images/ai-worker-rviz-head.png" alt="Original and adjusted head camera axes superimposed"></p>
+</details>
+
+<h3 id="en-results-2-sim-to-real-deployment-retraining-on-557-new-demonstrations">Retraining on 557 new demonstrations</h3>
+<p>Moving a camera can reveal parts of the bottle previously hidden by the gripper. Cropping existing frames cannot recover those pixels. I collected new CenterPose demonstrations with the adjusted cameras, recording the head and both wrist views alongside robot states and actions at 15 Hz.</p>
+<details class="case-info">
+<summary>Rendering, data collection and 2D augmentation</summary>
+<p>I compared renderer saturation at 0.9, 1.0, 1.1 and 1.2 under fixed lighting. At 1.2 the table looked too yellow and green. For the brighter bottle trials I used saturation 1.0 and scaled the bottle texture by 1.6.</p>
+<p>The 557 successful simulations included 348 under four lighting settings, 166 across six changes to robot position or heading and 43 with the brighter bottle. Bottle orientation stayed fixed.</p>
+<p>During training I padded each view to a square, resized it to 256 × 256, randomly cropped 95% and resized it back. <a href="https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html">ColorJitter</a> varied saturation between 0.5× and 1.5×. Inference used a center crop with color jitter disabled.</p>
+<p>The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.</p>
+</details>
+<details class="case-info">
+<summary>Changing only the simulated camera settings</summary>
+<p>I held lighting and initial poses fixed and ran the same 150,000-step single-dataset policy twice at each of 40 positions. A lift counted if the bottle rose at least 5 mm for at least 0.5 seconds within a 30-second trial.</p>
+<p>The policy lifted the bottle in 17/80 trials (21.25%) with the original cameras and 56/80 (70%) with the adjusted cameras. This simulation test measured lifting only.</p>
+</details>
+
+<h3 id="en-results-2-sim-to-real-deployment-second-physical-test">Second physical test</h3>
+<p>The robot succeeded in <strong>10 of 16 trials (62.5%)</strong> with a nearby upright bottle and the label facing forward. The video runs at 4× speed. Four views play together for eight seconds, followed by two single-dataset examples and one mixed-policy example. The clips end at the lift.</p>
+<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-picks.webp" aria-label="Four simultaneous bottle picks followed by three larger views of grasping and lifting"><source src="../assets/videos/ai-worker-real-picks.mp4" type="video/mp4"></video></p>
+</div>
+        </details>
+
+        <details class="case-section case-disclosure" id="en-failure-analysis-limitations">
+          <summary class="case-heading"><h2>Failure Analysis &amp; Limitations</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
+          <div class="case-disclosure-body"><h3 id="en-failure-analysis-limitations-return-failures-occurred-on-opposite-sides">Return failures occurred on opposite sides</h3>
+<p>The single-dataset policy sometimes grasped on the left but failed to return to its starting pose. The mixed policy returned on the left but sometimes failed to return on the right.</p>
+<details class="case-info">
+<summary>Testing the possible causes</summary>
+<p>Mixing demonstrations may have changed the distribution of return paths on each side. Differences in wrist camera alignment could also contribute. I plan to repeat mirrored trials at equal distances, score returns separately after successful grasps and compare commanded and measured joint positions during the return.</p>
+</details>
+
+<h3 id="en-failure-analysis-limitations-generalization-beyond-the-test-setup">Generalization beyond the test setup</h3>
+<p>The physical evaluation covered one upright green tea bottle at close range. I plan to vary distance and label direction independently before testing other shapes and orientations. I also plan to separate joint-limit and collision failures in simulation and compare filter windows of five, seven and nine samples.</p>
 </div>
         </details>
 
@@ -385,7 +508,7 @@
       </article>
     </div>
     </div>
-    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-pipeline">Pipeline</a><ol><li><a href="#en-pipeline-data-collection">Data Collection</a></li><li><a href="#en-pipeline-training">Training</a></li><li><a href="#en-pipeline-inference-evaluation">Inference &amp; Evaluation</a></li></ol></li><li><a href="#en-results-and-analysis">Results and Analysis</a><ol><li><a href="#en-results-and-analysis-data-quality-graspnet-vs-centerpose">Data Quality: GraspNet vs CenterPose</a></li><li><a href="#en-results-and-analysis-detailed-centerpose-validation">Detailed CenterPose Validation</a></li><li><a href="#en-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</a></li><li><a href="#en-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</a></li></ol></li><li><a href="#en-next-steps">Next Steps</a></li><li><a href="#en-code">Code</a></li></ol></nav>
+    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-pipeline">Pipeline</a><ol><li><a href="#en-pipeline-data-collection">Data Collection</a></li></ol></li><li><a href="#en-gr00t-training-and-inference">GR00T training and inference</a><ol><li><a href="#en-gr00t-training-and-inference-training">Training</a></li><li><a href="#en-gr00t-training-and-inference-inference-evaluation">Inference &amp; Evaluation</a></li><li><a href="#en-gr00t-training-and-inference-data-quality-graspnet-vs-centerpose">Data Quality: GraspNet vs CenterPose</a></li><li><a href="#en-gr00t-training-and-inference-detailed-centerpose-validation">Detailed CenterPose Validation</a></li></ol></li><li><a href="#en-results-1-sim-to-sim-and-motion-smoothing">Results 1: Sim-to-Sim and motion smoothing</a><ol><li><a href="#en-results-1-sim-to-sim-and-motion-smoothing-grasp-and-return">Grasp and return</a></li><li><a href="#en-results-1-sim-to-sim-and-motion-smoothing-reducing-wrist-jitter">Reducing wrist jitter</a></li></ol></li><li><a href="#en-results-2-sim-to-real-deployment">Results 2: Sim-to-Real deployment</a><ol><li><a href="#en-results-2-sim-to-real-deployment-first-test-on-the-physical-robot">First test on the physical robot</a></li><li><a href="#en-results-2-sim-to-real-deployment-matching-the-simulated-camera-views">Matching the simulated camera views</a></li><li><a href="#en-results-2-sim-to-real-deployment-retraining-on-557-new-demonstrations">Retraining on 557 new demonstrations</a></li><li><a href="#en-results-2-sim-to-real-deployment-second-physical-test">Second physical test</a></li></ol></li><li><a href="#en-failure-analysis-limitations">Failure Analysis &amp; Limitations</a><ol><li><a href="#en-failure-analysis-limitations-return-failures-occurred-on-opposite-sides">Return failures occurred on opposite sides</a></li><li><a href="#en-failure-analysis-limitations-generalization-beyond-the-test-setup">Generalization beyond the test setup</a></li></ol></li><li><a href="#en-code">Code</a></li></ol></nav>
   </div>
   </main>
   <script src="../script.js?v=20261129-1"></script>

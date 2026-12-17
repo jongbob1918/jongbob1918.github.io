@@ -57,17 +57,9 @@ ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는
 
 ![Isaac Lab에서 5줄 × 8열 격자로 놓은 병 40개를 위에서 내려다본 장면. 위치를 보여주려고 한꺼번에 놓았고, 평가는 한 번에 병 1개로 진행했다](../assets/images/ai-worker-fixed40-locations.webp)
 
+<details>
+<summary>Data Quality: GraspNet vs CenterPose</summary>
 
-
-
-
-
-
-
-
-
-
-#### Data Quality: GraspNet vs CenterPose
 #### 1. 비교모델
 
 **GraspNet (GSNet)**
@@ -140,9 +132,7 @@ CenterPose모델은 오브젝트마다 따로 모델을 학습합니다. 지금 
 
 더 정확한 성능 비교를 위해 각각 두가지 데이터를 vla모델을 학습시켜 정확도 테스트를 진행하였습니다.
 
-
-
-
+</details>
 
 ### Model Train
 

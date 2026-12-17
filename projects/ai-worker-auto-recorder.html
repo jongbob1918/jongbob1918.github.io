@@ -49,8 +49,8 @@
 <p><strong>environment</strong> : Isaac lab에서 플라스틱병은 아래 배치로 10회씩 반복하여 총 400회 수집 </p>
 <p><video controls autoplay muted loop playsinline preload="metadata" aria-label="8배속 연속 자동 수집. Isaac Lab 정면 시점에서 AI Worker가 테이블 위 여러 위치에 놓인 병을 차례로 집어 드는 시도를 반복한다"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video></p>
 <p><img src="../assets/images/ai-worker-fixed40-locations.webp" alt="Isaac Lab에서 5줄 × 8열 격자로 놓은 병 40개를 위에서 내려다본 장면. 위치를 보여주려고 한꺼번에 놓았고, 평가는 한 번에 병 1개로 진행했다"></p>
-<h4>Data Quality: GraspNet vs CenterPose</h4>
-<h4>1. 비교모델</h4>
+<details>
+<summary>Data Quality: GraspNet vs CenterPose</summary><h4>1. 비교모델</h4>
 <p><strong>GraspNet (GSNet)</strong><br>3D point cloud 입력으로부터 물체를 안정적으로 집기 위한 최적의 6자유도 그리퍼 자세를 예측하는 딥러닝 파지 추정 모델<br>(그림 출처: GraspNet-1Billion 논문, Fang et al., CVPR 2020)</p>
 <p><img src="../assets/images/ai-worker-graspnet-architecture.webp" alt="GraspNet 구조도. 왼쪽 N×3 점군 입력이 Point Encoder·Decoder를 거쳐 M개 샘플 특징이 되고, ApproachNet이 물체 여부와 접근 방향 점수를 낸다. Group and Align으로 묶은 K개 원통 영역을 OperationNet과 ToleranceNet이 처리해 그리퍼 회전·폭·깊이와 허용 범위를 예측하고, Filtering 뒤 오른쪽 점군 위에 K′개 그리퍼 자세가 출력된다"></p>
 <p><strong>CenterPose</strong><br>rgb이미지를 넣으면 해당 3d박스 자세와 포즈를 출력하는 딥러닝 모델<br>(그림 출처: NVIDIA Isaac ROS CenterPose 문서)</p>
@@ -75,7 +75,7 @@
 <p>&lt;병 카데고리 모델로 다른 물체를 테스트 시각화&gt;<br>각 물체에 따른 자세가 대부분 기울어져있고 자세축도 로봇과 정면이지 않아 파지수집이 정확성이 떨어진다는 판단이 들었습니다.</p>
 <p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="같은 테이블 자리에 물체만 바꾼 여덟 장면을 네 장씩 두 묶음으로 배치했다. 묶음마다 위 줄은 머리 카메라 확대 화면에 CenterPose 키포인트 박스를, 아래 줄은 같은 키포인트를 물체별 실제 크기로 PnP한 위치·회전 그대로의 3D 박스를 포인트클라우드 위에 겹쳤다. 빨강·초록·파랑 선은 추정 자세의 x축·세로축·z축이다. 서 있는 녹차병 0.84·7°, 커피캔 0.88·3°, 머그컵 0.74·7°는 박스가 물체와 같은 방향으로 서 있다. 땅콩 봉지 0.37·25°, 군밤 봉지 0.44·21°는 박스가 기울고, 젤리 봉지는 0.23·26°로 임계값 미만이다. 흰 그릇 0.62·66°는 박스가 그릇 위 공중에 기울어 뜨고, 누운 녹차병 0.01·83°의 점선 박스는 테이블 아래로 들어가 있다"></p>
 <p>더 정확한 성능 비교를 위해 각각 두가지 데이터를 vla모델을 학습시켜 정확도 테스트를 진행하였습니다.</p>
-
+</details>
 <h3 id="ko-pipeline-model-train">Model Train</h3>
 <p>Dataset : GraspNet 시연 310개, CenterPose 시연 319개 각각<br>Model : Nvidia GR00T N1.7 projector + diffusion action head fine turning<br>Train GPU  : Nvidia RTX 5090</p>
 <p>문제상황 :  모델 파인튜닝시 GPU 메모리 부족현상 발생(Out of Memory, OOM)<br>수정사항 : VLM 백본을 기본 fp32 -&gt; 16비트(BF16)로프리징, 학습 시 AdamW -&gt; fused AdamW를 적용</p>

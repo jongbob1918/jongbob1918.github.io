@@ -204,19 +204,30 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > ![Head, left wrist and right wrist camera axes before and after calibration. Only the head camera origin moved.](../assets/images/ai-worker-rviz-axes.png)
 >
-> #### Lighting, saturation and bottle brightness
+> #### Lighting and table color
 >
-> After the first 720 trials, I switched to a dome light and fixed its intensity at 3000. Increasing saturation from the original 0.9 also made the yellow and green tones of the table more vivid.
+> The simulated table looked redder than the real one. I adjusted the lighting, color balance and table material, then compared median red, green and blue (RGB) values in corresponding tabletop regions of the head camera images.
 >
-> **Saturation, top row 0.9 and 1.0, bottom row 1.1 and 1.2**
+> | Tabletop region | R | G | B |
+> | --- | ---: | ---: | ---: |
+> | Real | 170 | 157 | 108 |
+> | Simulation before adjustment | 166 | 113 | 81 |
+> | Simulation after adjustment | 174 | 161 | 113 |
 >
-> ![Head camera at saturation 0.9](../assets/images/ai-worker-saturation-090.png)![Head camera at saturation 1.0](../assets/images/ai-worker-saturation-100.png)![Head camera at saturation 1.1](../assets/images/ai-worker-saturation-110.png)![Head camera at saturation 1.2](../assets/images/ai-worker-saturation-120.png)
+> <span class="table-view"><strong>Real</strong><span>![Physical table with a yellow-brown surface](../assets/images/ai-worker-table-color.png)</span></span><span class="table-view"><strong>Before</strong><span>![Reddish simulated table before adjustment](../assets/images/ai-worker-table-color.png)</span></span><span class="table-view"><strong>After</strong><span>![Simulated table closer to the real table’s yellow-brown color](../assets/images/ai-worker-table-color.png)</span></span>
 >
-> I set saturation to 1.0, reduced the dome light intensity to 2400 and adjusted the table, floor and overall color balance. With these settings fixed, I varied only the bottle texture multiplier.
+> #### Bottle brightness
 >
-> **Bottle texture multiplier of 1.0 (left) and 1.6 (right)**
+> Raising saturation also intensified the colors of the table. For a separate test, I set saturation to 1.0 and adjusted the dome light and background colors. I then varied only the bottle texture multiplier.
 >
-> Mean brightness on a 0–255 scale rose from 61.8 to 77.6 in the bottle region (+26%) and stayed at 128.5 on the table.
+> **Mean brightness in fixed head camera regions (0–255)**
+>
+> | Region | Original (1.0×) | Adjusted (1.6×) |
+> | --- | ---: | ---: |
+> | Bottle body | 61.8 | 77.6 (+26%) |
+> | Table | 128.5 | 128.5 |
+>
+> **Bottle texture multiplier of 1.0× (left) and 1.6× (right)**
 >
 > ![Original bottle texture](../assets/images/ai-worker-brightness-baseline.png)![Bottle texture scaled by 1.6](../assets/images/ai-worker-brightness-bottle_160.png)
 >

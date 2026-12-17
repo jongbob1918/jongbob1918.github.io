@@ -299,19 +299,30 @@ Task : pick up greentea on the table
 >
 > ![왼쪽부터 머리, 왼쪽 손목, 오른쪽 손목 카메라의 보정 전후 좌표축. 머리만 원점이 이동했고 양쪽 손목은 같은 원점에서 방향이 달라졌다.](../assets/images/ai-worker-rviz-axes.png)
 >
-> #### 조명과 채도, 병 밝기 조정
+> #### 조명과 테이블 색상 보정
 >
-> 첫 720회 수집을 마친 뒤 돔 조명으로 바꾸고 강도를 3000으로 고정했습니다. 전체 채도를 기존 0.9배에서 높이자 병과 함께 테이블의 노란색과 녹색도 진해졌습니다.
+> 시뮬레이션의 테이블이 실물보다 붉게 보였습니다. 조명과 화면의 색 균형, 테이블 재질을 조정한 뒤 머리 카메라 영상에서 테이블 일부 영역의 빨강·초록·파랑(RGB) 중앙값을 비교했습니다.
 >
-> **채도 배율 비교 (위 0.9 · 1.0, 아래 1.1 · 1.2)**
+> | 테이블 영역 | R | G | B |
+> | --- | ---: | ---: | ---: |
+> | 실물 | 170 | 157 | 108 |
+> | 시뮬레이션 보정 전 | 166 | 113 | 81 |
+> | 시뮬레이션 보정 후 | 174 | 161 | 113 |
 >
-> ![머리 카메라의 채도 배율 0.9](../assets/images/ai-worker-saturation-090.png)![머리 카메라의 채도 배율 1.0](../assets/images/ai-worker-saturation-100.png)![머리 카메라의 채도 배율 1.1](../assets/images/ai-worker-saturation-110.png)![머리 카메라의 채도 배율 1.2](../assets/images/ai-worker-saturation-120.png)
+> <span class="table-view"><strong>실물</strong><span>![머리 카메라에 보이는 황갈색 실물 테이블](../assets/images/ai-worker-table-color.png)</span></span><span class="table-view"><strong>보정 전</strong><span>![붉은 기가 강한 시뮬레이션 테이블](../assets/images/ai-worker-table-color.png)</span></span><span class="table-view"><strong>보정 후</strong><span>![실물에 가까운 황갈색으로 바뀐 시뮬레이션 테이블](../assets/images/ai-worker-table-color.png)</span></span>
 >
-> 채도는 1.0배로 두고 돔 조명 강도를 2400으로 낮춘 뒤 테이블과 바닥 색상, 화면 전체의 색 균형을 조정했습니다. 이 설정을 고정하고 병 표면의 색상값만 바꿨습니다.
+> #### 병 밝기 조정
+>
+> 전체 채도를 높이자 테이블 색도 진해졌습니다. 별도 실험에서 채도를 1.0배로 두고 돔 조명과 배경색을 조정한 뒤, 병 표면의 색상값만 바꿨습니다.
+>
+> **머리 카메라 영상의 동일 영역에서 측정한 평균 밝기(0~255)**
+>
+> | 측정 영역 | 기존 1.0배 | 조정 후 1.6배 |
+> | --- | ---: | ---: |
+> | 병 몸통 | 61.8 | 77.6 (+26%) |
+> | 테이블 | 128.5 | 128.5 |
 >
 > **병 표면 색상값 비교 (왼쪽 1.0배, 오른쪽 1.6배)**
->
-> 머리 카메라 영상에서 병 몸통의 평균 밝기(0~255)는 61.8에서 77.6으로 약 26% 높아졌고, 테이블은 두 조건 모두 128.5였습니다.
 >
 > ![기본 색상값을 적용한 녹차병](../assets/images/ai-worker-brightness-baseline.png)![병 표면 색상값만 1.6배로 높여 라벨이 밝아진 녹차병](../assets/images/ai-worker-brightness-bottle_160.png)
 >

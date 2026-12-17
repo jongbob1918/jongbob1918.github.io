@@ -160,7 +160,7 @@ The GraspNet policy sometimes shook as the gripper approached the bottle. I appl
 
 ![The AI Worker gripper moves back and forth beside the green tea bottle without grasping it (2× speed).](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
-### Visual gap between simulation and the physical robot
+### Visual Domain Gap
 
 The camera positions and fields of view differed. I matched the simulated camera poses and fields of view to the physical setup using the table edges and grippers as references.
 
@@ -178,9 +178,9 @@ The camera positions and fields of view differed. I matched the simulated camera
 
 ![Grippers and table edges from the same three viewpoints after adjusting camera poses and fields of view](../assets/images/ai-worker-camera-after.png)
 
-I collected **557 successful demonstrations** in the adjusted simulation and retrained the policy for **150,000 steps**.
+I retrained the policy on 557 successful grasps collected in the adjusted simulation.
 
-> [!info]- Camera adjustments, color settings, training and evaluation
+> [!info]- Analysis and adjustments
 >
 > #### Camera geometry
 >
@@ -233,25 +233,24 @@ I collected **557 successful demonstrations** in the adjusted simulation and ret
 >
 > The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.
 >
-> #### Simulation test setup
+> #### Simulation test
 >
-> I kept lighting and the initial robot pose fixed and changed only the camera settings. The test did not require a return to the initial pose.
+> I used the same policy trained for 150,000 steps and changed only the camera settings. Lighting and the initial robot pose stayed fixed for two trials at each of 40 positions per setting.
 >
 > ![Two camera configurations feed the same policy in matched scenes for a bottle lift test](../assets/images/ai-worker-camera-test.svg)
 >
+> A lift counted if the bottle rose at least 5 mm for 0.5 seconds within 30 seconds. The test did not require a return to the initial pose.
+>
+> | Camera settings | Successful lifts |
+> | --- | ---: |
+> | Original | 17/80 (21.25%) |
+> | Adjusted | 56/80 (70.0%) |
+>
+> The video shows the first trial at p21. The maximum lift was 0 mm with the original cameras and 50.1 mm with the adjusted cameras.
+>
 > The original settings reproduced a similar miss. The first physical test used different policies, so this comparison cannot establish the cause of those failures.
 
-#### Simulated grasps with the same retrained policy
-
-I tested each camera setup twice at each of 40 positions. A lift counted if the bottle rose at least 5 mm for 0.5 seconds within 30 seconds.
-
-**Simulation success rate**　Original 17/80 (21.25%) → Adjusted 56/80 (70.0%)
-
-**First trial at p21 (2× speed)**
-
-- Maximum lift of 0 mm with the original cameras (left) and 50.1 mm with adjusted cameras (right)
-
-![The gripper misses the bottle on the left and lifts it on the right](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
+![Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
 
 ### Second physical test
 

@@ -205,7 +205,7 @@
 <h3 id="ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</h3>
 <p>모델 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨리는 현상이 나타났습니다. 100 Hz로 보간하기 전부터 관절 명령이 급격히 바뀌는 구간이 있어, 각 청크에 Savitzky–Golay 필터를 먼저 적용했습니다.</p>
 <details class="case-info">
-<summary>파지 실패 영상과 평활화 전후 관절 명령</summary>
+<summary>청크 평활화 전/후 비교 분석</summary>
 <p><strong>파지실패 영상</strong></p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-failures-quad.webp" aria-label="GraspNet 재평가 실패 영상 네 개의 접근과 파지 시도 구간을 정상 속도로 동시에 보여주는 7초 영상. 왼쪽 위부터 p00 3회차, p06 1회차, p07 3회차, p22 2회차"><source src="../assets/videos/ai-worker-grasp-failures-quad.mp4" type="video/mp4"></video></p>
 <p><strong>같은 청크에 평활화 적용</strong></p>
@@ -273,11 +273,10 @@
 <ul>
 <li>그리퍼와 병이 일직선으로 정렬된 뒤 병에 더 가까이 다가가지 못하고 제자리에서 전후 움직임 반복</li>
 </ul>
-<p><strong>실물 테스트 영상 (2배속)</strong></p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-miss.webp" aria-label="실물 AI Worker의 그리퍼가 녹차병 옆에서 짧은 거리를 반복해 오가며 병을 잡지 못하는 모습 (2배속)"><source src="../assets/videos/ai-worker-real-miss.mp4" type="video/mp4"></video></p>
 
-<h3 id="ko-sim-to-real-visual-domain-gap">Visual Domain Gap</h3>
-<p>실물과 시뮬레이션에서 테이블 모서리와 그리퍼가 보이는 위치가 달랐습니다. 실물 영상에 맞춰 시뮬레이션 카메라의 위치·방향·화각을 조정했습니다.</p>
+<h3 id="ko-sim-to-real-원인-분석-visual-domain-gap">원인 분석 : Visual Domain Gap</h3>
+<p>실물과 시뮬레이션에서 테이블 모서리와 그리퍼가 보이는 위치가 달랐습니다. 실물 영상에 맞춰 시뮬레이션 카메라의 위치·방향·화각과 채도 조정했습니다.</p>
 <p><strong>실물 카메라</strong></p>
 <p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-real.png" alt="실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
 <p><strong>시뮬레이션 카메라 보정 전후</strong></p>
@@ -417,7 +416,6 @@
 <p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="기본 색상값을 적용한 녹차병"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="병 표면 색상값만 1.6배로 높여 라벨이 밝아진 녹차병"></p>
 <h4>실패 재현</h4>
 <p>실물과 시뮬레이션의 영상 차이가 파지 실패에 영향을 줬는지 확인하기 위해 시뮬레이션 카메라와 조명·색상을 실물 영상에 맞췄습니다. 이 환경에서 GraspNet 시연으로 학습한 기존 모델을 다시 시험했습니다.</p>
-<p><strong>기존 모델의 파지 실패 (p04, 최대 상승 높이 0 mm, 2배속)</strong></p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-old-policy-p04-2x.webp" aria-label="보정한 시뮬레이션에서 화면 오른쪽 그리퍼가 녹차병 앞까지 접근했지만 병을 들어 올리지 못한 모습"><source src="../assets/videos/ai-worker-old-policy-p04-2x.mp4" type="video/mp4"></video></p>
 <h4>재학습 및 시뮬레이션 검증</h4>
 <table>
@@ -493,14 +491,12 @@
 <p>시연 수집과 평가는 녹차병 한 종류로만 진행했습니다. 다음에는 물체 종류와 놓인 자세를 한 번에 하나씩 바꿔 파지·복귀 성공률을 비교할 계획입니다.</p>
 <h4>직선 접근 시 주변 물체와의 충돌 위험</h4>
 <p>직선 이동 명령(MoveL)으로 병에 접근하면 그리퍼가 경로에 있는 물체와 부딪힐 수 있습니다. 물체가 밀집한 환경에서도 병에 접근할 수 있도록 충돌이 예상되는 구간에 우회 경로를 추가하려 합니다.</p>
-<h4>평활화 창 크기에 따른 성공률과 관절 명령의 변화</h4>
-<p>평활화는 관절 명령 9개를 한 구간으로 묶는 조건에서만 평가했습니다. 창 크기를 5개와 7개로 줄여 같은 조건에서 파지·복귀 성공률을 비교할 계획입니다. 관절 명령이 얼마나 급격히 변하는지는 가속도의 시간 변화율(jerk)로 비교하려 합니다.</p>
 
         </section>
       </article>
     </div>
     </div>
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#ko-gr00t-학습과-추론">GR00T 학습과 추론</a><ol><li><a href="#ko-gr00t-학습과-추론-파지-모델별-시연으로-학습한-두-정책">파지 모델별 시연으로 학습한 두 정책</a></li><li><a href="#ko-gr00t-학습과-추론-inference">Inference</a></li></ol></li><li><a href="#ko-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#ko-sim-to-sim-baseline-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</a></li><li><a href="#ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</a></li></ol></li><li><a href="#ko-sim-to-real">Sim-to-Real</a><ol><li><a href="#ko-sim-to-real-1차-테스트">1차 테스트</a></li><li><a href="#ko-sim-to-real-visual-domain-gap">Visual Domain Gap</a></li><li><a href="#ko-sim-to-real-2차-테스트">2차 테스트</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</a></li><li><a href="#ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</a></li></ol></li></ol></nav>
+    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#ko-gr00t-학습과-추론">GR00T 학습과 추론</a><ol><li><a href="#ko-gr00t-학습과-추론-파지-모델별-시연으로-학습한-두-정책">파지 모델별 시연으로 학습한 두 정책</a></li><li><a href="#ko-gr00t-학습과-추론-inference">Inference</a></li></ol></li><li><a href="#ko-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#ko-sim-to-sim-baseline-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</a></li><li><a href="#ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</a></li></ol></li><li><a href="#ko-sim-to-real">Sim-to-Real</a><ol><li><a href="#ko-sim-to-real-1차-테스트">1차 테스트</a></li><li><a href="#ko-sim-to-real-원인-분석-visual-domain-gap">원인 분석 : Visual Domain Gap</a></li><li><a href="#ko-sim-to-real-2차-테스트">2차 테스트</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</a></li><li><a href="#ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</a></li></ol></li></ol></nav>
   </div>
     <div class="project-language" data-language-content="en" hidden>
     <div class="project-main">

@@ -370,7 +370,11 @@
 </tbody></table>
 <p><strong>병 표면 색상값 비교 (왼쪽 1.0배, 오른쪽 1.6배)</strong></p>
 <p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="기본 색상값을 적용한 녹차병"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="병 표면 색상값만 1.6배로 높여 라벨이 밝아진 녹차병"></p>
-<h4>시뮬레이션 검증</h4>
+<h4>실패 재현</h4>
+<p>실물과 시뮬레이션의 영상 차이가 파지 실패에 영향을 줬는지 확인하기 위해 시뮬레이션 카메라와 조명·색상을 실물 영상에 맞췄습니다. 이 환경에서 GraspNet 시연으로 학습한 기존 모델을 다시 시험했습니다.</p>
+<p><strong>기존 모델의 파지 실패 (p04, 최대 상승 높이 0 mm, 2배속)</strong></p>
+<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-old-policy-p04-2x.webp" aria-label="보정한 시뮬레이션에서 화면 오른쪽 그리퍼가 녹차병 앞까지 접근했지만 병을 들어 올리지 못한 모습"><source src="../assets/videos/ai-worker-old-policy-p04-2x.mp4" type="video/mp4"></video></p>
+<h4>재학습 및 시뮬레이션 검증</h4>
 <table>
 <thead>
 <tr>
@@ -380,7 +384,7 @@
 </thead>
 <tbody><tr>
 <td>모델</td>
-<td>15만 스텝 재학습한 동일 모델</td>
+<td>성공 시연 557개로 15만 스텝 재학습한 동일 모델</td>
 </tr>
 <tr>
 <td>비교 대상</td>
@@ -803,7 +807,11 @@
 </tbody></table>
 <p><strong>Bottle surface color multiplier of 1.0× (left) and 1.6× (right)</strong></p>
 <p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="Original bottle texture"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="Bottle texture scaled by 1.6"></p>
-<h4>Simulation test</h4>
+<h4>Reproducing the grasp failure</h4>
+<p>To test whether differences between real and simulated images contributed to the failed grasps, I adjusted the simulated cameras, lighting and colors to match the real images and reran the original policy trained on GraspNet demonstrations.</p>
+<p><strong>Failed grasp at p04 with the original policy (2× speed, maximum lift 0 mm)</strong></p>
+<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-old-policy-p04-2x.webp" aria-label="The gripper on the right approaches the green tea bottle in the adjusted simulation but fails to lift it."><source src="../assets/videos/ai-worker-old-policy-p04-2x.mp4" type="video/mp4"></video></p>
+<h4>Retraining and simulation test</h4>
 <table>
 <thead>
 <tr>
@@ -813,7 +821,7 @@
 </thead>
 <tbody><tr>
 <td>Model</td>
-<td>Same model retrained for 150,000 steps</td>
+<td>Same policy retrained for 150,000 steps on 557 successful demonstrations</td>
 </tr>
 <tr>
 <td>Comparison</td>

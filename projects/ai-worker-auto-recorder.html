@@ -276,13 +276,10 @@
 <p><strong>실물 테스트 영상 (2배속)</strong></p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-miss.webp" aria-label="실물 AI Worker의 그리퍼가 녹차병 옆에서 짧은 거리를 반복해 오가며 병을 잡지 못하는 모습 (2배속)"><source src="../assets/videos/ai-worker-real-miss.mp4" type="video/mp4"></video></p>
 
-<h3 id="ko-sim-to-real-원인분석">원인분석</h3>
-<h4>실물로봇과 시뮬간 카메라 오차</h4>
-<p>학습 영상과 실물 영상을 비교하니 머리 카메라에서는 테이블이 차지하는 폭이, 손목 카메라에서는 그리퍼가 보이는 위치가 달랐습니다. 테이블 모서리와 그리퍼를 기준으로 시뮬레이션 카메라의 화각과 자세를 조정했습니다.</p>
-<details class="case-info">
-<summary>실물 카메라 영상과 시뮬레이션 화각 보정</summary>
-<h4>1. 머리·손목 카메라 영상 비교</h4>
-<p>병 위치가 달라 테이블 모서리와 그리퍼를 기준으로 비교했습니다.</p>
+<h3 id="ko-sim-to-real-visual-domain-gap-분석-및-개선">Visual Domain Gap 분석 및 개선</h3>
+<p>학습 영상과 실물 영상의 차이(Visual Domain Gap)가 파지에 영향을 주는지 확인하기 위해 카메라 설정을 비교했습니다. 실물 환경에서 달라질 수 있는 조명과 병의 밝기도 바꿔 가며 학습 데이터를 다시 수집했습니다.</p>
+<h4>1. 카메라 파라미터 보정</h4>
+<p>머리 카메라에서는 테이블이 차지하는 폭이, 손목 카메라에서는 그리퍼가 보이는 위치가 달랐습니다. 촬영마다 병 위치가 달라 테이블 모서리와 그리퍼를 기준으로 시뮬레이션 카메라의 화각과 자세를 조정했습니다.</p>
 <p><strong>실물 카메라</strong></p>
 <p><span class="camera-strip"><img src="../assets/images/ai-worker-real-sim-views.png" alt="실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
 <p><strong>조정 전 시뮬레이션</strong></p>

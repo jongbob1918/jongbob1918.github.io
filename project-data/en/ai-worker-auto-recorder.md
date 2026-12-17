@@ -154,7 +154,7 @@ The GraspNet policy sometimes shook as the gripper approached the bottle. I appl
 
 ## Results 2: Sim-to-Real deployment
 
-### Four missed grasps in the first hardware test (4× speed)
+### Four missed grasps in the first hardware test (1× speed)
 
 ![Four real-world views in a 2×2 grid. The gripper stays beside the green tea bottle in the top row and descends beside it in the bottom row.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 

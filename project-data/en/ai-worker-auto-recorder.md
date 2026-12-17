@@ -180,17 +180,30 @@ I compared the table edges and gripper positions in the head and wrist views. I 
 
 ### Retraining on 557 new demonstrations
 
-Moving a camera can reveal parts of the bottle previously hidden by the gripper. Cropping existing frames cannot recover those pixels. I collected new CenterPose demonstrations with the adjusted cameras, recording the head and both wrist views alongside robot states and actions at 15 Hz.
+I adjusted the simulated camera poses and fields of view using the physical robot’s camera images. I then collected new CenterPose demonstrations with the bottle orientation fixed.
 
-> [!info]- Rendering, data collection and 2D augmentation
+| Collection condition | Successful demonstrations |
+| --- | ---: |
+| Four lighting settings | 348 |
+| Six changes to robot position or heading | 166 |
+| Brighter bottle texture | 43 |
+| Total | 557 |
+
+> [!info]- Simulator saturation settings
 >
 > I compared renderer saturation at 0.9, 1.0, 1.1 and 1.2 under fixed lighting. At 1.2 the table looked too yellow and green. For the brighter bottle trials I used saturation 1.0 and scaled the bottle texture by 1.6.
+
+> [!info]- 2D augmentation and collecting new demonstrations
 >
-> The 557 successful simulations included 348 under four lighting settings, 166 across six changes to robot position or heading and 43 with the brighter bottle. Bottle orientation stayed fixed.
+> **Data collection**
+> I reran the grasps with the adjusted cameras and recorded the head and both wrist views alongside robot states and actions at 15 Hz.
 >
-> During training I padded each view to a square, resized it to 256 × 256, randomly cropped 95% and resized it back. [ColorJitter](https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html) varied saturation between 0.5× and 1.5×. Inference used a center crop with color jitter disabled.
->
-> The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.
+> **2D augmentation**
+> During training I varied the crop and color of recorded frames while keeping the robot states and actions unchanged. I padded each view to a square, resized it to 256 × 256, randomly cropped 95% and resized it back. [ColorJitter](https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html) varied saturation between 0.5× and 1.5×. Inference used a center crop with color jitter disabled.
+
+**Training data**
+
+The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.
 
 > [!info]- Changing only the simulated camera settings
 >

@@ -224,11 +224,7 @@
 
 <h3 id="ko-results-2-sim-to-real-실물-배포-data-collection-model-train">Data Collection &amp; Model Train</h3>
 <p><strong>화각 보정 후 데이터 재수집</strong></p>
-<p>카메라 위치가 바뀌면 그리퍼에 가려져 있던 병의 일부가 보이기도 합니다.<br>기존 영상을 잘라내거나 색을 바꿔서는 가려진 부분을 볼 수 없어, 카메라를 조정한 시뮬레이션에서 CenterPose로 성공 시연 557개를 다시 수집했습니다.</p>
-<details class="case-info">
-<summary>데이터셋 구성과 채도 조정</summary>
-<p><strong>1. 수집 조건별 성공 시연 수</strong></p>
-<p>병의 방향은 고정하고 조명, 로봇의 시작 위치와 방향, 병의 밝기를 바꿔 수집했습니다. 머리와 양쪽 손목 영상에 로봇의 상태와 동작을 맞춰 초당 15프레임으로 저장했습니다.</p>
+<p>실물 카메라 영상에 맞춰 시뮬레이션 카메라의 위치와 화각을 조정한 뒤 CenterPose로 데이터를 다시 수집했습니다.<br>수집하는 동안 병의 방향은 정면으로 고정했습니다.</p>
 <table>
 <thead>
 <tr>
@@ -253,10 +249,15 @@
 <td align="right">557개</td>
 </tr>
 </tbody></table>
-<p><strong>2. 시뮬레이션 채도 조정</strong></p>
-<p>조명을 고정하고 렌더러의 채도 배율을 0.9, 1.0, 1.1, 1.2로 바꿔 비교했습니다. 채도를 1.2까지 올리면 테이블의 노란색과 녹색도 지나치게 진해졌습니다.<br>그래서 병을 밝게 한 43개 시연에서는 채도를 1.0으로 두고 병 표면의 색상값만 1.6배로 조정했습니다.</p>
-<p><strong>3. 학습 시 이미지 증강(2D Augmentation)</strong></p>
-<p>재수집한 영상에도 학습할 때마다 이미지 증강을 적용했습니다. 카메라별로 여백을 넣어 정사각형으로 만들고 256×256으로 축소한 뒤, 95% 영역을 무작위로 잘라 다시 256×256으로 맞췄습니다.<br><a href="https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html">색상 증강(ColorJitter)</a>의 채도 설정값은 0.5로 두어 채도 배율이 0.5에서 1.5 사이로 바뀌도록 했습니다. 실제 추론 시에는 중앙을 자르고 색상 증강은 적용하지 않았습니다.</p>
+<details class="case-info">
+<summary>시뮬레이션 채도 조정</summary>
+<p>조명을 고정하고 채도 배율을 0.9, 1.0, 1.1, 1.2로 바꿔 비교했습니다. 1.2에서는 테이블의 노란색과 녹색도 지나치게 진해졌습니다.<br>병을 밝게 한 43개 시연에서는 채도를 1.0으로 두고 병 표면의 색상값을 1.6배로 조정했습니다.</p>
+</details>
+<details class="case-info">
+<summary>2D Augmentation과 데이터 재수집의 차이</summary>
+<p><strong>데이터 재수집</strong><br>카메라 설정을 변경한 시뮬레이션에서 파지 동작을 다시 실행했습니다. 머리와 양쪽 손목 카메라 영상, 로봇의 상태와 동작을 초당 15프레임으로 기록했습니다.</p>
+<p><strong>학습 시 이미지 증강(2D Augmentation)</strong><br>저장한 시연의 로봇 상태와 동작은 그대로 두고 입력 영상의 크롭 위치와 색상을 바꿨습니다.<br>카메라별로 여백을 넣어 정사각형으로 만들고 256×256으로 축소한 뒤, 95% 영역을 무작위로 잘라 다시 256×256으로 맞췄습니다.</p>
+<p><a href="https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html">색상 증강(ColorJitter)</a>의 채도 설정값은 0.5로 두어 채도 배율이 0.5에서 1.5 사이로 바뀌도록 했습니다. 실제 추론 시에는 중앙을 자르고 색상 증강은 적용하지 않았습니다.</p>
 </details>
 <p><strong>학습 데이터 구성</strong></p>
 <table>
@@ -580,14 +581,42 @@
 </details>
 
 <h3 id="en-results-2-sim-to-real-deployment-retraining-on-557-new-demonstrations">Retraining on 557 new demonstrations</h3>
-<p>Moving a camera can reveal parts of the bottle previously hidden by the gripper. Cropping existing frames cannot recover those pixels. I collected new CenterPose demonstrations with the adjusted cameras, recording the head and both wrist views alongside robot states and actions at 15 Hz.</p>
+<p>I adjusted the simulated camera poses and fields of view using the physical robot’s camera images. I then collected new CenterPose demonstrations with the bottle orientation fixed.</p>
+<table>
+<thead>
+<tr>
+<th>Collection condition</th>
+<th align="right">Successful demonstrations</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Four lighting settings</td>
+<td align="right">348</td>
+</tr>
+<tr>
+<td>Six changes to robot position or heading</td>
+<td align="right">166</td>
+</tr>
+<tr>
+<td>Brighter bottle texture</td>
+<td align="right">43</td>
+</tr>
+<tr>
+<td>Total</td>
+<td align="right">557</td>
+</tr>
+</tbody></table>
 <details class="case-info">
-<summary>Rendering, data collection and 2D augmentation</summary>
+<summary>Simulator saturation settings</summary>
 <p>I compared renderer saturation at 0.9, 1.0, 1.1 and 1.2 under fixed lighting. At 1.2 the table looked too yellow and green. For the brighter bottle trials I used saturation 1.0 and scaled the bottle texture by 1.6.</p>
-<p>The 557 successful simulations included 348 under four lighting settings, 166 across six changes to robot position or heading and 43 with the brighter bottle. Bottle orientation stayed fixed.</p>
-<p>During training I padded each view to a square, resized it to 256 × 256, randomly cropped 95% and resized it back. <a href="https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html">ColorJitter</a> varied saturation between 0.5× and 1.5×. Inference used a center crop with color jitter disabled.</p>
-<p>The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.</p>
 </details>
+<details class="case-info">
+<summary>2D augmentation and collecting new demonstrations</summary>
+<p><strong>Data collection</strong><br>I reran the grasps with the adjusted cameras and recorded the head and both wrist views alongside robot states and actions at 15 Hz.</p>
+<p><strong>2D augmentation</strong><br>During training I varied the crop and color of recorded frames while keeping the robot states and actions unchanged. I padded each view to a square, resized it to 256 × 256, randomly cropped 95% and resized it back. <a href="https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html">ColorJitter</a> varied saturation between 0.5× and 1.5×. Inference used a center crop with color jitter disabled.</p>
+</details>
+<p><strong>Training data</strong></p>
+<p>The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.</p>
 <details class="case-info">
 <summary>Changing only the simulated camera settings</summary>
 <p>I held lighting and initial poses fixed and ran the same 150,000-step single-dataset policy twice at each of 40 positions. A lift counted if the bottle rose at least 5 mm for at least 0.5 seconds within a 30-second trial.</p>

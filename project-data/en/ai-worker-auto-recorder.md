@@ -1,13 +1,13 @@
 ---
 slug: ai-worker-auto-recorder
 title: "ROBOTIS AI Worker: Autonomous Data Collection Pipeline"
-description: I built a pipeline that records successful bottle grasps in simulation and tested the resulting GR00T policies on a physical ROBOTIS AI Worker.
-period: 2026.09–12
+description: I combined grasp estimation with rule-based motion planning so the ROBOTIS AI Worker can pick up objects and save successful episodes automatically. I collected 319 successful demonstrations in 400 attempts in Isaac Lab. A Vision-Language-Action (VLA) policy trained on that dataset achieved a 62.5% grasp success rate in a 40-position evaluation.
+period: 2026.09–11
 team: Personal project
 role: ""
 card:
   imageAlt: "An Autonomous Data Collection Pipeline title card, then a click on the target bottle in the web UI that starts Auto Pick, then an 8x-speed Isaac Lab scene where the AI Worker reaches for bottles at different positions"
-overview: I automated bottle picking and recording to reduce manual teleoperation. In about six hours, I collected 629 successful demonstrations from 800 attempts. A vision-language-action (VLA) policy trained in simulation missed the bottle on the physical robot. I adjusted the simulated cameras using real photographs, collected 557 new demonstrations and retrained. The second physical test recorded 10 successes in 16 trials (62.5%) with a nearby bottle and its label facing forward.
+overview: Vision-Language-Action (VLA) models and imitation learning have made precise robot control possible, but collecting high-quality training data through manual teleoperation takes considerable time and money. I extended ROBOTIS's open-source software with a grasp estimation model and rule-based motion planning so the AI Worker could pick up objects on its own and save only successful episodes. In about six hours, the pipeline logged 800 attempts and saved 629 successful demonstrations (2.98 hours of recorded footage, a 78.6% success rate). I adjusted the simulated cameras using real photographs and retrained on 557 new demonstrations. The second physical test recorded 10 successes in 16 trials (62.5%) with a nearby bottle and its label facing forward.
 demo:
   type: video
   src: ../assets/videos/ai-worker-auto-record-hero.mp4
@@ -69,7 +69,7 @@ The curves show training loss averaged over 1,000-step intervals for the policie
 
 ### Inference & Evaluation
 
-Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay filter disabled for the baseline.
+Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay chunk filter disabled. Evaluation conditions and results are shown below.
 
 ### Data Quality: GraspNet vs CenterPose
 
@@ -116,7 +116,7 @@ Bags were detected as bottles but their axis tilted 21–26°, and the bowl was 
 
 ## Results 1: Sim-to-Sim and motion smoothing
 
-### Grasp and return
+### Sim-to-Sim VLA
 
 I tested whether policies trained on automatically collected demonstrations could grasp the bottle and return to the starting pose. The policies trained on 310 GraspNet and 319 CenterPose demonstrations were each evaluated three times at the same 40 collection positions. Each trial lasted 30 seconds, with 15 Hz policy actions, 100 Hz control and the Savitzky–Golay chunk filter disabled.
 
@@ -215,6 +215,8 @@ The single-dataset policy sometimes grasped on the left but failed to return to 
 > Mixing demonstrations may have changed the distribution of return paths on each side. Differences in wrist camera alignment could also contribute. I plan to repeat mirrored trials at equal distances, score returns separately after successful grasps and compare commanded and measured joint positions during the return.
 
 ### Generalization beyond the test setup
+
+Arm jitter affected some trials. I could not determine whether joint limits or collisions caused the inverse kinematics rejections concentrated in the farthest row.
 
 The physical evaluation covered one upright green tea bottle at close range. I plan to vary distance and label direction independently before testing other shapes and orientations. I also plan to separate joint-limit and collision failures in simulation and compare filter windows of five, seven and nine samples.
 

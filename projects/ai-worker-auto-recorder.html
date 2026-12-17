@@ -209,8 +209,10 @@
 <p><strong>파지실패 영상</strong></p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-failures-quad.webp" aria-label="GraspNet 재평가 실패 영상 네 개의 접근과 파지 시도 구간을 정상 속도로 동시에 보여주는 7초 영상. 왼쪽 위부터 p00 3회차, p06 1회차, p07 3회차, p22 2회차"><source src="../assets/videos/ai-worker-grasp-failures-quad.mp4" type="video/mp4"></video></p>
 <p><strong>같은 청크에 평활화 적용</strong></p>
+<p>손목 관절 명령 qₜ와 앞뒤 4개씩, 총 9개 값에 제곱오차가 가장 작은 2차식을 맞췄습니다. 중심(k = 0)에서의 값 c를 새 명령으로 사용했습니다.</p>
+<div class="project-equation" style="overflow-x:auto; padding:1rem 0; margin:1rem 0"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>min</mi><mo>⁡</mo></mrow><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi></mrow></munder><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mo>−</mo><mn>4</mn></mrow><mn>4</mn></munderover><mo stretchy="false">(</mo><msub><mi>q</mi><mrow><mi>t</mi><mo>+</mo><mi>k</mi></mrow></msub><mo>−</mo><mi>a</mi><msup><mi>k</mi><mn>2</mn></msup><mo>−</mo><mi>b</mi><mi>k</mi><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\min_{a,b,c}\sum_{k=-4}^{4}(q_{t+k}-ak^2-bk-c)^2</annotation></semantics></math></span></div>
+<p>청크의 첫 4개와 끝 4개는 각각 처음 9개와 마지막 9개로 구한 2차식에서 해당 시점의 값을 썼습니다.</p>
 <ul>
-<li>창 크기 9, 다항식 차수 2</li>
 <li>청크 예측 → 평활화 → 정렬 → 100 Hz 보간 → 청크 간 블렌딩</li>
 </ul>
 <p><img src="../assets/images/ai-worker-smoothed-chunk-15hz.webp" alt="같은 15 Hz 손목 관절 청크에서 평활화 OFF(빨간 점선)와 ON(파란 실선)을 비교했다. 평활화 후 스텝별 변화가 완만해진다"></p>

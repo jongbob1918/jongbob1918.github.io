@@ -238,9 +238,9 @@ GraspNet 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨�
 
 평활화의 효과는 학습 데이터에 따라 달랐습니다. 떨림이 개별 실패에 미친 영향은 따로 측정하지 않았습니다.
 
-> [!info]- 평활화 적용 후 위치별 성공 횟수
->
-> ![100 Hz·청크 평활화 ON에서 위치별 파지·복귀 성공 횟수. 왼쪽 GraspNet은 98/120, 오른쪽 CenterPose는 95/120이다. 각 칸은 3회 중 성공 횟수이고 로봇은 아래쪽에 있다](../assets/images/ai-worker-savgol-100hz.webp)
+**평활화 적용 후 위치별 성공 횟수**
+
+![100 Hz·청크 평활화 ON에서 위치별 파지·복귀 성공 횟수. 왼쪽 GraspNet은 98/120, 오른쪽 CenterPose는 95/120이다. 각 칸은 3회 중 성공 횟수이고 로봇은 아래쪽에 있다](../assets/images/ai-worker-savgol-100hz.webp)
 
 ## Results 2: Sim-to-Real 실물 배포
 

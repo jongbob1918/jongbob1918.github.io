@@ -156,9 +156,9 @@ The GraspNet policy sometimes shook as the gripper approached the bottle. I appl
 
 ### Picking up a green tea bottle (first physical test)
 
-**Three missed grasps (1× speed)**
+**Successful grasps: 0/10**
 
-![Three side-by-side clips from the first hardware test. In each clip the gripper moves down beside the green tea bottle, leaving it on the table.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
+![The AI Worker gripper descends beside the green tea bottle, leaving it on the table.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
 ### Matching the simulated camera views
 

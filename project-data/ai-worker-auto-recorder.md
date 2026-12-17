@@ -245,12 +245,9 @@ GraspNet 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨�
 ## Results 2: 실물 로봇 파지 평가 (Sim-to-Real)
 
 ### 1차 테스트
+결과 : 0/10
 
-**실물 AI Worker의 녹차병 파지 실패 사례 3건 (1배속)**
-
-세 사례 모두 그리퍼가 병의 중심을 벗어났습니다. 파지 위치가 어긋난 원인을 찾기 위해 학습과 실물 테스트 때 모델에 입력된 영상을 비교했습니다.
-
-![1차 실물 테스트 세 장면을 가로로 나란히 배치했다. 세 장면 모두 그리퍼가 녹차병 옆으로 내려가고 병은 테이블에 남는다.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
+![실물 AI Worker의 그리퍼가 녹차병 옆으로 내려가고 병은 테이블에 남는다.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
 ### 실물 영상에 맞춘 시뮬레이션 카메라 조정
 

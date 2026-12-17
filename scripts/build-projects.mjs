@@ -136,6 +136,7 @@ for (const file of files) {
   validateOrder(data.order ?? 999, 'order', file);
   if (data.detail !== undefined && typeof data.detail !== 'boolean') throw new Error(`${file}: detail must be true or false`);
   if (data.collapsibleSections !== undefined && typeof data.collapsibleSections !== 'boolean') throw new Error(`${file}: collapsibleSections must be true or false`);
+  if (data.collapsibleSubsections !== undefined && typeof data.collapsibleSubsections !== 'boolean') throw new Error(`${file}: collapsibleSubsections must be true or false`);
   const englishFile = `en/${data.slug}.md`;
   const { data: englishData, content: englishContent } = matter(await readFile(join(englishDataDirectory, `${data.slug}.md`), 'utf8'));
   if (englishData.slug !== data.slug) throw new Error(`${englishFile}: slug must match ${data.slug}`);
@@ -166,8 +167,9 @@ for (const file of files) {
     if (!Number.isFinite(item.duration) || item.duration <= 0) throw new Error(`${file}: sequence duration must be positive`);
   }
   const defaults = { description: '', period: '', team: '', role: '', overview: '', skills: [], repository: '' };
-  const project = { ...defaults, ...data, shortName: data.shortName || data.title, sections: parseSections(content, data.collapsibleSections === true) };
-  const englishProject = { ...defaults, ...englishData, sections: parseSections(englishContent, data.collapsibleSections === true, 'en') };
+  const collapseSubsections = data.collapsibleSections === true && data.collapsibleSubsections !== false;
+  const project = { ...defaults, ...data, shortName: data.shortName || data.title, sections: parseSections(content, collapseSubsections) };
+  const englishProject = { ...defaults, ...englishData, sections: parseSections(englishContent, collapseSubsections, 'en') };
   const hasDetail = data.detail !== false;
   if (hasDetail) generatedPages.set(`${project.slug}.html`, renderProjectDetail(project, { ko: project, en: englishProject }, file));
   catalog.push({

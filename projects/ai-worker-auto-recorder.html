@@ -44,9 +44,8 @@
 <details>
 <summary>ROS 2 노드·토픽 상세 구조</summary>
 <img src="../assets/images/ai-worker-auto-record-architecture.webp" alt="웹 화면 클릭이 cyclo_intelligence의 auto_recorder_node로 전달되고, grasp_server의 GraspNet 추론 결과로 ai_worker 컨트롤러가 8단계 파지 동작을 실행하며 cyclo_data가 센서·명령을 기록하는 상세 구조" loading="lazy">
-</details><details class="case-subdisclosure" id="ko-pipeline-data-collection">
-<summary><h3>Data Collection</h3></summary>
-<div class="case-subdisclosure-body"><h4>Task : Pick up the plastic bottle</h4>
+</details><h3 id="ko-pipeline-data-collection">Data Collection</h3>
+<h4>Task : Pick up the plastic bottle</h4>
 <p><strong>environment</strong> : Isaac lab에서 플라스틱병은 아래 배치로 10회씩 반복하여 총 400회 수집 </p>
 <p><video controls autoplay muted loop playsinline preload="metadata" aria-label="8배속 연속 자동 수집. Isaac Lab 정면 시점에서 AI Worker가 테이블 위 여러 위치에 놓인 병을 차례로 집어 드는 시도를 반복한다"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video></p>
 <p><img src="../assets/images/ai-worker-fixed40-locations.webp" alt="Isaac Lab에서 5줄 × 8열 격자로 놓은 병 40개를 위에서 내려다본 장면. 위치를 보여주려고 한꺼번에 놓았고, 평가는 한 번에 병 1개로 진행했다"></p>
@@ -76,37 +75,31 @@
 <p>&lt;병 카데고리 모델로 다른 물체를 테스트 시각화&gt;<br>각 물체에 따른 자세가 대부분 기울어져있고 자세축도 로봇과 정면이지 않아 파지수집이 정확성이 떨어진다는 판단이 들었습니다.</p>
 <p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="같은 테이블 자리에 물체만 바꾼 여덟 장면을 네 장씩 두 묶음으로 배치했다. 묶음마다 위 줄은 머리 카메라 확대 화면에 CenterPose 키포인트 박스를, 아래 줄은 같은 키포인트를 물체별 실제 크기로 PnP한 위치·회전 그대로의 3D 박스를 포인트클라우드 위에 겹쳤다. 빨강·초록·파랑 선은 추정 자세의 x축·세로축·z축이다. 서 있는 녹차병 0.84·7°, 커피캔 0.88·3°, 머그컵 0.74·7°는 박스가 물체와 같은 방향으로 서 있다. 땅콩 봉지 0.37·25°, 군밤 봉지 0.44·21°는 박스가 기울고, 젤리 봉지는 0.23·26°로 임계값 미만이다. 흰 그릇 0.62·66°는 박스가 그릇 위 공중에 기울어 뜨고, 누운 녹차병 0.01·83°의 점선 박스는 테이블 아래로 들어가 있다"></p>
 <p>더 정확한 성능 비교를 위해 각각 두가지 데이터를 vla모델을 학습시켜 정확도 테스트를 진행하였습니다.</p>
-</div>
-</details>
-<details class="case-subdisclosure" id="ko-pipeline-model-train">
-<summary><h3>Model Train</h3></summary>
-<div class="case-subdisclosure-body"><p>Dataset : GraspNet 시연 310개, CenterPose 시연 319개 각각<br>Model : Nvidia GR00T N1.7 projector + diffusion action head fine turning<br>Train GPU  : Nvidia RTX 5090</p>
+
+<h3 id="ko-pipeline-model-train">Model Train</h3>
+<p>Dataset : GraspNet 시연 310개, CenterPose 시연 319개 각각<br>Model : Nvidia GR00T N1.7 projector + diffusion action head fine turning<br>Train GPU  : Nvidia RTX 5090</p>
 <p>문제상황 :  모델 파인튜닝시 GPU 메모리 부족현상 발생(Out of Memory, OOM)<br>수정사항 : VLM 백본을 기본 fp32 -&gt; 16비트(BF16)로프리징, 학습 시 AdamW -&gt; fused AdamW를 적용</p>
 <p>배치 크기 8<br>학습률 0.0001<br>Step 150,000</p>
 <p><img src="../assets/images/ai-worker-training-loss.webp" alt="GraspNet 시연 310개와 CenterPose 시연 319개로 학습한 GR00T N1.7의 손실 곡선. 150,000스텝까지 두 정책의 손실이 감소하며, 세로축은 로그 스케일이고 각 점은 1,000스텝 구간 평균이다"></p>
-</div>
-</details>
-<details class="case-subdisclosure" id="ko-pipeline-inference">
-<summary><h3>Inference</h3></summary>
-<div class="case-subdisclosure-body"><p><strong>기존 cyclo intelligence inference pipeline</strong></p>
+
+<h3 id="ko-pipeline-inference">Inference</h3>
+<p><strong>기존 cyclo intelligence inference pipeline</strong></p>
 <p>청크는 모델이 한 번의 추론으로 예측한 연속 동작 묶음입니다. 이번 평가에서는 이전 청크를 실행하는 동안 다음 청크를 예측하는 비동기 방식으로 동작했습니다.</p>
 <p><img src="../assets/images/ai-worker-inference-setup.webp" alt="GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 15 Hz 간격의 관절 명령 16개를 한 청크로 예측한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 선형 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다"></p>
-<h4>상세 작동방식</h4>
-<p><strong>L2 정렬</strong><br>각 점은 청크 안의 한 시점에 실행할 관절 명령입니다. 새 청크를 처음부터 쓰지 않고, 이전 청크의 마지막 명령과 관절값이 가장 가까운 스텝을 찾아 그다음부터 연결합니다</p>
+<details>
+<summary>상세 작동방식</summary><p><strong>L2 정렬</strong><br>각 점은 청크 안의 한 시점에 실행할 관절 명령입니다. 새 청크를 처음부터 쓰지 않고, 이전 청크의 마지막 명령과 관절값이 가장 가까운 스텝을 찾아 그다음부터 연결합니다</p>
 <p><img src="../assets/images/ai-worker-chunk-alignment.webp" alt="시간순 명령 16개 중 이전 마지막 명령과 L2 거리가 가장 작은 6번을 찾고, 앞부분을 건너뛴 뒤 7번부터 연결하는 두 장면"></p>
 <p><strong>선형 보간 작동방식</strong><br>15 Hz 명령 사이(약 66.7 ms)를 선형 보간해, 로봇에 100 Hz(10 ms 간격)로 보냅니다.</p>
 <p><img src="../assets/images/ai-worker-chunk-interpolation.webp" alt="15 Hz 선형 보간 설명용 예시. 66.7 ms 동안 20도에서 30도로 변하는 두 명령 사이에 10 ms 간격의 값을 초록 점으로 채운다"></p>
 <p><strong>청크 경계의 선형 블렌딩</strong><br>청크가 바뀔 때마다 처음 0.2초 동안 이전 마지막 명령과 보간한 새 명령을 가중 평균합니다.</p>
 <p><img src="../assets/images/ai-worker-chunk-blending.webp" alt="설명용 관절 명령 시간 그래프. 이전 청크의 마지막 값에서 파란 출력선이 출발해 초록 점선의 새 명령으로 합류하며, 청크 경계 뒤 0.2초가 강조되어 있다"></p>
-</div>
 </details></div>
         </details>
 
         <details class="case-section case-disclosure" id="ko-results-and-analysis">
           <summary class="case-heading"><h2>Results and Analysis</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><details class="case-subdisclosure" id="ko-results-and-analysis-sim-to-sim-vla">
-<summary><h3>Sim-to-Sim VLA</h3></summary>
-<div class="case-subdisclosure-body"><table>
+          <div class="case-disclosure-body"><h3 id="ko-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</h3>
+<table>
 <thead>
 <tr>
 <th>Training data</th>
@@ -168,13 +161,10 @@
 </tbody></table>
 <p>평활화 적용 후 위치별 성공 횟수입니다.</p>
 <p><img src="../assets/images/ai-worker-savgol-100hz.webp" alt="100 Hz·청크 평활화 ON에서 위치별 파지·복귀 성공 횟수. 왼쪽 GraspNet은 98/120, 오른쪽 CenterPose는 95/120이다. 각 칸은 3회 중 성공 횟수이고 로봇은 아래쪽에 있다"></p>
+
+<h3 id="ko-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</h3>
+<p>실물 AI Worker로 테스트를 진행할 예정입니다.</p>
 </div>
-</details>
-<details class="case-subdisclosure" id="ko-results-and-analysis-sim-to-real-transfer">
-<summary><h3>Sim-to-Real Transfer</h3></summary>
-<div class="case-subdisclosure-body"><p>실물 AI Worker로 테스트를 진행할 예정입니다.</p>
-</div>
-</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="ko-conclusions-and-next-steps">
@@ -211,9 +201,8 @@
       <article class="case-study">
         <details class="case-section case-disclosure" id="en-pipeline">
           <summary class="case-heading"><h2>Pipeline</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
-          <div class="case-disclosure-body"><details class="case-subdisclosure" id="en-pipeline-data-collection">
-<summary><h3>Data Collection</h3></summary>
-<div class="case-subdisclosure-body"><p>I built an eight-stage automatic collection pipeline, from grasp candidate selection through recording, as a personal project on top of ROBOTIS&#39;s open-source software. Cyclo Intelligence handles data collection and management, and Cyclo Control handles motion planning and control.</p>
+          <div class="case-disclosure-body"><h3 id="en-pipeline-data-collection">Data Collection</h3>
+<p>I built an eight-stage automatic collection pipeline, from grasp candidate selection through recording, as a personal project on top of ROBOTIS&#39;s open-source software. Cyclo Intelligence handles data collection and management, and Cyclo Control handles motion planning and control.</p>
 <p>Clicking a bottle in the browser generates grasp candidates from the surrounding point cloud, then triggers the approach, grasp, lift and recording sequence. An attempt is saved as a training demonstration only if the bottle is lifted at least 3.5 cm, held for 0.5 seconds and the recording is saved.</p>
 <div class="media-grid media-grid-natural"><figure class="feature-media"><img src="../assets/images/ai-worker-cyclo-intelligence.webp" alt="ROBOTIS Cyclo software stack with Cyclo Intelligence highlighted, covering data collection, data curation and model inference" loading="lazy"></figure><figure class="feature-media"><img src="../assets/images/ai-worker-cyclo-control.webp" alt="ROBOTIS Cyclo software stack with Cyclo Control highlighted, covering tool center point control, MoveJ joint control and collision avoidance" loading="lazy"></figure></div><p><img src="../assets/images/ai-worker-auto-record-pipeline.webp" alt="Four stages of automatic recording: target selection, grasp inference, motion generation, and execution with recording. Camera images and joint states are saved through cyclo_data"></p>
 <h4>Detailed system diagram</h4>
@@ -263,29 +252,23 @@
 </tr>
 </tbody></table>
 <p>For upright-bottle collection, I used the center estimated by CenterPose with a fixed grasp orientation. This decision followed checks of estimated tilt and repeated grasp variation.</p>
-</div>
-</details>
-<details class="case-subdisclosure" id="en-pipeline-training">
-<summary><h3>Training</h3></summary>
-<div class="case-subdisclosure-body"><p>Training NVIDIA GR00T N1.7 on one RTX 5090 (32 GB) ran out of memory at the first optimizer step. Fused AdamW still exceeded available memory with the frozen language and vision backbone in 32-bit floating point (FP32).</p>
+
+<h3 id="en-pipeline-training">Training</h3>
+<p>Training NVIDIA GR00T N1.7 on one RTX 5090 (32 GB) ran out of memory at the first optimizer step. Fused AdamW still exceeded available memory with the frozen language and vision backbone in 32-bit floating point (FP32).</p>
 <p>I loaded the frozen backbone in 16-bit floating point (BF16) and used fused AdamW. Of the model&#39;s 3.14 billion parameters, I trained about 1.62 billion in the connector and action generator.</p>
 <p>Training completed 150,000 steps with a batch size of 8 and a learning rate of 0.0001.</p>
 <p>The curves show training loss averaged over 1,000-step intervals for the policies trained on 310 GraspNet demonstrations and 319 CenterPose demonstrations. Mean loss over the final 10,000 steps was 0.00241 and 0.00224, respectively. These are training losses; grasp performance is measured in the evaluation below.</p>
 <p><img src="../assets/images/ai-worker-training-loss.webp" alt="GR00T N1.7 training loss for 310 GraspNet demonstrations and 319 CenterPose demonstrations. Both curves decrease through 150,000 steps; each point is a 1,000-step mean on a logarithmic vertical axis"></p>
+
+<h3 id="en-pipeline-inference-evaluation">Inference &amp; Evaluation</h3>
+<p>Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay chunk filter disabled. Evaluation conditions and results are shown below.</p>
 </div>
-</details>
-<details class="case-subdisclosure" id="en-pipeline-inference-evaluation">
-<summary><h3>Inference &amp; Evaluation</h3></summary>
-<div class="case-subdisclosure-body"><p>Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay chunk filter disabled. Evaluation conditions and results are shown below.</p>
-</div>
-</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="en-results-and-analysis">
           <summary class="case-heading"><h2>Results and Analysis</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
-          <div class="case-disclosure-body"><details class="case-subdisclosure" id="en-results-and-analysis-data-quality-graspnet-vs-centerpose">
-<summary><h3>Data Quality: GraspNet vs CenterPose</h3></summary>
-<div class="case-subdisclosure-body"><table>
+          <div class="case-disclosure-body"><h3 id="en-results-and-analysis-data-quality-graspnet-vs-centerpose">Data Quality: GraspNet vs CenterPose</h3>
+<table>
 <thead>
 <tr>
 <th></th>
@@ -337,11 +320,9 @@
 <p>I grouped the target grasp poses from successful attempts by location. I measured position variation using standard deviation and orientation variation as the angular deviation from the mean orientation. The analysis used locations with at least two successes, covering 34 for GraspNet and 32 for CenterPose.</p>
 <p><img src="../assets/images/ai-worker-grasp-success-grid.webp" alt="Two heatmaps compare successful grasps across 40 positions. GraspNet does better in the farthest row at X = 0.295 m, CenterPose does better at X = 0.340 m, and both are nearly perfect across the three closest rows"></p>
 <p>In 169 of the 171 failed attempts, inverse kinematics rejected every candidate while computing arm joint angles for the target pose. Failures clustered in the farthest row (27 successes in 160 attempts). Every attempt at X = 0.430 m and X = 0.475 m succeeded. I could not isolate joint limits from collisions as the cause.</p>
-</div>
-</details>
-<details class="case-subdisclosure" id="en-results-and-analysis-detailed-centerpose-validation">
-<summary><h3>Detailed CenterPose Validation</h3></summary>
-<div class="case-subdisclosure-body"><p><strong>The pose of an upright bottle came out tilted.</strong> The bottle always stood upright, yet the height axis estimated by CenterPose leaned away from vertical. I measured this angle by position across 398 CenterPose attempts in the experiment above.</p>
+
+<h3 id="en-results-and-analysis-detailed-centerpose-validation">Detailed CenterPose Validation</h3>
+<p><strong>The pose of an upright bottle came out tilted.</strong> The bottle always stood upright, yet the height axis estimated by CenterPose leaned away from vertical. I measured this angle by position across 398 CenterPose attempts in the experiment above.</p>
 <p>The center of the closest row had a median tilt of 7.9°, and the end of the farthest row had the largest, 35.7°. Tilt also grew toward both ends of the same row (closest row: 7.9° at the center, 21.0° at the end). Over all 398 attempts, the correlation between tilt and distance to the camera was 0.87. The two scenes below are the median attempts at each position. The left column shows the head-camera image. The right column shows a colored point cloud built from depth after re-rendering the same scene in the simulator. Both overlay the CenterPose pose (the PnP result) without depth correction.</p>
 <p><img src="../assets/images/ai-worker-centerpose-camera-cloud.webp" alt="Each row shows one position, with the head-camera image on the left and a colored point cloud on the right, both overlaid with the CenterPose box and pose axes. At the center of the closest row (0.62 m from the camera), the box fits the bottle in the image with 7.9° tilt and floats slightly above the bottle in the point cloud. At the end of the farthest row (0.79 m), the box tilts 35.7° in the image and floats in the air far from the bottle in the point cloud"></p>
 <p>Farther positions are also viewed from a shallower angle, so the effects of distance and viewing angle could not be separated. For this reason, the final grasp did not use the CenterPose rotation. It used the estimated center with a fixed orientation rule for upright bottles.</p>
@@ -351,11 +332,9 @@
 <p><img src="../assets/images/ai-worker-centerpose-objects.webp" alt="Eight scenes with only the object swapped at the same table spot, in two groups of four. In each group the top row overlays the CenterPose keypoint box on head-camera crops, and the bottom row draws the 3D box from PnP on the same keypoints with each object&#39;s real size, using the PnP position and rotation as is, on the point cloud. Red, green and blue lines are the estimated pose&#39;s x axis, height axis and z axis. The standing bottle (0.84, 7°), coffee can (0.88, 3°) and mug (0.74, 7°) have boxes standing in the same direction as the object. The peanut bag (0.37, 25°) and roasted chestnut bag (0.44, 21°) have tilted boxes, and the jelly bag (0.23, 26°) is below threshold. The white bowl&#39;s box (0.62, 66°) floats tilted above the bowl, and the lying bottle&#39;s dashed box (0.01, 83°) sinks below the table"></p>
 <p><strong>Small bottles in the image were missed.</strong> With the full 672 × 376 image as input, the bottle model detected zero of nine bottle views. Cropping around the bottle raised detection to nine of nine. During collection at 1280 × 720, the bottle was approximately 160–180 px tall and was detected.</p>
 <p><img src="../assets/images/ai-worker-centerpose-camera-check.webp" alt="The projected centers of nine markers align with the rendered positions within 0.52–0.90 px"></p>
-</div>
-</details>
-<details class="case-subdisclosure" id="en-results-and-analysis-sim-to-sim-vla">
-<summary><h3>Sim-to-Sim VLA</h3></summary>
-<div class="case-subdisclosure-body"><p>I tested whether policies trained on automatically collected demonstrations could grasp the bottle and return to the starting pose. The policies trained on 310 GraspNet and 319 CenterPose demonstrations were each evaluated three times at the same 40 collection positions. Each trial lasted 30 seconds, with 15 Hz policy actions, 100 Hz control and the Savitzky–Golay chunk filter disabled.</p>
+
+<h3 id="en-results-and-analysis-sim-to-sim-vla">Sim-to-Sim VLA</h3>
+<p>I tested whether policies trained on automatically collected demonstrations could grasp the bottle and return to the starting pose. The policies trained on 310 GraspNet and 319 CenterPose demonstrations were each evaluated three times at the same 40 collection positions. Each trial lasted 30 seconds, with 15 Hz policy actions, 100 Hz control and the Savitzky–Golay chunk filter disabled.</p>
 <p>Success was scored automatically from joint and object state logs. Return required each joint of the grasping arm to be within 0.1 rad of its starting position, using the median over the final second. Grasp evidence came from a stable, obstructed gripper closure or a lift of at least 1 cm; final gripper state, bottle height and tilt were used to check retention.</p>
 <table>
 <thead>
@@ -378,13 +357,10 @@
 </tbody></table>
 <p>The CenterPose policy succeeded seven more times in this evaluation. Each cell below shows successes out of three attempts. Both policies had fewer successes in the row farthest from the robot.</p>
 <p><img src="../assets/images/ai-worker-policy-return-grid.webp" alt="GraspNet and CenterPose grasp-and-return success counts on the same table background, with smoothing OFF and 100 Hz control. Each of 40 positions was tested three times: GraspNet achieved 88/120 and CenterPose 95/120. The robot is at the bottom; the farthest row totals are 7/24 and 8/24"></p>
+
+<h3 id="en-results-and-analysis-sim-to-real-transfer">Sim-to-Real Transfer</h3>
+<p>Phase 3 will transfer the policy to a physical AI Worker and evaluate the effects of sensor, coordinate frame and control timing differences.</p>
 </div>
-</details>
-<details class="case-subdisclosure" id="en-results-and-analysis-sim-to-real-transfer">
-<summary><h3>Sim-to-Real Transfer</h3></summary>
-<div class="case-subdisclosure-body"><p>Phase 3 will transfer the policy to a physical AI Worker and evaluate the effects of sensor, coordinate frame and control timing differences.</p>
-</div>
-</details></div>
         </details>
 
         <details class="case-section case-disclosure" id="en-next-steps">

@@ -348,8 +348,10 @@ Task : pick up greentea on the table
 > 비교 영상은 p21 위치의 첫 시도입니다. 병의 최대 상승 높이는 보정 전 0 mm, 보정 후 50.1 mm였습니다.
 >
 > 보정 전 설정에서 실물과 비슷한 실패를 재현했습니다. 다만 1차 실물 테스트와 다른 모델을 사용해 당시 실패 원인까지 확정할 수는 없습니다.
-
-![시뮬레이션 파지 비교 영상(2배속). 왼쪽은 카메라 보정 전 그리퍼가 병 옆에서 움직이고, 오른쪽은 보정 후 병을 집어 올린다.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
+>
+> #### 카메라 보정 전(왼쪽)과 보정 후(오른쪽) 파지 비교 (2배속)
+>
+> ![시뮬레이션 파지 비교 영상(2배속). 왼쪽은 카메라 보정 전 그리퍼가 병 옆에서 움직이고, 오른쪽은 보정 후 병을 집어 올린다.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
 
 ### 2차 테스트
 

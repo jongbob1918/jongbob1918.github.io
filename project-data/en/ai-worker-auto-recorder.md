@@ -249,8 +249,10 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > The video shows the first trial at p21. The maximum lift was 0 mm with the original cameras and 50.1 mm with the adjusted cameras.
 >
 > The original settings reproduced a similar miss. The first physical test used different policies, so this comparison cannot establish the cause of those failures.
-
-![Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
+>
+> #### Simulated grasps with original (left) and adjusted (right) cameras at 2× speed
+>
+> ![Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
 
 ### Second physical test
 

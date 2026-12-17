@@ -302,9 +302,7 @@ I collected 557 successful grasp demonstrations in the adjusted simulation and u
 >
 > #### Reproducing the grasp failure
 >
-> To test whether differences between real and simulated images contributed to the failed grasps, I adjusted the simulated cameras, lighting and colors to match the real images and reran the original policy trained on GraspNet demonstrations.
->
-> **Failed grasp at p04 with the original policy (2× speed, maximum lift 0 mm)**
+> To test whether differences between real and simulated images contributed to the failed grasps, I adjusted the simulated cameras, lighting and colors to match the real images. In the adjusted simulation, I reran the original policy trained on GraspNet demonstrations.
 >
 > ![The gripper on the right approaches the green tea bottle in the adjusted simulation but fails to lift it.](../assets/videos/ai-worker-old-policy-p04-2x.mp4 "../assets/images/ai-worker-old-policy-p04-2x.webp")
 >

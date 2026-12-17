@@ -263,7 +263,7 @@ I collected 557 successful grasp demonstrations in the adjusted simulation and u
 > | Left wrist | 60.4° | 78.8° |
 > | Right wrist | 60.4° | 79.4° |
 >
-> **Camera views at the same joint angles in RViz**
+> **Fields of view at identical joint angles in the ROS visualization tool (RViz)**
 >
 > ![In RViz, the orange robot on the right shows the original fields of view and the teal robot on the left shows the adjusted fields of view at the same joint angles.](../assets/images/ai-worker-rviz-frustums.png)
 >
@@ -281,7 +281,7 @@ I collected 557 successful grasp demonstrations in the adjusted simulation and u
 > | Left wrist | −0.90 | +0.76 | +3.13 |
 > | Right wrist | +2.97 | +0.07 | +3.35 |
 >
-> **Camera positions and orientations in RViz**
+> **Camera positions and orientations before and after calibration in RViz**
 >
 > ![Head, left wrist and right wrist camera axes before and after calibration. Only the head camera origin moved.](../assets/images/ai-worker-rviz-axes.png)
 >
@@ -308,7 +308,7 @@ I collected 557 successful grasp demonstrations in the adjusted simulation and u
 >
 > **Bottle surface color multiplier of 1.0× (left) and 1.6× (right)**
 >
-> ![Original bottle texture](../assets/images/ai-worker-brightness-baseline.png)![Bottle texture scaled by 1.6](../assets/images/ai-worker-brightness-bottle_160.png)
+> ![Green tea bottle with the original surface color](../assets/images/ai-worker-brightness-baseline.png)![The label appears brighter with the bottle’s surface color scaled by 1.6](../assets/images/ai-worker-brightness-bottle_160.png)
 >
 > #### Reproducing the grasp failure
 >
@@ -331,8 +331,8 @@ I collected 557 successful grasp demonstrations in the adjusted simulation and u
 >
 > | Camera settings | Grasp success rate |
 > | --- | ---: |
-> | Original | 17/80 (21.25%) |
-> | Adjusted | 56/80 (70.0%) |
+> | Before calibration | 17/80 (21.25%) |
+> | After calibration | 56/80 (70.0%) |
 >
 > ![Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right.](../assets/videos/ai-worker-camera-calibration-2x.mp4 "../assets/images/ai-worker-camera-calibration-2x.webp")
 

@@ -794,7 +794,7 @@
 <td align="right">79.4°</td>
 </tr>
 </tbody></table>
-<p><strong>Camera views at the same joint angles in RViz</strong></p>
+<p><strong>Fields of view at identical joint angles in the ROS visualization tool (RViz)</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="In RViz, the orange robot on the right shows the original fields of view and the teal robot on the left shows the adjusted fields of view at the same joint angles."></p>
 <p><strong>Position offsets (mm)</strong></p>
 <table>
@@ -842,7 +842,7 @@
 <td align="right">+3.35</td>
 </tr>
 </tbody></table>
-<p><strong>Camera positions and orientations in RViz</strong></p>
+<p><strong>Camera positions and orientations before and after calibration in RViz</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-axes.png" alt="Head, left wrist and right wrist camera axes before and after calibration. Only the head camera origin moved."></p>
 <h4>Lighting and table color</h4>
 <p><strong>Median red, green and blue (RGB) values in the tabletop region of the head camera images</strong></p>
@@ -897,7 +897,7 @@
 </tr>
 </tbody></table>
 <p><strong>Bottle surface color multiplier of 1.0× (left) and 1.6× (right)</strong></p>
-<p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="Original bottle texture"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="Bottle texture scaled by 1.6"></p>
+<p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="Green tea bottle with the original surface color"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="The label appears brighter with the bottle’s surface color scaled by 1.6"></p>
 <h4>Reproducing the grasp failure</h4>
 <p>To test whether differences between real and simulated images contributed to the failed grasps, I adjusted the simulated cameras, lighting and colors to match the real images. In the adjusted simulation, I reran the original policy trained on GraspNet demonstrations.</p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-old-policy-p04-2x.webp" aria-label="The gripper on the right approaches the green tea bottle in the adjusted simulation but fails to lift it."><source src="../assets/videos/ai-worker-old-policy-p04-2x.mp4" type="video/mp4"></video></p>
@@ -943,11 +943,11 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Original</td>
+<td>Before calibration</td>
 <td align="right">17/80 (21.25%)</td>
 </tr>
 <tr>
-<td>Adjusted</td>
+<td>After calibration</td>
 <td align="right">56/80 (70.0%)</td>
 </tr>
 </tbody></table>

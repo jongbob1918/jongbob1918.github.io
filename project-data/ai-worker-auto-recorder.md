@@ -244,9 +244,9 @@ GraspNet 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨�
 
 ## Results 2: Sim-to-Real 실물 배포
 
-### 1차 실물 테스트에서 파지에 실패한 네 장면 (1배속)
+### 1차 실물 테스트에서 파지에 실패한 세 장면 (1배속)
 
-![1차 실물 테스트의 네 구간을 2×2로 배치했다. 왼쪽 위는 빈 그리퍼가 올라가고, 오른쪽 위와 아래 두 칸은 그리퍼가 녹차병 옆으로 내려간다.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
+![1차 실물 테스트 세 장면을 가로로 나란히 배치했다. 세 장면 모두 그리퍼가 녹차병 옆으로 내려가고 병은 테이블에 남는다.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
 ### 실물 영상에 맞춘 시뮬레이션 카메라 조정
 

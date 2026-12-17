@@ -203,10 +203,8 @@ Task : pick up greentea on the table
 >
 > ![GraspNet 재평가 실패 영상 네 개의 접근과 파지 시도 구간을 정상 속도로 동시에 보여주는 7초 영상. 왼쪽 위부터 p00 3회차, p06 1회차, p07 3회차, p22 2회차](../assets/videos/ai-worker-grasp-failures-quad.mp4 "../assets/images/ai-worker-grasp-failures-quad.webp")
 >
-
->
 > **같은 청크에 평활화 적용**
-
+>
 > - 창 크기 9, 다항식 차수 2
 > - 청크 예측 → 평활화 → 정렬 → 100 Hz 보간 → 청크 간 블렌딩
 >

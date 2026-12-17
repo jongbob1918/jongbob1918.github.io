@@ -282,7 +282,7 @@
 <p><strong>실물</strong></p>
 <p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-real.png" alt="실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
 <p><strong>보정 전 시뮬레이션</strong></p>
-<p><span class="camera-view"><img src="../assets/images/ai-worker-before-left.jpg" alt="왼쪽 손목 카메라 아래 양쪽 끝에 보이는 그리퍼 끝부분"><span>Left wrist</span></span><span class="camera-view"><img src="../assets/images/ai-worker-before-head.jpg" alt="머리 카메라에 테이블 양옆 의자와 뒤쪽 공간까지 보이는 장면"><span>Head</span></span><span class="camera-view"><img src="../assets/images/ai-worker-before-right.jpg" alt="오른쪽 손목 카메라 아래에 보이는 그리퍼 끝부분과 화면 오른쪽의 녹차병"><span>Right wrist</span></span></p>
+<p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-before.png" alt="보정 전 양쪽 손목 영상 하단에 그리퍼 끝만 보이고 가운데 머리 영상에는 테이블 양옆 의자까지 보인다."><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
 <h4>2. 카메라 화각과 자세 보정</h4>
 <p>실물 영상에 맞춰 머리 카메라의 가로 화각은 좁히고 양쪽 손목 카메라의 가로 화각은 넓혔습니다. 로봇 시각화 도구(RViz)에서 관절 자세를 고정해 보정 전후의 시야를 비교했습니다.</p>
 <p><strong>왼쪽은 보정 후(청록색), 오른쪽은 보정 전(주황색)</strong></p>
@@ -649,7 +649,7 @@
 <p><strong>Physical robot</strong></p>
 <p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-real.png" alt="Grippers and table edges in the physical wrist and head camera views"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
 <p><strong>Original simulation</strong></p>
-<p><span class="camera-view"><img src="../assets/images/ai-worker-before-left.jpg" alt="Gripper tips at the bottom corners of the left wrist view"><span>Left wrist</span></span><span class="camera-view"><img src="../assets/images/ai-worker-before-head.jpg" alt="Head view showing the chairs on both sides and the space beyond the table"><span>Head</span></span><span class="camera-view"><img src="../assets/images/ai-worker-before-right.jpg" alt="Gripper tips at the bottom and the bottle at the right edge of the right wrist view"><span>Right wrist</span></span></p>
+<p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-before.png" alt="Gripper tips near the lower edges of both wrist views and chairs on both sides of the table in the original head view"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
 <h4>2. Adjusting camera geometry</h4>
 <p>I adjusted the simulated cameras using the physical views as a reference. In the robot visualization tool RViz, I held the joint angles fixed to compare the adjusted views (teal, left) with the original views (orange, right).</p>
 <p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="Original and adjusted camera frustums in RViz"></p>

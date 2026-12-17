@@ -268,7 +268,7 @@ Task : pick up greentea on the table
 
 **보정 전 시뮬레이션**
 
-![왼쪽 손목 카메라 아래 양쪽 끝에 보이는 그리퍼 끝부분](../assets/images/ai-worker-before-left.jpg)![머리 카메라에 테이블 양옆 의자와 뒤쪽 공간까지 보이는 장면](../assets/images/ai-worker-before-head.jpg)![오른쪽 손목 카메라 아래에 보이는 그리퍼 끝부분과 화면 오른쪽의 녹차병](../assets/images/ai-worker-before-right.jpg)
+![보정 전 양쪽 손목 영상 하단에 그리퍼 끝만 보이고 가운데 머리 영상에는 테이블 양옆 의자까지 보인다.](../assets/images/ai-worker-camera-before.png)
 
 #### 2. 카메라 화각과 자세 보정
 

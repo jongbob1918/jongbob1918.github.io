@@ -172,7 +172,7 @@ The simulated head camera showed more of the surroundings, while the wrist views
 
 **Original simulation**
 
-![Gripper tips at the bottom corners of the left wrist view](../assets/images/ai-worker-before-left.jpg)![Head view showing the chairs on both sides and the space beyond the table](../assets/images/ai-worker-before-head.jpg)![Gripper tips at the bottom and the bottle at the right edge of the right wrist view](../assets/images/ai-worker-before-right.jpg)
+![Gripper tips near the lower edges of both wrist views and chairs on both sides of the table in the original head view](../assets/images/ai-worker-camera-before.png)
 
 #### 2. Adjusting camera geometry
 

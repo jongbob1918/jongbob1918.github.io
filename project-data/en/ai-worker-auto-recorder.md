@@ -319,7 +319,9 @@ I collected 557 successful grasp demonstrations in the adjusted simulation and u
 > | Success | Lift the bottle at least 5 mm and hold it there for at least 0.5 s within 30 s |
 > | Excluded | Return to the initial pose |
 >
-> | Camera settings | Successful lifts |
+> **Test results**
+>
+> | Camera settings | Grasp success rate |
 > | --- | ---: |
 > | Original | 17/80 (21.25%) |
 > | Adjusted | 56/80 (70.0%) |

@@ -225,10 +225,14 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > #### Simulation test
 >
-> - Fixed conditions — same policy retrained for 150,000 steps, lighting and initial robot pose
-> - Camera settings — two trials at each of the same 40 positions before and after calibration
->
-> **Successful lift** — Hold the bottle at least 5 mm above its starting height for at least 0.5 s within 30 s. Return to the initial pose was excluded.
+> | Item | Test conditions |
+> | --- | --- |
+> | Model | Same model retrained for 150,000 steps |
+> | Comparison | Camera settings before and after calibration |
+> | Held constant | Lighting and initial robot pose |
+> | Trials | 2 trials at each of the same 40 bottle positions (80 per setting) |
+> | Success | Lift the bottle at least 5 mm and hold it there for at least 0.5 s within 30 s |
+> | Excluded | Return to the initial pose |
 >
 > | Camera settings | Successful lifts |
 > | --- | ---: |

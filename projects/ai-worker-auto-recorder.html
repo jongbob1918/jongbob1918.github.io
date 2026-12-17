@@ -371,11 +371,38 @@
 <p><strong>병 표면 색상값 비교 (왼쪽 1.0배, 오른쪽 1.6배)</strong></p>
 <p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="기본 색상값을 적용한 녹차병"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="병 표면 색상값만 1.6배로 높여 라벨이 밝아진 녹차병"></p>
 <h4>시뮬레이션 검증</h4>
-<ul>
-<li>고정 조건 — 15만 스텝 재학습한 모델, 조명, 로봇 초기 자세</li>
-<li>평가 횟수 — 카메라 보정 전후 각각 같은 40개 위치에서 2회씩</li>
-</ul>
-<p><strong>성공 기준</strong> — 30초 안에 병을 5 mm 이상 들어 올려 0.5초 이상 유지 (초기 자세 복귀 제외)</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>테스트 조건</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>모델</td>
+<td>15만 스텝 재학습한 동일 모델</td>
+</tr>
+<tr>
+<td>비교 대상</td>
+<td>카메라 보정 전·후</td>
+</tr>
+<tr>
+<td>고정 조건</td>
+<td>조명, 로봇 초기 자세</td>
+</tr>
+<tr>
+<td>평가 횟수</td>
+<td>동일한 병 위치 40곳에서 2회씩 (설정별 80회)</td>
+</tr>
+<tr>
+<td>성공 기준</td>
+<td>30초 안에 병을 5 mm 이상 들어 올려 0.5초 이상 유지</td>
+</tr>
+<tr>
+<td>평가 제외</td>
+<td>초기 자세 복귀 여부</td>
+</tr>
+</tbody></table>
 <table>
 <thead>
 <tr>
@@ -739,11 +766,38 @@
 <p><strong>Bottle texture multiplier of 1.0× (left) and 1.6× (right)</strong></p>
 <p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="Original bottle texture"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="Bottle texture scaled by 1.6"></p>
 <h4>Simulation test</h4>
-<ul>
-<li>Fixed conditions — same policy retrained for 150,000 steps, lighting and initial robot pose</li>
-<li>Camera settings — two trials at each of the same 40 positions before and after calibration</li>
-</ul>
-<p><strong>Successful lift</strong> — Hold the bottle at least 5 mm above its starting height for at least 0.5 s within 30 s. Return to the initial pose was excluded.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Test conditions</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Model</td>
+<td>Same model retrained for 150,000 steps</td>
+</tr>
+<tr>
+<td>Comparison</td>
+<td>Camera settings before and after calibration</td>
+</tr>
+<tr>
+<td>Held constant</td>
+<td>Lighting and initial robot pose</td>
+</tr>
+<tr>
+<td>Trials</td>
+<td>2 trials at each of the same 40 bottle positions (80 per setting)</td>
+</tr>
+<tr>
+<td>Success</td>
+<td>Lift the bottle at least 5 mm and hold it there for at least 0.5 s within 30 s</td>
+</tr>
+<tr>
+<td>Excluded</td>
+<td>Return to the initial pose</td>
+</tr>
+</tbody></table>
 <table>
 <thead>
 <tr>

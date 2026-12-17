@@ -1,0 +1,9 @@
+{
+  "id": "inline-info-edit",
+  "name": "Inline Info Edit",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Edit rendered Info callout text in Live Preview. Enter or click away to apply, Escape to cancel.",
+  "author": "Local",
+  "isDesktopOnly": true
+}

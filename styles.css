@@ -276,6 +276,14 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 .case-disclosure-body > :first-child { margin-top: 0; }
 .case-disclosure-body > :last-child { margin-bottom: 0; }
 .case-section p:has(+ p > .camera-strip) { margin: 18px 0 5px; }
+.case-section p.camera-transition {
+  color: var(--accent);
+  font-size: 2rem;
+  line-height: 1;
+  margin: 0;
+  text-align: center;
+}
+.case-section p.camera-transition + p { margin-top: 0; }
 .camera-strip { display: block; position: relative; container-type: inline-size; }
 .camera-strip img { display: block; width: 100%; }
 .case-section p:has(> img[src*="ai-worker-saturation-"]),

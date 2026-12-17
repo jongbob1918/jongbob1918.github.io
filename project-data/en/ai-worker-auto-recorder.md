@@ -160,35 +160,82 @@ The GraspNet policy sometimes shook as the gripper approached the bottle. I appl
 
 ![The AI Worker gripper moves back and forth beside the green tea bottle without grasping it (2× speed).](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
-### Matching the simulated camera views
+### Analyzing the visual gap between simulation and the robot
 
-I compared the table edges and gripper positions in the head and wrist views. I adjusted the simulated camera poses and fields of view using photographs of the physical setup.
+#### 1. Camera views before adjustment
 
-> [!info]- Camera geometry and field of view in RViz
->
-> The bottle positions differ, so I used the images to compare framing.
->
-> **Physical robot**
->
-> ![Grippers and table edges in the physical wrist and head camera views](../assets/images/ai-worker-real-sim-views.png#real)
->
-> **Original simulation**
->
-> ![Gripper tips at the bottom corners of the left wrist view](../assets/images/ai-worker-before-left.jpg)![Head view showing the chairs on both sides and the space beyond the table](../assets/images/ai-worker-before-head.jpg)![Gripper tips at the bottom and the bottle at the right edge of the right wrist view](../assets/images/ai-worker-before-right.jpg)
->
-> **Adjusted simulation**
->
-> ![Grippers and table edges from the same three viewpoints after adjusting camera poses and fields of view](../assets/images/ai-worker-real-sim-views.png#sim)
->
-> In the robot visualization tool RViz, orange shows the original settings and teal shows the adjusted settings at the same joint angles. The horizontal field of view narrowed from 103.5° to 79.2° at the head. It widened from 60.4° to 78.8° at the left wrist and 79.4° at the right.
->
-> ![Original and adjusted camera frustums in RViz](../assets/images/ai-worker-rviz-frustums.png)
->
-> The two simulated head camera poses differed by 13.9 mm and 9.2°. I did not measure residual calibration error on the physical robot.
->
-> ![Original and adjusted head camera axes superimposed](../assets/images/ai-worker-rviz-head.png)
+The simulated head camera showed more of the surroundings, while the wrist views cut off the grippers. The bottle positions differed, so I compared the table edges and grippers. Each row shows the left wrist, head and right wrist views.
 
-### Retraining on 557 new demonstrations
+**Physical robot**
+
+![Grippers and table edges in the physical wrist and head camera views](../assets/images/ai-worker-camera-real.png)
+
+**Original simulation**
+
+![Gripper tips at the bottom corners of the left wrist view](../assets/images/ai-worker-before-left.jpg)![Head view showing the chairs on both sides and the space beyond the table](../assets/images/ai-worker-before-head.jpg)![Gripper tips at the bottom and the bottle at the right edge of the right wrist view](../assets/images/ai-worker-before-right.jpg)
+
+#### 2. Adjusting camera geometry
+
+I adjusted the simulated cameras using the physical views as a reference. In the robot visualization tool RViz, I held the joint angles fixed to compare the adjusted views (teal, left) with the original views (orange, right).
+
+![Original and adjusted camera frustums in RViz](../assets/images/ai-worker-rviz-frustums.png)
+
+| Horizontal field of view | Before | After |
+| --- | ---: | ---: |
+| Head | 103.5° | 79.2° |
+| Left wrist | 60.4° | 78.8° |
+| Right wrist | 60.4° | 79.4° |
+
+The simulated head camera moved 13.9 mm and rotated 9.2°. I did not measure the residual error relative to the physical camera.
+
+![Original and adjusted head camera axes superimposed](../assets/images/ai-worker-rviz-head.png)
+
+#### 3. Camera views after adjustment
+
+**Physical robot**
+
+![Grippers and table edges in the physical wrist and head camera views](../assets/images/ai-worker-camera-real.png)
+
+**Adjusted simulation**
+
+![Grippers and table edges from the same three viewpoints after adjusting camera poses and fields of view](../assets/images/ai-worker-camera-after.png)
+
+#### 4. Saturation and bottle brightness
+
+Increasing global saturation also intensified the yellow and green tones of the table, so I kept saturation at 1.0.
+
+**Saturation multipliers of 0.9 and 1.0 above, 1.1 and 1.2 below**
+
+![Head camera at saturation 0.9](../assets/images/ai-worker-saturation-090.png)![Head camera at saturation 1.0](../assets/images/ai-worker-saturation-100.png)![Head camera at saturation 1.1](../assets/images/ai-worker-saturation-110.png)![Head camera at saturation 1.2](../assets/images/ai-worker-saturation-120.png)
+
+**Bottle texture scale of 1.0 (left) and 1.6 (right)**
+
+In a separate test, mean brightness on a 0–255 scale rose from 61.8 to 77.6 in the bottle region and stayed at 128.5 on the table.
+
+![Original bottle texture](../assets/images/ai-worker-brightness-baseline.png)![Bottle texture scaled by 1.6](../assets/images/ai-worker-brightness-bottle_160.png)
+
+#### 5. Reproducing a missed grasp in simulation
+
+I used the same policy trained for 150,000 steps on 557 new demonstrations. Only the camera settings changed. Lighting and initial robot pose stayed fixed for two trials at each of 40 positions per setting.
+
+![Two camera configurations feed the same policy in matched scenes for a bottle lift test](../assets/images/ai-worker-camera-test.svg)
+
+**First trial at p21, original cameras on the left and adjusted cameras on the right (2× speed)**
+
+The maximum lift was 0 mm on the left and 50.1 mm on the right.
+
+![The gripper misses the bottle on the left and lifts it on the right](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
+
+A lift counted if the bottle rose at least 5 mm for 0.5 seconds within 30 seconds. Returning to the initial pose was outside this test.
+
+| Camera settings | Successful lifts |
+| --- | ---: |
+| Original | 17/80 (21.25%) |
+| Adjusted | 56/80 (70.0%) |
+
+The difference was 48.75 percentage points. The policy differed from those used in the first physical test, so this experiment cannot establish what caused those failures.
+
+#### 6. Retraining on 557 new demonstrations
 
 I adjusted the simulated camera poses and fields of view using the physical robot’s camera images. I then collected new CenterPose demonstrations with the bottle orientation fixed.
 
@@ -198,10 +245,6 @@ I adjusted the simulated camera poses and fields of view using the physical robo
 | Six changes to robot position or heading | 166 |
 | Brighter bottle texture | 43 |
 | Total | 557 |
-
-> [!info]- Simulator saturation settings
->
-> I compared renderer saturation at 0.9, 1.0, 1.1 and 1.2 under fixed lighting. At 1.2 the table looked too yellow and green. For the brighter bottle trials I used saturation 1.0 and scaled the bottle texture by 1.6.
 
 > [!info]- 2D augmentation and collecting new demonstrations
 >
@@ -214,12 +257,6 @@ I adjusted the simulated camera poses and fields of view using the physical robo
 **Training data**
 
 The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.
-
-> [!info]- Changing only the simulated camera settings
->
-> I held lighting and initial poses fixed and ran the same 150,000-step single-dataset policy twice at each of 40 positions. A lift counted if the bottle rose at least 5 mm for at least 0.5 seconds within a 30-second trial.
->
-> The policy lifted the bottle in 17/80 trials (21.25%) with the original cameras and 56/80 (70%) with the adjusted cameras. This simulation test measured lifting only.
 
 ### Second physical test
 

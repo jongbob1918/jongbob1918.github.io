@@ -30,7 +30,7 @@ body {
 .markdown-rendered .media-grid figure, .markdown-source-view .media-grid figure { margin: 0; min-width: 0; }
 .markdown-rendered .media-grid img, .markdown-source-view .media-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; }
 
-/* 카메라 비교 사진의 #real은 위쪽, #sim은 아래쪽을 표시한다. */
+/* 실물과 시뮬레이션의 카메라 세 시점을 동일한 순서로 표시한다. */
 :is(.markdown-rendered, .callout-content) p:has(> .image-embed[src*="ai-worker-before-"]) {
   display: grid;
   grid-template-columns: 27fr 64fr 27fr;
@@ -39,17 +39,17 @@ body {
   & > .image-embed { min-width: 0; position: static; }
   & img { display: block; width: 100%; }
 }
-:is(.markdown-rendered, .callout-content) p:has(> .image-embed[src*="ai-worker-real-sim-views.png#"]) img {
-  aspect-ratio: 1446 / 444;
-  object-fit: cover;
-  object-position: top;
+.markdown-rendered p:has(> .image-embed:is([src*="ai-worker-saturation-"], [src*="ai-worker-brightness-"])) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  & img { width: 100%; }
 }
-:is(.markdown-rendered, .callout-content) p:has(> .image-embed:is([src*="ai-worker-real-sim-views.png#"], [src*="ai-worker-before-"])) {
+:is(.markdown-rendered, .callout-content) p:has(> .image-embed:is([src$="ai-worker-camera-real.png"], [src$="ai-worker-camera-after.png"], [src*="ai-worker-before-"])) {
   position: relative;
   container-type: inline-size;
   line-height: 0;
   & > .image-embed, & img { display: block; width: 100%; }
-  & .image-embed[src$="#sim"] img { object-position: bottom; }
   &::before, &::after, & > .image-embed::before {
     position: absolute;
     z-index: 1;

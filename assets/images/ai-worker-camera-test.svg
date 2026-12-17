@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 224" fill="none" font-family="Arial, sans-serif" font-size="21" text-anchor="middle">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path fill="#52677e" d="M0 0 10 5 0 10Z"/></marker>
+  </defs>
+  <rect width="860" height="224" rx="14" fill="#f5f8fb"/>
+  <g stroke="#52677e" stroke-width="2.4" marker-end="url(#arrow)">
+    <path d="M190 112H216V60H247"/><path d="M216 112V164H247"/>
+    <path d="M462 60H518"/><path d="M462 164H518"/>
+    <path d="M682 112H726"/>
+  </g>
+  <rect x="16" y="66" width="174" height="92" rx="10" fill="#fff" stroke="#b7c7d7"/>
+  <rect x="252" y="20" width="210" height="80" rx="10" fill="#fff2df" stroke="#cf7624"/>
+  <rect x="252" y="124" width="210" height="80" rx="10" fill="#d9f6ef" stroke="#098677"/>
+  <rect x="523" y="20" width="159" height="184" rx="10" fill="#223958"/>
+  <rect x="731" y="66" width="114" height="92" rx="10" fill="#fff" stroke="#b7c7d7"/>
+  <g fill="#243952" font-weight="bold">
+    <text x="103" y="105">Same scene</text><text x="103" y="132" font-weight="normal" font-size="18">40 positions × 2</text>
+    <text x="357" y="55" fill="#924706">Original</text><text x="357" y="82" font-weight="normal">cameras</text>
+    <text x="357" y="159" fill="#006c5f">Adjusted</text><text x="357" y="186" font-weight="normal">cameras</text>
+    <text x="602" y="92" fill="white">Same policy</text><text x="602" y="122" fill="white" font-weight="normal">GR00T</text><text x="602" y="149" fill="white" font-weight="normal" font-size="18">150k steps</text>
+    <text x="788" y="105">Lift</text><text x="788" y="132" font-weight="normal">test</text>
+  </g>
+</svg>

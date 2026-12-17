@@ -45,10 +45,8 @@ marked.use({ renderer: {
       const labels = { left: 'Left wrist', head: 'Head', right: 'Right wrist' };
       return `<span class="camera-view"><img src="${escapeHtml(href)}" alt="${escapeHtml(text)}"><span>${labels[original[1]]}</span></span>`;
     }
-    const camera = href.match(/^(.*\/ai-worker-real-sim-views\.png)#(real|sim)$/);
-    if (camera) {
-      const row = camera[2] === 'sim' ? ' camera-strip-sim' : '';
-      return `<span class="camera-strip${row}"><img src="${escapeHtml(camera[1])}" alt="${escapeHtml(text)}"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span>`;
+    if (/\/ai-worker-camera-(real|after)\.png$/.test(href)) {
+      return `<span class="camera-strip"><img src="${escapeHtml(href)}" alt="${escapeHtml(text)}"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span>`;
     }
     if (!href.endsWith('.mp4') || !title?.endsWith('.webp')) return false;
     return `<video controls autoplay muted loop playsinline preload="metadata" poster="${escapeHtml(title)}" aria-label="${escapeHtml(text)}"><source src="${escapeHtml(href)}" type="video/mp4"></video>`;

@@ -32,7 +32,7 @@ test('categories, optional content, validation and generated-page lifecycle', as
     const sections = '\n## System Setup\n\nImplementation details.\n\n### Sensor Mount\n\nBracket.\n\n## Result\n\nVerified outcome.\n';
     await appendFile(lateProject, sections);
     await appendFile(lateProject, '\n> [!info]- More\n>\n> #### Example\n>\n> ![Demo](demo.mp4 "poster.webp")\n\nOutside.\n');
-    await appendFile(lateProject, '\n> [!info]- Cameras\n>\n> ![Physical](../assets/images/ai-worker-real-sim-views.png#real)\n>\n> ![Adjusted](../assets/images/ai-worker-real-sim-views.png#sim)\n');
+    await appendFile(lateProject, '\n> [!info]- Cameras\n>\n> ![Physical](../assets/images/ai-worker-camera-real.png)\n>\n> ![Adjusted](../assets/images/ai-worker-camera-after.png)\n');
     await appendFile(lateProject, '\nPrice: $9.\n\n$$\n\\widetilde q_i = \\sum_{k=-4}^{4} q_{i+k}\n$$\n');
     await appendFile(join(fixture, 'project-data/en/late.md'), sections);
     await saveProject('early', 'new-category', 1);
@@ -47,8 +47,8 @@ test('categories, optional content, validation and generated-page lifecycle', as
     assert.deepEqual(data.projects[1].keywords, []);
     const html = await readFile(join(fixture, 'projects/late.html'), 'utf8');
     assert.ok(html.includes('#new-category-projects'));
-    assert.match(html, /class="camera-strip"><img [^>]+alt="Physical">/);
-    assert.match(html, /class="camera-strip camera-strip-sim"><img [^>]+alt="Adjusted">/);
+    assert.match(html, /class="camera-strip"><img src="[^"]+ai-worker-camera-real.png" alt="Physical">/);
+    assert.match(html, /class="camera-strip"><img src="[^"]+ai-worker-camera-after.png" alt="Adjusted">/);
     assert.equal(html.split('<span>Left wrist<\/span><span>Head<\/span><span>Right wrist<\/span>').length - 1, 2);
     assert.ok(!html.includes('undefined'));
     assert.ok(!html.includes('class="project-repository"'));

@@ -152,9 +152,11 @@ The GraspNet policy sometimes shook as the gripper approached the bottle. I appl
 >
 > ![Grasp-and-return successes out of three per position with smoothing enabled for each policy](../assets/images/ai-worker-savgol-100hz.webp)
 
-## Results 2: Sim-to-Real deployment
+## Results 2: Grasp evaluation on the physical robot (Sim-to-Real)
 
-### Three missed grasps in the first hardware test (1× speed)
+### Picking up a green tea bottle (first physical test)
+
+**Three missed grasps (1× speed)**
 
 ![Three side-by-side clips from the first hardware test. In each clip the gripper moves down beside the green tea bottle, leaving it on the table.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 

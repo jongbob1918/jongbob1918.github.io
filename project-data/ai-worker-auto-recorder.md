@@ -242,9 +242,11 @@ GraspNet 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨�
 
 ![100 Hz·청크 평활화 ON에서 위치별 파지·복귀 성공 횟수. 왼쪽 GraspNet은 98/120, 오른쪽 CenterPose는 95/120이다. 각 칸은 3회 중 성공 횟수이고 로봇은 아래쪽에 있다](../assets/images/ai-worker-savgol-100hz.webp)
 
-## Results 2: Sim-to-Real 실물 배포
+## Results 2: 실물 로봇 파지 평가 (Sim-to-Real)
 
-### 1차 실물 테스트에서 파지에 실패한 세 장면 (1배속)
+### 녹차병 집어 올리기 (1차 실물 테스트)
+
+**파지 실패 사례 3건 (1배속)**
 
 ![1차 실물 테스트 세 장면을 가로로 나란히 배치했다. 세 장면 모두 그리퍼가 녹차병 옆으로 내려가고 병은 테이블에 남는다.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 

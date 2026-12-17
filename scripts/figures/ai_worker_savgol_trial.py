@@ -62,6 +62,10 @@ def axes():
     return fig, ax
 
 
+def comparison_legend(ax):
+    ax.legend(frameon=False, loc='lower center', bbox_to_anchor=(.5, 1), ncol=2)
+
+
 def save(fig, name):
     fig.savefig(IMAGES / name, dpi=180, facecolor='white')
     plt.close(fig)
@@ -79,17 +83,18 @@ ax.legend(frameon=False)
 save(fig, 'ai-worker-raw-chunk-15hz.webp')
 
 fig, ax = axes()
-ax.plot(t, d['chunk']['raw_joint7_deg'], 'o--', color='#d1495b', label='Raw', markersize=4, alpha=.8)
-ax.plot(t, d['chunk']['smoothed_joint7_deg'], 'o-', color='#2b5c9e', label='Smoothed · window 9, order 2', markersize=4)
+ax.plot(t, d['chunk']['raw_joint7_deg'], 'o--', color='#d1495b', label='Smoothing OFF · 15 Hz', markersize=4)
+ax.plot(t, d['chunk']['smoothed_joint7_deg'], 'o-', color='#2b5c9e', label='Smoothing ON · 15 Hz', markersize=4)
 ax.set_xlabel('Time within chunk (s)')
-ax.legend(frameon=False)
+comparison_legend(ax)
 save(fig, 'ai-worker-smoothed-chunk-15hz.webp')
 
 fig, ax = axes()
 for mode, color in [('off', '#d1495b'), ('on', '#2b5c9e')]:
     run = d['runs'][mode]
     ax.plot(run['command_time_s'], run['joint7_deg'], color=color, linewidth=1.2,
+            linestyle='--' if mode == 'off' else '-',
             label=f'Smoothing {mode.upper()} · 100 Hz')
 ax.set_xlabel('Time since first command (s)')
-ax.legend(frameon=False)
+comparison_legend(ax)
 save(fig, 'ai-worker-savgol-trial-100hz.webp')

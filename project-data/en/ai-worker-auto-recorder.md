@@ -240,7 +240,7 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > I reran the grasps with the adjusted cameras and recorded the head and both wrist views alongside robot states and actions at 15 Hz.
 >
 > **2D augmentation**
-> During training I varied the crop and color of recorded frames while keeping the robot states and actions unchanged. I padded each view to a square, resized it to 256 × 256, randomly cropped 95% and resized it back. [ColorJitter](https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html) varied saturation between 0.5× and 1.5×. Inference used a center crop with color jitter disabled.
+> During training I varied the crop and color of recorded frames while keeping the robot states and actions unchanged.
 >
 > **Training data**
 >
@@ -248,20 +248,21 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > #### Simulation test
 >
-> I used the same policy trained for 150,000 steps and changed only the camera settings. Lighting and the initial robot pose stayed fixed for two trials at each of 40 positions per setting.
+> - Fixed conditions — same policy retrained for 150,000 steps, lighting and initial robot pose
+> - Camera settings — two trials at each of the same 40 positions before and after calibration
 >
 > ![Two camera configurations feed the same policy in matched scenes for a bottle lift test](../assets/images/ai-worker-camera-test.svg)
 >
-> A lift counted if the bottle rose at least 5 mm for 0.5 seconds within 30 seconds. The test did not require a return to the initial pose.
+> **Successful lift** — Hold the bottle at least 5 mm above its starting height for at least 0.5 s within 30 s. Return to the initial pose was excluded.
 >
 > | Camera settings | Successful lifts |
 > | --- | ---: |
 > | Original | 17/80 (21.25%) |
 > | Adjusted | 56/80 (70.0%) |
 >
-> The video shows the first trial at p21. The maximum lift was 0 mm with the original cameras and 50.1 mm with the adjusted cameras.
->
-> #### Simulated grasps with original (left) and adjusted (right) cameras at 2× speed
+> **Peak lift in the first trial at p21 (2× speed)**
+> - Before calibration (left) — 0 mm
+> - After calibration (right) — 50.1 mm
 >
 > ![Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
 

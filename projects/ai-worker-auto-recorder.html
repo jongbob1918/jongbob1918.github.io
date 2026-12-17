@@ -398,17 +398,13 @@
 </tr>
 </tbody></table>
 <p>기록한 로봇 상태와 동작은 그대로 두고, 학습 중에 입력 영상을 자르는 위치와 채도를 무작위로 바꿨습니다.</p>
-<p><strong>학습 시 이미지 증강 설정</strong></p>
-<ul>
-<li>각 영상에 여백을 넣어 정사각형으로 만들고 256×256으로 축소</li>
-<li>95% 영역을 무작위로 잘라 다시 256×256으로 조정</li>
-<li><a href="https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html">색상 증강(ColorJitter)</a>의 채도 설정값을 0.5로 두고 채도 배율을 0.5배에서 1.5배 사이로 변경</li>
-</ul>
-<p>실제 추론 시에는 영상 중앙을 자르고 색상 증강은 적용하지 않았습니다.</p>
 <h4>시뮬레이션 검증</h4>
-<p>15만 스텝 재학습한 모델로 조명과 로봇 초기 자세를 고정하고 카메라 설정만 바꿨습니다. 각 설정에서 같은 40개 위치를 2회씩 평가했습니다.</p>
+<ul>
+<li>고정 조건 — 15만 스텝 재학습한 모델, 조명, 로봇 초기 자세</li>
+<li>평가 횟수 — 카메라 보정 전후 각각 같은 40개 위치에서 2회씩</li>
+</ul>
 <p><img src="../assets/images/ai-worker-camera-test.svg" alt="같은 40개 위치에서 카메라 설정만 보정 전후로 바꿔 동일한 모델로 병을 들어 올리는지 비교한 실험 구성"></p>
-<p>30초 안에 병을 5 mm 이상 들어 올려 0.5초 이상 유지하면 성공으로 집계했습니다. 팔의 초기 자세 복귀는 평가하지 않았습니다.</p>
+<p><strong>성공 기준</strong> — 30초 안에 병을 5 mm 이상 들어 올려 0.5초 이상 유지 (초기 자세 복귀 제외)</p>
 <table>
 <thead>
 <tr>
@@ -425,8 +421,7 @@
 <td align="right">56/80 (70.0%)</td>
 </tr>
 </tbody></table>
-<p>비교 영상은 p21 위치의 첫 시도입니다. 병의 최대 상승 높이는 보정 전 0 mm, 보정 후 50.1 mm였습니다.</p>
-<h4>카메라 보정 전(왼쪽)과 보정 후(오른쪽) 파지 비교 (2배속)</h4>
+<p><strong>p21 첫 시도 (2배속)</strong> — 병의 최대 상승 높이 0 mm(보정 전, 왼쪽) → 50.1 mm(보정 후, 오른쪽)</p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-camera-ab.webp" aria-label="시뮬레이션 파지 비교 영상(2배속). 왼쪽은 카메라 보정 전 그리퍼가 병 옆에서 움직이고, 오른쪽은 보정 후 병을 집어 올린다."><source src="../assets/videos/ai-worker-camera-ab.mp4" type="video/mp4"></video></p>
 </details>
 
@@ -801,13 +796,16 @@
 </tr>
 </tbody></table>
 <p><strong>Data collection</strong><br>I reran the grasps with the adjusted cameras and recorded the head and both wrist views alongside robot states and actions at 15 Hz.</p>
-<p><strong>2D augmentation</strong><br>During training I varied the crop and color of recorded frames while keeping the robot states and actions unchanged. I padded each view to a square, resized it to 256 × 256, randomly cropped 95% and resized it back. <a href="https://docs.pytorch.org/vision/stable/generated/torchvision.transforms.ColorJitter.html">ColorJitter</a> varied saturation between 0.5× and 1.5×. Inference used a center crop with color jitter disabled.</p>
+<p><strong>2D augmentation</strong><br>During training I varied the crop and color of recorded frames while keeping the robot states and actions unchanged.</p>
 <p><strong>Training data</strong></p>
 <p>The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.</p>
 <h4>Simulation test</h4>
-<p>I used the same policy trained for 150,000 steps and changed only the camera settings. Lighting and the initial robot pose stayed fixed for two trials at each of 40 positions per setting.</p>
+<ul>
+<li>Fixed conditions — same policy retrained for 150,000 steps, lighting and initial robot pose</li>
+<li>Camera settings — two trials at each of the same 40 positions before and after calibration</li>
+</ul>
 <p><img src="../assets/images/ai-worker-camera-test.svg" alt="Two camera configurations feed the same policy in matched scenes for a bottle lift test"></p>
-<p>A lift counted if the bottle rose at least 5 mm for 0.5 seconds within 30 seconds. The test did not require a return to the initial pose.</p>
+<p><strong>Successful lift</strong> — Hold the bottle at least 5 mm above its starting height for at least 0.5 s within 30 s. Return to the initial pose was excluded.</p>
 <table>
 <thead>
 <tr>
@@ -824,8 +822,11 @@
 <td align="right">56/80 (70.0%)</td>
 </tr>
 </tbody></table>
-<p>The video shows the first trial at p21. The maximum lift was 0 mm with the original cameras and 50.1 mm with the adjusted cameras.</p>
-<h4>Simulated grasps with original (left) and adjusted (right) cameras at 2× speed</h4>
+<p><strong>Peak lift in the first trial at p21 (2× speed)</strong></p>
+<ul>
+<li>Before calibration (left) — 0 mm</li>
+<li>After calibration (right) — 50.1 mm</li>
+</ul>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-camera-ab.webp" aria-label="Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right."><source src="../assets/videos/ai-worker-camera-ab.mp4" type="video/mp4"></video></p>
 </details>
 

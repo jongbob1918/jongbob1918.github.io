@@ -251,8 +251,6 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > - Fixed conditions — same policy retrained for 150,000 steps, lighting and initial robot pose
 > - Camera settings — two trials at each of the same 40 positions before and after calibration
 >
-> ![Two camera configurations feed the same policy in matched scenes for a bottle lift test](../assets/images/ai-worker-camera-test.svg)
->
 > **Successful lift** — Hold the bottle at least 5 mm above its starting height for at least 0.5 s within 30 s. Return to the initial pose was excluded.
 >
 > | Camera settings | Successful lifts |

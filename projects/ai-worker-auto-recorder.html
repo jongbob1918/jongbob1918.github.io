@@ -40,19 +40,17 @@
       <article class="case-study">
         <details class="case-section case-disclosure" id="ko-pipeline">
           <summary class="case-heading"><h2>Pipeline</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><p>ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는 자동 수집 파이프라인을 추가했습니다.</p>
-<p>사용자가 화면에서 원하는 물체를 클릭하면 파이프라인이 파지 자세와 이동 경로를 계산하고, 기존 Cyclo Control에 목표 자세를 전달합니다.<br>로봇이 물체를 집는 동안 카메라 영상과 로봇의 상태·동작을 기록하고, 파지에 성공한 시연만 저장합니다.</p>
+          <div class="case-disclosure-body"><p>ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는 자동 수집 파이프라인을 추가했습니다.<br>사용자가 화면에서 원하는 물체를 클릭하면 파이프라인이 파지 자세와 이동 경로를 계산하고, 기존 Cyclo Control에 목표 자세를 전달합니다.<br>로봇이 물체를 집는 동안 카메라 영상과 로봇의 상태·동작을 기록하고, 파지에 성공한 시연만 저장합니다.</p>
 <p><img src="../assets/images/ai-worker-auto-record-pipeline.webp" alt="위쪽 파란 영역은 직접 구현한 4단계다. 웹 화면 캡처에서 병을 클릭하는 대상 선택, 점군 위 그리퍼로 표시한 파지 자세 결정, 경로 선으로 표시한 파지 동작 생성, 녹화 표시가 붙은 문서로 표시한 데이터 기록·저장이 이어진다. 아래 회색 영역은 ROBOTIS 기존 Cyclo Control·AI Worker·Cyclo Intelligence다. 파지 동작 생성이 Cyclo Control에 목표 자세를, 데이터 기록·저장이 Cyclo Intelligence에 녹화 시작·종료를 명령하며, 기존 입력이던 텔레오퍼레이션은 흐린 점선으로 표시했다"></p>
 <details class="case-info">
 <summary>ROS 2 노드·토픽 상세 구조</summary>
 <p><img src="../assets/images/ai-worker-auto-record-architecture.webp" alt="웹 화면 클릭이 cyclo_intelligence의 auto_recorder_node로 전달되고, grasp_server의 GraspNet 추론 결과로 ai_worker 컨트롤러가 8단계 파지 동작을 실행하며 cyclo_data가 센서·명령을 기록하는 상세 구조"></p>
 </details>
-<h3 id="ko-pipeline-녹차병-파지-시연-자동-수집">녹차병 파지 시연 자동 수집</h3>
+<h3 id="ko-pipeline-data-collection">Data collection</h3>
+<p>Task : pick up greentea on the table</p>
 <ul>
-<li>Isaac Lab에서 한 번에 병 1개 배치</li>
-<li>파지 모델별 40개 위치 × 10회, 총 400회씩 시도</li>
+<li>Isaac Lab 환경에서 파지 모델별 40개 위치 × 10회, 총 400회씩 수집 시도</li>
 </ul>
-<p><strong>연속 파지 시연 수집 (8배속)</strong></p>
 <p><video controls autoplay muted loop playsinline preload="metadata" aria-label="8배속 연속 자동 수집. Isaac Lab 정면 시점에서 AI Worker가 테이블 위 여러 위치에 놓인 병을 차례로 집어 드는 시도를 반복한다"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video></p>
 <p><strong>모델별 수집 결과</strong></p>
 <table>
@@ -70,13 +68,7 @@
 <td>CenterPose</td>
 <td align="right">319 / 400</td>
 </tr>
-<tr>
-<td>합계</td>
-<td align="right">629 / 800 (78.6%)</td>
-</tr>
 </tbody></table>
-<p><strong>수집 위치 40곳 (5행 × 8열)</strong></p>
-<p><img src="../assets/images/ai-worker-fixed40-locations.webp" alt="Isaac Lab에서 5줄 × 8열 격자로 놓은 병 40개를 위에서 내려다본 장면. 위치를 보여주려고 한꺼번에 놓았고, 평가는 한 번에 병 1개로 진행했다"></p>
 <details class="case-info">
 <summary>Data Quality: GraspNet vs CenterPose</summary>
 <h4>1. 파지 자세를 구하는 두 가지 방식</h4>
@@ -169,7 +161,7 @@
 <p><strong>모델별 학습 손실 (1,000스텝 평균)</strong></p>
 <p><img src="../assets/images/ai-worker-training-loss.webp" alt="GraspNet 시연 310개와 CenterPose 시연 319개로 학습한 GR00T N1.7의 손실 곡선. 150,000스텝까지 두 정책의 손실이 감소하며, 세로축은 로그 스케일이고 각 점은 1,000스텝 구간 평균이다"></p>
 
-<h3 id="ko-gr00t-학습과-추론-15-hz-예측을-100-hz-제어-명령으로-변환">15 Hz 예측을 100 Hz 제어 명령으로 변환</h3>
+<h3 id="ko-gr00t-학습과-추론-inference">Inference</h3>
 <p>기존 Cyclo Intelligence는 모델이 한 번에 예측한 관절 명령 16개를 한 묶음(청크)으로 처리합니다. 이전 청크를 실행하는 동안 다음 청크를 예측하고, 두 청크의 명령을 연결합니다.</p>
 <p><img src="../assets/images/ai-worker-inference-setup.webp" alt="GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 15 Hz 간격의 관절 명령 16개를 한 청크로 예측한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 선형 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다"></p>
 <details class="case-info">
@@ -184,19 +176,19 @@
 </div>
         </details>
 
-        <details class="case-section case-disclosure" id="ko-results-1-sim-to-sim-제어-개선">
-          <summary class="case-heading"><h2>Results 1: Sim-to-Sim &amp; 제어 개선</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><h3 id="ko-results-1-sim-to-sim-제어-개선-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</h3>
+        <details class="case-section case-disclosure" id="ko-sim-to-sim-baseline">
+          <summary class="case-heading"><h2>Sim-to-Sim Baseline</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <div class="case-disclosure-body"><h3 id="ko-sim-to-sim-baseline-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</h3>
 <ul>
 <li>수집 위치 40곳 × 3회, 모델별 120회</li>
-<li>정책 명령 15 Hz, 로봇 제어 100 Hz, 평활화 끔</li>
+<li>정책 명령 15 Hz, 로봇 제어 100 Hz</li>
 <li>30초 안에 병을 잡고 유지한 채 팔을 초기 자세로 복귀하면 성공</li>
 </ul>
 <table>
 <thead>
 <tr>
-<th>학습에 사용한 시연</th>
-<th>파지·복귀 성공률</th>
+<th>모델</th>
+<th>결과</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -210,26 +202,28 @@
 </tbody></table>
 <p><img src="../assets/images/ai-worker-policy-return-grid.webp" alt="같은 테이블 배경 위 GraspNet과 CenterPose 정책의 위치별 파지·복귀 성공 횟수. 평활화 OFF·100 Hz에서 40개 위치를 각각 3회 평가했으며 GraspNet은 88/120, CenterPose는 95/120이다. 로봇은 그림 아래에 있고 먼 줄의 성공 횟수는 각각 7/24와 8/24이다"></p>
 
-<h3 id="ko-results-1-sim-to-sim-제어-개선-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</h3>
-<p>GraspNet 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨리는 현상이 나타났습니다. 100 Hz로 보간하기 전부터 관절 명령이 급격히 바뀌는 구간이 있어, 각 청크에 Savitzky–Golay 필터를 먼저 적용했습니다.</p>
+<h3 id="ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</h3>
+<p>모델 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨리는 현상이 나타났습니다. 100 Hz로 보간하기 전부터 관절 명령이 급격히 바뀌는 구간이 있어, 각 청크에 Savitzky–Golay 필터를 먼저 적용했습니다.</p>
 <details class="case-info">
 <summary>파지 실패 영상과 평활화 전후 관절 명령</summary>
-<p><strong>파지 실패 4회 비교 (정상 속도)</strong></p>
+<p><strong>파지실패 영상</strong></p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-failures-quad.webp" aria-label="GraspNet 재평가 실패 영상 네 개의 접근과 파지 시도 구간을 정상 속도로 동시에 보여주는 7초 영상. 왼쪽 위부터 p00 3회차, p06 1회차, p07 3회차, p22 2회차"><source src="../assets/videos/ai-worker-grasp-failures-quad.mp4" type="video/mp4"></video></p>
-<p><strong>보간 전 손목 관절 명령 (15 Hz, 16개)</strong></p>
-<p><img src="../assets/images/ai-worker-raw-chunk-15hz.webp" alt="GraspNet 정책이 15 Hz로 예측한 한 청크의 손목 관절 명령 16개"></p>
+</details>
+<blockquote>
 <p><strong>같은 청크에 평활화 적용</strong></p>
+</blockquote>
+<blockquote>
 <ul>
 <li>창 크기 9, 다항식 차수 2</li>
 <li>청크 예측 → 평활화 → 정렬 → 100 Hz 보간 → 청크 간 블렌딩</li>
 </ul>
 <p><img src="../assets/images/ai-worker-smoothed-chunk-15hz.webp" alt="같은 15 Hz 손목 관절 청크의 원본과 창 크기 9·2차 평활화 결과. 원본의 스텝별 급격한 변화가 완만해진다"></p>
-<p><strong>같은 시작 위치(p39)에서 평활화 전후 손목 명령 비교 (100 Hz)</strong></p>
+<p><strong>같은 시작 위치에서 평활화 전후 손목 명령 비교</strong></p>
 <p><img src="../assets/images/ai-worker-savgol-trial-100hz.webp" alt="같은 초기 장면에서 각각 실행한 평활화 OFF와 ON의 100 Hz 손목 관절 명령. 첫 명령 시점을 기준으로 약 30초 동안의 명령을 비교한다"></p>
-<p><strong>평활화 적용 전(왼쪽)과 적용 후(오른쪽) 동작 비교 (각 30초, 1회)</strong></p>
+<p><strong>평활화 적용 전(왼쪽)과 적용 후(오른쪽) 동작 비교</strong></p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-savgol-trial-poster.webp" aria-label="같은 초기 장면에서 실행한 GraspNet 정책의 시뮬레이션 비교. 왼쪽은 평활화 OFF, 오른쪽은 ON이며 정책 15 Hz·제어 100 Hz 조건으로 각각 한 번 실행했다"><source src="../assets/videos/ai-worker-savgol-trial.mp4" type="video/mp4"></video></p>
-</details>
-<p><strong>같은 40개 위치에서 평활화 적용 전후 비교 (위치별 3회)</strong></p>
+</blockquote>
+<p><strong>위치별 평활화 전후 성공횟수</strong></p>
 <table>
 <thead>
 <tr>
@@ -252,32 +246,32 @@
 <td align="right">0.0%p</td>
 </tr>
 </tbody></table>
-<p>평활화의 효과는 학습 데이터에 따라 달랐습니다. 떨림이 개별 실패에 미친 영향은 따로 측정하지 않았습니다.</p>
-<p><strong>평활화 적용 후 위치별 성공 횟수</strong></p>
+<p><strong>평활화 적용 위치별 성공 횟수</strong></p>
 <p><img src="../assets/images/ai-worker-savgol-100hz.webp" alt="100 Hz·청크 평활화 ON에서 위치별 파지·복귀 성공 횟수. 왼쪽 GraspNet은 98/120, 오른쪽 CenterPose는 95/120이다. 각 칸은 3회 중 성공 횟수이고 로봇은 아래쪽에 있다"></p>
 </div>
         </details>
 
-        <details class="case-section case-disclosure" id="ko-results-2-실물-로봇-파지-평가-sim-to-real">
-          <summary class="case-heading"><h2>Results 2: 실물 로봇 파지 평가 (Sim-to-Real)</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><h3 id="ko-results-2-실물-로봇-파지-평가-sim-to-real-1차-테스트">1차 테스트</h3>
-<p>결과 : 0/10</p>
+        <details class="case-section case-disclosure" id="ko-sim-to-real">
+          <summary class="case-heading"><h2>Sim-to-Real</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <div class="case-disclosure-body"><h3 id="ko-sim-to-real-1차-테스트">1차 테스트</h3>
+<p>graspnet모델<br>centerpose모델</p>
+<p>결과 : 둘다 0/10  </p>
+<ul>
+<li>병에 접근하려 그리퍼와 병이 일자가 되엇을때 더이 상 접근하지 못하고 그 자리만 계속 움직이는 현상 발생</li>
+</ul>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-miss.webp" aria-label="실물 AI Worker의 그리퍼가 녹차병 옆에서 짧은 거리를 반복해 오가며 병을 잡지 못하는 모습 (2배속)"><source src="../assets/videos/ai-worker-real-miss.mp4" type="video/mp4"></video></p>
 
-<h3 id="ko-results-2-실물-로봇-파지-평가-sim-to-real-실물-영상에-맞춘-시뮬레이션-카메라-조정">실물 영상에 맞춘 시뮬레이션 카메라 조정</h3>
+<h3 id="ko-sim-to-real-원인분석">원인분석</h3>
+<h4>실물로봇과 시뮬간 카메라 오차</h4>
 <p>학습 영상과 실물 영상을 비교하니 머리 카메라에서는 테이블이 차지하는 폭이, 손목 카메라에서는 그리퍼가 보이는 위치가 달랐습니다. 테이블 모서리와 그리퍼를 기준으로 시뮬레이션 카메라의 화각과 자세를 조정했습니다.</p>
 <details class="case-info">
 <summary>실물 카메라 영상과 시뮬레이션 화각 보정</summary>
 <h4>1. 머리·손목 카메라 영상 비교</h4>
 <p><strong>실물 카메라</strong></p>
-<div class="camera-strip">
-  <img src="../assets/images/ai-worker-real-sim-views.png" alt="실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리">
-  <span>Left wrist</span><span>Head</span><span>Right wrist</span>
-</div><p><strong>조정 후 시뮬레이션</strong></p>
-<div class="camera-strip camera-strip-sim">
-  <img src="../assets/images/ai-worker-real-sim-views.png" alt="화각과 자세를 조정한 뒤 같은 세 시점에서 본 그리퍼와 테이블 모서리">
-  <span>Left wrist</span><span>Head</span><span>Right wrist</span>
-</div><h4>2. 화각 변경 전후 비교</h4>
+<p><span class="camera-strip"><img src="../assets/images/ai-worker-real-sim-views.png" alt="실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
+<p><strong>조정 후 시뮬레이션</strong></p>
+<p><span class="camera-strip camera-strip-sim"><img src="../assets/images/ai-worker-real-sim-views.png" alt="화각과 자세를 조정한 뒤 같은 세 시점에서 본 그리퍼와 테이블 모서리"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
+<h4>2. 화각 변경 전후 비교</h4>
 <p>로봇 시각화 도구(RViz)에서 로봇의 관절 자세를 동일하게 두고 카메라별로 보이는 범위를 표시했습니다. 주황색이 변경 전, 청록색이 변경 후입니다.</p>
 <table>
 <thead>
@@ -311,8 +305,7 @@
 <p>실물 카메라와의 잔여 오차는 별도로 측정하지 않았습니다.</p>
 <p><img src="../assets/images/ai-worker-rviz-head.png" alt="동일한 로봇 머리에 겹쳐 표시한 기존 카메라의 주황색 광축과 조정 후 청록색 광축"></p>
 </details>
-
-<h3 id="ko-results-2-실물-로봇-파지-평가-sim-to-real-화각-보정-후-데이터-재수집과-학습">화각 보정 후 데이터 재수집과 학습</h3>
+<h4>데이터 강건화</h4>
 <p><strong>CenterPose로 수집한 성공 시연 (병 라벨 정면 고정)</strong></p>
 <table>
 <thead>
@@ -354,18 +347,11 @@
 <tr>
 <th>모델</th>
 <th>사용한 데이터셋</th>
-<th>시연 추출 확률</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>단일 모델</td>
-<td>보정 후 557개</td>
-<td>보정 후 100%</td>
-</tr>
-<tr>
-<td>믹스 모델</td>
-<td>보정 후 557개와 기존 CenterPose 319개</td>
-<td>보정 후 90%, 기존 10%</td>
+<td>모델</td>
+<td>557개</td>
 </tr>
 </tbody></table>
 <details class="case-info">
@@ -394,24 +380,23 @@
 <p>이 실험은 병을 들어 올리는 동작까지만 평가했습니다. 초기 자세 복귀는 성공 기준에 포함하지 않았습니다.</p>
 </details>
 
-<h3 id="ko-results-2-실물-로봇-파지-평가-sim-to-real-재학습-후-2차-실물-테스트">재학습 후 2차 실물 테스트</h3>
-<table>
+<h3 id="ko-sim-to-real-2차-테스트">2차 테스트</h3>
+<!-- 서술체로 변경 --><table>
 <thead>
 <tr>
-<th>테스트 조건</th>
 <th align="right">파지 성공률</th>
+<th></th>
 </tr>
 </thead>
 <tbody><tr>
-<td>근거리 · 녹차병 라벨 정면</td>
 <td align="right">10/16 (62.5%)</td>
+<td></td>
+</tr>
+<tr>
+<td align="right"></td>
+<td></td>
 </tr>
 </tbody></table>
-<p><strong>실물 파지 16회</strong></p>
-<ul>
-<li>첫 성공 장면은 4배속, 나머지 15회는 3배속으로 동시 재생</li>
-<li>분할 화면에서 초록색 테두리는 파지 성공, 연한 빨간색 테두리는 파지 실패</li>
-</ul>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-picks.webp" aria-label="AI Worker가 녹차병을 집어 올린 뒤 나머지 시도 15개가 5열 3행으로 나온다. 분할 화면에서 9회는 병을 들어 올리고 6회는 놓치거나 넘어뜨린다."><source src="../assets/videos/ai-worker-real-picks.mp4" type="video/mp4"></video></p>
 </div>
         </details>
@@ -419,16 +404,7 @@
         <details class="case-section case-disclosure" id="ko-conclusions-and-next-steps">
           <summary class="case-heading"><h2>Conclusions and Next Steps</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><h3 id="ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</h3>
-<p>실물 테스트에서 병을 잡은 뒤 팔이 초기 자세로 돌아오지 못하는 경우가 있었습니다. 파지 성공률만으로는 이 문제를 확인하기 어렵습니다.</p>
-<p><strong>좌우 위치별 복귀 평가</strong></p>
-<p>로봇을 기준으로 좌우 대칭 위치에 병을 놓고 같은 횟수로 테스트할 계획입니다. 파지와 복귀를 구분해 다음 두 지표를 기록합니다.</p>
-<ul>
-<li>파지 성공률 = 병을 잡은 횟수 / 전체 시도 횟수</li>
-<li>파지 후 복귀 성공률 = 병을 잡고 초기 자세로 복귀한 횟수 / 병을 잡은 횟수</li>
-</ul>
-<p><strong>복귀 실패 원인 확인</strong></p>
-<p>먼저 복귀 구간에서 모델이 예측한 관절 명령과 실제 관절 각도를 비교합니다. 모델이 복귀 동작을 예측했는지, 팔이 그 명령을 따라갔는지 구분하기 위해서입니다.</p>
-<p>학습 데이터에 따라 좌우 복귀 동작이 달라졌을 가능성도 있습니다. 기존 데이터와 새 데이터에서 좌우 위치별 시연 수와 파지 후 관절 궤적을 비교해 확인할 계획입니다.</p>
+<p>실물 테스트에서 병을 잡은 뒤 팔이 초기 자세로 종종 돌아오지 못하는 경우가 있었습니다.</p>
 
 <h3 id="ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</h3>
 <table>
@@ -464,7 +440,7 @@
       </article>
     </div>
     </div>
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-녹차병-파지-시연-자동-수집">녹차병 파지 시연 자동 수집</a></li></ol></li><li><a href="#ko-gr00t-학습과-추론">GR00T 학습과 추론</a><ol><li><a href="#ko-gr00t-학습과-추론-파지-모델별-시연으로-학습한-두-정책">파지 모델별 시연으로 학습한 두 정책</a></li><li><a href="#ko-gr00t-학습과-추론-15-hz-예측을-100-hz-제어-명령으로-변환">15 Hz 예측을 100 Hz 제어 명령으로 변환</a></li></ol></li><li><a href="#ko-results-1-sim-to-sim-제어-개선">Results 1: Sim-to-Sim &amp; 제어 개선</a><ol><li><a href="#ko-results-1-sim-to-sim-제어-개선-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</a></li><li><a href="#ko-results-1-sim-to-sim-제어-개선-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</a></li></ol></li><li><a href="#ko-results-2-실물-로봇-파지-평가-sim-to-real">Results 2: 실물 로봇 파지 평가 (Sim-to-Real)</a><ol><li><a href="#ko-results-2-실물-로봇-파지-평가-sim-to-real-1차-테스트">1차 테스트</a></li><li><a href="#ko-results-2-실물-로봇-파지-평가-sim-to-real-실물-영상에-맞춘-시뮬레이션-카메라-조정">실물 영상에 맞춘 시뮬레이션 카메라 조정</a></li><li><a href="#ko-results-2-실물-로봇-파지-평가-sim-to-real-화각-보정-후-데이터-재수집과-학습">화각 보정 후 데이터 재수집과 학습</a></li><li><a href="#ko-results-2-실물-로봇-파지-평가-sim-to-real-재학습-후-2차-실물-테스트">재학습 후 2차 실물 테스트</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</a></li><li><a href="#ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</a></li></ol></li></ol></nav>
+    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#ko-gr00t-학습과-추론">GR00T 학습과 추론</a><ol><li><a href="#ko-gr00t-학습과-추론-파지-모델별-시연으로-학습한-두-정책">파지 모델별 시연으로 학습한 두 정책</a></li><li><a href="#ko-gr00t-학습과-추론-inference">Inference</a></li></ol></li><li><a href="#ko-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#ko-sim-to-sim-baseline-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</a></li><li><a href="#ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</a></li></ol></li><li><a href="#ko-sim-to-real">Sim-to-Real</a><ol><li><a href="#ko-sim-to-real-1차-테스트">1차 테스트</a></li><li><a href="#ko-sim-to-real-원인분석">원인분석</a></li><li><a href="#ko-sim-to-real-2차-테스트">2차 테스트</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</a></li><li><a href="#ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</a></li></ol></li></ol></nav>
   </div>
     <div class="project-language" data-language-content="en" hidden>
     <div class="project-main">
@@ -691,14 +667,10 @@
 <summary>Camera geometry and field of view in RViz</summary>
 <p>The bottle positions differ, so I used the images to compare framing.</p>
 <p><strong>Physical robot</strong></p>
-<div class="camera-strip">
-  <img src="../assets/images/ai-worker-real-sim-views.png" alt="Grippers and table edges in the physical wrist and head camera views">
-  <span>Left wrist</span><span>Head</span><span>Right wrist</span>
-</div><p><strong>Adjusted simulation</strong></p>
-<div class="camera-strip camera-strip-sim">
-  <img src="../assets/images/ai-worker-real-sim-views.png" alt="Grippers and table edges from the same three viewpoints after adjusting camera poses and fields of view">
-  <span>Left wrist</span><span>Head</span><span>Right wrist</span>
-</div><p>In the robot visualization tool RViz, orange shows the original settings and teal shows the adjusted settings at the same joint angles. The horizontal field of view narrowed from 103.5° to 79.2° at the head. It widened from 60.4° to 78.8° at the left wrist and 79.4° at the right.</p>
+<p><span class="camera-strip"><img src="../assets/images/ai-worker-real-sim-views.png" alt="Grippers and table edges in the physical wrist and head camera views"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
+<p><strong>Adjusted simulation</strong></p>
+<p><span class="camera-strip camera-strip-sim"><img src="../assets/images/ai-worker-real-sim-views.png" alt="Grippers and table edges from the same three viewpoints after adjusting camera poses and fields of view"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
+<p>In the robot visualization tool RViz, orange shows the original settings and teal shows the adjusted settings at the same joint angles. The horizontal field of view narrowed from 103.5° to 79.2° at the head. It widened from 60.4° to 78.8° at the left wrist and 79.4° at the right.</p>
 <p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="Original and adjusted camera frustums in RViz"></p>
 <p>The two simulated head camera poses differed by 13.9 mm and 9.2°. I did not measure residual calibration error on the physical robot.</p>
 <p><img src="../assets/images/ai-worker-rviz-head.png" alt="Original and adjusted head camera axes superimposed"></p>

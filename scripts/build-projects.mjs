@@ -40,6 +40,11 @@ marked.use({ extensions: [{
 marked.use({ renderer: {
   // 옵시디언의 동영상 임베드에서 링크 제목을 웹 포스터 경로로 사용한다.
   image({ href, title, text }) {
+    const camera = href.match(/^(.*\/ai-worker-real-sim-views\.png)#(real|sim)$/);
+    if (camera) {
+      const row = camera[2] === 'sim' ? ' camera-strip-sim' : '';
+      return `<span class="camera-strip${row}"><img src="${escapeHtml(camera[1])}" alt="${escapeHtml(text)}"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span>`;
+    }
     if (!href.endsWith('.mp4') || !title?.endsWith('.webp')) return false;
     return `<video controls autoplay muted loop playsinline preload="metadata" poster="${escapeHtml(title)}" aria-label="${escapeHtml(text)}"><source src="${escapeHtml(href)}" type="video/mp4"></video>`;
   },

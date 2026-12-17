@@ -275,6 +275,16 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 .case-disclosure-body { padding-bottom: 26px; }
 .case-disclosure-body > :first-child { margin-top: 0; }
 .case-disclosure-body > :last-child { margin-bottom: 0; }
+.case-info { margin: 20px 0; }
+.case-info > summary {
+  padding: 12px 16px;
+  border-radius: var(--radius-small);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+.case-info > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .case-subdisclosure { border-top: 1px solid var(--line); }
 .case-subdisclosure:last-child { border-bottom: 1px solid var(--line); }
 .case-subdisclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; cursor: pointer; list-style: none; }

@@ -49,7 +49,7 @@ test('categories, optional content, validation and generated-page lifecycle', as
     assert.ok(!html.includes('undefined'));
     assert.ok(!html.includes('class="project-repository"'));
     assert.ok(!html.includes('class="project-overview"'));
-    assert.match(html, /<details>\s*<summary>More<\/summary>\s*<h4>Example<\/h4>/);
+    assert.match(html, /<details class="case-info">\s*<summary>More<\/summary>\s*<h4>Example<\/h4>/);
     assert.match(html, /<video [^>]*poster="poster.webp" aria-label="Demo"><source src="demo.mp4"[^>]*><\/video><\/p>\s*<\/details>\s*<p>Outside\.<\/p>/);
     assert.match(html, /class="project-equation"/);
     assert.match(html, /<math[^>]+display="block"/);

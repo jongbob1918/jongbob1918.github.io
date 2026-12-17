@@ -46,7 +46,7 @@ marked.use({ renderer: {
   blockquote({ text }) {
     const match = text.match(/^\[!info\]- +([^\n]+)\n([\s\S]*)$/);
     if (!match) return false;
-    return `<details>\n<summary>${marked.parseInline(match[1])}</summary>\n${renderMarkdown(match[2])}</details>\n`;
+    return `<details class="case-info">\n<summary>${marked.parseInline(match[1])}</summary>\n${renderMarkdown(match[2])}</details>\n`;
   },
 } });
 

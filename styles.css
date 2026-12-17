@@ -331,7 +331,7 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 .camera-strip span:nth-of-type(2) { left: 24.3%; }
 .camera-strip span:nth-of-type(3) { left: 77.3%; }
 @media (max-width: 540px) {
-  .case-disclosure:has(.camera-strip) .case-info table:not([class]) :is(th, td) { padding: 9px 5px; font-size: .8rem; word-break: keep-all; overflow-wrap: normal; }
+  .case-section:has(.camera-strip) .case-info table:not([class]) :is(th, td) { padding: 9px 5px; font-size: .8rem; word-break: keep-all; overflow-wrap: normal; }
 }
 
 table.camera-offsets {

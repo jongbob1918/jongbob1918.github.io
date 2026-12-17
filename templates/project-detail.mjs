@@ -46,6 +46,11 @@ const renderDemo = (demo, language) => {
   return `<section class="demo-section" id="demo-${language}"><figure class="feature-media">${media}</figure></section>`;
 };
 
+const renderOverview = overview => overview.split(/\n\s*\n/).map(paragraph => {
+  const text = escapeHtml(paragraph).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  return `<p class="lead">${text}</p>`;
+}).join('\n');
+
 const renderOverviewNote = note => {
   if (!note?.title || !Array.isArray(note.paragraphs) || !note.paragraphs.length) return '';
   return `<div class="overview-note"><h3>${escapeHtml(note.title)}</h3>${note.paragraphs.map(paragraph => `<p>${escapeHtml(paragraph)}</p>`).join('')}</div>`;
@@ -86,7 +91,7 @@ const renderLocalizedProject = (project, sharedProject, language) => {
 
     ${project.overview ? `<section class="project-overview" id="overview-${language}">
       <div class="case-heading"><h2>${language === 'ko' ? '개요' : 'Overview'}</h2></div>
-      <p class="lead">${escapeHtml(project.overview)}</p>${renderOverviewNote(project.overviewNote)}
+      ${renderOverview(project.overview)}${renderOverviewNote(project.overviewNote)}
     </section>` : ''}
 
     <div class="case-layout">

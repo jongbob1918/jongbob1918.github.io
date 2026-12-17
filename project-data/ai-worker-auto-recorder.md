@@ -330,8 +330,6 @@ Task : pick up greentea on the table
 > | 보정 전 | 17/80 (21.25%) |
 > | 보정 후 | 56/80 (70.0%) |
 >
-> **p21 첫 시도 (2배속)** — 병의 최대 상승 높이 0 mm(보정 전, 왼쪽) → 50.1 mm(보정 후, 오른쪽)
->
 > ![시뮬레이션 파지 비교 영상(2배속). 왼쪽은 카메라 보정 전 그리퍼가 병 옆에서 움직이고, 오른쪽은 보정 후 병을 집어 올린다.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
 
 ### 2차 테스트

@@ -235,10 +235,6 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > | Original | 17/80 (21.25%) |
 > | Adjusted | 56/80 (70.0%) |
 >
-> **Peak lift in the first trial at p21 (2× speed)**
-> - Before calibration (left) — 0 mm
-> - After calibration (right) — 50.1 mm
->
 > ![Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
 
 ### Second physical test

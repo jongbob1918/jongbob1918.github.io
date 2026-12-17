@@ -188,7 +188,14 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > | Left wrist | 60.4° | 78.8° |
 > | Right wrist | 60.4° | 79.4° |
 >
-> The simulated head camera moved 13.9 mm and rotated 9.2°. I did not measure the residual error relative to the physical camera.
+> **Head camera adjustment in the simulated head frame (`head_link2`)**
+>
+> | Change | X | Y | Z |
+> | --- | ---: | ---: | ---: |
+> | Translation (mm) | +7.02 | −2.64 | −11.68 |
+> | Rotation (°) | +0.82 | +9.17 | −0.31 |
+>
+> Rotations are about fixed axes in X → Y → Z order. I did not measure the residual error relative to the physical camera.
 >
 > ![Original and adjusted head camera axes superimposed](../assets/images/ai-worker-rviz-head.png)
 >

@@ -313,8 +313,31 @@
 <td align="right">79.4°</td>
 </tr>
 </tbody></table>
-<p><strong>머리 카메라 위치와 광축 변화</strong></p>
-<p>시뮬레이션에서 머리 카메라의 위치를 13.9 mm, 방향을 9.2° 바꿨습니다. 실물 카메라와의 잔여 오차는 측정하지 않았습니다.</p>
+<p><strong>시뮬레이션 머리 카메라 보정량</strong></p>
+<p>머리 좌표계(<code>head_link2</code>) 기준이며, 회전은 고정축 X → Y → Z 순서로 표시했습니다.</p>
+<table>
+<thead>
+<tr>
+<th>보정량</th>
+<th align="right">X축</th>
+<th align="right">Y축</th>
+<th align="right">Z축</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>이동 (mm)</td>
+<td align="right">+7.02</td>
+<td align="right">−2.64</td>
+<td align="right">−11.68</td>
+</tr>
+<tr>
+<td>회전 (°)</td>
+<td align="right">+0.82</td>
+<td align="right">+9.17</td>
+<td align="right">−0.31</td>
+</tr>
+</tbody></table>
+<p>실물 카메라와의 잔여 오차는 측정하지 않았습니다.</p>
 <p><img src="../assets/images/ai-worker-rviz-head.png" alt="동일한 로봇 머리에 겹쳐 표시한 기존 카메라의 주황색 광축과 조정 후 청록색 광축"></p>
 <h4>전체 채도와 병 밝기 조정</h4>
 <p>조명을 고정하고 전체 채도를 높이자 병과 함께 테이블의 노란색과 녹색도 진해졌습니다. 채도 배율은 1.0으로 두고 병만 밝게 하는 방법을 비교했습니다.</p>
@@ -668,7 +691,30 @@
 <td align="right">79.4°</td>
 </tr>
 </tbody></table>
-<p>The simulated head camera moved 13.9 mm and rotated 9.2°. I did not measure the residual error relative to the physical camera.</p>
+<p><strong>Head camera adjustment in the simulated head frame (<code>head_link2</code>)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th align="right">X</th>
+<th align="right">Y</th>
+<th align="right">Z</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Translation (mm)</td>
+<td align="right">+7.02</td>
+<td align="right">−2.64</td>
+<td align="right">−11.68</td>
+</tr>
+<tr>
+<td>Rotation (°)</td>
+<td align="right">+0.82</td>
+<td align="right">+9.17</td>
+<td align="right">−0.31</td>
+</tr>
+</tbody></table>
+<p>Rotations are about fixed axes in X → Y → Z order. I did not measure the residual error relative to the physical camera.</p>
 <p><img src="../assets/images/ai-worker-rviz-head.png" alt="Original and adjusted head camera axes superimposed"></p>
 <h4>Saturation and bottle brightness</h4>
 <p>Increasing global saturation also intensified the yellow and green tones of the table, so I kept saturation at 1.0.</p>

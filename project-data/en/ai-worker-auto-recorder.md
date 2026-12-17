@@ -178,22 +178,28 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > #### Camera geometry
 >
-> I adjusted the simulated cameras using the physical views as a reference. In the robot visualization tool RViz, I held the joint angles fixed to compare the adjusted views with the original views.
+> I repositioned and rotated the head camera and narrowed its field of view. I rotated both wrist cameras and widened their fields of view while keeping their positions fixed.
+>
+> | Camera | Horizontal FOV | Shift | Rotation |
+> | --- | ---: | ---: | ---: |
+> | Head | 103.5° → 79.2° | 13.88 mm | 9.22° |
+> | Left wrist | 60.4° → 78.8° | 0 mm | 3.36° |
+> | Right wrist | 60.4° → 79.4° | 0 mm | 4.48° |
+>
+> **Camera views at the same joint angles in RViz**
 >
 > ![Original and adjusted camera frustums in RViz](../assets/images/ai-worker-rviz-frustums.png)
 >
-> | Horizontal field of view | Before | After |
-> | --- | ---: | ---: |
-> | Head | 103.5° | 79.2° |
-> | Left wrist | 60.4° | 78.8° |
-> | Right wrist | 60.4° | 79.4° |
->
-> **Head camera adjustment**
+> **Adjustments by axis**
 >
 > | Change | X | Y | Z |
 > | --- | ---: | ---: | ---: |
-> | Translation (mm) | +7.02 | −2.64 | −11.68 |
-> | Rotation (°) | +0.82 | +9.17 | −0.31 |
+> | Head shift (mm) | +7.02 | −2.64 | −11.68 |
+> | Head rotation (°) | +0.82 | +9.17 | −0.31 |
+> | Left wrist rotation (°) | −0.90 | +0.76 | +3.13 |
+> | Right wrist rotation (°) | +2.97 | +0.07 | +3.35 |
+>
+> **Head camera position and optical axis**
 >
 > ![Original and adjusted head camera axes superimposed](../assets/images/ai-worker-rviz-head.png)
 >

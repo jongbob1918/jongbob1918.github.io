@@ -286,55 +286,73 @@
 <details class="case-info">
 <summary>상세 분석 및 개선 과정</summary>
 <h4>카메라 화각과 자세 보정</h4>
-<p>실물 영상에 맞춰 머리 카메라의 가로 화각은 좁히고 양쪽 손목 카메라의 가로 화각은 넓혔습니다. 로봇 시각화 도구(RViz)에서 관절 자세를 고정해 보정 전후의 시야를 비교했습니다.</p>
-<p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="RViz에서 오른쪽 주황색 로봇의 기존 시야와 왼쪽 청록색 로봇의 조정 후 시야를 원본 센서 기준으로 비교한 화면"></p>
+<p>머리 카메라는 위치와 방향을 바꾸고 화각을 좁혔습니다. 양쪽 손목 카메라는 위치를 유지한 채 방향을 바꾸고 화각을 넓혔습니다.</p>
 <table>
 <thead>
 <tr>
 <th>카메라</th>
-<th align="right">보정 전 가로 화각</th>
-<th align="right">보정 후 가로 화각</th>
+<th align="right">가로 화각</th>
+<th align="right">이동 거리</th>
+<th align="right">회전각</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>머리</td>
-<td align="right">103.5°</td>
-<td align="right">79.2°</td>
+<td align="right">103.5° → 79.2°</td>
+<td align="right">13.88 mm</td>
+<td align="right">9.22°</td>
 </tr>
 <tr>
 <td>왼쪽 손목</td>
-<td align="right">60.4°</td>
-<td align="right">78.8°</td>
+<td align="right">60.4° → 78.8°</td>
+<td align="right">0 mm</td>
+<td align="right">3.36°</td>
 </tr>
 <tr>
 <td>오른쪽 손목</td>
-<td align="right">60.4°</td>
-<td align="right">79.4°</td>
+<td align="right">60.4° → 79.4°</td>
+<td align="right">0 mm</td>
+<td align="right">4.48°</td>
 </tr>
 </tbody></table>
-<p><strong>시뮬레이션 머리 카메라 보정량</strong></p>
+<p><strong>로봇 시각화 도구(RViz)에서 같은 관절 자세로 비교한 시야</strong></p>
+<p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="RViz에서 오른쪽 주황색 로봇의 기존 시야와 왼쪽 청록색 로봇의 조정 후 시야를 원본 센서 기준으로 비교한 화면"></p>
+<p><strong>축별 보정량</strong></p>
 <table>
 <thead>
 <tr>
-<th>보정량</th>
+<th>항목</th>
 <th align="right">X축</th>
 <th align="right">Y축</th>
 <th align="right">Z축</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>이동 (mm)</td>
+<td>머리 이동 (mm)</td>
 <td align="right">+7.02</td>
 <td align="right">−2.64</td>
 <td align="right">−11.68</td>
 </tr>
 <tr>
-<td>회전 (°)</td>
+<td>머리 회전 (°)</td>
 <td align="right">+0.82</td>
 <td align="right">+9.17</td>
 <td align="right">−0.31</td>
 </tr>
+<tr>
+<td>왼쪽 손목 회전 (°)</td>
+<td align="right">−0.90</td>
+<td align="right">+0.76</td>
+<td align="right">+3.13</td>
+</tr>
+<tr>
+<td>오른쪽 손목 회전 (°)</td>
+<td align="right">+2.97</td>
+<td align="right">+0.07</td>
+<td align="right">+3.35</td>
+</tr>
 </tbody></table>
+<p><strong>머리 카메라의 위치와 광축 변화</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-head.png" alt="동일한 로봇 머리에 겹쳐 표시한 기존 카메라의 주황색 광축과 조정 후 청록색 광축"></p>
 <h4>조명과 채도, 병 밝기 조정</h4>
 <p>첫 720회 수집을 마친 뒤 돔 조명으로 바꾸고 강도를 3000으로 고정했습니다. 전체 채도를 기존 0.9배에서 높이자 병과 함께 테이블의 노란색과 녹색도 진해졌습니다.</p>
@@ -662,33 +680,38 @@
 <details class="case-info">
 <summary>Analysis and adjustments</summary>
 <h4>Camera geometry</h4>
-<p>I adjusted the simulated cameras using the physical views as a reference. In the robot visualization tool RViz, I held the joint angles fixed to compare the adjusted views with the original views.</p>
-<p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="Original and adjusted camera frustums in RViz"></p>
+<p>I repositioned and rotated the head camera and narrowed its field of view. I rotated both wrist cameras and widened their fields of view while keeping their positions fixed.</p>
 <table>
 <thead>
 <tr>
-<th>Horizontal field of view</th>
-<th align="right">Before</th>
-<th align="right">After</th>
+<th>Camera</th>
+<th align="right">Horizontal FOV</th>
+<th align="right">Shift</th>
+<th align="right">Rotation</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Head</td>
-<td align="right">103.5°</td>
-<td align="right">79.2°</td>
+<td align="right">103.5° → 79.2°</td>
+<td align="right">13.88 mm</td>
+<td align="right">9.22°</td>
 </tr>
 <tr>
 <td>Left wrist</td>
-<td align="right">60.4°</td>
-<td align="right">78.8°</td>
+<td align="right">60.4° → 78.8°</td>
+<td align="right">0 mm</td>
+<td align="right">3.36°</td>
 </tr>
 <tr>
 <td>Right wrist</td>
-<td align="right">60.4°</td>
-<td align="right">79.4°</td>
+<td align="right">60.4° → 79.4°</td>
+<td align="right">0 mm</td>
+<td align="right">4.48°</td>
 </tr>
 </tbody></table>
-<p><strong>Head camera adjustment</strong></p>
+<p><strong>Camera views at the same joint angles in RViz</strong></p>
+<p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="Original and adjusted camera frustums in RViz"></p>
+<p><strong>Adjustments by axis</strong></p>
 <table>
 <thead>
 <tr>
@@ -699,18 +722,31 @@
 </tr>
 </thead>
 <tbody><tr>
-<td>Translation (mm)</td>
+<td>Head shift (mm)</td>
 <td align="right">+7.02</td>
 <td align="right">−2.64</td>
 <td align="right">−11.68</td>
 </tr>
 <tr>
-<td>Rotation (°)</td>
+<td>Head rotation (°)</td>
 <td align="right">+0.82</td>
 <td align="right">+9.17</td>
 <td align="right">−0.31</td>
 </tr>
+<tr>
+<td>Left wrist rotation (°)</td>
+<td align="right">−0.90</td>
+<td align="right">+0.76</td>
+<td align="right">+3.13</td>
+</tr>
+<tr>
+<td>Right wrist rotation (°)</td>
+<td align="right">+2.97</td>
+<td align="right">+0.07</td>
+<td align="right">+3.35</td>
+</tr>
 </tbody></table>
+<p><strong>Head camera position and optical axis</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-head.png" alt="Original and adjusted head camera axes superimposed"></p>
 <h4>Lighting, saturation and bottle brightness</h4>
 <p>After the first 720 trials, I switched to a dome light and fixed its intensity at 3000. Increasing saturation from the original 0.9 also made the yellow and green tones of the table more vivid.</p>

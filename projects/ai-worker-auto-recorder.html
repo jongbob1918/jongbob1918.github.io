@@ -337,7 +337,6 @@
 <td align="right">−0.31</td>
 </tr>
 </tbody></table>
-<p>실물 카메라와의 잔여 오차는 측정하지 않았습니다.</p>
 <p><img src="../assets/images/ai-worker-rviz-head.png" alt="동일한 로봇 머리에 겹쳐 표시한 기존 카메라의 주황색 광축과 조정 후 청록색 광축"></p>
 <h4>전체 채도와 병 밝기 조정</h4>
 <p>조명을 고정하고 전체 채도를 높이자 병과 함께 테이블의 노란색과 녹색도 진해졌습니다. 채도 배율은 1.0으로 두고 병만 밝게 하는 방법을 비교했습니다.</p>
@@ -401,7 +400,6 @@
 </tr>
 </tbody></table>
 <p>비교 영상은 p21 위치의 첫 시도입니다. 병의 최대 상승 높이는 보정 전 0 mm, 보정 후 50.1 mm였습니다.</p>
-<p>보정 전 설정에서 실물과 비슷한 실패를 재현했습니다. 다만 1차 실물 테스트와 다른 모델을 사용해 당시 실패 원인까지 확정할 수는 없습니다.</p>
 <h4>카메라 보정 전(왼쪽)과 보정 후(오른쪽) 파지 비교 (2배속)</h4>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-camera-ab.webp" aria-label="시뮬레이션 파지 비교 영상(2배속). 왼쪽은 카메라 보정 전 그리퍼가 병 옆에서 움직이고, 오른쪽은 보정 후 병을 집어 올린다."><source src="../assets/videos/ai-worker-camera-ab.mp4" type="video/mp4"></video></p>
 </details>
@@ -574,7 +572,7 @@
 </tbody></table>
 <p>I grouped the target grasp poses from successful attempts by location. I measured position variation using standard deviation and orientation variation as the angular deviation from the mean orientation. The analysis used locations with at least two successes, covering 34 for GraspNet and 32 for CenterPose.</p>
 <p><img src="../assets/images/ai-worker-grasp-success-grid.webp" alt="Two heatmaps compare successful grasps across 40 positions. GraspNet does better in the farthest row at X = 0.295 m, CenterPose does better at X = 0.340 m, and both are nearly perfect across the three closest rows"></p>
-<p>In 169 of the 171 failed attempts, inverse kinematics rejected every candidate while computing arm joint angles for the target pose. Failures clustered in the farthest row (27 successes in 160 attempts). Every attempt at X = 0.430 m and X = 0.475 m succeeded. I could not isolate joint limits from collisions as the cause.</p>
+<p>In 169 of the 171 failed attempts, inverse kinematics rejected every candidate while computing arm joint angles for the target pose. Failures clustered in the farthest row (27 successes in 160 attempts). Every attempt at X = 0.430 m and X = 0.475 m succeeded.</p>
 
 <h3 id="en-gr00t-training-and-inference-detailed-centerpose-validation">Detailed CenterPose Validation</h3>
 <p><strong>The pose of an upright bottle came out tilted.</strong> The bottle always stood upright, yet the height axis estimated by CenterPose leaned away from vertical. I measured this angle by position across 398 CenterPose attempts in the experiment above.</p>
@@ -714,7 +712,7 @@
 <td align="right">−0.31</td>
 </tr>
 </tbody></table>
-<p>Rotations are about fixed axes in X → Y → Z order. I did not measure the residual error relative to the physical camera.</p>
+<p>Rotations are about fixed axes in X → Y → Z order.</p>
 <p><img src="../assets/images/ai-worker-rviz-head.png" alt="Original and adjusted head camera axes superimposed"></p>
 <h4>Saturation and bottle brightness</h4>
 <p>Increasing global saturation also intensified the yellow and green tones of the table, so I kept saturation at 1.0.</p>
@@ -774,7 +772,6 @@
 </tr>
 </tbody></table>
 <p>The video shows the first trial at p21. The maximum lift was 0 mm with the original cameras and 50.1 mm with the adjusted cameras.</p>
-<p>The original settings reproduced a similar miss. The first physical test used different policies, so this comparison cannot establish the cause of those failures.</p>
 <h4>Simulated grasps with original (left) and adjusted (right) cameras at 2× speed</h4>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-camera-ab.webp" aria-label="Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right."><source src="../assets/videos/ai-worker-camera-ab.mp4" type="video/mp4"></video></p>
 </details>
@@ -795,11 +792,11 @@
 <p>The single-dataset policy sometimes grasped on the left but failed to return to its starting pose. The mixed policy returned on the left but sometimes failed to return on the right.</p>
 <details class="case-info">
 <summary>Testing the possible causes</summary>
-<p>Mixing demonstrations may have changed the distribution of return paths on each side. Differences in wrist camera alignment could also contribute. I plan to repeat mirrored trials at equal distances, score returns separately after successful grasps and compare commanded and measured joint positions during the return.</p>
+<p>I plan to repeat mirrored trials at equal distances, score returns separately after successful grasps and compare commanded and measured joint positions during the return.</p>
 </details>
 
 <h3 id="en-failure-analysis-limitations-generalization-beyond-the-test-setup">Generalization beyond the test setup</h3>
-<p>Arm jitter affected some trials. I could not determine whether joint limits or collisions caused the inverse kinematics rejections concentrated in the farthest row.</p>
+<p>Arm jitter affected some trials.</p>
 <p>The physical evaluation covered one upright green tea bottle at close range. I plan to vary distance and label direction independently before testing other shapes and orientations. I also plan to separate joint-limit and collision failures in simulation and compare filter windows of five, seven and nine samples.</p>
 </div>
         </details>

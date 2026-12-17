@@ -88,7 +88,7 @@ I grouped the target grasp poses from successful attempts by location. I measure
 
 ![Two heatmaps compare successful grasps across 40 positions. GraspNet does better in the farthest row at X = 0.295 m, CenterPose does better at X = 0.340 m, and both are nearly perfect across the three closest rows](../assets/images/ai-worker-grasp-success-grid.webp)
 
-In 169 of the 171 failed attempts, inverse kinematics rejected every candidate while computing arm joint angles for the target pose. Failures clustered in the farthest row (27 successes in 160 attempts). Every attempt at X = 0.430 m and X = 0.475 m succeeded. I could not isolate joint limits from collisions as the cause.
+In 169 of the 171 failed attempts, inverse kinematics rejected every candidate while computing arm joint angles for the target pose. Failures clustered in the farthest row (27 successes in 160 attempts). Every attempt at X = 0.430 m and X = 0.475 m succeeded.
 
 ### Detailed CenterPose Validation
 
@@ -195,7 +195,7 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > | Translation (mm) | +7.02 | −2.64 | −11.68 |
 > | Rotation (°) | +0.82 | +9.17 | −0.31 |
 >
-> Rotations are about fixed axes in X → Y → Z order. I did not measure the residual error relative to the physical camera.
+> Rotations are about fixed axes in X → Y → Z order.
 >
 > ![Original and adjusted head camera axes superimposed](../assets/images/ai-worker-rviz-head.png)
 >
@@ -249,8 +249,6 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > The video shows the first trial at p21. The maximum lift was 0 mm with the original cameras and 50.1 mm with the adjusted cameras.
 >
-> The original settings reproduced a similar miss. The first physical test used different policies, so this comparison cannot establish the cause of those failures.
->
 > #### Simulated grasps with original (left) and adjusted (right) cameras at 2× speed
 >
 > ![Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
@@ -272,11 +270,11 @@ The single-dataset policy sometimes grasped on the left but failed to return to 
 
 > [!info]- Testing the possible causes
 >
-> Mixing demonstrations may have changed the distribution of return paths on each side. Differences in wrist camera alignment could also contribute. I plan to repeat mirrored trials at equal distances, score returns separately after successful grasps and compare commanded and measured joint positions during the return.
+> I plan to repeat mirrored trials at equal distances, score returns separately after successful grasps and compare commanded and measured joint positions during the return.
 
 ### Generalization beyond the test setup
 
-Arm jitter affected some trials. I could not determine whether joint limits or collisions caused the inverse kinematics rejections concentrated in the farthest row.
+Arm jitter affected some trials.
 
 The physical evaluation covered one upright green tea bottle at close range. I plan to vary distance and label direction independently before testing other shapes and orientations. I also plan to separate joint-limit and collision failures in simulation and compare filter windows of five, seven and nine samples.
 

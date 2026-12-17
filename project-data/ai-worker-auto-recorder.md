@@ -287,13 +287,17 @@ Task : pick up greentea on the table
 >
 > **축별 보정량**
 >
-> | 항목 | X축 | Y축 | Z축 |
-> | --- | ---: | ---: | ---: |
-> | 머리 이동 (mm) | +7.02 | −2.64 | −11.68 |
-> | 양쪽 손목 이동 (mm) | 0 | 0 | 0 |
-> | 머리 회전 (°) | +0.82 | +9.17 | −0.31 |
-> | 왼쪽 손목 회전 (°) | −0.90 | +0.76 | +3.13 |
-> | 오른쪽 손목 회전 (°) | +2.97 | +0.07 | +3.35 |
+> <table class="camera-offsets">
+> <thead>
+> <tr><th rowspan="2" scope="col">카메라</th><th colspan="3" scope="colgroup">위치 변화 (mm)</th><th colspan="3" scope="colgroup">회전량 (°)</th></tr>
+> <tr><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th></tr>
+> </thead>
+> <tbody>
+> <tr><th scope="row">머리</th><td>+7.02</td><td>−2.64</td><td>−11.68</td><td>+0.82</td><td>+9.17</td><td>−0.31</td></tr>
+> <tr><th scope="row">왼쪽 손목</th><td>0</td><td>0</td><td>0</td><td>−0.90</td><td>+0.76</td><td>+3.13</td></tr>
+> <tr><th scope="row">오른쪽 손목</th><td>0</td><td>0</td><td>0</td><td>+2.97</td><td>+0.07</td><td>+3.35</td></tr>
+> </tbody>
+> </table>
 >
 > **RViz에서 비교한 카메라 위치와 방향**
 >

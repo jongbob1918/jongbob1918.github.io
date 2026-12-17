@@ -192,13 +192,17 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > **Adjustments by axis**
 >
-> | Change | X | Y | Z |
-> | --- | ---: | ---: | ---: |
-> | Head shift (mm) | +7.02 | −2.64 | −11.68 |
-> | Both wrists shift (mm) | 0 | 0 | 0 |
-> | Head rotation (°) | +0.82 | +9.17 | −0.31 |
-> | Left wrist rotation (°) | −0.90 | +0.76 | +3.13 |
-> | Right wrist rotation (°) | +2.97 | +0.07 | +3.35 |
+> <table class="camera-offsets">
+> <thead>
+> <tr><th rowspan="2" scope="col">Camera</th><th colspan="3" scope="colgroup">Translation (mm)</th><th colspan="3" scope="colgroup">Rotation (°)</th></tr>
+> <tr><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th></tr>
+> </thead>
+> <tbody>
+> <tr><th scope="row">Head</th><td>+7.02</td><td>−2.64</td><td>−11.68</td><td>+0.82</td><td>+9.17</td><td>−0.31</td></tr>
+> <tr><th scope="row">Left wrist</th><td>0</td><td>0</td><td>0</td><td>−0.90</td><td>+0.76</td><td>+3.13</td></tr>
+> <tr><th scope="row">Right wrist</th><td>0</td><td>0</td><td>0</td><td>+2.97</td><td>+0.07</td><td>+3.35</td></tr>
+> </tbody>
+> </table>
 >
 > **Camera positions and orientations in RViz**
 >

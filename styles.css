@@ -333,6 +333,18 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 @media (max-width: 540px) {
   .case-disclosure:has(.camera-strip) .case-info table:not([class]) :is(th, td) { padding: 9px 5px; font-size: .8rem; word-break: keep-all; overflow-wrap: normal; }
 }
+
+table.camera-offsets {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(.75rem, 2vw, .875rem);
+  font-variant-numeric: tabular-nums;
+  & :is(th, td) { padding: 8px clamp(2px, 1vw, 12px); border: 1px solid var(--line); vertical-align: middle; text-align: center; }
+  & thead th { background: var(--soft); }
+  & tbody th { word-break: keep-all; font-weight: 500; }
+  & td { white-space: nowrap; width: 13.5%; }
+  & [scope="colgroup"]:last-child, & thead tr:last-child th:nth-child(4), & td:nth-child(5) { border-left-width: 3px; }
+}
 .case-info { margin: 20px 0; }
 .case-info > summary {
   padding: 12px 16px;

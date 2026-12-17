@@ -280,10 +280,8 @@
 <p>실물과 시뮬레이션에서 테이블 모서리와 그리퍼가 보이는 위치가 달랐습니다. 실물 영상에 맞춰 시뮬레이션 카메라의 위치·방향·화각을 조정했습니다.</p>
 <p><strong>실물 카메라</strong></p>
 <p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-real.png" alt="실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
-<p><strong>보정 전 시뮬레이션</strong></p>
-<p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-before.png" alt="보정 전 양쪽 손목 영상 하단에 그리퍼 끝만 보이고 가운데 머리 영상에는 테이블 양옆 의자까지 보인다."><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
-<p class="camera-transition" align="center" aria-hidden="true">↓</p><p><strong>보정 후 시뮬레이션</strong></p>
-<p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-after.png" alt="화각과 자세를 조정한 뒤 같은 세 시점에서 본 그리퍼와 테이블 모서리"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
+<p><strong>시뮬레이션 카메라 보정 전후</strong></p>
+<p><img src="../assets/images/ai-worker-camera-comparison.png" alt="위는 보정 전, 아래는 보정 후의 왼손목·머리·오른손목 영상이다. 보정 후 머리 영상에서 테이블이 더 크게 보이고 양쪽 손목 영상에서 그리퍼가 더 많이 보인다."></p>
 <p>보정한 환경에서 파지 시연을 다시 수집하고, 성공 시연 557개로 모델을 재학습했습니다.</p>
 <details class="case-info">
 <summary>상세 분석 및 개선 과정</summary>
@@ -638,10 +636,8 @@
 <p>The camera positions and fields of view differed. I matched the simulated camera poses and fields of view to the physical setup using the table edges and grippers as references.</p>
 <p><strong>Physical robot</strong></p>
 <p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-real.png" alt="Grippers and table edges in the physical wrist and head camera views"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
-<p><strong>Original simulation</strong></p>
-<p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-before.png" alt="Gripper tips near the lower edges of both wrist views and chairs on both sides of the table in the original head view"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
-<p class="camera-transition" align="center" aria-hidden="true">↓</p><p><strong>Adjusted simulation</strong></p>
-<p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-after.png" alt="Grippers and table edges from the same three viewpoints after adjusting camera poses and fields of view"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
+<p><strong>Simulated camera views before and after adjustment</strong></p>
+<p><img src="../assets/images/ai-worker-camera-comparison.png" alt="Original views above and adjusted views below, linked by a downward arrow. The table fills more of the head view and more of each gripper is visible in the wrist views."></p>
 <p>I retrained the policy on 557 successful grasps collected in the adjusted simulation.</p>
 <details class="case-info">
 <summary>Analysis and adjustments</summary>

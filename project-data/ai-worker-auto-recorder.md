@@ -263,15 +263,9 @@ Task : pick up greentea on the table
 
 ![실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리](../assets/images/ai-worker-camera-real.png)
 
-**보정 전 시뮬레이션**
+**시뮬레이션 카메라 보정 전후**
 
-![보정 전 양쪽 손목 영상 하단에 그리퍼 끝만 보이고 가운데 머리 영상에는 테이블 양옆 의자까지 보인다.](../assets/images/ai-worker-camera-before.png)
-
-<p class="camera-transition" align="center" aria-hidden="true">↓</p>
-
-**보정 후 시뮬레이션**
-
-![화각과 자세를 조정한 뒤 같은 세 시점에서 본 그리퍼와 테이블 모서리](../assets/images/ai-worker-camera-after.png)
+![위는 보정 전, 아래는 보정 후의 왼손목·머리·오른손목 영상이다. 보정 후 머리 영상에서 테이블이 더 크게 보이고 양쪽 손목 영상에서 그리퍼가 더 많이 보인다.](../assets/images/ai-worker-camera-comparison.png)
 
 보정한 환경에서 파지 시연을 다시 수집하고, 성공 시연 557개로 모델을 재학습했습니다.
 

@@ -168,15 +168,9 @@ The camera positions and fields of view differed. I matched the simulated camera
 
 ![Grippers and table edges in the physical wrist and head camera views](../assets/images/ai-worker-camera-real.png)
 
-**Original simulation**
+**Simulated camera views before and after adjustment**
 
-![Gripper tips near the lower edges of both wrist views and chairs on both sides of the table in the original head view](../assets/images/ai-worker-camera-before.png)
-
-<p class="camera-transition" align="center" aria-hidden="true">↓</p>
-
-**Adjusted simulation**
-
-![Grippers and table edges from the same three viewpoints after adjusting camera poses and fields of view](../assets/images/ai-worker-camera-after.png)
+![Original views above and adjusted views below, linked by a downward arrow. The table fills more of the head view and more of each gripper is visible in the wrist views.](../assets/images/ai-worker-camera-comparison.png)
 
 I retrained the policy on 557 successful grasps collected in the adjusted simulation.
 

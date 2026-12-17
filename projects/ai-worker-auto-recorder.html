@@ -166,7 +166,7 @@
 <p><img src="../assets/images/ai-worker-inference-setup.webp" alt="GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 15 Hz 간격의 관절 명령 16개를 한 청크로 예측한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 선형 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다"></p>
 <details class="case-info">
 <summary>상세 작동방식</summary>
-<p><strong>L2 정렬</strong><br>각 점은 청크 안의 한 시점에 실행할 관절 명령입니다. 새 청크를 처음부터 쓰지 않고, 이전 청크의 마지막 명령과 관절값이 가장 가까운 스텝을 찾아 그다음부터 연결합니다.</p>
+<p><strong>L2 정렬</strong><br>새 청크를 처음부터 쓰지 않고, 이전 청크의 마지막 명령과 관절값이 가장 가까운 스텝을 찾아 그다음부터 연결합니다.</p>
 <p><img src="../assets/images/ai-worker-chunk-alignment.webp" alt="시간순 명령 16개 중 이전 마지막 명령과 L2 거리가 가장 작은 6번을 찾고, 앞부분을 건너뛴 뒤 7번부터 연결하는 두 장면"></p>
 <p><strong>선형 보간</strong><br>15 Hz 명령 사이(약 66.7 ms)를 선형 보간해, 로봇에 100 Hz(10 ms 간격)로 보냅니다.</p>
 <p><img src="../assets/images/ai-worker-chunk-interpolation.webp" alt="15 Hz 선형 보간 설명용 예시. 66.7 ms 동안 20도에서 30도로 변하는 두 명령 사이에 10 ms 간격의 값을 초록 점으로 채운다"></p>
@@ -287,7 +287,6 @@
 <summary>상세 분석 및 개선 과정</summary>
 <h4>카메라 화각과 자세 보정</h4>
 <p>실물 영상에 맞춰 머리 카메라의 가로 화각은 좁히고 양쪽 손목 카메라의 가로 화각은 넓혔습니다. 로봇 시각화 도구(RViz)에서 관절 자세를 고정해 보정 전후의 시야를 비교했습니다.</p>
-<p><strong>왼쪽은 보정 후(청록색), 오른쪽은 보정 전(주황색)</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="RViz에서 오른쪽 주황색 로봇의 기존 시야와 왼쪽 청록색 로봇의 조정 후 시야를 원본 센서 기준으로 비교한 화면"></p>
 <table>
 <thead>
@@ -314,7 +313,6 @@
 </tr>
 </tbody></table>
 <p><strong>시뮬레이션 머리 카메라 보정량</strong></p>
-<p>머리 좌표계(<code>head_link2</code>) 기준이며, 회전은 고정축 X → Y → Z 순서로 표시했습니다.</p>
 <table>
 <thead>
 <tr>
@@ -576,7 +574,7 @@
 
 <h3 id="en-gr00t-training-and-inference-detailed-centerpose-validation">Detailed CenterPose Validation</h3>
 <p><strong>The pose of an upright bottle came out tilted.</strong> The bottle always stood upright, yet the height axis estimated by CenterPose leaned away from vertical. I measured this angle by position across 398 CenterPose attempts in the experiment above.</p>
-<p>The center of the closest row had a median tilt of 7.9°, and the end of the farthest row had the largest, 35.7°. Tilt also grew toward both ends of the same row (closest row: 7.9° at the center, 21.0° at the end). Over all 398 attempts, the correlation between tilt and distance to the camera was 0.87. The two scenes below are the median attempts at each position. The left column shows the head-camera image. The right column shows a colored point cloud built from depth after re-rendering the same scene in the simulator. Both overlay the CenterPose pose (the PnP result) without depth correction.</p>
+<p>The center of the closest row had a median tilt of 7.9°, and the end of the farthest row had the largest, 35.7°. Tilt also grew toward both ends of the same row (closest row: 7.9° at the center, 21.0° at the end). Over all 398 attempts, the correlation between tilt and distance to the camera was 0.87. The two scenes below are the median attempts at each position. I re-rendered each scene to build a point cloud from depth and overlaid the uncorrected CenterPose estimate on both views.</p>
 <p><img src="../assets/images/ai-worker-centerpose-camera-cloud.webp" alt="Each row shows one position, with the head-camera image on the left and a colored point cloud on the right, both overlaid with the CenterPose box and pose axes. At the center of the closest row (0.62 m from the camera), the box fits the bottle in the image with 7.9° tilt and floats slightly above the bottle in the point cloud. At the end of the farthest row (0.79 m), the box tilts 35.7° in the image and floats in the air far from the bottle in the point cloud"></p>
 <p>Farther positions are also viewed from a shallower angle, so the effects of distance and viewing angle could not be separated. For this reason, the final grasp did not use the CenterPose rotation. It used the estimated center with a fixed orientation rule for upright bottles.</p>
 <p><img src="../assets/images/ai-worker-centerpose-corrected.webp" alt="The same two positions as above, with the raw PnP box as a gray dashed line and the corrected box in solid orange. The corrected box sits at the depth-corrected position and stands upright along the robot base axes, and the red, green, and blue axes show the fixed gripper orientation. Unlike the gray box floating and tilted in the air, the orange box stands on the table right behind the visible bottle surface. The horizontal distance to the bottle center drops from 3.7 cm to 0.5 cm at the center of the closest row and from 18.3 cm to 2.6 cm at the end of the farthest row"></p>
@@ -612,7 +610,7 @@
 <td>79.2%</td>
 </tr>
 </tbody></table>
-<p>The CenterPose policy succeeded seven more times in this evaluation. Each cell below shows successes out of three attempts. Both policies had fewer successes in the row farthest from the robot.</p>
+<p>The CenterPose policy succeeded seven more times in this evaluation. Both policies had fewer successes in the row farthest from the robot.</p>
 <p><img src="../assets/images/ai-worker-policy-return-grid.webp" alt="GraspNet and CenterPose grasp-and-return success counts on the same table background, with smoothing OFF and 100 Hz control. Each of 40 positions was tested three times: GraspNet achieved 88/120 and CenterPose 95/120. The robot is at the bottom; the farthest row totals are 7/24 and 8/24"></p>
 
 <h3 id="en-results-1-sim-to-sim-and-motion-smoothing-reducing-wrist-jitter">Reducing wrist jitter</h3>
@@ -663,7 +661,7 @@
 <details class="case-info">
 <summary>Analysis and adjustments</summary>
 <h4>Camera geometry</h4>
-<p>I adjusted the simulated cameras using the physical views as a reference. In the robot visualization tool RViz, I held the joint angles fixed to compare the adjusted views (teal, left) with the original views (orange, right).</p>
+<p>I adjusted the simulated cameras using the physical views as a reference. In the robot visualization tool RViz, I held the joint angles fixed to compare the adjusted views with the original views.</p>
 <p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="Original and adjusted camera frustums in RViz"></p>
 <table>
 <thead>
@@ -689,7 +687,7 @@
 <td align="right">79.4°</td>
 </tr>
 </tbody></table>
-<p><strong>Head camera adjustment in the simulated head frame (<code>head_link2</code>)</strong></p>
+<p><strong>Head camera adjustment</strong></p>
 <table>
 <thead>
 <tr>
@@ -712,7 +710,6 @@
 <td align="right">−0.31</td>
 </tr>
 </tbody></table>
-<p>Rotations are about fixed axes in X → Y → Z order.</p>
 <p><img src="../assets/images/ai-worker-rviz-head.png" alt="Original and adjusted head camera axes superimposed"></p>
 <h4>Saturation and bottle brightness</h4>
 <p>Increasing global saturation also intensified the yellow and green tones of the table, so I kept saturation at 1.0.</p>

@@ -94,7 +94,7 @@ In 169 of the 171 failed attempts, inverse kinematics rejected every candidate w
 
 **The pose of an upright bottle came out tilted.** The bottle always stood upright, yet the height axis estimated by CenterPose leaned away from vertical. I measured this angle by position across 398 CenterPose attempts in the experiment above.
 
-The center of the closest row had a median tilt of 7.9°, and the end of the farthest row had the largest, 35.7°. Tilt also grew toward both ends of the same row (closest row: 7.9° at the center, 21.0° at the end). Over all 398 attempts, the correlation between tilt and distance to the camera was 0.87. The two scenes below are the median attempts at each position. The left column shows the head-camera image. The right column shows a colored point cloud built from depth after re-rendering the same scene in the simulator. Both overlay the CenterPose pose (the PnP result) without depth correction.
+The center of the closest row had a median tilt of 7.9°, and the end of the farthest row had the largest, 35.7°. Tilt also grew toward both ends of the same row (closest row: 7.9° at the center, 21.0° at the end). Over all 398 attempts, the correlation between tilt and distance to the camera was 0.87. The two scenes below are the median attempts at each position. I re-rendered each scene to build a point cloud from depth and overlaid the uncorrected CenterPose estimate on both views.
 
 ![Each row shows one position, with the head-camera image on the left and a colored point cloud on the right, both overlaid with the CenterPose box and pose axes. At the center of the closest row (0.62 m from the camera), the box fits the bottle in the image with 7.9° tilt and floats slightly above the bottle in the point cloud. At the end of the farthest row (0.79 m), the box tilts 35.7° in the image and floats in the air far from the bottle in the point cloud](../assets/images/ai-worker-centerpose-camera-cloud.webp)
 
@@ -127,7 +127,7 @@ Success was scored automatically from joint and object state logs. Return requir
 | GraspNet | 88/120 | 73.3% |
 | CenterPose | 95/120 | 79.2% |
 
-The CenterPose policy succeeded seven more times in this evaluation. Each cell below shows successes out of three attempts. Both policies had fewer successes in the row farthest from the robot.
+The CenterPose policy succeeded seven more times in this evaluation. Both policies had fewer successes in the row farthest from the robot.
 
 ![GraspNet and CenterPose grasp-and-return success counts on the same table background, with smoothing OFF and 100 Hz control. Each of 40 positions was tested three times: GraspNet achieved 88/120 and CenterPose 95/120. The robot is at the bottom; the farthest row totals are 7/24 and 8/24](../assets/images/ai-worker-policy-return-grid.webp)
 
@@ -178,7 +178,7 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > #### Camera geometry
 >
-> I adjusted the simulated cameras using the physical views as a reference. In the robot visualization tool RViz, I held the joint angles fixed to compare the adjusted views (teal, left) with the original views (orange, right).
+> I adjusted the simulated cameras using the physical views as a reference. In the robot visualization tool RViz, I held the joint angles fixed to compare the adjusted views with the original views.
 >
 > ![Original and adjusted camera frustums in RViz](../assets/images/ai-worker-rviz-frustums.png)
 >
@@ -188,14 +188,12 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > | Left wrist | 60.4° | 78.8° |
 > | Right wrist | 60.4° | 79.4° |
 >
-> **Head camera adjustment in the simulated head frame (`head_link2`)**
+> **Head camera adjustment**
 >
 > | Change | X | Y | Z |
 > | --- | ---: | ---: | ---: |
 > | Translation (mm) | +7.02 | −2.64 | −11.68 |
 > | Rotation (°) | +0.82 | +9.17 | −0.31 |
->
-> Rotations are about fixed axes in X → Y → Z order.
 >
 > ![Original and adjusted head camera axes superimposed](../assets/images/ai-worker-rviz-head.png)
 >

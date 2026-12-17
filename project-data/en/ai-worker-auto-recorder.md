@@ -158,7 +158,7 @@ The GraspNet policy sometimes shook as the gripper approached the bottle. I appl
 
 **Successful grasps: 0/10**
 
-![The AI Worker gripper descends beside the green tea bottle, leaving it on the table.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
+![The AI Worker gripper moves back and forth beside the green tea bottle without grasping it (2× speed).](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
 ### Matching the simulated camera views
 

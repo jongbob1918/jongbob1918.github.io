@@ -247,7 +247,7 @@ GraspNet 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨�
 ### 1차 테스트
 결과 : 0/10
 
-![실물 AI Worker의 그리퍼가 녹차병 옆으로 내려가고 병은 테이블에 남는다.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
+![실물 AI Worker의 그리퍼가 녹차병 옆에서 짧은 거리를 반복해 오가며 병을 잡지 못하는 모습 (2배속)](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
 ### 실물 영상에 맞춘 시뮬레이션 카메라 조정
 

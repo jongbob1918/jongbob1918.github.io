@@ -135,7 +135,7 @@
 </thead>
 <tbody><tr>
 <td>데이터셋</td>
-<td>GraspNet 310 demos / CenterPose 319 demos</td>
+<td>GraspNet 310 episodes / CenterPose 319 episodes</td>
 </tr>
 <tr>
 <td>모델</td>
@@ -150,15 +150,22 @@
 <td>NVIDIA RTX 5090 × 1</td>
 </tr>
 <tr>
+<td>고정 백본 정밀도</td>
+<td>FP32 (GPU 메모리 부족) → BF16</td>
+</tr>
+<tr>
+<td>옵티마이저</td>
+<td>AdamW → fused AdamW</td>
+</tr>
+<tr>
 <td>배치 크기 / 학습률</td>
 <td>8 / 0.0001</td>
 </tr>
 <tr>
 <td>학습 횟수</td>
-<td>150,000 steps per model</td>
+<td>150,000 steps</td>
 </tr>
 </tbody></table>
-<p>첫 학습에서 그래픽 메모리가 부족했습니다. 가중치를 고정한 영상·언어 모델은 32비트에서 16비트(BF16)로 바꾸고, 가중치 갱신에는 fused AdamW를 적용했습니다.</p>
 <p><strong>모델별 학습 손실 (1,000스텝 평균)</strong></p>
 <p><img src="../assets/images/ai-worker-training-loss.webp" alt="GraspNet 시연 310개와 CenterPose 시연 319개로 학습한 GR00T N1.7의 손실 곡선. 150,000스텝까지 두 정책의 손실이 감소하며, 세로축은 로그 스케일이고 각 점은 1,000스텝 구간 평균이다"></p>
 

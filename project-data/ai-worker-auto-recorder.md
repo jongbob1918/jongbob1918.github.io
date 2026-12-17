@@ -334,12 +334,12 @@ GraspNet 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨�
 | --- | ---: |
 | 근거리 · 녹차병 라벨 정면 | 10/16 (62.5%) |
 
-**실물 파지 영상 (4배속)**
+**실물 파지 16회 (1배속)**
 
-- 처음 8초는 네 위치 동시 비교
-- 이후 단일 모델 2회, 믹스 모델 1회 순차 재생
+- 첫 16초는 파지 성공 1회, 이후 16초는 나머지 15회 동시 재생
+- 초록색 테두리는 파지 성공, 연한 빨간색 테두리는 파지 실패
 
-![실물 AI Worker가 좌우의 녹차병에 접근해 집어 올리는 네 장면과 그리퍼가 닫히는 과정을 크게 보여주는 세 장면](../assets/videos/ai-worker-real-picks.mp4 "../assets/images/ai-worker-real-picks.webp")
+![AI Worker가 녹차병을 집어 올린 뒤 나머지 시도 15개가 5열 3행으로 나온다. 분할 화면에서 9회는 병을 들어 올리고 6회는 놓치거나 넘어뜨린다.](../assets/videos/ai-worker-real-picks.mp4 "../assets/images/ai-worker-real-picks.webp")
 
 ## Failure Analysis & Limitations
 

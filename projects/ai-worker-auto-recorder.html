@@ -398,12 +398,12 @@
 <td align="right">10/16 (62.5%)</td>
 </tr>
 </tbody></table>
-<p><strong>실물 파지 영상 (4배속)</strong></p>
+<p><strong>실물 파지 16회 (1배속)</strong></p>
 <ul>
-<li>처음 8초는 네 위치 동시 비교</li>
-<li>이후 단일 모델 2회, 믹스 모델 1회 순차 재생</li>
+<li>첫 16초는 파지 성공 1회, 이후 16초는 나머지 15회 동시 재생</li>
+<li>초록색 테두리는 파지 성공, 연한 빨간색 테두리는 파지 실패</li>
 </ul>
-<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-picks.webp" aria-label="실물 AI Worker가 좌우의 녹차병에 접근해 집어 올리는 네 장면과 그리퍼가 닫히는 과정을 크게 보여주는 세 장면"><source src="../assets/videos/ai-worker-real-picks.mp4" type="video/mp4"></video></p>
+<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-picks.webp" aria-label="AI Worker가 녹차병을 집어 올린 뒤 나머지 시도 15개가 5열 3행으로 나온다. 분할 화면에서 9회는 병을 들어 올리고 6회는 놓치거나 넘어뜨린다."><source src="../assets/videos/ai-worker-real-picks.mp4" type="video/mp4"></video></p>
 </div>
         </details>
 
@@ -724,8 +724,12 @@
 </details>
 
 <h3 id="en-results-2-sim-to-real-deployment-second-physical-test">Second physical test</h3>
-<p>The robot succeeded in <strong>10 of 16 trials (62.5%)</strong> with a nearby upright bottle and the label facing forward. The video runs at 4× speed. Four views play together for eight seconds, followed by two single-dataset examples and one mixed-policy example. The clips end at the lift.</p>
-<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-picks.webp" aria-label="Four simultaneous bottle picks followed by three larger views of grasping and lifting"><source src="../assets/videos/ai-worker-real-picks.mp4" type="video/mp4"></video></p>
+<p>The robot succeeded in <strong>10 of 16 trials (62.5%)</strong> with a nearby upright bottle and the label facing forward. The video plays at normal speed.</p>
+<ul>
+<li>The first 16 seconds show one successful grasp. The next 16 show the other 15 trials side by side.</li>
+<li>Green borders mark successful grasps and light red borders mark misses.</li>
+</ul>
+<p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-real-picks.webp" aria-label="AI Worker lifts a green tea bottle, followed by a five-column grid showing nine successful lifts and six failed grasps."><source src="../assets/videos/ai-worker-real-picks.mp4" type="video/mp4"></video></p>
 </div>
         </details>
 

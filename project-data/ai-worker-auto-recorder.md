@@ -334,7 +334,7 @@ Task : pick up greentea on the table
 > | 보정 전 | 17/80 (21.25%) |
 > | 보정 후 | 56/80 (70.0%) |
 >
-> ![시뮬레이션 파지 비교 영상(2배속). 왼쪽은 카메라 보정 전 그리퍼가 병 옆에서 움직이고, 오른쪽은 보정 후 병을 집어 올린다.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
+> ![시뮬레이션 파지 비교 영상(2배속). 왼쪽은 카메라 보정 전 그리퍼가 병 옆에서 움직이고, 오른쪽은 보정 후 병을 집어 올린다.](../assets/videos/ai-worker-camera-calibration-2x.mp4 "../assets/images/ai-worker-camera-calibration-2x.webp")
 
 ### 2차 테스트
 

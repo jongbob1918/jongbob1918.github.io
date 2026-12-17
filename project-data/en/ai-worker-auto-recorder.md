@@ -1,186 +1,263 @@
 ---
 slug: ai-worker-auto-recorder
 title: "ROBOTIS AI Worker: Autonomous Data Collection Pipeline"
-description: I combined grasp estimation with rule-based motion planning so the ROBOTIS AI Worker can pick up objects and save successful episodes automatically. I collected 319 successful demonstrations in 400 attempts in Isaac Lab. A Vision-Language-Action (VLA) policy trained on that dataset achieved a 62.5% grasp success rate in a 40-position evaluation.
+description: I combined deep learning for grasp pose estimation with rule-based motion planning so the ROBOTIS AI Worker could pick up objects and automatically save successful demonstrations for imitation learning and vision-language-action models.
 period: 2026.09–11
 team: Personal project
 role: ""
 card:
-  imageAlt: "An Autonomous Data Collection Pipeline title card, then a click on the target bottle in the web UI that starts Auto Pick, then an 8x-speed Isaac Lab scene where the AI Worker reaches for bottles at different positions"
-overview: Vision-Language-Action (VLA) models and imitation learning have made precise robot control possible, but collecting high-quality training data through manual teleoperation takes considerable time and money. I extended ROBOTIS's open-source software with a grasp estimation model and rule-based motion planning so the AI Worker could pick up objects on its own and save only successful episodes. In about six hours, the pipeline logged 800 attempts and saved 629 successful demonstrations (2.98 hours of recorded footage, a 78.6% success rate). I adjusted the simulated cameras using real photographs and retrained on 557 new demonstrations. The second physical test recorded 10 successes in 16 trials (62.5%) with a nearby bottle and its label facing forward.
+  imageAlt: The Autonomous Data Collection Pipeline title screen leads into a click on a bottle that starts Auto Pick. At 8× speed, AI Worker reaches for bottles at different positions in Isaac Lab.
+overview: |-
+  Vision-language-action (VLA) models and imitation learning enable precise robot control. Collecting high-quality demonstrations by manually operating the robot is expensive and time-consuming.
+
+  I added grasp pose estimation and rule-based motion planning to open-source software from ROBOTIS. The AI Worker picks up bottles in simulation and saves only successful demonstrations.
+
+  In about six hours, the pipeline recorded 629 successful demonstrations in 800 attempts (2.98 hours of footage, 78.6% success). A policy trained entirely on automatically collected simulation data lifted the bottle in **10 of 16 trials on the physical robot (62.5%)**.
+
 demo:
   type: video
   src: ../assets/videos/ai-worker-auto-record-hero.mp4
   poster: ../assets/images/ai-worker-auto-record-hero-poster.webp
   autoplay: true
-  alt: During automatic data collection, the AI Worker picks up a bottle in Isaac Lab while RViz shows grasp candidates (2x). Three side-by-side trials then show the physical robot grasping and lifting a green tea bottle at different positions (4x).
+  alt: AI Worker picks up a bottle in Isaac Lab while RViz displays grasp candidates at 2× speed. Three side-by-side views show the physical robot lifting a green tea bottle at different positions at 4× speed.
 ---
 
 ## Pipeline
 
-### Data Collection
+I extended the open-source software from ROBOTIS to automate data collection from target selection to saving the recording.
+When a user clicks an object on screen, the pipeline calculates a grasp pose and motion path, then sends target poses to the existing Cyclo Control system.
+During the grasp, the pipeline records camera images, robot states and actions. It saves only successful attempts.
 
-I built an eight-stage automatic collection pipeline, from grasp candidate selection through recording, as a personal project on top of ROBOTIS's open-source software. Cyclo Intelligence handles data collection and management, and Cyclo Control handles motion planning and control.
+![The four stages I implemented appear in blue above the existing Cyclo Control system in gray. A click selects the bottle, a gripper marks the chosen pose in the point cloud, a path shows the planned motion and a recording icon marks the saved demonstration.](../assets/images/ai-worker-auto-record-pipeline.webp)
 
-Clicking a bottle in the browser generates grasp candidates from the surrounding point cloud, then triggers the approach, grasp, lift and recording sequence. An attempt is saved as a training demonstration only if the bottle is lifted at least 3.5 cm, held for 0.5 seconds and the recording is saved.
+> [!info]- Robot Operating System 2 (ROS 2) nodes and topics
+>
+> ![A click reaches auto_recorder_node in cyclo_intelligence. The ai_worker controller uses GraspNet predictions from grasp_server to execute an eight-stage grasp while cyclo_data records sensor readings and commands.](../assets/images/ai-worker-auto-record-architecture.webp)
 
-<div class="media-grid media-grid-natural"><figure class="feature-media"><img src="../assets/images/ai-worker-cyclo-intelligence.webp" alt="ROBOTIS Cyclo software stack with Cyclo Intelligence highlighted, covering data collection, data curation and model inference" loading="lazy"></figure><figure class="feature-media"><img src="../assets/images/ai-worker-cyclo-control.webp" alt="ROBOTIS Cyclo software stack with Cyclo Control highlighted, covering tool center point control, MoveJ joint control and collision avoidance" loading="lazy"></figure></div>
+### Data collection
 
-![Four stages of automatic recording: target selection, grasp inference, motion generation, and execution with recording. Camera images and joint states are saved through cyclo_data](../assets/images/ai-worker-auto-record-pipeline.webp)
+Task — Pick up the green tea bottle on the table.
 
-#### Detailed system diagram
+- 40 positions × 10 attempts per position in Isaac Lab, for 400 attempts per grasp model
 
-![A browser click reaches auto_recorder_node in cyclo_intelligence. GraspNet candidates from grasp_server trigger an eight-step sequence in the AI Worker controllers, while cyclo_data records sensor data and commands](../assets/images/ai-worker-auto-record-architecture.webp)
+<video controls autoplay muted loop playsinline preload="metadata" aria-label="Front view of AI Worker repeatedly reaching for a bottle at different positions on the table in Isaac Lab at 8× speed"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video>
 
-#### Collecting bottle grasps
+**Collection results by grasp model**
 
-<video controls autoplay muted loop playsinline preload="metadata" aria-label="Automatic collection at 8x speed. The AI Worker repeatedly attempts to pick up the bottle at different table positions in Isaac Lab"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video>
+| Grasp model | Successful demonstrations / attempts |
+| --- | ---: |
+| GraspNet | 310 / 400 |
+| CenterPose | 319 / 400 |
 
-I fixed the bottle positions in a five-row, eight-column grid and ran ten attempts per position for each grasp candidate generator.
-
-![Top-down view of the 40 test positions in Isaac Lab. All bottles are visible to show the grid, and each trial used one bottle](../assets/images/ai-worker-fixed40-locations.webp)
-
-I received feedback that GraspNet produced inconsistent grasps. I added CenterPose as a second way to generate a grasp pose for the selected bottle and compared the two under the same conditions.
-
-| | GraspNet (GSNet) | CenterPose with a fixed grasp rule |
-| --- | --- | --- |
-| Input | Point cloud around the selected point | Color and depth images |
-| Output | Multiple six-degree-of-freedom grasp poses with scores | Bottle's 3D bounding box, used to find its center |
-| Grasp orientation | Estimated for each candidate | Fixed rule for upright bottles |
-| Object assumption | No bottle-specific assumption | Upright bottle |
-| Collision check | Point-cloud filter | Inverse kinematics (IK) validation only |
-| Inference | GPU (CUDA) | CPU (ONNX Runtime) |
-
-For upright-bottle collection, I used the center estimated by CenterPose with a fixed grasp orientation. This decision followed checks of estimated tilt and repeated grasp variation.
+> [!info]- Data quality comparison of GraspNet and CenterPose
+>
+> #### 1. Two ways to determine a grasp pose
+>
+> **GraspNet (GSNet)**
+> Predicts a six-degree-of-freedom grasp pose from a 3D point cloud, including the gripper’s position and orientation.
+> (Figure from the GraspNet-1Billion paper, Fang et al., CVPR 2020)
+>
+> ![The network encodes a point cloud, scores approach directions with ApproachNet and groups points into cylindrical regions for OperationNet and ToleranceNet.](../assets/images/ai-worker-graspnet-architecture.webp)
+>
+> **CenterPose**
+> Estimates an object’s 3D bounding box and pose from a single color image.
+> (Figure from the NVIDIA Isaac ROS CenterPose documentation)
+>
+> ![Red 3D boxes and colored pose axes outline a cereal box and a handheld bottle in two single-image CenterPose estimates.](../assets/images/ai-worker-centerpose-output.webp)
+>
+> #### 2. Collection results by position
+>
+> ![Two 5 × 8 grids over the table show successful grasps out of ten per position. GraspNet recorded 310 successes and CenterPose 319. The robot is at the bottom of each grid.](../assets/images/ai-worker-grasp-success-grid.webp)
+>
+> Of the 171 failures, 169 occurred during inverse kinematics, where the system calculates the arm joint angles needed to reach the target pose.
+>
+> **Positions where the grasp method affected the outcome**
+>
+> - At positions 1–4, only CenterPose succeeded in all ten attempts at each position.
+> - At positions 5–7, only GraspNet succeeded.
+>
+> At some positions, the solver could find no joint angles for the horizontal grasp used with CenterPose. GraspNet proposed a downward tilt that let the robot grasp the bottle at those same positions.
+>
+> ![Two views of each gripper pose at positions 1–7 show the horizontal CenterPose approach and the approach angles selected by GraspNet.](../assets/images/ai-worker-grasp-direction-reach.webp)
+>
+> #### 3. Variation in GraspNet poses
+>
+> I scored candidates within 10 cm of the click. I lowered the score as the distance from the click increased or the approach angle deviated further from the robot’s forward direction.
+>
+> Grasp poses varied even at the same bottle position. GraspNet randomly samples the input point cloud, and I used a different random seed for each attempt.
+>
+> **Grasp pose variation by position**
+>
+> ![Both grids use the same scales for position and orientation variation. Gray cells have fewer than two successes. A marks p30 near the median orientation variation and B marks p38 at the maximum.](../assets/images/ai-worker-grasp-consistency.webp)
+>
+> **Ten grasps at each of two positions (CenterPose in orange, GraspNet in blue)**
+>
+> ![Four synchronized views rotate around fixed target poses from ten successful trials per model at A and B. A bottle provides a size reference.](../assets/videos/ai-worker-grasp-consistency-rotation.mp4 "../assets/images/ai-worker-grasp-consistency-rotation.webp")
+>
+> #### 4. Correcting CenterPose estimates with depth images
+>
+> **Estimated tilt of an upright bottle**
+>
+> - 7.9° at 0.62 m from the camera
+> - 35.7° at 0.79 m from the camera
+>
+> ![Head camera images and point clouds show the estimated box tilting away from the upright bottle by 7.9° at 0.62 m and 35.7° at 0.79 m.](../assets/images/ai-worker-centerpose-camera-cloud.webp)
+>
+> Using the estimated rotation tilted the gripper even when the bottle was upright. I corrected the bottle position using the depth image and fixed the gripper orientation relative to the robot base axes.
+>
+> **Horizontal distance from the estimated center to the bottle center before and after correction**
+>
+> - At 0.62 m, 3.7 cm → 0.5 cm
+> - At 0.79 m, 18.3 cm → 2.6 cm
+>
+> ![Dashed gray boxes show the original estimates. Solid orange boxes stand upright at the depth-corrected positions, with colored axes marking the fixed gripper orientation.](../assets/images/ai-worker-centerpose-corrected.webp)
+>
+> **A bottle-specific model tested in eight scenes**
+>
+> I also applied the model trained on bottles to other objects. The estimated axes tilted on bags, and the boxes missed the outlines of the bowl and the bottle lying on its side.
+>
+> ![Eight pairs of camera images and point clouds show estimated keypoints and 3D boxes for different objects placed at the same spot on the table.](../assets/images/ai-worker-centerpose-objects.webp)
 
 ## GR00T training and inference
 
-### Training
+### Two policies trained on different grasp demonstrations
 
-Training NVIDIA GR00T N1.7 on one RTX 5090 (32 GB) ran out of memory at the first optimizer step. Fused AdamW still exceeded available memory with the frozen language and vision backbone in 32-bit floating point (FP32).
+I trained the same model separately on each dataset to see how differences in the demonstrated grasp poses affected the learned motion.
 
-I loaded the frozen backbone in 16-bit floating point (BF16) and used fused AdamW. Of the model's 3.14 billion parameters, I trained about 1.62 billion in the connector and action generator.
+| Setting | Value |
+| --- | --- |
+| Demonstrations | GraspNet 310 episodes / CenterPose 319 episodes |
+| Model | NVIDIA GR00T N1.7 |
+| Trainable components | Projector + Diffusion Action Head |
+| Graphics card | 1 × NVIDIA RTX 5090 |
+| Frozen backbone precision | 32-bit floating point (FP32) exceeded GPU memory → bfloat16 (BF16) |
+| Optimizer | AdamW → fused AdamW |
+| Batch size / learning rate | 8 / 0.0001 |
+| Training length | 150,000 steps |
 
-Training completed 150,000 steps with a batch size of 8 and a learning rate of 0.0001.
+**Training loss by policy (1,000-step averages)**
 
-The curves show training loss averaged over 1,000-step intervals for the policies trained on 310 GraspNet demonstrations and 319 CenterPose demonstrations. Mean loss over the final 10,000 steps was 0.00241 and 0.00224, respectively. These are training losses; grasp performance is measured in the evaluation below.
+![Both GR00T N1.7 loss curves decline over 150,000 steps. The vertical axis is logarithmic and each point averages 1,000 steps.](../assets/images/ai-worker-training-loss.webp)
 
-![GR00T N1.7 training loss for 310 GraspNet demonstrations and 319 CenterPose demonstrations. Both curves decrease through 150,000 steps; each point is a 1,000-step mean on a logarithmic vertical axis](../assets/images/ai-worker-training-loss.webp)
+### Inference
 
-### Inference & Evaluation
+Cyclo Intelligence groups the 16 joint commands from each prediction into a chunk. It predicts the next chunk while executing the current one, then joins the two command sequences.
 
-Both policies output actions at 15 Hz for a 100 Hz control loop, with the Savitzky–Golay chunk filter disabled. Evaluation conditions and results are shown below.
+![GR00T predicts 16 joint commands at 15 Hz from the instruction and observations. The control loop aligns, interpolates and blends the commands, then sends them to AI Worker in Isaac Lab at 100 Hz via ROS 2.](../assets/images/ai-worker-inference-setup.webp)
 
-### Data Quality: GraspNet vs CenterPose
-
-| | GraspNet | CenterPose |
-| --- | --- | --- |
-| Successful grasps | 310/400 (77.5%) | 319/400 (79.8%) |
-| X = 0.295 m (farthest row) | **18/80** | 9/80 |
-| X = 0.340 m | 53/80 | **70/80** |
-| X = 0.385, 0.430 and 0.475 m | 239/240 | 240/240 |
-| Grasp position variation at the same location (median / 90th percentile) | 3.5 mm / 8.5 mm | **0.3 mm / 0.9 mm** |
-| Grasp orientation variation at the same location (median / 90th percentile) | 2.6° / 8.9° | **0.0° / 0.0°** |
-| Median maximum lift height | 5.3 cm | 5.4 cm |
-| Median time per attempt | 28.6 s | 27.6 s |
-
-I grouped the target grasp poses from successful attempts by location. I measured position variation using standard deviation and orientation variation as the angular deviation from the mean orientation. The analysis used locations with at least two successes, covering 34 for GraspNet and 32 for CenterPose.
-
-![Two heatmaps compare successful grasps across 40 positions. GraspNet does better in the farthest row at X = 0.295 m, CenterPose does better at X = 0.340 m, and both are nearly perfect across the three closest rows](../assets/images/ai-worker-grasp-success-grid.webp)
-
-In 169 of the 171 failed attempts, inverse kinematics rejected every candidate while computing arm joint angles for the target pose. Failures clustered in the farthest row (27 successes in 160 attempts). Every attempt at X = 0.430 m and X = 0.475 m succeeded.
-
-### Detailed CenterPose Validation
-
-**The pose of an upright bottle came out tilted.** The bottle always stood upright, yet the height axis estimated by CenterPose leaned away from vertical. I measured this angle by position across 398 CenterPose attempts in the experiment above.
-
-The center of the closest row had a median tilt of 7.9°, and the end of the farthest row had the largest, 35.7°. Tilt also grew toward both ends of the same row (closest row: 7.9° at the center, 21.0° at the end). Over all 398 attempts, the correlation between tilt and distance to the camera was 0.87. The two scenes below are the median attempts at each position. I re-rendered each scene to build a point cloud from depth and overlaid the uncorrected CenterPose estimate on both views.
-
-![Each row shows one position, with the head-camera image on the left and a colored point cloud on the right, both overlaid with the CenterPose box and pose axes. At the center of the closest row (0.62 m from the camera), the box fits the bottle in the image with 7.9° tilt and floats slightly above the bottle in the point cloud. At the end of the farthest row (0.79 m), the box tilts 35.7° in the image and floats in the air far from the bottle in the point cloud](../assets/images/ai-worker-centerpose-camera-cloud.webp)
-
-Farther positions are also viewed from a shallower angle, so the effects of distance and viewing angle could not be separated. For this reason, the final grasp did not use the CenterPose rotation. It used the estimated center with a fixed orientation rule for upright bottles.
-
-![The same two positions as above, with the raw PnP box as a gray dashed line and the corrected box in solid orange. The corrected box sits at the depth-corrected position and stands upright along the robot base axes, and the red, green, and blue axes show the fixed gripper orientation. Unlike the gray box floating and tilted in the air, the orange box stands on the table right behind the visible bottle surface. The horizontal distance to the bottle center drops from 3.7 cm to 0.5 cm at the center of the closest row and from 18.3 cm to 2.6 cm at the end of the farthest row](../assets/images/ai-worker-centerpose-corrected.webp)
-
-**A bottle-only model cannot fit poses beyond standing cylinders.** CenterPose trains a separate network for each category, and the released weights are split by the nine Objectron categories.
-The model I used is bottle-only weights trained on bottle videos. I swapped only the object at the same spot, or laid the bottle down.
-
-Standing cylinders got a correct box height axis even from the bottle model (coffee can 0.88 at 3°, mug 0.74 at 7°, green tea bottle 7°).
-Bags were detected as bottles but their axis tilted 21–26°, and the bowl was off by 66°. The jelly bag (0.23) and the lying bottle (0.01) fell below the 0.3 threshold.
-
-![Eight scenes with only the object swapped at the same table spot, in two groups of four. In each group the top row overlays the CenterPose keypoint box on head-camera crops, and the bottom row draws the 3D box from PnP on the same keypoints with each object's real size, using the PnP position and rotation as is, on the point cloud. Red, green and blue lines are the estimated pose's x axis, height axis and z axis. The standing bottle (0.84, 7°), coffee can (0.88, 3°) and mug (0.74, 7°) have boxes standing in the same direction as the object. The peanut bag (0.37, 25°) and roasted chestnut bag (0.44, 21°) have tilted boxes, and the jelly bag (0.23, 26°) is below threshold. The white bowl's box (0.62, 66°) floats tilted above the bowl, and the lying bottle's dashed box (0.01, 83°) sinks below the table](../assets/images/ai-worker-centerpose-objects.webp)
-
-**Small bottles in the image were missed.** With the full 672 × 376 image as input, the bottle model detected zero of nine bottle views. Cropping around the bottle raised detection to nine of nine. During collection at 1280 × 720, the bottle was approximately 160–180 px tall and was detected.
-
-![The projected centers of nine markers align with the rendered positions within 0.52–0.90 px](../assets/images/ai-worker-centerpose-camera-check.webp)
-
-## Results 1: Sim-to-Sim and motion smoothing
-
-### Sim-to-Sim VLA
-
-I tested whether policies trained on automatically collected demonstrations could grasp the bottle and return to the starting pose. The policies trained on 310 GraspNet and 319 CenterPose demonstrations were each evaluated three times at the same 40 collection positions. Each trial lasted 30 seconds, with 15 Hz policy actions, 100 Hz control and the Savitzky–Golay chunk filter disabled.
-
-Success was scored automatically from joint and object state logs. Return required each joint of the grasping arm to be within 0.1 rad of its starting position, using the median over the final second. Grasp evidence came from a stable, obstructed gripper closure or a lift of at least 1 cm; final gripper state, bottle height and tilt were used to check retention.
-
-| Training demonstrations | Grasp-and-return successes | Success rate |
-| --- | --- | --- |
-| GraspNet | 88/120 | 73.3% |
-| CenterPose | 95/120 | 79.2% |
-
-The CenterPose policy succeeded seven more times in this evaluation. Both policies had fewer successes in the row farthest from the robot.
-
-![GraspNet and CenterPose grasp-and-return success counts on the same table background, with smoothing OFF and 100 Hz control. Each of 40 positions was tested three times: GraspNet achieved 88/120 and CenterPose 95/120. The robot is at the bottom; the farthest row totals are 7/24 and 8/24](../assets/images/ai-worker-policy-return-grid.webp)
-
-### Reducing wrist jitter
-
-The GraspNet policy sometimes shook as the gripper approached the bottle. I applied a second-order Savitzky–Golay filter with a nine-sample window to each predicted action chunk before alignment and interpolation. I repeated the same 40-position test with three attempts per position.
-
-| Demonstrations | Filter off | Filter on |
-| --- | --- | --- |
-| GraspNet | 88/120 (73.3%) | 98/120 (81.7%) |
-| CenterPose | 95/120 (79.2%) | 95/120 (79.2%) |
-
-> [!info]- Wrist commands, motion and results by position
+> [!info]- How the controller joins chunks
 >
-> The filter reduced abrupt changes within the same 15 Hz command sequence.
+> **Alignment by Euclidean distance (L2)**
+> The controller finds the step in the new chunk whose joint values are closest to the previous chunk’s final command. It resumes at the following step.
 >
-> ![Raw and smoothed wrist targets for one chunk](../assets/images/ai-worker-smoothed-chunk-15hz.webp)
+> ![Step 6 of 16 has the smallest Euclidean distance to the previous command. The controller skips through step 6 and resumes at step 7.](../assets/images/ai-worker-chunk-alignment.webp)
 >
-> These two 30-second trials started from the same scene. The unfiltered policy on the left missed the lift. The filtered policy on the right lifted the bottle.
+> **Linear interpolation**
+> The controller interpolates between 15 Hz commands about 66.7 ms apart and sends commands to the robot at 100 Hz, once every 10 ms.
 >
-> ![GraspNet trial without and with smoothing](../assets/videos/ai-worker-savgol-trial.mp4 "../assets/images/ai-worker-savgol-trial-poster.webp")
+> ![Green dots at 10 ms intervals trace a linear change from 20° to 30° over 66.7 ms.](../assets/images/ai-worker-chunk-interpolation.webp)
 >
-> ![Grasp-and-return successes out of three per position with smoothing enabled for each policy](../assets/images/ai-worker-savgol-100hz.webp)
+> **Linear blending at chunk boundaries**
+> For the first 0.2 seconds of each chunk, the controller takes a weighted average of the previous chunk’s final command and the new interpolated commands.
+>
+> ![The blue output starts at the previous command and converges on the dashed green trajectory over the highlighted 0.2 seconds.](../assets/images/ai-worker-chunk-blending.webp)
 
-## Results 2: Grasp evaluation on the physical robot (Sim-to-Real)
+## Sim-to-Sim Baseline
 
-### Picking up a green tea bottle (first physical test)
+### Grasp-and-return success in simulation
 
-**Successful grasps: 0/10**
+- 3 trials at each of the 40 collection positions, for 120 trials per policy
+- Policy commands at 15 Hz and robot control at 100 Hz
+- Success required grasping the bottle and returning the arm to its initial pose within 30 seconds while holding the bottle.
 
-![The AI Worker gripper moves back and forth beside the green tea bottle without grasping it (2× speed).](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
+| Policy trained on | Successful trials |
+| --- | ---: |
+| GraspNet | 88/120 (73.3%) |
+| CenterPose | 95/120 (79.2%) |
 
-### Visual Domain Gap
+![With smoothing off and control at 100 Hz, each cell shows successes out of three trials. GraspNet reached 88/120 and CenterPose 95/120. The robot is at the bottom.](../assets/images/ai-worker-policy-return-grid.webp)
 
-The camera positions and fields of view differed. I matched the simulated camera poses and fields of view to the physical setup using the table edges and grippers as references.
+### Wrist jitter and chunk smoothing
 
-**Physical robot**
+The wrist shook as the gripper approached the bottle. The joint commands already changed abruptly before interpolation to 100 Hz, so I applied a Savitzky–Golay filter to each predicted chunk first.
 
-![Grippers and table edges in the physical wrist and head camera views](../assets/images/ai-worker-camera-real.png)
+> [!info]- Comparison with and without chunk smoothing
+>
+> **Failed grasps**
+>
+> ![Four GraspNet attempts play together at normal speed for seven seconds. Clockwise from the top left are p00 trial 3, p06 trial 1, p22 trial 2 and p07 trial 3.](../assets/videos/ai-worker-grasp-failures-quad.mp4 "../assets/images/ai-worker-grasp-failures-quad.webp")
+>
+> **Smoothing a single chunk**
+>
+> I fit a quadratic by least squares to the current wrist command qₜ and four commands on each side, for nine samples in total. I used the fitted value c at the center (k = 0) as the new command.
+>
+> $$
+> \min_{a,b,c}\sum_{k=-4}^{4}(q_{t+k}-ak^2-bk-c)^2
+> $$
+>
+> For the first and last four commands, I evaluated the quadratic fitted to the first or last nine samples, respectively, at each command’s time step.
+>
+> - Chunk prediction → smoothing → alignment → 100 Hz interpolation → blending across chunks
+>
+> ![For the same 15 Hz wrist command chunk, the solid blue filtered curve changes more gradually than the dashed red unfiltered curve.](../assets/images/ai-worker-smoothed-chunk-15hz.webp)
+>
+> **Wrist commands from the same starting position with and without smoothing**
+>
+> ![The 100 Hz wrist commands from two runs with the same initial scene are aligned at the first command and plotted for about 30 seconds. Dashed red shows smoothing off and solid blue shows smoothing on.](../assets/images/ai-worker-savgol-trial-100hz.webp)
+>
+> **Motion without smoothing (left) and with smoothing (right)**
+>
+> ![Two GraspNet trials start from the same scene with 15 Hz policy commands and 100 Hz control. Only the trial on the right uses smoothing.](../assets/videos/ai-worker-savgol-trial.mp4 "../assets/images/ai-worker-savgol-trial-poster.webp")
 
-**Simulated camera views before and after adjustment**
+**Grasp-and-return results with and without smoothing**
 
-![Original views above and adjusted views below, linked by a downward arrow. The table fills more of the head view and more of each gripper is visible in the wrist views.](../assets/images/ai-worker-camera-comparison.png)
+| Training data | Smoothing off | Smoothing on | Change in success rate |
+| --- | ---: | ---: | ---: |
+| GraspNet | 88/120 (73.3%) | 98/120 (81.7%) | +8.3 percentage points |
+| CenterPose | 95/120 (79.2%) | 95/120 (79.2%) | 0.0 percentage points |
 
-I retrained the policy on 557 successful grasps collected in the adjusted simulation.
+**Successful trials by position with smoothing enabled**
+
+![At 100 Hz with smoothing enabled, GraspNet achieved 98/120 on the left and CenterPose 95/120 on the right. Each cell shows successes out of three trials, with the robot at the bottom.](../assets/images/ai-worker-savgol-100hz.webp)
+
+## Sim-to-Real
+
+### First physical test
+
+I tested both simulation-trained policies on the physical AI Worker.
+
+| Policy trained on | Grasp success rate |
+| --- | ---: |
+| GraspNet | 0/10 (0%) |
+| CenterPose | 0/10 (0%) |
+
+**Failure observed with both policies**
+
+- Once aligned with the bottle, the gripper repeatedly moved back and forth without getting closer.
+
+![At 2× speed, the physical gripper oscillates beside the green tea bottle without grasping it.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
+
+### Investigating the visual domain gap
+
+The table edges and grippers appeared in different places in the real and simulated images. I adjusted the simulated camera positions, orientations, fields of view and image saturation to match the physical camera views.
+
+**Physical camera views**
+
+![The wrist and head cameras on the physical robot show the grippers and table edges used as reference points.](../assets/images/ai-worker-camera-real.png)
+
+**Simulated camera views before and after calibration**
+
+![Left wrist, head and right wrist views before calibration (top) and after (bottom). The table fills more of the head camera view and more of each gripper is visible in the wrist views.](../assets/images/ai-worker-camera-comparison.png)
+
+I collected 557 successful grasp demonstrations in the adjusted simulation and used them to retrain the policy.
 
 > [!info]- Analysis and adjustments
 >
-> #### Camera geometry
+> #### Camera field of view and pose
 >
 > I repositioned and rotated the head camera and narrowed its field of view. I rotated both wrist cameras and widened their fields of view while keeping their positions fixed.
 >
-> | Camera | Horizontal FOV before calibration | Horizontal FOV after calibration |
+> | Camera | Horizontal field of view before calibration | Horizontal field of view after calibration |
 > | --- | ---: | ---: |
 > | Head | 103.5° | 79.2° |
 > | Left wrist | 60.4° | 78.8° |
@@ -188,7 +265,7 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > **Camera views at the same joint angles in RViz**
 >
-> ![Original and adjusted camera frustums in RViz](../assets/images/ai-worker-rviz-frustums.png)
+> ![In RViz, the orange robot on the right shows the original fields of view and the teal robot on the left shows the adjusted fields of view at the same joint angles.](../assets/images/ai-worker-rviz-frustums.png)
 >
 > **Adjustments by axis**
 >
@@ -219,7 +296,7 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > | Bottle body | 61.8 | 77.6 (+26%) |
 > | Table | 128.5 | 128.5 |
 >
-> **Bottle texture multiplier of 1.0× (left) and 1.6× (right)**
+> **Bottle surface color multiplier of 1.0× (left) and 1.6× (right)**
 >
 > ![Original bottle texture](../assets/images/ai-worker-brightness-baseline.png)![Bottle texture scaled by 1.6](../assets/images/ai-worker-brightness-bottle_160.png)
 >
@@ -239,35 +316,36 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > | Original | 17/80 (21.25%) |
 > | Adjusted | 56/80 (70.0%) |
 >
-> ![Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right.](../assets/videos/ai-worker-camera-ab.mp4 "../assets/images/ai-worker-camera-ab.webp")
+> ![Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right.](../assets/videos/ai-worker-camera-calibration-2x.mp4 "../assets/images/ai-worker-camera-calibration-2x.webp")
 
 ### Second physical test
 
-The robot succeeded in **10 of 16 trials (62.5%)** with a nearby upright bottle and the label facing forward.
+On the physical AI Worker, the retrained policy lifted a nearby green tea bottle with its label facing forward in **10 of 16 trials (62.5%)**.
 
-- The first successful grasp plays at 4× speed. The other 15 trials play together at 3× speed.
-- In the grid, green borders mark successful grasps and light red borders mark misses.
+![The robot reaches out and lifts the green tea bottle. A five-column grid shows the remaining 15 attempts, with nine lifts and six misses or knockdowns.](../assets/videos/ai-worker-real-picks.mp4 "../assets/images/ai-worker-real-picks.webp")
 
-![AI Worker lifts a green tea bottle, followed by a five-column grid showing nine successful lifts and six failed grasps.](../assets/videos/ai-worker-real-picks.mp4 "../assets/images/ai-worker-real-picks.webp")
+## Conclusions and Next Steps
 
-## Failure Analysis & Limitations
+### Failure to return after grasping
 
-### Return failures occurred on opposite sides
+In physical tests, the arm sometimes failed to return to its initial pose after grasping the bottle.
 
-The single-dataset policy sometimes grasped on the left but failed to return to its starting pose. The mixed policy returned on the left but sometimes failed to return on the right.
+### Limits of automated data collection and control
 
-> [!info]- Testing the possible causes
->
-> I plan to repeat mirrored trials at equal distances, score returns separately after successful grasps and compare commanded and measured joint positions during the return.
+#### How the click location affects the grasp
 
-### Generalization beyond the test setup
+GraspNet searches for candidates near the clicked point. I plan to keep the bottle fixed and vary only the click location to measure changes in gripper position and orientation.
 
-Arm jitter affected some trials.
+#### Consistency of demonstrations and continuity of motion
 
-The physical evaluation covered one upright green tea bottle at close range. I plan to vary distance and label direction independently before testing other shapes and orientations. I also plan to separate joint-limit and collision failures in simulation and compare filter windows of five, seven and nine samples.
+GraspNet selected different poses across attempts at the same bottle position. The policy predicts each new chunk from the current images and robot state. If similar scenes in the training data show different grasps, the wrist may change direction abruptly at chunk boundaries.
 
-## Code
+To test this hypothesis, I plan to compare a policy trained on similar grasp poses with one trained on a mix of poses. I’ll examine wrist motion where successive chunks meet.
 
-ROBOTIS software used as the foundation for the automatic collection pipeline.
+#### Evaluation limited to one type of green tea bottle
 
-[GitHub · Cyclo Intelligence](https://github.com/ROBOTIS-GIT/cyclo_intelligence)
+I used a single type of green tea bottle for both data collection and evaluation. I plan to vary object type and orientation one at a time and compare grasp-and-return success rates.
+
+#### Collision risk during straight-line approaches
+
+A straight-line motion command (MoveL) can bring the gripper into contact with objects along its path. I plan to add detours where collisions are predicted so the gripper can reach the bottle in cluttered scenes.

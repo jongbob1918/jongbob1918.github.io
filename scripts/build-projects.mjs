@@ -197,6 +197,7 @@ for (const file of files) {
     image: card.image ?? '',
     video: card.video ?? '',
     imageAlt: card.imageAlt ?? '',
+    ...(englishData.card?.imageAlt ? { imageAltEn: englishData.card.imageAlt } : {}),
     imageFit: card.imageFit ?? 'cover',
     imageSequence: card.sequence ?? [],
     titleKo: project.title,

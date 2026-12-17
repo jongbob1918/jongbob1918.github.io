@@ -225,27 +225,6 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > ![Original bottle texture](../assets/images/ai-worker-brightness-baseline.png)![Bottle texture scaled by 1.6](../assets/images/ai-worker-brightness-bottle_160.png)
 >
-> #### Data collection and augmentation
->
-> I adjusted the simulated camera poses and fields of view using the physical robot’s camera images. I then collected new CenterPose demonstrations with the bottle orientation fixed.
->
-> | Collection condition | Successful demonstrations |
-> | --- | ---: |
-> | Four lighting settings | 348 |
-> | Six changes to robot position or heading | 166 |
-> | Brighter bottle texture | 43 |
-> | Total | 557 |
->
-> **Data collection**
-> I reran the grasps with the adjusted cameras and recorded the head and both wrist views alongside robot states and actions at 15 Hz.
->
-> **2D augmentation**
-> During training I varied the crop and color of recorded frames while keeping the robot states and actions unchanged.
->
-> **Training data**
->
-> The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.
->
 > #### Simulation test
 >
 > - Fixed conditions — same policy retrained for 150,000 steps, lighting and initial robot pose

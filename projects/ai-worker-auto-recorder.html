@@ -282,7 +282,7 @@
 <p><span class="camera-strip"><img src="../assets/images/ai-worker-camera-real.png" alt="실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span></p>
 <p><strong>시뮬레이션 카메라 보정 전후</strong></p>
 <p><img src="../assets/images/ai-worker-camera-comparison.png" alt="위는 보정 전, 아래는 보정 후의 왼손목·머리·오른손목 영상이다. 보정 후 머리 영상에서 테이블이 더 크게 보이고 양쪽 손목 영상에서 그리퍼가 더 많이 보인다."></p>
-<p>보정한 환경에서 파지 시연을 다시 수집하고, 성공 시연 557개로 모델을 재학습했습니다.</p>
+<p>보정한 환경에서 파지 성공 시연 557개를 수집해 모델을 재학습했습니다.</p>
 <details class="case-info">
 <summary>상세 분석 및 개선 과정</summary>
 <h4>카메라 화각과 자세 보정</h4>
@@ -371,33 +371,6 @@
 </tbody></table>
 <p><strong>병 표면 색상값 비교 (왼쪽 1.0배, 오른쪽 1.6배)</strong></p>
 <p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="기본 색상값을 적용한 녹차병"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="병 표면 색상값만 1.6배로 높여 라벨이 밝아진 녹차병"></p>
-<h4>데이터 재수집과 이미지 증강</h4>
-<p>카메라 보정 후 병 라벨을 정면으로 고정하고 CenterPose로 파지 시연을 다시 수집했습니다. 머리와 양쪽 손목 카메라 영상, 로봇 상태와 동작을 초당 15회 기록했습니다.</p>
-<table>
-<thead>
-<tr>
-<th>수집 조건</th>
-<th align="right">성공 시연</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>조명 4가지</td>
-<td align="right">348개</td>
-</tr>
-<tr>
-<td>로봇 초기 위치·방향 6가지</td>
-<td align="right">166개</td>
-</tr>
-<tr>
-<td>병 표면의 색상값 1.6배</td>
-<td align="right">43개</td>
-</tr>
-<tr>
-<td><strong>합계</strong></td>
-<td align="right"><strong>557개</strong></td>
-</tr>
-</tbody></table>
-<p>기록한 로봇 상태와 동작은 그대로 두고, 학습 중에 입력 영상을 자르는 위치와 채도를 무작위로 바꿨습니다.</p>
 <h4>시뮬레이션 검증</h4>
 <ul>
 <li>고정 조건 — 15만 스텝 재학습한 모델, 조명, 로봇 초기 자세</li>
@@ -768,36 +741,6 @@
 </tbody></table>
 <p><strong>Bottle texture multiplier of 1.0× (left) and 1.6× (right)</strong></p>
 <p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="Original bottle texture"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="Bottle texture scaled by 1.6"></p>
-<h4>Data collection and augmentation</h4>
-<p>I adjusted the simulated camera poses and fields of view using the physical robot’s camera images. I then collected new CenterPose demonstrations with the bottle orientation fixed.</p>
-<table>
-<thead>
-<tr>
-<th>Collection condition</th>
-<th align="right">Successful demonstrations</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Four lighting settings</td>
-<td align="right">348</td>
-</tr>
-<tr>
-<td>Six changes to robot position or heading</td>
-<td align="right">166</td>
-</tr>
-<tr>
-<td>Brighter bottle texture</td>
-<td align="right">43</td>
-</tr>
-<tr>
-<td>Total</td>
-<td align="right">557</td>
-</tr>
-</tbody></table>
-<p><strong>Data collection</strong><br>I reran the grasps with the adjusted cameras and recorded the head and both wrist views alongside robot states and actions at 15 Hz.</p>
-<p><strong>2D augmentation</strong><br>During training I varied the crop and color of recorded frames while keeping the robot states and actions unchanged.</p>
-<p><strong>Training data</strong></p>
-<p>The single-dataset policy used only the 557 new demonstrations. The mixed policy sampled the new dataset with probability 0.9 and the previous 319 CenterPose demonstrations with probability 0.1.</p>
 <h4>Simulation test</h4>
 <ul>
 <li>Fixed conditions — same policy retrained for 150,000 steps, lighting and initial robot pose</li>

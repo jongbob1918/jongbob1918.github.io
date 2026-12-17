@@ -297,7 +297,7 @@ Task : pick up greentea on the table
 >
 > **RViz에서 비교한 카메라 위치와 방향**
 >
-> ![머리 카메라의 보정 전후 좌표축은 시작점과 방향이 모두 다르다.](../assets/images/ai-worker-rviz-head.png "머리")![왼쪽 손목 카메라의 두 좌표축은 같은 점에서 시작하고 방향이 3.36° 달라졌다.](../assets/images/ai-worker-rviz-left-wrist.png "왼쪽 손목")![오른쪽 손목 카메라의 두 좌표축은 같은 점에서 시작하고 방향이 4.48° 달라졌다.](../assets/images/ai-worker-rviz-right-wrist.png "오른쪽 손목")
+> ![왼쪽부터 머리, 왼쪽 손목, 오른쪽 손목 카메라의 보정 전후 좌표축. 머리만 원점이 이동했고 양쪽 손목은 같은 원점에서 방향이 달라졌다.](../assets/images/ai-worker-rviz-axes.png)
 >
 > #### 조명과 채도, 병 밝기 조정
 >

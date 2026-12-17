@@ -59,6 +59,7 @@ body {
 }
 
 /* Anchor the labels to the two robot positions in the RViz screenshot. */
+:is(.markdown-rendered, .callout-content) .image-embed[src$="ai-worker-rviz-axes.png"] { display: block; width: min(100%, 660px); margin-inline: auto; }
 :is(.markdown-rendered, .callout-content) p:has(> .image-embed[src$="ai-worker-rviz-frustums.png"]) {
   position: relative;
   line-height: 0;

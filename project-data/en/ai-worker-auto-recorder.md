@@ -166,9 +166,21 @@ I compared the table edges and gripper positions in the head and wrist views. I 
 
 > [!info]- Camera geometry and field of view in RViz
 >
-> The physical views are above the adjusted simulation views. The bottle positions differ, so I used the images to compare framing.
+> The bottle positions differ, so I used the images to compare framing.
 >
-> ![Head view flanked by wrist views on the physical robot and in simulation](../assets/images/ai-worker-real-sim-views.png)
+> **Physical robot**
+>
+> <div class="camera-strip">
+>   <img src="../assets/images/ai-worker-real-sim-views.png" alt="Grippers and table edges in the physical wrist and head camera views">
+>   <span>Left wrist</span><span>Head</span><span>Right wrist</span>
+> </div>
+>
+> **Adjusted simulation**
+>
+> <div class="camera-strip camera-strip-sim">
+>   <img src="../assets/images/ai-worker-real-sim-views.png" alt="Grippers and table edges from the same three viewpoints after adjusting camera poses and fields of view">
+>   <span>Left wrist</span><span>Head</span><span>Right wrist</span>
+> </div>
 >
 > In the robot visualization tool RViz, orange shows the original settings and teal shows the adjusted settings at the same joint angles. The horizontal field of view narrowed from 103.5° to 79.2° at the head. It widened from 60.4° to 78.8° at the left wrist and 79.4° at the right.
 >

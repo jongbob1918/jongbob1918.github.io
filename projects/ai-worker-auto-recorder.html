@@ -269,12 +269,15 @@
 <details class="case-info">
 <summary>실물 카메라 영상과 시뮬레이션 화각 보정</summary>
 <h4>1. 머리·손목 카메라 영상 비교</h4>
-<ul>
-<li>위쪽은 실물, 아래쪽은 조정 후 시뮬레이션</li>
-<li>가운데는 머리 카메라, 양옆은 손목 카메라</li>
-</ul>
-<p><img src="../assets/images/ai-worker-real-sim-views.png" alt="실물과 조정 후 시뮬레이션에서 테이블 모서리와 양쪽 그리퍼가 각 카메라에 들어오는 범위"></p>
-<h4>2. 화각 변경 전후 비교</h4>
+<p><strong>실물 카메라</strong></p>
+<div class="camera-strip">
+  <img src="../assets/images/ai-worker-real-sim-views.png" alt="실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리">
+  <span>Left wrist</span><span>Head</span><span>Right wrist</span>
+</div><p><strong>조정 후 시뮬레이션</strong></p>
+<div class="camera-strip camera-strip-sim">
+  <img src="../assets/images/ai-worker-real-sim-views.png" alt="화각과 자세를 조정한 뒤 같은 세 시점에서 본 그리퍼와 테이블 모서리">
+  <span>Left wrist</span><span>Head</span><span>Right wrist</span>
+</div><h4>2. 화각 변경 전후 비교</h4>
 <p>로봇 시각화 도구(RViz)에서 로봇의 관절 자세를 동일하게 두고 카메라별로 보이는 범위를 표시했습니다. 주황색이 변경 전, 청록색이 변경 후입니다.</p>
 <table>
 <thead>
@@ -686,9 +689,16 @@
 <p>I compared the table edges and gripper positions in the head and wrist views. I adjusted the simulated camera poses and fields of view using photographs of the physical setup.</p>
 <details class="case-info">
 <summary>Camera geometry and field of view in RViz</summary>
-<p>The physical views are above the adjusted simulation views. The bottle positions differ, so I used the images to compare framing.</p>
-<p><img src="../assets/images/ai-worker-real-sim-views.png" alt="Head view flanked by wrist views on the physical robot and in simulation"></p>
-<p>In the robot visualization tool RViz, orange shows the original settings and teal shows the adjusted settings at the same joint angles. The horizontal field of view narrowed from 103.5° to 79.2° at the head. It widened from 60.4° to 78.8° at the left wrist and 79.4° at the right.</p>
+<p>The bottle positions differ, so I used the images to compare framing.</p>
+<p><strong>Physical robot</strong></p>
+<div class="camera-strip">
+  <img src="../assets/images/ai-worker-real-sim-views.png" alt="Grippers and table edges in the physical wrist and head camera views">
+  <span>Left wrist</span><span>Head</span><span>Right wrist</span>
+</div><p><strong>Adjusted simulation</strong></p>
+<div class="camera-strip camera-strip-sim">
+  <img src="../assets/images/ai-worker-real-sim-views.png" alt="Grippers and table edges from the same three viewpoints after adjusting camera poses and fields of view">
+  <span>Left wrist</span><span>Head</span><span>Right wrist</span>
+</div><p>In the robot visualization tool RViz, orange shows the original settings and teal shows the adjusted settings at the same joint angles. The horizontal field of view narrowed from 103.5° to 79.2° at the head. It widened from 60.4° to 78.8° at the left wrist and 79.4° at the right.</p>
 <p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="Original and adjusted camera frustums in RViz"></p>
 <p>The two simulated head camera poses differed by 13.9 mm and 9.2°. I did not measure residual calibration error on the physical robot.</p>
 <p><img src="../assets/images/ai-worker-rviz-head.png" alt="Original and adjusted head camera axes superimposed"></p>

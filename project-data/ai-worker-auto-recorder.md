@@ -257,10 +257,19 @@ GraspNet 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨�
 >
 > #### 1. 머리·손목 카메라 영상 비교
 >
-> - 위쪽은 실물, 아래쪽은 조정 후 시뮬레이션
-> - 가운데는 머리 카메라, 양옆은 손목 카메라
+> **실물 카메라**
 >
-> ![실물과 조정 후 시뮬레이션에서 테이블 모서리와 양쪽 그리퍼가 각 카메라에 들어오는 범위](../assets/images/ai-worker-real-sim-views.png)
+> <div class="camera-strip">
+>   <img src="../assets/images/ai-worker-real-sim-views.png" alt="실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리">
+>   <span>Left wrist</span><span>Head</span><span>Right wrist</span>
+> </div>
+>
+> **조정 후 시뮬레이션**
+>
+> <div class="camera-strip camera-strip-sim">
+>   <img src="../assets/images/ai-worker-real-sim-views.png" alt="화각과 자세를 조정한 뒤 같은 세 시점에서 본 그리퍼와 테이블 모서리">
+>   <span>Left wrist</span><span>Head</span><span>Right wrist</span>
+> </div>
 >
 > #### 2. 화각 변경 전후 비교
 >

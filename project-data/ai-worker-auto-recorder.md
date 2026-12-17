@@ -232,11 +232,19 @@ Task : pick up greentea on the table
 ## Sim-to-Real
 
 ### 1차 테스트
-graspnet모델 
-centerpose모델
 
-결과 : 둘다 0/10  
-- 병에 접근하려 그리퍼와 병이 일자가 되엇을때 더이 상 접근하지 못하고 그 자리만 계속 움직이는 현상 발생
+시뮬레이션에서 학습한 두 모델을 실물 AI Worker에 적용해 파지 성능을 평가했습니다.
+
+| 모델 | 파지 성공률 |
+| --- | ---: |
+| GraspNet | 0/10 (0%) |
+| CenterPose | 0/10 (0%) |
+
+**공통 실패 현상**
+
+- 그리퍼와 병이 일직선으로 정렬된 뒤 병에 더 가까이 다가가지 못하고 제자리에서 전후 움직임 반복
+
+**실물 테스트 영상 (2배속)**
 
 ![실물 AI Worker의 그리퍼가 녹차병 옆에서 짧은 거리를 반복해 오가며 병을 잡지 못하는 모습 (2배속)](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 

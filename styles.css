@@ -276,6 +276,28 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 .case-disclosure-body > :first-child { margin-top: 0; }
 .case-disclosure-body > :last-child { margin-bottom: 0; }
 .case-section p:has(+ p > .camera-strip) { margin: 18px 0 5px; }
+/* Anchor the labels to the two robot positions in the RViz screenshot. */
+.case-section p:has(> img[src$="ai-worker-rviz-frustums.png"]) {
+  position: relative;
+  line-height: 0;
+  container-type: inline-size;
+  & img { display: block; width: 100%; }
+  &::before, &::after {
+    position: absolute;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 14%;
+    height: 7%;
+    border-radius: .35em;
+    font: 700 clamp(10px, 2.6cqw, 21px)/1 system-ui, sans-serif;
+    color: #10202b;
+    pointer-events: none;
+  }
+  &::before { content: "After"; left: 53.6%; top: 21.8%; background: #42dfd6; }
+  &::after { content: "Before"; left: 81.1%; top: 40%; background: #ffa338; }
+}
 .camera-strip { display: block; position: relative; container-type: inline-size; }
 .camera-strip img { display: block; width: 100%; }
 .case-section p:has(> img[src*="ai-worker-saturation-"]),

@@ -57,3 +57,26 @@ body {
   & > .image-embed:first-child::before { content: "Head"; left: 24.3%; }
   &::after { content: "Right wrist"; left: 77.3%; }
 }
+
+/* Anchor the labels to the two robot positions in the RViz screenshot. */
+:is(.markdown-rendered, .callout-content) p:has(> .image-embed[src$="ai-worker-rviz-frustums.png"]) {
+  position: relative;
+  line-height: 0;
+  container-type: inline-size;
+  & > .image-embed, & img { display: block; width: 100%; }
+  &::before, &::after {
+    position: absolute;
+    z-index: 1;
+    transform: translate(-50%, -50%);
+    display: grid;
+    place-items: center;
+    width: 14%;
+    height: 7%;
+    border-radius: .35em;
+    font: 700 clamp(10px, 2.6cqw, 21px)/1 system-ui, sans-serif;
+    color: #10202b;
+    pointer-events: none;
+  }
+  &::before { content: "After"; left: 53.6%; top: 21.8%; background: #42dfd6; }
+  &::after { content: "Before"; left: 81.1%; top: 40%; background: #ffa338; }
+}

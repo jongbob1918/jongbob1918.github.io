@@ -135,7 +135,7 @@
 </thead>
 <tbody><tr>
 <td>데이터셋</td>
-<td>GraspNet 시연 310개 / CenterPose 시연 319개</td>
+<td>GraspNet 310 demos / CenterPose 319 demos</td>
 </tr>
 <tr>
 <td>모델</td>
@@ -143,11 +143,11 @@
 </tr>
 <tr>
 <td>학습 대상</td>
-<td>영상·언어 특징을 전달하는 연결층과 동작을 생성하는 확산 모델</td>
+<td>Projector + Diffusion Action Head</td>
 </tr>
 <tr>
 <td>그래픽 카드</td>
-<td>NVIDIA RTX 5090 1장</td>
+<td>NVIDIA RTX 5090 × 1</td>
 </tr>
 <tr>
 <td>배치 크기 / 학습률</td>
@@ -155,7 +155,7 @@
 </tr>
 <tr>
 <td>학습 횟수</td>
-<td>모델별 150,000스텝</td>
+<td>150,000 steps per model</td>
 </tr>
 </tbody></table>
 <p>첫 학습에서 그래픽 메모리가 부족했습니다. 가중치를 고정한 영상·언어 모델은 32비트에서 16비트(BF16)로 바꾸고, 가중치 갱신에는 fused AdamW를 적용했습니다.</p>

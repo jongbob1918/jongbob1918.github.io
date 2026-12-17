@@ -180,11 +180,11 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > I repositioned and rotated the head camera and narrowed its field of view. I rotated both wrist cameras and widened their fields of view while keeping their positions fixed.
 >
-> | Camera | Horizontal FOV | Shift | Rotation |
-> | --- | ---: | ---: | ---: |
-> | Head | 103.5° → 79.2° | 13.88 mm | 9.22° |
-> | Left wrist | 60.4° → 78.8° | 0 mm | 3.36° |
-> | Right wrist | 60.4° → 79.4° | 0 mm | 4.48° |
+> | Camera | Horizontal FOV before calibration | Horizontal FOV after calibration |
+> | --- | ---: | ---: |
+> | Head | 103.5° | 79.2° |
+> | Left wrist | 60.4° | 78.8° |
+> | Right wrist | 60.4° | 79.4° |
 >
 > **Camera views at the same joint angles in RViz**
 >

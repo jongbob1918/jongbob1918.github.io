@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import katex from 'katex';
-import { renderProjectDetail } from '../templates/project-detail.mjs';
+import { escapeHtml, renderProjectDetail } from '../templates/project-detail.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dataDirectory = join(root, 'project-data');
@@ -35,6 +35,20 @@ marked.use({ extensions: [{
     return `<div class="project-equation" style="overflow-x:auto; padding:1rem 0; margin:1rem 0">${math}</div>\n`;
   },
 }] });
+
+// 옵시디언에서 접힌 정보 콜아웃을 웹에서도 같은 범위로 접는다.
+marked.use({ renderer: {
+  // 옵시디언의 동영상 임베드에서 링크 제목을 웹 포스터 경로로 사용한다.
+  image({ href, title, text }) {
+    if (!href.endsWith('.mp4') || !title?.endsWith('.webp')) return false;
+    return `<video controls autoplay muted loop playsinline preload="metadata" poster="${escapeHtml(title)}" aria-label="${escapeHtml(text)}"><source src="${escapeHtml(href)}" type="video/mp4"></video>`;
+  },
+  blockquote({ text }) {
+    const match = text.match(/^\[!info\]- +([^\n]+)\n([\s\S]*)$/);
+    if (!match) return false;
+    return `<details>\n<summary>${marked.parseInline(match[1])}</summary>\n${renderMarkdown(match[2])}</details>\n`;
+  },
+} });
 
 const renderMarkdown = source => marked.parse(source, { gfm: true, breaks: true });
 

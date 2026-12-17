@@ -31,6 +31,7 @@ test('categories, optional content, validation and generated-page lifecycle', as
     await writeFile(lateProject, lateSource.replace('title: 제목\n', 'title: 제목\ncollapsibleSections: true\n'));
     const sections = '\n## System Setup\n\nImplementation details.\n\n### Sensor Mount\n\nBracket.\n\n## Result\n\nVerified outcome.\n';
     await appendFile(lateProject, sections);
+    await appendFile(lateProject, '\n> [!info]- More\n>\n> #### Example\n>\n> ![Demo](demo.mp4 "poster.webp")\n\nOutside.\n');
     await appendFile(lateProject, '\nPrice: $9.\n\n$$\n\\widetilde q_i = \\sum_{k=-4}^{4} q_{i+k}\n$$\n');
     await appendFile(join(fixture, 'project-data/en/late.md'), sections);
     await saveProject('early', 'new-category', 1);
@@ -48,6 +49,8 @@ test('categories, optional content, validation and generated-page lifecycle', as
     assert.ok(!html.includes('undefined'));
     assert.ok(!html.includes('class="project-repository"'));
     assert.ok(!html.includes('class="project-overview"'));
+    assert.match(html, /<details>\s*<summary>More<\/summary>\s*<h4>Example<\/h4>/);
+    assert.match(html, /<video [^>]*poster="poster.webp" aria-label="Demo"><source src="demo.mp4"[^>]*><\/video><\/p>\s*<\/details>\s*<p>Outside\.<\/p>/);
     assert.match(html, /class="project-equation"/);
     assert.match(html, /<math[^>]+display="block"/);
     assert.match(html, /<munderover>/);

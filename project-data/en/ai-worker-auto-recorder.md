@@ -211,10 +211,10 @@ The single-dataset policy used only the 557 new demonstrations. The mixed policy
 
 ### Second physical test
 
-The robot succeeded in **10 of 16 trials (62.5%)** with a nearby upright bottle and the label facing forward. The video plays at normal speed.
+The robot succeeded in **10 of 16 trials (62.5%)** with a nearby upright bottle and the label facing forward.
 
-- The first 16 seconds show one successful grasp. The next 16 show the other 15 trials side by side.
-- Green borders mark successful grasps and light red borders mark misses.
+- The first successful grasp plays at 3× speed. The other 15 trials play together at normal speed.
+- In the grid, green borders mark successful grasps and light red borders mark misses.
 
 ![AI Worker lifts a green tea bottle, followed by a five-column grid showing nine successful lifts and six failed grasps.](../assets/videos/ai-worker-real-picks.mp4 "../assets/images/ai-worker-real-picks.webp")
 

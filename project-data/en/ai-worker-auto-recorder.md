@@ -197,17 +197,19 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 >
 > ![Original and adjusted head camera axes superimposed](../assets/images/ai-worker-rviz-head.png)
 >
-> #### Saturation and bottle brightness
+> #### Lighting, saturation and bottle brightness
 >
-> Increasing global saturation also intensified the yellow and green tones of the table, so I kept saturation at 1.0.
+> After the first 720 trials, I switched to a dome light and fixed its intensity at 3000. Increasing saturation from the original 0.9 also made the yellow and green tones of the table more vivid.
 >
-> **Saturation multipliers of 0.9 and 1.0 above, 1.1 and 1.2 below**
+> **Saturation, top row 0.9 and 1.0, bottom row 1.1 and 1.2**
 >
 > ![Head camera at saturation 0.9](../assets/images/ai-worker-saturation-090.png)![Head camera at saturation 1.0](../assets/images/ai-worker-saturation-100.png)![Head camera at saturation 1.1](../assets/images/ai-worker-saturation-110.png)![Head camera at saturation 1.2](../assets/images/ai-worker-saturation-120.png)
 >
-> **Bottle texture scale of 1.0 (left) and 1.6 (right)**
+> I set saturation to 1.0, reduced the dome light intensity to 2400 and adjusted the table, floor and overall color balance. With these settings fixed, I varied only the bottle texture multiplier.
 >
-> In a separate test, mean brightness on a 0–255 scale rose from 61.8 to 77.6 in the bottle region and stayed at 128.5 on the table.
+> **Bottle texture multiplier of 1.0 (left) and 1.6 (right)**
+>
+> Mean brightness on a 0–255 scale rose from 61.8 to 77.6 in the bottle region (+26%) and stayed at 128.5 on the table.
 >
 > ![Original bottle texture](../assets/images/ai-worker-brightness-baseline.png)![Bottle texture scaled by 1.6](../assets/images/ai-worker-brightness-bottle_160.png)
 >

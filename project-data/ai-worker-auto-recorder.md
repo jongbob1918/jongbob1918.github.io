@@ -342,7 +342,7 @@ GraspNet 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨�
 
 ![AI Worker가 녹차병을 집어 올린 뒤 나머지 시도 15개가 5열 3행으로 나온다. 분할 화면에서 9회는 병을 들어 올리고 6회는 놓치거나 넘어뜨린다.](../assets/videos/ai-worker-real-picks.mp4 "../assets/images/ai-worker-real-picks.webp")
 
-## Failure Analysis & Limitations
+## Conclusions and Next Steps
 
 ### 파지 후 초기 자세 복귀 실패
 

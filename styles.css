@@ -334,17 +334,6 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
   .case-section:has(.camera-strip) .case-info table:not([class]) :is(th, td) { padding: 9px 5px; font-size: .8rem; word-break: keep-all; overflow-wrap: normal; }
 }
 
-table.camera-offsets {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: clamp(.75rem, 2vw, .875rem);
-  font-variant-numeric: tabular-nums;
-  & :is(th, td) { padding: 8px clamp(2px, 1vw, 12px); border: 1px solid var(--line); vertical-align: middle; text-align: center; }
-  & thead th { background: var(--soft); }
-  & tbody th { word-break: keep-all; font-weight: 500; }
-  & td { white-space: nowrap; width: 13.5%; }
-  & [scope="colgroup"]:last-child, & thead tr:last-child th:nth-child(4), & td:nth-child(5) { border-left-width: 3px; }
-}
 .case-info {
   --info-padding: clamp(10px, 3vw, 16px);
   margin: 20px 0;
@@ -363,9 +352,6 @@ table.camera-offsets {
   color: var(--accent);
   font-weight: 650;
   cursor: pointer;
-}
-@media (max-width: 540px) {
-  .case-info table.camera-offsets { display: block; overflow-x: auto; }
 }
 .case-info > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .case-subdisclosure { border-top: 1px solid var(--line); }

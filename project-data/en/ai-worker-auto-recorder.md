@@ -267,9 +267,19 @@ I collected 557 successful grasp demonstrations in the adjusted simulation and u
 >
 > ![In RViz, the orange robot on the right shows the original fields of view and the teal robot on the left shows the adjusted fields of view at the same joint angles.](../assets/images/ai-worker-rviz-frustums.png)
 >
-> **Adjustments by axis**
+> **Position offsets (mm)**
 >
-> <table class="camera-offsets"><thead><tr><th rowspan="2" scope="col">Camera</th><th colspan="3" scope="colgroup">Translation (mm)</th><th colspan="3" scope="colgroup">Rotation (°)</th></tr><tr><th scope="col">X</th><th scope="col">Y</th><th scope="col">Z</th><th scope="col">Roll</th><th scope="col">Pitch</th><th scope="col">Yaw</th></tr></thead><tbody><tr><th scope="row">Head</th><td>+7.02</td><td>−2.64</td><td>−11.68</td><td>+0.82</td><td>+9.17</td><td>−0.31</td></tr><tr><th scope="row">Left wrist</th><td>0</td><td>0</td><td>0</td><td>−0.90</td><td>+0.76</td><td>+3.13</td></tr><tr><th scope="row">Right wrist</th><td>0</td><td>0</td><td>0</td><td>+2.97</td><td>+0.07</td><td>+3.35</td></tr></tbody></table>
+> | Camera | X | Y | Z |
+> | --- | ---: | ---: | ---: |
+> | Head | +7.02 | −2.64 | −11.68 |
+>
+> **Rotation offsets (°)**
+>
+> | Camera | Roll | Pitch | Yaw |
+> | --- | ---: | ---: | ---: |
+> | Head | +0.82 | +9.17 | −0.31 |
+> | Left wrist | −0.90 | +0.76 | +3.13 |
+> | Right wrist | +2.97 | +0.07 | +3.35 |
 >
 > **Camera positions and orientations in RViz**
 >

@@ -40,7 +40,8 @@
       <article class="case-study">
         <details class="case-section case-disclosure" id="ko-pipeline">
           <summary class="case-heading"><h2>Pipeline</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
-          <div class="case-disclosure-body"><p>개인 프로젝트로 대상 선택부터 성공 시연 저장까지 구현했습니다. 사용자가 화면에서 병을 선택하면 파지 자세와 이동 경로를 계산하고, 기존 Cyclo Control에 목표 자세를 전달합니다.</p>
+          <div class="case-disclosure-body"><p>ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는 자동 수집 파이프라인을 추가했습니다.</p>
+<p>사용자가 화면에서 원하는 물체를 클릭하면 파이프라인이 파지 자세와 이동 경로를 계산하고, 기존 Cyclo Control에 목표 자세를 전달합니다.<br>로봇이 물체를 집는 동안 카메라 영상과 로봇의 상태·동작을 기록하고, 파지에 성공한 시연만 저장합니다.</p>
 <p><img src="../assets/images/ai-worker-auto-record-pipeline.webp" alt="위쪽 파란 영역은 직접 구현한 4단계다. 웹 화면 캡처에서 병을 클릭하는 대상 선택, 점군 위 그리퍼로 표시한 파지 자세 결정, 경로 선으로 표시한 파지 동작 생성, 녹화 표시가 붙은 문서로 표시한 데이터 기록·저장이 이어진다. 아래 회색 영역은 ROBOTIS 기존 Cyclo Control·AI Worker·Cyclo Intelligence다. 파지 동작 생성이 Cyclo Control에 목표 자세를, 데이터 기록·저장이 Cyclo Intelligence에 녹화 시작·종료를 명령하며, 기존 입력이던 텔레오퍼레이션은 흐린 점선으로 표시했다"></p>
 <details class="case-info">
 <summary>ROS 2 노드·토픽 상세 구조</summary>

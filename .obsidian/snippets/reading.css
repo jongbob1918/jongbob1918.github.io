@@ -93,3 +93,23 @@ table.camera-offsets {
   & td { white-space: nowrap; width: 13.5%; }
   & [scope="colgroup"]:last-child, & thead tr:last-child th:nth-child(4), & td:nth-child(5) { border-left-width: 3px; }
 }
+
+/* 실험 비교 자료에서 머리 카메라 열만 실물, 보정 전, 보정 후 순으로 표시한다. */
+.callout-content p:has(> .table-view) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+.callout-content .table-view > span { display: block; overflow: hidden; aspect-ratio: 640 / 400; margin-top: 6px; }
+.callout-content .table-view .image-embed { display: block; width: 100%; }
+.callout-content .table-view img {
+  display: block;
+  width: calc(100% * 1466 / 640);
+  max-width: none;
+  transform: translate(calc(-100% * 408 / 1466), calc(-100% * (35 + var(--row, 0) * 482) / 1446));
+}
+.callout-content .table-view:nth-child(2) { --row: 1; }
+.callout-content .table-view:nth-child(3) { --row: 2; }
+.callout-content .image-embed[src$="ai-worker-camera-test.svg"],
+.callout-content .image-embed[src$="ai-worker-camera-test.svg"] img { display: block; width: 100%; }

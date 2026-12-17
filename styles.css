@@ -276,8 +276,8 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 .case-disclosure-body > :first-child { margin-top: 0; }
 .case-disclosure-body > :last-child { margin-bottom: 0; }
 /* The 1446 × 914 camera mosaic has two rows with narrower wrist views. */
-.case-info > p:has(+ p > :is(.camera-strip, .camera-view)) { margin: 18px 0 5px; }
-.case-info p:has(> .camera-view) {
+.case-section p:has(+ p > :is(.camera-strip, .camera-view)) { margin: 18px 0 5px; }
+.case-section p:has(> .camera-view) {
   display: grid; grid-template-columns: 27fr 64fr 27fr; gap: .6%;
   padding: .5% .75%; container-type: inline-size;
 }

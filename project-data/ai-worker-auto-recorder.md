@@ -256,9 +256,15 @@ Task : pick up greentea on the table
 >
 > #### 1. 머리·손목 카메라 영상 비교
 >
+> 병 위치가 달라 테이블 모서리와 그리퍼를 기준으로 비교했습니다.
+>
 > **실물 카메라**
 >
 > ![실물 로봇의 양쪽 손목과 머리 카메라에 보이는 그리퍼와 테이블 모서리](../assets/images/ai-worker-real-sim-views.png#real)
+>
+> **조정 전 시뮬레이션**
+>
+> ![왼쪽 손목 카메라 아래 양쪽 끝에 보이는 그리퍼 끝부분](../assets/images/ai-worker-before-left.jpg)![머리 카메라에 테이블 양옆 의자와 뒤쪽 공간까지 보이는 장면](../assets/images/ai-worker-before-head.jpg)![오른쪽 손목 카메라 아래에 보이는 그리퍼 끝부분과 화면 오른쪽의 녹차병](../assets/images/ai-worker-before-right.jpg)
 >
 > **조정 후 시뮬레이션**
 >

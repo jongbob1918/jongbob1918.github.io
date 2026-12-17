@@ -172,6 +172,10 @@ I compared the table edges and gripper positions in the head and wrist views. I 
 >
 > ![Grippers and table edges in the physical wrist and head camera views](../assets/images/ai-worker-real-sim-views.png#real)
 >
+> **Original simulation**
+>
+> ![Gripper tips at the bottom corners of the left wrist view](../assets/images/ai-worker-before-left.jpg)![Head view showing the chairs on both sides and the space beyond the table](../assets/images/ai-worker-before-head.jpg)![Gripper tips at the bottom and the bottle at the right edge of the right wrist view](../assets/images/ai-worker-before-right.jpg)
+>
 > **Adjusted simulation**
 >
 > ![Grippers and table edges from the same three viewpoints after adjusting camera poses and fields of view](../assets/images/ai-worker-real-sim-views.png#sim)

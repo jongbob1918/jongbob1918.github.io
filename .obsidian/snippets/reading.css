@@ -31,12 +31,24 @@ body {
 .markdown-rendered .media-grid img, .markdown-source-view .media-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; }
 
 /* 카메라 비교 사진의 #real은 위쪽, #sim은 아래쪽을 표시한다. */
-.callout-content p:has(> .image-embed[src*="ai-worker-real-sim-views.png#"]) {
+.callout-content p:has(> .image-embed[src*="ai-worker-before-"]) {
+  display: grid;
+  grid-template-columns: 27fr 64fr 27fr;
+  gap: .6%;
+  padding: .5% .75%;
+  & > .image-embed { min-width: 0; position: static; }
+  & img { display: block; width: 100%; }
+}
+.callout-content p:has(> .image-embed[src*="ai-worker-real-sim-views.png#"]) img {
+  aspect-ratio: 1446 / 444;
+  object-fit: cover;
+  object-position: top;
+}
+.callout-content p:has(> .image-embed:is([src*="ai-worker-real-sim-views.png#"], [src*="ai-worker-before-"])) {
   position: relative;
   container-type: inline-size;
   line-height: 0;
   & > .image-embed, & img { display: block; width: 100%; }
-  & img { aspect-ratio: 1446 / 444; object-fit: cover; object-position: top; }
   & .image-embed[src$="#sim"] img { object-position: bottom; }
   &::before, &::after, & > .image-embed::before {
     position: absolute;
@@ -50,6 +62,6 @@ body {
     font: 600 clamp(8px, 2.25cqw, 15px)/1.25 system-ui, sans-serif;
   }
   &::before { content: "Left wrist"; left: 1.2%; }
-  & > .image-embed::before { content: "Head"; left: 24.3%; }
+  & > .image-embed:first-child::before { content: "Head"; left: 24.3%; }
   &::after { content: "Right wrist"; left: 77.3%; }
 }

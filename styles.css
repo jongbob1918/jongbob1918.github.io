@@ -276,16 +276,23 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 .case-disclosure-body > :first-child { margin-top: 0; }
 .case-disclosure-body > :last-child { margin-bottom: 0; }
 /* The 1446 × 914 camera mosaic has two rows with narrower wrist views. */
-.case-info > p:has(+ p > .camera-strip) { margin: 18px 0 5px; }
+.case-info > p:has(+ p > :is(.camera-strip, .camera-view)) { margin: 18px 0 5px; }
+.case-info p:has(> .camera-view) {
+  display: grid; grid-template-columns: 27fr 64fr 27fr; gap: .6%;
+  padding: .5% .75%; container-type: inline-size;
+}
+.camera-view { position: relative; min-width: 0; }
+.camera-view img { display: block; width: 100%; }
 .camera-strip { display: block; position: relative; container-type: inline-size; }
 .camera-strip img { display: block; width: 100%; aspect-ratio: 1446 / 444; object-fit: cover; object-position: top; }
 .camera-strip-sim img { object-position: bottom; }
-.camera-strip span {
+.camera-view span, .camera-strip span {
   position: absolute; top: 1.1cqw; left: 1.2%;
   padding: .28em .55em; border-radius: .35em;
   background: rgb(10 17 27 / 90%); color: white;
   font: 600 clamp(8px, 2.25cqw, 15px)/1.25 system-ui, sans-serif;
 }
+.camera-view span { top: .6cqw; left: .5cqw; }
 .camera-strip span:nth-of-type(2) { left: 24.3%; }
 .camera-strip span:nth-of-type(3) { left: 77.3%; }
 .case-info { margin: 20px 0; }

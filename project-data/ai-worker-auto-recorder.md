@@ -24,7 +24,7 @@ card:
   imageAlt: Autonomous Data Collection Pipeline 제목 화면 뒤로, 웹 화면에서 대상 병을 클릭해 Auto Pick이 시작되고 Isaac Lab에서 AI Worker가 여러 위치의 병을 차례로 집으러 가는 8배속 수집 장면
   imageFit: cover
 overview: |-
-  영상과 작업 지시로 로봇의 동작을 예측하는 모델(Vision-Language-Action, VLA)을 학습하려면 많은 시연이 필요합니다. 사람이 로봇을 원격으로 조종해 시연을 수집하는 시간을 줄이고자 했습니다.
+  최근 피지컬 AI 분야에서는 VLA 모델과 모방학습을 통해 정교한 로봇 제어가 가능해졌습니다. 하지만 고품질 학습 데이터를 수동 텔레오퍼레이션으로 확보하는 데 막대한 비용과 시간이 소모됩니다.
 
   로보티즈 오픈소스에 파지 자세 추정과 규칙 기반 모션 플래닝을 결합했습니다. ROBOTIS AI Worker가 시뮬레이션에서 병을 집고 성공한 시연만 저장하도록 자동화했습니다.
 

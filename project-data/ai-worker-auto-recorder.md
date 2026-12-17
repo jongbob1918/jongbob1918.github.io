@@ -35,7 +35,7 @@ demo:
   src: ../assets/videos/ai-worker-auto-record-hero.mp4
   poster: ../assets/images/ai-worker-auto-record-hero-poster.webp
   autoplay: true
-  alt: 2배속 자동 녹화 시연. 왼쪽 웹 화면에서 Auto Pick이 동작하는 동안 오른쪽 위 Isaac Lab에서 AI Worker가 병을 집어 들고, 오른쪽 아래 RViz에 병 점군과 GraspNet 파지 후보가 표시된다
+  alt: 자동 수집 화면에서 AI Worker가 Isaac Lab의 병을 집고 RViz에 파지 후보가 표시된다(2배속). 이어 실물 로봇이 서로 다른 세 위치에서 녹차병을 집어 올리는 장면을 나란히 보여준다(4배속).
 ---
 
 ## Pipeline

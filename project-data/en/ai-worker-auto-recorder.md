@@ -13,7 +13,7 @@ demo:
   src: ../assets/videos/ai-worker-auto-record-hero.mp4
   poster: ../assets/images/ai-worker-auto-record-hero-poster.webp
   autoplay: true
-  alt: Automatic recording demo at 2x speed. While Auto Pick runs in the web UI on the left, the AI Worker picks up the bottle in Isaac Lab at top right, and RViz at bottom right shows the bottle point cloud and GraspNet grasp candidates
+  alt: During automatic data collection, the AI Worker picks up a bottle in Isaac Lab while RViz shows grasp candidates (2x). Three side-by-side trials then show the physical robot grasping and lifting a green tea bottle at different positions (4x).
 ---
 
 ## Pipeline

@@ -154,11 +154,9 @@ The GraspNet policy sometimes shook as the gripper approached the bottle. I appl
 
 ## Results 2: Sim-to-Real deployment
 
-### First test on the physical robot
+### Four missed grasps in the first hardware test (4× speed)
 
-The gripper moved down beside the bottle and left it on the table. This clip runs at 4× speed.
-
-![The gripper misses the bottle on the physical AI Worker](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
+![Four real-world views in a 2×2 grid. The gripper stays beside the green tea bottle in the top row and descends beside it in the bottom row.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
 ### Matching the simulated camera views
 

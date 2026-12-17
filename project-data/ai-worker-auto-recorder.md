@@ -246,7 +246,7 @@ GraspNet 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨�
 
 ### 1차 실물 테스트에서 파지에 실패한 네 장면 (1배속)
 
-![실물 AI Worker의 파지 시도 네 장면을 2×2로 배치했다. 위쪽 두 장면에서는 그리퍼가 녹차병 옆에 머물고, 아래쪽 두 장면에서는 병 옆으로 내려간다.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
+![1차 실물 테스트의 네 구간을 2×2로 배치했다. 왼쪽 위는 빈 그리퍼가 올라가고, 오른쪽 위와 아래 두 칸은 그리퍼가 녹차병 옆으로 내려간다.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
 ### 실물 영상에 맞춘 시뮬레이션 카메라 조정
 

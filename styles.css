@@ -298,6 +298,19 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
   &::before { content: "After"; left: 53.6%; top: 21.8%; background: #42dfd6; }
   &::after { content: "Before"; left: 81.1%; top: 40%; background: #ffa338; }
 }
+/* Show a 660 × 600 region of each 1400 × 950 RViz capture. */
+.case-section p:has(> .rviz-camera) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  text-align: center;
+}
+.rviz-camera > span { display: block; overflow: hidden; aspect-ratio: 660 / 600; margin-top: 6px; }
+.case-section .rviz-camera img { display: block; width: 212.1212%; max-width: none; transform: translate(-42.8571%, -18.4211%); }
+.case-section .rviz-camera img[src$="rviz-head.png"] { transform: translate(-42.8571%, -25.2632%); }
+@media (max-width: 760px) {
+  .case-section p:has(> .rviz-camera) { grid-template-columns: 1fr; }
+}
 .camera-strip { display: block; position: relative; container-type: inline-size; }
 .camera-strip img { display: block; width: 100%; }
 .case-section p:has(> img[src*="ai-worker-saturation-"]),

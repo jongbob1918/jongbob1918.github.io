@@ -195,13 +195,14 @@ I retrained the policy on 557 successful grasps collected in the adjusted simula
 > | Change | X | Y | Z |
 > | --- | ---: | ---: | ---: |
 > | Head shift (mm) | +7.02 | −2.64 | −11.68 |
+> | Both wrists shift (mm) | 0 | 0 | 0 |
 > | Head rotation (°) | +0.82 | +9.17 | −0.31 |
 > | Left wrist rotation (°) | −0.90 | +0.76 | +3.13 |
 > | Right wrist rotation (°) | +2.97 | +0.07 | +3.35 |
 >
-> **Head camera position and optical axis**
+> **Camera positions and orientations in RViz**
 >
-> ![Original and adjusted head camera axes superimposed](../assets/images/ai-worker-rviz-head.png)
+> ![The head camera axes shift and rotate after calibration.](../assets/images/ai-worker-rviz-head.png "Head")![The left wrist camera axes share an origin and rotate by 3.36°.](../assets/images/ai-worker-rviz-left-wrist.png "Left wrist")![The right wrist camera axes share an origin and rotate by 4.48°.](../assets/images/ai-worker-rviz-right-wrist.png "Right wrist")
 >
 > #### Lighting, saturation and bottle brightness
 >

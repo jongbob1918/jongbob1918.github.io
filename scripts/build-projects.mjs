@@ -43,6 +43,9 @@ marked.use({ renderer: {
     if (/\/ai-worker-camera-(real|before|after)\.png$/.test(href)) {
       return `<span class="camera-strip"><img src="${escapeHtml(href)}" alt="${escapeHtml(text)}"><span>Left wrist</span><span>Head</span><span>Right wrist</span></span>`;
     }
+    if (title && /\/ai-worker-rviz-(head|left-wrist|right-wrist)\.png$/.test(href)) {
+      return `<span class="rviz-camera"><strong>${escapeHtml(title)}</strong><span><img src="${escapeHtml(href)}" alt="${escapeHtml(text)}"></span></span>`;
+    }
     if (!href.endsWith('.mp4') || !title?.endsWith('.webp')) return false;
     return `<video controls autoplay muted loop playsinline preload="metadata" poster="${escapeHtml(title)}" aria-label="${escapeHtml(text)}"><source src="${escapeHtml(href)}" type="video/mp4"></video>`;
   },

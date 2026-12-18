@@ -32,13 +32,20 @@ if (isProjectDetail) {
       header.classList.add('is-hidden');
       document.body.classList.add('header-hidden');
     };
+    const inHero = () => heroes.length > 0 && window.scrollY < window.innerHeight;
+    if (heroes.length) hideHeader();
     window.addEventListener('scroll', () => {
       const y = Math.max(0, window.scrollY);
       const delta = y - lastY;
       lastY = y;
-      if (y <= header.offsetHeight || document.body.classList.contains('menu-open') || header.querySelector(':focus-visible')) {
+      if ((!heroes.length && y <= header.offsetHeight) || document.body.classList.contains('menu-open') || header.querySelector(':focus-visible')) {
         movement = 0;
         showHeader();
+        return;
+      }
+      if (inHero()) {
+        movement = 0;
+        hideHeader();
         return;
       }
       if (Math.sign(delta) !== Math.sign(movement)) movement = 0;

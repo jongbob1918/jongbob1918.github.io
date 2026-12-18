@@ -203,6 +203,7 @@ html[data-theme="dark"] .case-page { --text: #c9d0cd; --accent: var(--project-ac
 .overview-note p + p { margin-top: 9px; }
 .demo-inline { max-width: 1176px; margin-inline: auto; }
 .demo-section .feature-media { border: 0; }
+.demo-hero ~ .site-header { position: fixed; inset-inline: 0; }
 .demo-hero .feature-media video { height: 100vh; height: 100dvh; max-height: none; object-fit: cover; }
 .demo-hero .feature-media video:fullscreen { object-fit: contain; }
 .demo-hero .feature-media:has(.hero-scroll)::before {

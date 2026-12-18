@@ -445,14 +445,30 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 .case-info[open] > :last-child,
 .case-info[open] > p:last-child > video { margin-bottom: 0; }
 .case-info > summary {
+  position: relative;
   margin-inline: calc(-1 * var(--info-padding));
   padding: 12px var(--info-padding);
+  padding-inline-end: calc(var(--info-padding) + 5em);
   border-radius: inherit;
   color: var(--text);
   font-size: .94rem;
   font-weight: 600;
   cursor: pointer;
 }
+.case-info > summary::after {
+  content: "상세 보기";
+  position: absolute;
+  right: var(--info-padding);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: .8125rem;
+  white-space: nowrap;
+}
+.case-info[open] > summary::after { content: "접기"; }
+[data-language-content="en"] .case-info > summary { padding-inline-end: calc(var(--info-padding) + 6.5em); }
+[data-language-content="en"] .case-info > summary::after { content: "Show details"; }
+[data-language-content="en"] .case-info[open] > summary::after { content: "Hide details"; }
 .case-info > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .case-subdisclosure { border-top: 1px solid var(--line); }
 .case-subdisclosure:last-child { border-bottom: 1px solid var(--line); }

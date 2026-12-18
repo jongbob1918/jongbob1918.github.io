@@ -356,7 +356,7 @@ GraspNet can propose grasps from multiple directions based on an object’s shap
 
 I designed the collection interface so users can choose between GraspNet and CenterPose on the same screen based on the object type and orientation.
 
-[Insert grasp model selection screenshot here]
+![The recording screen shows three camera views of the green tea bottle, the Record Start button, and the Auto Pick model selector.](../assets/images/ai-worker-auto-pick.png)![The open Candidate model menu in Auto Pick lists GraspNet and CenterPose.](../assets/images/ai-worker-model-selection.png)
 
 ### Limits of automated data collection and control
 

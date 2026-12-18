@@ -372,7 +372,7 @@ GraspNet은 물체의 형상에 맞춰 다양한 방향에서 파지 자세를 �
 
 그래서 물체의 종류와 놓인 자세에 따라 같은 화면에서 GraspNet과 CenterPose 중 하나를 선택해 시연을 수집할 수 있도록 구성했습니다.
 
-[파지 모델 선택 UI 캡처 삽입 위치]
+![녹차병을 비추는 카메라 세 대의 영상과 녹화 시작 버튼, Auto Pick 모델 선택 메뉴가 함께 보이는 시연 수집 화면](../assets/images/ai-worker-auto-pick.png)![Auto Pick의 Candidate model 메뉴를 펼치면 GraspNet과 CenterPose가 선택지로 표시된다.](../assets/images/ai-worker-model-selection.png)
 
 ### 자동 수집과 제어의 한계
 

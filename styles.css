@@ -373,6 +373,15 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 }
 .table-view:nth-child(2) { --row: 1; }
 .table-view:nth-child(3) { --row: 2; }
+.case-section p:has(> img[src$="ai-worker-auto-pick.png"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  & img { width: 358px; border: 1px solid var(--line); border-radius: 8px; }
+  & img + img { width: 294px; }
+}
 .case-section p:has(> img[src*="ai-worker-brightness-"]) {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

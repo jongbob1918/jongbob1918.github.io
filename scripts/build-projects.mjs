@@ -38,6 +38,10 @@ marked.use({ extensions: [{
 
 // 옵시디언에서 접힌 정보 콜아웃을 웹에서도 같은 범위로 접는다.
 marked.use({ renderer: {
+  table(token) {
+    const table = marked.Renderer.prototype.table.call(this, token);
+    return `<div class="case-table-scroll">${table}</div>\n`;
+  },
   // 옵시디언의 동영상 임베드에서 링크 제목을 웹 포스터 경로로 사용한다.
   image({ href, title, text }) {
     if (/\/ai-worker-camera-(real|before|after)\.png$/.test(href)) {

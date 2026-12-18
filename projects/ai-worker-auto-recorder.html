@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-2">
+  <link rel="stylesheet" href="../styles.css?v=20261218-3">
 </head>
 <body data-page="project-detail" data-title-ko="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-title-en="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-description-ko="모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터를 자동으로 수집하도록 딥러닝 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공 데이터를 저장하는 자율 데이터 수집 파이프라인을 구축했습니다." data-description-en="I combined deep learning for grasp pose estimation with rule-based motion planning so the ROBOTIS AI Worker could pick up objects and automatically save successful demonstrations for imitation learning and vision-language-action models.">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -53,7 +53,7 @@
 </ul>
 <p><video controls autoplay muted loop playsinline preload="metadata" aria-label="8배속 연속 자동 수집. Isaac Lab 정면 시점에서 AI Worker가 테이블 위 여러 위치에 놓인 병을 차례로 집어 드는 시도를 반복한다"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video></p>
 <p><strong>모델별 수집 결과</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>파지 모델</th>
@@ -69,6 +69,7 @@
 <td align="right">319 / 400</td>
 </tr>
 </tbody></table>
+</div>
 <details class="case-info">
 <summary>Data Quality: GraspNet vs CenterPose</summary>
 <h4>1. 파지 자세를 구하는 두 가지 방식</h4>
@@ -118,7 +119,7 @@
           <div class="case-heading"><h2>GR00T 학습과 추론</h2></div>
           <h3 id="ko-gr00t-학습과-추론-training">Training</h3>
 <p>시연 수집 때 나타난 자세 차이가 학습 후 파지 동작에 어떤 영향을 주는지 비교하기 위해, 두 데이터셋으로 같은 모델을 각각 학습했습니다.</p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>항목</th>
@@ -158,6 +159,7 @@
 <td>150,000 steps</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>모델별 학습 손실 (1,000스텝 평균)</strong></p>
 <p><img src="../assets/images/ai-worker-training-loss.webp" alt="GraspNet 시연 310개와 CenterPose 시연 319개로 학습한 GR00T N1.7의 손실 곡선. 150,000스텝까지 두 정책의 손실이 감소하며, 세로축은 로그 스케일이고 각 점은 1,000스텝 구간 평균이다"></p>
 
@@ -184,7 +186,7 @@
 <li>정책 명령 15 Hz, 로봇 제어 100 Hz</li>
 <li>30초 안에 병을 잡고 유지한 채 팔을 초기 자세로 복귀하면 성공</li>
 </ul>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>모델</th>
@@ -200,6 +202,7 @@
 <td>95/120 (79.2%)</td>
 </tr>
 </tbody></table>
+</div>
 <p><img src="../assets/images/ai-worker-policy-return-grid.webp" alt="같은 테이블 배경 위 GraspNet과 CenterPose 정책의 위치별 파지·복귀 성공 횟수. 평활화 OFF·100 Hz에서 40개 위치를 각각 3회 평가했으며 GraspNet은 88/120, CenterPose는 95/120이다. 로봇은 그림 아래에 있고 먼 줄의 성공 횟수는 각각 7/24와 8/24이다"></p>
 
 <h3 id="ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</h3>
@@ -222,7 +225,7 @@
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-savgol-trial-poster.webp" aria-label="같은 초기 장면에서 실행한 GraspNet 정책의 시뮬레이션 비교. 왼쪽은 평활화 OFF, 오른쪽은 ON이며 정책 15 Hz·제어 100 Hz 조건으로 각각 한 번 실행했다"><source src="../assets/videos/ai-worker-savgol-trial.mp4" type="video/mp4"></video></p>
 </details>
 <p><strong>위치별 평활화 전후 성공횟수</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>학습 데이터</th>
@@ -244,6 +247,7 @@
 <td align="right">0.0%p</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>평활화 적용 위치별 성공 횟수</strong></p>
 <p><img src="../assets/images/ai-worker-savgol-100hz.webp" alt="100 Hz·청크 평활화 ON에서 위치별 파지·복귀 성공 횟수. 왼쪽 GraspNet은 98/120, 오른쪽 CenterPose는 95/120이다. 각 칸은 3회 중 성공 횟수이고 로봇은 아래쪽에 있다"></p>
 
@@ -253,7 +257,7 @@
           <div class="case-heading"><h2>Sim-to-Real</h2></div>
           <h3 id="ko-sim-to-real-1차-테스트">1차 테스트</h3>
 <p>시뮬레이션에서 학습한 두 모델을 실물 AI Worker에 적용해 파지 성능을 평가했습니다.</p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>모델</th>
@@ -269,6 +273,7 @@
 <td align="right">0/10 (0%)</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>공통 실패 현상</strong></p>
 <ul>
 <li>그리퍼와 병이 일직선으로 정렬된 뒤 병에 더 가까이 다가가지 못하고 제자리에서 전후 움직임 반복</li>
@@ -286,7 +291,7 @@
 <summary>상세 분석 및 개선 과정</summary>
 <h4>카메라 화각과 자세 보정</h4>
 <p>머리 카메라는 위치와 방향을 바꾸고 화각을 좁혔습니다. 양쪽 손목 카메라는 위치를 유지한 채 방향을 바꾸고 화각을 넓혔습니다.</p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>카메라</th>
@@ -310,10 +315,11 @@
 <td align="right">79.4°</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>로봇 시각화 도구(RViz)에서 같은 관절 자세로 비교한 시야</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="RViz에서 오른쪽 주황색 로봇의 기존 시야와 왼쪽 청록색 로봇의 조정 후 시야를 원본 센서 기준으로 비교한 화면"></p>
 <p><strong>위치 보정량 (mm)</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>카메라</th>
@@ -329,8 +335,9 @@
 <td align="right">−11.68</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>회전 보정량 (°)</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>카메라</th>
@@ -358,11 +365,12 @@
 <td align="right">+3.35</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>RViz에서 비교한 카메라 위치와 방향</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-axes.png" alt="왼쪽부터 머리, 왼쪽 손목, 오른쪽 손목 카메라의 보정 전후 좌표축. 머리만 원점이 이동했고 양쪽 손목은 같은 원점에서 방향이 달라졌다."></p>
 <h4>조명과 테이블 색상 보정</h4>
 <p><strong>머리 카메라 영상의 테이블 영역에서 측정한 빨강·초록·파랑(RGB) 중앙값</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>테이블 영역</th>
@@ -390,10 +398,11 @@
 <td align="right">113</td>
 </tr>
 </tbody></table>
+</div>
 <p><span class="table-view"><strong>실물</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="머리 카메라에 보이는 황갈색 실물 테이블"></span></span><span class="table-view"><strong>보정 전</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="붉은 기가 강한 시뮬레이션 테이블"></span></span><span class="table-view"><strong>보정 후</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="실물에 가까운 황갈색으로 바뀐 시뮬레이션 테이블"></span></span></p>
 <h4>병 밝기 조정</h4>
 <p><strong>머리 카메라 영상의 동일 영역에서 측정한 평균 밝기(0~255)</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>측정 영역</th>
@@ -412,13 +421,14 @@
 <td align="right">128.5</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>병 표면 색상값 비교 (왼쪽 1.0배, 오른쪽 1.6배)</strong></p>
 <p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="기본 색상값을 적용한 녹차병"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="병 표면 색상값만 1.6배로 높여 라벨이 밝아진 녹차병"></p>
 <h4>실패 재현</h4>
 <p>실물과 시뮬레이션의 영상 차이가 파지 실패에 영향을 줬는지 확인하기 위해 시뮬레이션 카메라와 조명·색상을 실물 영상에 맞췄습니다. 이 환경에서 GraspNet 시연으로 학습한 기존 모델을 다시 시험했습니다.</p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-old-policy-p04-2x.webp" aria-label="보정한 시뮬레이션에서 화면 오른쪽 그리퍼가 녹차병 앞까지 접근했지만 병을 들어 올리지 못한 모습"><source src="../assets/videos/ai-worker-old-policy-p04-2x.mp4" type="video/mp4"></video></p>
 <h4>재학습 및 시뮬레이션 검증</h4>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>항목</th>
@@ -450,8 +460,9 @@
 <td>초기 자세 복귀 여부</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>테스트 결과</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>카메라 설정</th>
@@ -467,6 +478,7 @@
 <td align="right">56/80 (70.0%)</td>
 </tr>
 </tbody></table>
+</div>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-camera-calibration-2x.webp" aria-label="시뮬레이션 파지 비교 영상(2배속). 왼쪽은 카메라 보정 전 그리퍼가 병 옆에서 움직이고, 오른쪽은 보정 후 병을 집어 올린다."><source src="../assets/videos/ai-worker-camera-calibration-2x.mp4" type="video/mp4"></video></p>
 </details>
 
@@ -533,7 +545,7 @@
 </ul>
 <p><video controls autoplay muted loop playsinline preload="metadata" aria-label="Front view of AI Worker repeatedly reaching for a bottle at different positions on the table in Isaac Lab at 8× speed"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video></p>
 <p><strong>Collection results by grasp model</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Grasp model</th>
@@ -549,6 +561,7 @@
 <td align="right">319 / 400</td>
 </tr>
 </tbody></table>
+</div>
 <details class="case-info">
 <summary>Data quality comparison of GraspNet and CenterPose</summary>
 <h4>1. Two ways to determine a grasp pose</h4>
@@ -598,7 +611,7 @@
           <div class="case-heading"><h2>GR00T training and inference</h2></div>
           <h3 id="en-gr00t-training-and-inference-training">Training</h3>
 <p>I trained the same model separately on each dataset to see how differences in the demonstrated grasp poses affected the learned motion.</p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Setting</th>
@@ -638,6 +651,7 @@
 <td>150,000 steps</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>Training loss by policy (1,000-step averages)</strong></p>
 <p><img src="../assets/images/ai-worker-training-loss.webp" alt="Both GR00T N1.7 loss curves decline over 150,000 steps. The vertical axis is logarithmic and each point averages 1,000 steps."></p>
 
@@ -664,7 +678,7 @@
 <li>Policy commands at 15 Hz and robot control at 100 Hz</li>
 <li>Success required grasping the bottle and returning the arm to its initial pose within 30 seconds while holding the bottle.</li>
 </ul>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Policy trained on</th>
@@ -680,6 +694,7 @@
 <td align="right">95/120 (79.2%)</td>
 </tr>
 </tbody></table>
+</div>
 <p><img src="../assets/images/ai-worker-policy-return-grid.webp" alt="With smoothing off and control at 100 Hz, each cell shows successes out of three trials. GraspNet reached 88/120 and CenterPose 95/120. The robot is at the bottom."></p>
 
 <h3 id="en-sim-to-sim-baseline-wrist-jitter-and-chunk-smoothing">Wrist jitter and chunk smoothing</h3>
@@ -702,7 +717,7 @@
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-savgol-trial-poster.webp" aria-label="Two GraspNet trials start from the same scene with 15 Hz policy commands and 100 Hz control. Only the trial on the right uses smoothing."><source src="../assets/videos/ai-worker-savgol-trial.mp4" type="video/mp4"></video></p>
 </details>
 <p><strong>Grasp-and-return results with and without smoothing</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Training data</th>
@@ -724,6 +739,7 @@
 <td align="right">0.0 percentage points</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>Successful trials by position with smoothing enabled</strong></p>
 <p><img src="../assets/images/ai-worker-savgol-100hz.webp" alt="At 100 Hz with smoothing enabled, GraspNet achieved 98/120 on the left and CenterPose 95/120 on the right. Each cell shows successes out of three trials, with the robot at the bottom."></p>
 
@@ -733,7 +749,7 @@
           <div class="case-heading"><h2>Sim-to-Real</h2></div>
           <h3 id="en-sim-to-real-first-physical-test">First physical test</h3>
 <p>I tested both simulation-trained policies on the physical AI Worker.</p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Policy trained on</th>
@@ -749,6 +765,7 @@
 <td align="right">0/10 (0%)</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>Failure observed with both policies</strong></p>
 <ul>
 <li>Once aligned with the bottle, the gripper repeatedly moved back and forth without getting closer.</li>
@@ -766,7 +783,7 @@
 <summary>Analysis and adjustments</summary>
 <h4>Camera field of view and pose</h4>
 <p>I repositioned and rotated the head camera and narrowed its field of view. I rotated both wrist cameras and widened their fields of view while keeping their positions fixed.</p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Camera</th>
@@ -790,10 +807,11 @@
 <td align="right">79.4°</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>Fields of view at identical joint angles in the ROS visualization tool (RViz)</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-frustums.png" alt="In RViz, the orange robot on the right shows the original fields of view and the teal robot on the left shows the adjusted fields of view at the same joint angles."></p>
 <p><strong>Position offsets (mm)</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Camera</th>
@@ -809,8 +827,9 @@
 <td align="right">−11.68</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>Rotation offsets (°)</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Camera</th>
@@ -838,11 +857,12 @@
 <td align="right">+3.35</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>Camera positions and orientations before and after calibration in RViz</strong></p>
 <p><img src="../assets/images/ai-worker-rviz-axes.png" alt="Head, left wrist and right wrist camera axes before and after calibration. Only the head camera origin moved."></p>
 <h4>Lighting and table color</h4>
 <p><strong>Median red, green and blue (RGB) values in the tabletop region of the head camera images</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Tabletop region</th>
@@ -870,10 +890,11 @@
 <td align="right">113</td>
 </tr>
 </tbody></table>
+</div>
 <p><span class="table-view"><strong>Real</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="Physical table with a yellow-brown surface"></span></span><span class="table-view"><strong>Before</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="Reddish simulated table before adjustment"></span></span><span class="table-view"><strong>After</strong><span><img src="../assets/images/ai-worker-table-color.png" alt="Simulated table closer to the real table’s yellow-brown color"></span></span></p>
 <h4>Bottle brightness</h4>
 <p><strong>Mean brightness in fixed head camera regions (0–255)</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Region</th>
@@ -892,13 +913,14 @@
 <td align="right">128.5</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>Bottle surface color multiplier of 1.0× (left) and 1.6× (right)</strong></p>
 <p><img src="../assets/images/ai-worker-brightness-baseline.png" alt="Green tea bottle with the original surface color"><img src="../assets/images/ai-worker-brightness-bottle_160.png" alt="The label appears brighter with the bottle’s surface color scaled by 1.6"></p>
 <h4>Reproducing the grasp failure</h4>
 <p>To test whether differences between real and simulated images contributed to the failed grasps, I adjusted the simulated cameras, lighting and colors to match the real images. In the adjusted simulation, I reran the original policy trained on GraspNet demonstrations.</p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-old-policy-p04-2x.webp" aria-label="The gripper on the right approaches the green tea bottle in the adjusted simulation but fails to lift it."><source src="../assets/videos/ai-worker-old-policy-p04-2x.mp4" type="video/mp4"></video></p>
 <h4>Retraining and simulation test</h4>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Item</th>
@@ -930,8 +952,9 @@
 <td>Return to the initial pose</td>
 </tr>
 </tbody></table>
+</div>
 <p><strong>Test results</strong></p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Camera settings</th>
@@ -947,6 +970,7 @@
 <td align="right">56/80 (70.0%)</td>
 </tr>
 </tbody></table>
+</div>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-camera-calibration-2x.webp" aria-label="Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right."><source src="../assets/videos/ai-worker-camera-calibration-2x.mp4" type="video/mp4"></video></p>
 </details>
 

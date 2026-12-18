@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-2">
+  <link rel="stylesheet" href="../styles.css?v=20261218-3">
 </head>
 <body data-page="project-detail" data-title-ko="로봇 소프트웨어 ROS 2 전환 — Jongmyung Kim" data-title-en="Robot software migration to ROS 2 — Jongmyung Kim" data-description-ko="ROS 1 Noetic 시스템을 ROS 2 Humble로 전환했습니다. 필요한 알고리즘을 포팅하고 행동 트리 기반 의사결정과 기능별 모듈화를 도입해 여러 로봇에서 재사용할 수 있도록 설계했습니다." data-description-en="Migrated a ROS 1 Noetic system to ROS 2 Humble, ported selected algorithms, and introduced behavior-tree decision-making and functional modules designed for reuse across robots.">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -49,7 +49,7 @@
 <p>경로 계획과 주행 제어는 Nav2(Navigation2)를 중심으로 구성했습니다.</p>
 <p>상태 머신 기반 의사결정 구조를 변경해, 조건 확인과 행동 실행을 트리로 구성하는 행동 트리(Behavior Tree)를 도입했습니다.</p>
 <figure class="feature-media"><a href="https://docs.nav2.org/rolling/getting_started/nav2_behavior_trees/detailed_behavior_tree_walkthrough/detailed_behavior_tree_walkthrough/" target="_blank" rel="noopener noreferrer"><img src="../assets/images/nav2-navigation-behavior-tree.png" alt="Nav2 공식 행동 트리 예시: NavigateWithReplanning 아래에 경로 계획 ComputePathToPose와 경로 추종 FollowPath가 연결된 구조" loading="lazy"></a></figure><p>의사결정과 개별 기능을 분리하고, 시스템을 다음 네 모듈로 나눴습니다.</p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>모듈</th>
@@ -73,6 +73,7 @@
 <td>행동 트리 기반 조건 판단과 행동 실행 흐름 관리</td>
 </tr>
 </tbody></table>
+</div>
 <p>이 구조를 바탕으로 여러 로봇에서 각 모듈을 재사용할 수 있도록 설계했습니다.</p>
 </div>
         </details>
@@ -112,7 +113,7 @@
 <p>Path planning and motion control were organized around Navigation2 (Nav2).</p>
 <p>I replaced the state-machine-based decision structure with a behavior tree, which organizes condition checks and action execution into a tree.</p>
 <figure class="feature-media"><a href="https://docs.nav2.org/rolling/getting_started/nav2_behavior_trees/detailed_behavior_tree_walkthrough/detailed_behavior_tree_walkthrough/" target="_blank" rel="noopener noreferrer"><img src="../assets/images/nav2-navigation-behavior-tree.png" alt="Official Nav2 behavior tree example connecting ComputePathToPose and FollowPath under NavigateWithReplanning" loading="lazy"></a></figure><p>I separated decision-making from individual functions and organized the system into four modules.</p>
-<table>
+<div class="case-table-scroll"><table>
 <thead>
 <tr>
 <th>Module</th>
@@ -136,6 +137,7 @@
 <td>Behavior-tree condition checks and action execution flow</td>
 </tr>
 </tbody></table>
+</div>
 <p>The modular structure was designed to support reuse across multiple robots.</p>
 </div>
         </details>

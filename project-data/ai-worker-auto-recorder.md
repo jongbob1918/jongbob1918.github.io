@@ -24,44 +24,58 @@ card:
   imageAlt: Autonomous Data Collection Pipeline 제목 화면 뒤로, 웹 화면에서 대상 병을 클릭해 Auto Pick이 시작되고 Isaac Lab에서 AI Worker가 여러 위치의 병을 차례로 집으러 가는 8배속 수집 장면
   imageFit: cover
 overview: |-
-  최근 피지컬 AI 분야에서는 VLA 모델과 모방학습을 통해 정교한 로봇 제어가 가능해졌습니다. 하지만 고품질 학습 데이터를 수동 텔레오퍼레이션으로 확보하는 데 막대한 비용과 시간이 소모됩니다.
+  로봇을 직접 조종해 학습용 시연을 하나씩 기록하는 시간을 줄이기 위해 ROBOTIS AI Worker의 데이터 수집을 자동화했습니다. 시뮬레이션에서 로봇이 녹차병을 집으면 성공한 시연만 저장합니다.
 
-  로보티즈 오픈소스에 파지 자세 추정과 규칙 기반 모션 플래닝을 결합했습니다. ROBOTIS AI Worker가 시뮬레이션에서 병을 집고 성공한 시연만 저장하도록 자동화했습니다.
+  첫 수집에서는 약 6시간 동안 800회 시도해 **성공 시연 629개**를 확보했습니다. 이 데이터로 학습한 두 모델은 실물에서 모두 파지에 실패했습니다.
 
-  약 6시간 동안 800회 시도해 성공 시연 629개(녹화 2.98시간, 성공률 78.6%)를 확보했습니다. 이후 시뮬레이션에서 자동 수집한 데이터만으로 학습한 모델은 **실물 로봇에서 16회 중 10회(62.5%)** 집어 올렸습니다.
+  실물 영상에 맞춰 시뮬레이션 카메라를 조정하고 새로 수집한 시연 557개로 재학습했습니다. 녹차병을 실물 로봇 가까이에 놓고 라벨을 정면으로 맞추자 로봇이 **16회 중 10회(62.5%)** 병을 들어 올렸습니다.
 
 demo:
   type: video
-  src: ../assets/videos/ai-worker-auto-record-hero.mp4
-  poster: ../assets/images/ai-worker-auto-record-hero-poster.webp
+  src: ../assets/videos/ai-worker-sim-real.mp4
+  poster: ../assets/images/ai-worker-sim-real.webp
   autoplay: true
-  alt: 자동 수집 화면에서 AI Worker가 Isaac Lab의 병을 집고 RViz에 파지 후보가 표시된다(2배속). 이어 실물 로봇이 서로 다른 세 위치에서 녹차병을 집어 올리는 장면을 나란히 보여준다(4배속).
+  alt: 시뮬레이션에서 녹차병에 접근하는 AI Worker(8배속)와 실물에서 병을 들어 올리는 모습(4배속).
 ---
 
-## Pipeline
-ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는 자동 수집 파이프라인을 추가했습니다.
-사용자가 화면에서 원하는 물체를 클릭하면 파이프라인이 파지 자세와 이동 경로를 계산하고, 기존 Cyclo Control에 목표 자세를 전달합니다.
-로봇이 물체를 집는 동안 카메라 영상과 로봇의 상태·동작을 기록하고, 파지에 성공한 시연만 저장합니다.
+## 자동 수집부터 실물 검증까지
+
+<ol class="project-flow">
+  <li><strong>시연 자동 수집</strong>성공한 파지만 저장</li>
+  <li><strong>GR00T 학습</strong>영상과 동작으로 학습</li>
+  <li><strong>실물 검증</strong>녹차병 파지 시험</li>
+</ol>
+
+### 대상 선택부터 시연 저장까지
+
+ROBOTIS 오픈소스에 파지 자세 추정과 규칙 기반 경로 계획을 추가했습니다. 화면에서 병을 클릭하면 제가 구현한 파이프라인이 파지 자세와 이동 경로를 계산해 기존 로봇 제어기(Cyclo Control)에 목표 자세를 전달합니다.
+
+병을 집는 동안 카메라 영상과 로봇의 상태·동작을 기록합니다. 아래 그림의 파란색 단계가 직접 구현한 부분입니다.
 
 ![위쪽 파란 영역은 직접 구현한 4단계다. 웹 화면 캡처에서 병을 클릭하는 대상 선택, 점군 위 그리퍼로 표시한 파지 자세 결정, 경로 선으로 표시한 파지 동작 생성, 녹화 표시가 붙은 문서로 표시한 데이터 기록·저장이 이어진다. 아래 회색 영역은 ROBOTIS 기존 Cyclo Control·AI Worker·Cyclo Intelligence다. 파지 동작 생성이 Cyclo Control에 목표 자세를, 데이터 기록·저장이 Cyclo Intelligence에 녹화 시작·종료를 명령하며, 기존 입력이던 텔레오퍼레이션은 흐린 점선으로 표시했다](../assets/images/ai-worker-auto-record-pipeline.webp)
 
-> [!info]- ROS 2 노드·토픽 상세 구조
+> [!info]- 로봇 통신 환경(Robot Operating System 2, ROS 2)의 노드와 토픽
 >
 > ![웹 화면 클릭이 cyclo_intelligence의 auto_recorder_node로 전달되고, grasp_server의 GraspNet 추론 결과로 ai_worker 컨트롤러가 8단계 파지 동작을 실행하며 cyclo_data가 센서·명령을 기록하는 상세 구조](../assets/images/ai-worker-auto-record-architecture.webp)
 
-### Data collection
-Task : pick up greentea on the table
-- Isaac Lab 환경에서 파지 모델별 40개 위치 × 10회, 총 400회씩 수집 시도 
+> [!info]- 자동 수집 화면과 실물 파지 영상
+>
+> ![자동 수집 화면에서 AI Worker가 Isaac Lab의 병을 집고 RViz에 파지 후보가 표시된다(2배속). 이어 실물 로봇이 서로 다른 세 위치에서 녹차병을 집어 올리는 장면을 나란히 보여준다(4배속).](../assets/videos/ai-worker-auto-record-hero.mp4 "../assets/images/ai-worker-auto-record-hero-poster.webp")
 
+### 두 파지 모델로 수집한 시연
 
-<video controls autoplay muted loop playsinline preload="metadata" aria-label="8배속 연속 자동 수집. Isaac Lab 정면 시점에서 AI Worker가 테이블 위 여러 위치에 놓인 병을 차례로 집어 드는 시도를 반복한다"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video>
-
-**모델별 수집 결과**
+- 과제는 테이블 위 녹차병 집기
+- Isaac Lab에서 모델별 40개 위치 × 10회씩 시도
+- 총 800회 중 629회 성공(78.6%), 녹화 분량 2.98시간
 
 | 파지 모델      |        성공 시연 / 시도 |
 | ---------- | ----------------: |
 | GraspNet   |         310 / 400 |
 | CenterPose |         319 / 400 |
+
+> [!info]- 시뮬레이션에서 여러 위치의 녹차병을 집는 과정(8배속)
+>
+> <video controls muted loop playsinline preload="metadata" aria-label="시뮬레이션에서 여러 위치의 녹차병을 집는 과정(8배속)"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video>
 
 
 
@@ -136,26 +150,26 @@ Task : pick up greentea on the table
 >
 ## GR00T 학습과 추론
 
-### Training
+### 파지 모델별 데이터로 학습
 
-시연 수집 때 나타난 자세 차이가 학습 후 파지 동작에 어떤 영향을 주는지 비교하기 위해, 두 데이터셋으로 같은 모델을 각각 학습했습니다.
+시연에서 파지 자세가 달라지면 학습한 로봇의 동작도 달라지는지 비교했습니다. GraspNet 시연 310개와 CenterPose 시연 319개로 NVIDIA GR00T N1.7을 각각 학습했습니다.
 
-| 항목          | 학습 설정                                     |
-| ----------- | ----------------------------------------- |
-| 데이터셋        | GraspNet 310 episodes / CenterPose 319 episodes |
-| 모델          | NVIDIA GR00T N1.7                         |
-| 학습 대상       | Projector + Diffusion Action Head         |
-| 그래픽 카드      | NVIDIA RTX 5090 × 1                       |
-| 고정 백본 정밀도 | FP32 (GPU 메모리 부족) → BF16 |
-| 옵티마이저 | AdamW → fused AdamW |
-| 배치 크기 / 학습률 | 8 / 0.0001                                |
-| 학습 횟수       | 150,000 steps                             |
+> [!info]- 학습 환경과 설정
+>
+> | 항목          | 학습 설정                                     |
+> | ----------- | ----------------------------------------- |
+> | 학습 대상       | Projector + Diffusion Action Head         |
+> | 그래픽 카드      | NVIDIA RTX 5090 × 1                       |
+> | 고정 백본 정밀도 | FP32 (GPU 메모리 부족) → BF16 |
+> | 옵티마이저 | AdamW → fused AdamW |
+> | 배치 크기 / 학습률 | 8 / 0.0001                                |
+> | 학습 횟수       | 150,000 steps                             |
 
-**모델별 학습 손실 (1,000스텝 평균)**
+> [!info]- 모델별 학습 손실 (1,000스텝 평균)
+>
+> ![GraspNet 시연 310개와 CenterPose 시연 319개로 학습한 GR00T N1.7의 손실 곡선. 150,000스텝까지 두 정책의 손실이 감소하며, 세로축은 로그 스케일이고 각 점은 1,000스텝 구간 평균이다](../assets/images/ai-worker-training-loss.webp)
 
-![GraspNet 시연 310개와 CenterPose 시연 319개로 학습한 GR00T N1.7의 손실 곡선. 150,000스텝까지 두 정책의 손실이 감소하며, 세로축은 로그 스케일이고 각 점은 1,000스텝 구간 평균이다](../assets/images/ai-worker-training-loss.webp)
-
-### Inference
+### 예측한 관절 명령을 로봇에 전달하는 과정
 
 기존 Cyclo Intelligence는 모델이 한 번에 예측한 관절 명령 16개를 한 묶음(청크)으로 처리합니다. 이전 청크를 실행하는 동안 다음 청크를 예측하고, 두 청크의 명령을 연결합니다.
 
@@ -178,9 +192,9 @@ Task : pick up greentea on the table
 >
 > ![설명용 관절 명령 시간 그래프. 이전 청크의 마지막 값에서 파란 출력선이 출발해 초록 점선의 새 명령으로 합류하며, 청크 경계 뒤 0.2초가 강조되어 있다](../assets/images/ai-worker-chunk-blending.webp)
 
-## Sim-to-Sim Baseline
+## 시뮬레이션 검증
 
-### 시뮬레이션 파지·복귀 성공률
+### 파지 후 초기 자세로 복귀한 비율
 
 - 수집 위치 40곳 × 3회, 모델별 120회
 - 정책 명령 15 Hz, 로봇 제어 100 Hz
@@ -225,7 +239,7 @@ Task : pick up greentea on the table
 >
 > ![같은 초기 장면에서 실행한 GraspNet 정책의 시뮬레이션 비교. 왼쪽은 평활화 OFF, 오른쪽은 ON이며 정책 15 Hz·제어 100 Hz 조건으로 각각 한 번 실행했다](../assets/videos/ai-worker-savgol-trial.mp4 "../assets/images/ai-worker-savgol-trial-poster.webp")
 
-**위치별 평활화 전후 성공횟수**
+**평활화 전후 파지·복귀 성공률**
 
 | 학습 데이터     |        평활화 OFF |         평활화 ON | 성공률 차이 |
 | ---------- | -------------: | -------------: | -----: |
@@ -236,27 +250,25 @@ Task : pick up greentea on the table
 
 ![100 Hz·청크 평활화 ON에서 위치별 파지·복귀 성공 횟수. 왼쪽 GraspNet은 98/120, 오른쪽 CenterPose는 95/120이다. 각 칸은 3회 중 성공 횟수이고 로봇은 아래쪽에 있다](../assets/images/ai-worker-savgol-100hz.webp)
 
-## Sim-to-Real
+## 실물 로봇 파지 결과
 
-### 1차 테스트
+| 시험 | 학습 데이터 | 파지 성공 |
+| --- | --- | ---: |
+| 1차 | GraspNet 시연 310개 | 0/10 |
+| 1차 | CenterPose 시연 319개 | 0/10 |
+| 2차 | 카메라 보정 후 새로 수집한 시연 557개 | **10/16 (62.5%)** |
 
-시뮬레이션에서 학습한 두 모델을 실물 AI Worker에 적용해 파지 성능을 평가했습니다.
+2차 시험에서는 녹차병을 가까이 놓고 라벨을 정면으로 맞췄습니다. 실물 시험의 성공 기준은 병을 들어 올리는 동작까지입니다.
 
-| 모델 | 파지 성공률 |
-| --- | ---: |
-| GraspNet | 0/10 (0%) |
-| CenterPose | 0/10 (0%) |
+### 첫 시험에서 두 모델 모두 파지 실패
 
-**공통 실패 현상**
-
-- 그리퍼와 병이 일직선으로 정렬된 뒤 병에 더 가까이 다가가지 못하고 제자리에서 전후 움직임 반복
-
+그리퍼가 병과 일직선으로 정렬된 뒤에도 병에 더 가까이 다가가지 못하고 제자리에서 앞뒤로 움직였습니다(2배속).
 
 ![실물 AI Worker의 그리퍼가 녹차병 옆에서 짧은 거리를 반복해 오가며 병을 잡지 못하는 모습 (2배속)](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
-### 원인 분석 : Visual Domain Gap
+### 실물과 시뮬레이션의 카메라 시점 비교
 
-실물과 시뮬레이션에서 테이블 모서리와 그리퍼가 보이는 위치가 달랐습니다. 실물 영상에 맞춰 시뮬레이션 카메라의 위치·방향·화각과 채도 조정했습니다.
+실물과 시뮬레이션에서 테이블 모서리와 그리퍼가 보이는 위치가 달랐습니다. 실물 영상에 맞춰 시뮬레이션 카메라의 위치·방향·화각과 채도를 조정했습니다.
 
 **실물 카메라**
 
@@ -353,13 +365,13 @@ Task : pick up greentea on the table
 >
 > ![시뮬레이션 파지 비교 영상(2배속). 왼쪽은 카메라 보정 전 그리퍼가 병 옆에서 움직이고, 오른쪽은 보정 후 병을 집어 올린다.](../assets/videos/ai-worker-camera-calibration-2x.mp4 "../assets/images/ai-worker-camera-calibration-2x.webp")
 
-### 2차 테스트
+### 재학습한 모델의 실물 파지
 
-재학습한 모델을 실물 AI Worker에 적용한 결과, 근거리에서 라벨이 정면을 향한 녹차병을 **16회 중 10회(62.5%)** 집어 올렸습니다.
+근거리에서 라벨을 정면으로 놓고 시험한 결과, 10회 성공·6회 실패
 
 ![AI Worker가 초기 자세에서 팔을 뻗어 녹차병을 집어 올린 뒤 나머지 시도 15개가 5열 3행으로 나온다. 분할 화면에서 9회는 병을 들어 올리고 6회는 놓치거나 넘어뜨린다.](../assets/videos/ai-worker-real-picks.mp4 "../assets/images/ai-worker-real-picks.webp")
 
-## Conclusions and Next Steps
+## 남은 한계와 개선 계획
 
 ### 파지 후 초기 자세 복귀 실패
 실물 테스트에서 병을 잡은 뒤 팔이 초기 자세로 종종 돌아오지 못하는 경우가 있었습니다. 

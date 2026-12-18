@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261129-1">
+  <link rel="stylesheet" href="../styles.css?v=20261218-1">
 </head>
 <body data-page="project-detail" data-title-ko="FALCON — 활주로 운항안전서비스 — Jongmyung Kim" data-title-en="FALCON — Runway Operational Safety Service — Jongmyung Kim" data-description-ko="지상 위험요소 탐지와 조류 충돌 위험 분석, 음성 안내로 관제사와 조종사를 지원하는 AI 운항안전서비스" data-description-en="An AI operational safety service supporting controllers and pilots through ground-hazard detection, bird-strike risk analysis, and voice guidance">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -19,16 +19,16 @@
   <main class="wrap case-page">
     <a class="back" href="../index.html#addinedu-projects" aria-label="프로젝트 목록으로 돌아가기" data-label-ko="프로젝트 목록으로 돌아가기" data-label-en="Back to project list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg></a>
     <div class="project-language" data-language-content="ko">
-    <div class="project-main">
     <header class="project-header">
       <h1>FALCON — 활주로 운항안전서비스</h1>
       <div class="meta"><span><strong>과정:</strong> ADDINEDU · ROS2와 인공지능을 활용한 자율주행 로봇 개발자 양성과정 9기</span><span><strong>팀:</strong> 4명</span><span><strong>기간:</strong> 2025.05.26–07.03</span><span><strong>담당:</strong> 프로젝트 총괄·지상 객체 탐지 시스템 구축·카메라 영상과 실제 구역 위치 정합</span></div>
-      <p class="project-skills">Object Detection · Object Tracking · OpenCV · Homography · Python</p>
+      <p class="project-skills"><span>Object Detection</span><span>Object Tracking</span><span>OpenCV</span><span>Homography</span><span>Python</span></p>
       <a class="project-repository" href="https://github.com/jongbob1918/FALCON" target="_blank" rel="noreferrer" aria-label="FALCON GitHub 저장소 열기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
     </header>
 
     <section class="demo-section" id="demo-ko"><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/lctXpBYrVsU" title="FALCON 지상 위험요소 관제 데모" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure></section>
 
+    <div class="project-main">
     <section class="project-overview" id="overview-ko">
       <div class="case-heading"><h2>개요</h2></div>
       <p class="lead">공군 부사관으로 근무하며 활주로의 새·야생동물과 나사·쓰레기 같은 이물질이 항공기 운항에 큰 위험이 된다는 것을 경험했습니다. 위험요소를 찾아 제거하려면 사람이 계속 점검해야 하지만, 인력 부족과 관리 비용이 부담이었습니다. 이 문제를 해결하기 위해 공항에 설치된 카메라 영상에서 위험요소를 인공지능으로 감지하고 관리자에게 알려주는 서비스를 개발했습니다.</p>
@@ -96,16 +96,16 @@
     <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-위험요소-감지부터-경보까지의-서비스-흐름">위험요소 감지부터 경보까지의 서비스 흐름</a></li><li><a href="#ko-시스템-설계">시스템 설계</a></li><li><a href="#ko-초기-위험요소-객체탐지-모델-학습">초기 위험요소 객체탐지 모델 학습</a></li><li><a href="#ko-합성-실제-데이터를-결합한-모델-개선">합성·실제 데이터를 결합한 모델 개선</a></li><li><a href="#ko-학습-데이터별-탐지-성능">학습 데이터별 탐지 성능</a></li><li><a href="#ko-구역별-출입등급에-따른-위험-알림">구역별 출입등급에 따른 위험 알림</a></li><li><a href="#ko-카메라-영상에서-객체의-구역-판별">카메라 영상에서 객체의 구역 판별</a></li><li><a href="#ko-모형-환경에서-통합-시연">모형 환경에서 통합 시연</a></li></ol></nav>
   </div>
     <div class="project-language" data-language-content="en" hidden>
-    <div class="project-main">
     <header class="project-header">
       <h1>FALCON — Runway Operational Safety Service</h1>
       <div class="meta"><span><strong>Program:</strong> ADDINEDU · Autonomous Robot Developer Training with ROS 2 and AI, Cohort 9</span><span><strong>Team:</strong> 4 members</span><span><strong>Period:</strong> May 26–Jul 3, 2025</span><span><strong>Role:</strong> Project leadership · Ground-object detection system development · Camera-to-ground zone mapping</span></div>
-      <p class="project-skills">Object Detection · Object Tracking · OpenCV · Homography · Python</p>
+      <p class="project-skills"><span>Object Detection</span><span>Object Tracking</span><span>OpenCV</span><span>Homography</span><span>Python</span></p>
       <a class="project-repository" href="https://github.com/jongbob1918/FALCON" target="_blank" rel="noreferrer" aria-label="Open the FALCON GitHub repository"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.87c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.35 1.09 2.92.83.09-.65.35-1.09.64-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.82a9.6 9.6 0 0 1 2.5.34c1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.86V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></a>
     </header>
 
     <section class="demo-section" id="demo-en"><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/lctXpBYrVsU" title="FALCON ground-hazard monitoring demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure></section>
 
+    <div class="project-main">
     <section class="project-overview" id="overview-en">
       <div class="case-heading"><h2>Overview</h2></div>
       <p class="lead">While serving as a noncommissioned officer in the Republic of Korea Air Force, I saw how birds, wild animals, and debris such as screws and litter on a runway can put aircraft at risk. Finding and removing these hazards requires regular inspections, but limited personnel and operating costs made that work burdensome. To address this problem, I developed a service that uses AI to detect hazards in footage from airport cameras and alert the staff responsible for managing them.</p>

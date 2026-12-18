@@ -78,17 +78,17 @@ const renderLocalizedProject = (project, sharedProject, language) => {
   const repositoryLabel = language === 'ko' ? `${sharedProject.shortName} GitHub 저장소 열기` : `Open the ${sharedProject.shortName} GitHub repository`;
   const demo = project.demo ?? sharedProject.demo;
   return `<div class="project-language" data-language-content="${language}"${language === 'en' ? ' hidden' : ''}>
-    <div class="project-main">
     <header class="project-header">
       <h1>${escapeHtml(project.title)}</h1>
       <div class="meta">${project.context ? `<span><strong>${contextLabel}:</strong> ${escapeHtml(project.context)}</span>` : ''}${project.team ? `<span><strong>${teamLabel}:</strong> ${escapeHtml(project.team)}</span>` : ''}${project.period ? `<span><strong>${periodLabel}:</strong> ${escapeHtml(project.period)}</span>` : ''}${project.role ? `<span><strong>${roleLabel}:</strong> ${escapeHtml(project.role)}</span>` : ''}</div>
-      ${sharedProject.skills.length ? `<p class="project-skills">${sharedProject.skills.map(escapeHtml).join(' · ')}</p>` : ''}
+      ${sharedProject.skills.length ? `<p class="project-skills">${sharedProject.skills.map(skill => `<span>${escapeHtml(skill)}</span>`).join('')}</p>` : ''}
       ${sharedProject.repository ? `<a class="project-repository" href="${escapeHtml(sharedProject.repository)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(repositoryLabel)}">${githubIcon}</a>` : ''}${project.links?.length ? `
       <p class="project-links">${project.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : ''}
     </header>
 
     ${renderDemo(demo, language)}
 
+    <div class="project-main">
     ${project.overview ? `<section class="project-overview" id="overview-${language}">
       <div class="case-heading"><h2>${language === 'ko' ? '개요' : 'Overview'}</h2></div>
       ${renderOverview(project.overview)}${renderOverviewNote(project.overviewNote)}
@@ -115,7 +115,7 @@ export const renderProjectDetail = (project, translations, sourceFile = `${proje
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261129-1">
+  <link rel="stylesheet" href="../styles.css?v=20261218-1">
 </head>
 <body data-page="project-detail" data-title-ko="${escapeHtml(translations.ko.title)} — Jongmyung Kim" data-title-en="${escapeHtml(translations.en.title)} — Jongmyung Kim" data-description-ko="${escapeHtml(translations.ko.description)}" data-description-en="${escapeHtml(translations.en.description)}">
   <div class="reading-progress" aria-hidden="true"></div>

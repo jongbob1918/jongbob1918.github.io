@@ -349,6 +349,14 @@ On the physical AI Worker, the retrained policy lifted a nearby green tea bottle
 
 In physical tests, the arm sometimes failed to return to its initial pose after grasping the bottle.
 
+### Choosing a grasp model for each object
+
+GraspNet can propose grasps from multiple directions based on an object’s shape. For the upright green tea bottle in simulation, however, CenterPose had a higher demonstration collection success rate at 79.75% (319/400) compared with 77.5% (310/400) for GraspNet.
+
+I designed the collection interface so users can choose between GraspNet and CenterPose on the same screen based on the object type and orientation.
+
+[Insert grasp model selection screenshot here]
+
 ### Limits of automated data collection and control
 
 #### How the click location affects the grasp
@@ -368,9 +376,3 @@ I used a single type of green tea bottle for both data collection and evaluation
 #### Collision risk during straight-line approaches
 
 A straight-line motion command (MoveL) can bring the gripper into contact with objects along its path. I plan to add detours where collisions are predicted so the gripper can reach the bottle in cluttered scenes.
-
-### Choosing a grasp model for each object
-
-GraspNet can propose grasps from multiple directions based on an object’s shape. For the upright green tea bottle in simulation, however, CenterPose had a higher demonstration collection success rate at 79.75% (319/400) compared with 77.5% (310/400) for GraspNet.
-
-I designed the collection interface so users can choose between GraspNet and CenterPose on the same screen based on the object type and orientation.

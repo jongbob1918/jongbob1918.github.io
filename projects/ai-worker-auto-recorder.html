@@ -24,7 +24,7 @@
 
     <div class="wrap project-body">
       <button class="toc-toggle" type="button" aria-controls="toc-ko" aria-expanded="false">목차</button>
-      <nav id="toc-ko" class="case-toc" aria-label="목차"><ol><li><a href="#title-ko">제목</a></li><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#ko-gr00t-학습과-추론">GR00T 학습과 추론</a><ol><li><a href="#ko-gr00t-학습과-추론-training">Training</a></li><li><a href="#ko-gr00t-학습과-추론-inference">Inference</a></li></ol></li><li><a href="#ko-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#ko-sim-to-sim-baseline-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</a></li><li><a href="#ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</a></li></ol></li><li><a href="#ko-sim-to-real">Sim-to-Real</a><ol><li><a href="#ko-sim-to-real-1차-테스트">1차 테스트</a></li><li><a href="#ko-sim-to-real-원인-분석-visual-domain-gap">원인 분석 : Visual Domain Gap</a></li><li><a href="#ko-sim-to-real-2차-테스트">2차 테스트</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</a></li><li><a href="#ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</a></li><li><a href="#ko-conclusions-and-next-steps-물체에-따른-파지-모델-선택">물체에 따른 파지 모델 선택</a></li></ol></li></ol></nav>
+      <nav id="toc-ko" class="case-toc" aria-label="목차"><ol><li><a href="#title-ko">제목</a></li><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#ko-gr00t-학습과-추론">GR00T 학습과 추론</a><ol><li><a href="#ko-gr00t-학습과-추론-training">Training</a></li><li><a href="#ko-gr00t-학습과-추론-inference">Inference</a></li></ol></li><li><a href="#ko-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#ko-sim-to-sim-baseline-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</a></li><li><a href="#ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</a></li></ol></li><li><a href="#ko-sim-to-real">Sim-to-Real</a><ol><li><a href="#ko-sim-to-real-1차-테스트">1차 테스트</a></li><li><a href="#ko-sim-to-real-원인-분석-visual-domain-gap">원인 분석 : Visual Domain Gap</a></li><li><a href="#ko-sim-to-real-2차-테스트">2차 테스트</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</a></li><li><a href="#ko-conclusions-and-next-steps-물체에-따른-파지-모델-선택">물체에 따른 파지 모델 선택</a></li><li><a href="#ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</a></li></ol></li></ol></nav>
       <div class="project-main">
         <header class="project-header" id="title-ko">
           <h1>Autonomous Data Collection Pipeline with ROBOTIS AI Worker</h1>
@@ -495,6 +495,11 @@
           <h3 id="ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</h3>
 <p>실물 테스트에서 병을 잡은 뒤 팔이 초기 자세로 종종 돌아오지 못하는 경우가 있었습니다.</p>
 
+<h3 id="ko-conclusions-and-next-steps-물체에-따른-파지-모델-선택">물체에 따른 파지 모델 선택</h3>
+<p>GraspNet은 물체의 형상에 맞춰 다양한 방향에서 파지 자세를 찾을 수 있습니다. 다만 시뮬레이션에서 세워 둔 녹차병으로 시연을 수집했을 때는 CenterPose의 성공률이 79.75%(319/400)로 GraspNet의 77.5%(310/400)보다 높았습니다.</p>
+<p>그래서 물체의 종류와 놓인 자세에 따라 같은 화면에서 GraspNet과 CenterPose 중 하나를 선택해 시연을 수집할 수 있도록 구성했습니다.</p>
+<p>[파지 모델 선택 UI 캡처 삽입 위치]</p>
+
 <h3 id="ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</h3>
 <h4>클릭 위치에 따른 파지 자세 변화</h4>
 <p>GraspNet은 클릭한 지점 주변에서 파지 후보를 찾습니다. 병을 고정한 채 클릭 위치만 바꿔 그리퍼의 위치와 방향이 얼마나 달라지는지 확인할 계획입니다.</p>
@@ -505,10 +510,6 @@
 <p>시연 수집과 평가는 녹차병 한 종류로만 진행했습니다. 다음에는 물체 종류와 놓인 자세를 한 번에 하나씩 바꿔 파지·복귀 성공률을 비교할 계획입니다.</p>
 <h4>직선 접근 시 주변 물체와의 충돌 위험</h4>
 <p>직선 이동 명령(MoveL)으로 병에 접근하면 그리퍼가 경로에 있는 물체와 부딪힐 수 있습니다. 물체가 밀집한 환경에서도 병에 접근할 수 있도록 충돌이 예상되는 구간에 우회 경로를 추가하려 합니다.</p>
-
-<h3 id="ko-conclusions-and-next-steps-물체에-따른-파지-모델-선택">물체에 따른 파지 모델 선택</h3>
-<p>GraspNet은 물체의 형상에 맞춰 다양한 방향에서 파지 자세를 찾을 수 있습니다. 다만 시뮬레이션에서 세워 둔 녹차병으로 시연을 수집했을 때는 CenterPose의 성공률이 79.75%(319/400)로 GraspNet의 77.5%(310/400)보다 높았습니다.</p>
-<p>그래서 물체의 종류와 놓인 자세에 따라 같은 화면에서 GraspNet과 CenterPose 중 하나를 선택해 시연을 수집할 수 있도록 구성했습니다.</p>
 
         </section>
           </article>
@@ -521,7 +522,7 @@
 
     <div class="wrap project-body">
       <button class="toc-toggle" type="button" aria-controls="toc-en" aria-expanded="false">Contents</button>
-      <nav id="toc-en" class="case-toc" aria-label="Contents"><ol><li><a href="#title-en">Title</a></li><li><a href="#overview-en">Overview</a></li><li><a href="#en-pipeline">Pipeline</a><ol><li><a href="#en-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#en-gr00t-training-and-inference">GR00T training and inference</a><ol><li><a href="#en-gr00t-training-and-inference-training">Training</a></li><li><a href="#en-gr00t-training-and-inference-inference">Inference</a></li></ol></li><li><a href="#en-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#en-sim-to-sim-baseline-grasp-and-return-success-in-simulation">Grasp-and-return success in simulation</a></li><li><a href="#en-sim-to-sim-baseline-wrist-jitter-and-chunk-smoothing">Wrist jitter and chunk smoothing</a></li></ol></li><li><a href="#en-sim-to-real">Sim-to-Real</a><ol><li><a href="#en-sim-to-real-first-physical-test">First physical test</a></li><li><a href="#en-sim-to-real-investigating-the-visual-domain-gap">Investigating the visual domain gap</a></li><li><a href="#en-sim-to-real-second-physical-test">Second physical test</a></li></ol></li><li><a href="#en-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#en-conclusions-and-next-steps-failure-to-return-after-grasping">Failure to return after grasping</a></li><li><a href="#en-conclusions-and-next-steps-limits-of-automated-data-collection-and-control">Limits of automated data collection and control</a></li><li><a href="#en-conclusions-and-next-steps-choosing-a-grasp-model-for-each-object">Choosing a grasp model for each object</a></li></ol></li></ol></nav>
+      <nav id="toc-en" class="case-toc" aria-label="Contents"><ol><li><a href="#title-en">Title</a></li><li><a href="#overview-en">Overview</a></li><li><a href="#en-pipeline">Pipeline</a><ol><li><a href="#en-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#en-gr00t-training-and-inference">GR00T training and inference</a><ol><li><a href="#en-gr00t-training-and-inference-training">Training</a></li><li><a href="#en-gr00t-training-and-inference-inference">Inference</a></li></ol></li><li><a href="#en-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#en-sim-to-sim-baseline-grasp-and-return-success-in-simulation">Grasp-and-return success in simulation</a></li><li><a href="#en-sim-to-sim-baseline-wrist-jitter-and-chunk-smoothing">Wrist jitter and chunk smoothing</a></li></ol></li><li><a href="#en-sim-to-real">Sim-to-Real</a><ol><li><a href="#en-sim-to-real-first-physical-test">First physical test</a></li><li><a href="#en-sim-to-real-investigating-the-visual-domain-gap">Investigating the visual domain gap</a></li><li><a href="#en-sim-to-real-second-physical-test">Second physical test</a></li></ol></li><li><a href="#en-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#en-conclusions-and-next-steps-failure-to-return-after-grasping">Failure to return after grasping</a></li><li><a href="#en-conclusions-and-next-steps-choosing-a-grasp-model-for-each-object">Choosing a grasp model for each object</a></li><li><a href="#en-conclusions-and-next-steps-limits-of-automated-data-collection-and-control">Limits of automated data collection and control</a></li></ol></li></ol></nav>
       <div class="project-main">
         <header class="project-header" id="title-en">
           <h1>Autonomous Data Collection Pipeline with ROBOTIS AI Worker</h1>
@@ -992,6 +993,11 @@
           <h3 id="en-conclusions-and-next-steps-failure-to-return-after-grasping">Failure to return after grasping</h3>
 <p>In physical tests, the arm sometimes failed to return to its initial pose after grasping the bottle.</p>
 
+<h3 id="en-conclusions-and-next-steps-choosing-a-grasp-model-for-each-object">Choosing a grasp model for each object</h3>
+<p>GraspNet can propose grasps from multiple directions based on an object’s shape. For the upright green tea bottle in simulation, however, CenterPose had a higher demonstration collection success rate at 79.75% (319/400) compared with 77.5% (310/400) for GraspNet.</p>
+<p>I designed the collection interface so users can choose between GraspNet and CenterPose on the same screen based on the object type and orientation.</p>
+<p>[Insert grasp model selection screenshot here]</p>
+
 <h3 id="en-conclusions-and-next-steps-limits-of-automated-data-collection-and-control">Limits of automated data collection and control</h3>
 <h4>How the click location affects the grasp</h4>
 <p>GraspNet searches for candidates near the clicked point. I plan to keep the bottle fixed and vary only the click location to measure changes in gripper position and orientation.</p>
@@ -1002,10 +1008,6 @@
 <p>I used a single type of green tea bottle for both data collection and evaluation. I plan to vary object type and orientation one at a time and compare grasp-and-return success rates.</p>
 <h4>Collision risk during straight-line approaches</h4>
 <p>A straight-line motion command (MoveL) can bring the gripper into contact with objects along its path. I plan to add detours where collisions are predicted so the gripper can reach the bottle in cluttered scenes.</p>
-
-<h3 id="en-conclusions-and-next-steps-choosing-a-grasp-model-for-each-object">Choosing a grasp model for each object</h3>
-<p>GraspNet can propose grasps from multiple directions based on an object’s shape. For the upright green tea bottle in simulation, however, CenterPose had a higher demonstration collection success rate at 79.75% (319/400) compared with 77.5% (310/400) for GraspNet.</p>
-<p>I designed the collection interface so users can choose between GraspNet and CenterPose on the same screen based on the object type and orientation.</p>
 
         </section>
           </article>

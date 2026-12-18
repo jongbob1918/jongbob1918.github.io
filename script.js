@@ -97,21 +97,6 @@ const escapeHtml = value => String(value).replace(/[&<>"]/g, character => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'
 })[character]);
 
-const bindProjectRows = () => {
-  document.querySelectorAll('.project-row[data-href]').forEach(row => {
-    const openProject = () => { window.location.href = row.dataset.href; };
-    row.addEventListener('click', event => {
-      if (!event.target.closest('a')) openProject();
-    });
-    row.addEventListener('keydown', event => {
-      if ((event.key === 'Enter' || event.key === ' ') && event.target === row) {
-        event.preventDefault();
-        openProject();
-      }
-    });
-  });
-};
-
 const bindMediaSequences = (root = document) => {
   root.querySelectorAll('img[data-media-sequence]').forEach(image => {
     if (image.dataset.mediaSequenceBound === 'true') return;
@@ -182,12 +167,13 @@ const renderProjects = () => {
       <div class="project-list${category.layout === 'compact' ? ' side-project-list' : ''}" data-project-layout="${escapeHtml(category.layout)}" data-project-category="${escapeHtml(category.id)}"></div></div>
     </section>`;
   }).join('');
+  const languageQuery = requestedLanguage ? `?lang=${activeLanguage}` : '';
   const projectContainers = [...categoryRoot.querySelectorAll('[data-project-category]')];
   projectContainers.forEach(container => {
     const compact = container.dataset.projectLayout === 'compact';
     const groupProjects = loadedProjects.filter(project => project.category === container.dataset.projectCategory);
     container.innerHTML = groupProjects.map((project, index) => {
-      const url = project.detailUrl ? escapeHtml(project.detailUrl) : null;
+      const url = project.detailUrl ? escapeHtml(project.detailUrl + languageQuery) : null;
       const title = escapeHtml(activeLanguage === 'ko' ? project.titleKo : project.titleEn);
       const korean = activeLanguage === 'ko';
       const overview = korean ? project.overviewKo : project.overviewEn;
@@ -196,26 +182,25 @@ const renderProjects = () => {
       const team = korean ? project.teamKo : project.teamEn;
       const contribution = korean ? project.contributionKo : project.contributionEn;
       const meta = [period ? `${korean ? '기간' : 'Period'}: ${escapeHtml(period)}` : '', team ? `${korean ? '인원' : 'Team'}: ${escapeHtml(team)}` : ''].filter(Boolean).join(' · ');
-      const projectName = escapeHtml(project.slug.toUpperCase());
+      const cardTag = url ? 'a' : 'article';
       const sideClass = compact ? ' side-project' : '';
       const loading = !compact && index === 0 ? 'eager' : 'lazy';
-      const openLabel = activeLanguage === 'ko' ? `${projectName} 프로젝트 열기` : `Open the ${projectName} project`;
-      return `<article id="project-${escapeHtml(project.slug)}" class="project-row${sideClass}${url ? '' : ' project-summary'}${project.image ? '' : ' project-text-only'}" ${url ? `data-href="${url}" tabindex="0" role="link" aria-label="${openLabel}"` : ''}>
-        ${project.image ? `<${url ? 'a' : 'div'} class="project-media" data-image-fit="${escapeHtml(project.imageFit)}" ${url ? `href="${url}" aria-label="${openLabel}"` : ''}>
+      const openLabel = korean ? `${title} (새 탭에서 열기)` : `${title} (opens in a new tab)`;
+      return `<${cardTag} id="project-${escapeHtml(project.slug)}" class="project-row${sideClass}${url ? '' : ' project-summary'}${project.image ? '' : ' project-text-only'}" ${url ? `href="${url}" target="_blank" rel="noopener" aria-label="${openLabel}"` : ''}>
+        ${project.image ? `<div class="project-media" data-image-fit="${escapeHtml(project.imageFit)}">
           ${project.video ? `<video src="${escapeHtml(project.video)}" poster="${escapeHtml(project.image)}" aria-label="${escapeHtml(imageAlt)}" autoplay muted loop playsinline preload="${loading === 'eager' ? 'auto' : 'metadata'}"></video>` : `<img src="${escapeHtml(project.image)}" alt="${escapeHtml(imageAlt)}" loading="${loading}"${project.imageSequence?.length > 1 ? ` data-media-sequence="${escapeHtml(JSON.stringify(project.imageSequence))}"` : ''}>`}
           ${url ? `<span class="project-overlay"><span>${copy.viewProject}</span></span>` : ''}
-        </${url ? 'a' : 'div'}>` : ''}
+        </div>` : ''}
         <div class="project-copy">
-          <${url ? 'a' : 'h3'} class="project-title" ${url ? `href="${url}"` : ''}>${title}</${url ? 'a' : 'h3'}>
+          <h3 class="project-title">${title}</h3>
           ${meta ? `<p class="card-meta">${meta}</p>` : ''}
           ${contribution ? `<p class="card-contribution"><span>${korean ? '담당' : 'Contribution'}:</span> ${escapeHtml(contribution)}</p>` : ''}
           ${project.keywords.length ? `<p class="keywords">${project.keywords.map(escapeHtml).join(' · ')}</p>` : ''}
           ${overview ? `<p class="card-overview">${escapeHtml(overview)}</p>` : ''}
         </div>
-      </article>`;
+      </${cardTag}>`;
     }).join('');
   });
-  bindProjectRows();
   projectContainers.forEach(container => bindMediaSequences(container));
 };
 
@@ -246,9 +231,6 @@ const applyLanguage = () => {
     if (title) document.title = title;
     const descriptionMeta = document.querySelector('meta[name="description"]');
     if (descriptionMeta && description) descriptionMeta.setAttribute('content', description);
-    const back = document.querySelector('.back');
-    const backLabel = back?.dataset[activeLanguage === 'ko' ? 'labelKo' : 'labelEn'];
-    if (back && backLabel) back.setAttribute('aria-label', backLabel);
   }
   updateThemeButton();
   renderProjects();
@@ -263,6 +245,11 @@ document.querySelector('.language-toggle')?.addEventListener('click', () => {
 applyLanguage();
 
 if (categoryRoot) {
+  categoryRoot.addEventListener('keydown', event => {
+    if (event.key !== ' ' || !event.target.matches('a.project-row')) return;
+    event.preventDefault();
+    if (!event.repeat) event.target.click();
+  });
   fetch('projects.json', { cache: 'no-store' })
     .then(response => {
       if (!response.ok) throw new Error(`Project data request failed: ${response.status}`);
@@ -283,8 +270,6 @@ if (categoryRoot) {
       categoryRoot.innerHTML = `<p class="project-data-error">${copyByLanguage[activeLanguage].loadError}</p>`;
       console.error(error);
     });
-} else {
-  bindProjectRows();
 }
 
 bindMediaSequences();

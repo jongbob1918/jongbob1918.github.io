@@ -5,7 +5,7 @@ category: physical-ai
 order: 1
 collapsibleSections: false
 collapsibleSubsections: false
-title: "ROBOTIS AI Worker: Autonomous Data Collection Pipeline"
+title: "Autonomous Data Collection Pipeline with ROBOTIS AI Worker"
 description: 모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터를 자동으로 수집하도록 딥러닝 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공 데이터를 저장하는 자율 데이터 수집 파이프라인을 구축했습니다.
 period: 2026.09–11
 team: 개인 프로젝트

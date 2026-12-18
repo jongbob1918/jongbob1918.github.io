@@ -1,6 +1,6 @@
 ---
 slug: ai-worker-auto-recorder
-title: "ROBOTIS AI Worker: Autonomous Data Collection Pipeline"
+title: "Autonomous Data Collection Pipeline with ROBOTIS AI Worker"
 description: I combined deep learning for grasp pose estimation with rule-based motion planning so the ROBOTIS AI Worker could pick up objects and automatically save successful demonstrations for imitation learning and vision-language-action models.
 period: 2026.09–11
 team: Personal project

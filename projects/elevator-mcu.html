@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-4">
+  <link rel="stylesheet" href="../styles.css?v=20261218-5">
 </head>
 <body data-page="project-detail" data-title-ko="Arduino Project - LED Elevator — Jongmyung Kim" data-title-en="Arduino Project - LED Elevator — Jongmyung Kim" data-description-ko="버튼과 LED로 호출·이동·대기를 구현한 Arduino 원데이 프로젝트" data-description-en="A one-day Arduino project simulating elevator calls, movement, and idle behavior with buttons and LEDs">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -19,8 +19,6 @@
   <main class="wrap case-page">
     <a class="back" href="../index.html#side-projects" aria-label="프로젝트 목록으로 돌아가기" data-label-ko="프로젝트 목록으로 돌아가기" data-label-en="Back to project list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg></a>
     <div class="project-language" data-language-content="ko">
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-하드웨어-구성">하드웨어 구성</a></li><li><a href="#ko-초기-설계-방법론">초기 설계 방법론</a></li><li><a href="#ko-개선-방법론">개선 방법론</a></li><li><a href="#ko-버튼-입력과-이동-처리">버튼 입력과 이동 처리</a></li><li><a href="#ko-테스트">테스트</a></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>Arduino Project - LED Elevator</h1>
       <div class="meta"><span><strong>팀:</strong> 1명</span><span><strong>기간:</strong> 2025.07.06</span></div>
@@ -30,13 +28,16 @@
 
     <section class="demo-section" id="demo-ko"><figure class="feature-media"><img src="../assets/images/elevator-mcu-demo.gif" alt="Tinkercad에서 실행한 LED 엘리베이터 호출 및 이동 테스트"></figure></section>
 
-    <section class="project-overview" id="overview-ko">
-      <div class="case-heading"><h2>개요</h2></div>
-      <p class="lead">Arduino와 버튼·LED로 4층 엘리베이터의 호출, 이동, 대기 동작을 구현한 1인 원데이 프로젝트입니다. 이동 중 호출을 추가하거나 취소할 수 있으며, 진행 방향에서 가까운 층부터 처리합니다.</p>
-    </section>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-하드웨어-구성">하드웨어 구성</a></li><li><a href="#ko-초기-설계-방법론">초기 설계 방법론</a></li><li><a href="#ko-개선-방법론">개선 방법론</a></li><li><a href="#ko-버튼-입력과-이동-처리">버튼 입력과 이동 처리</a></li><li><a href="#ko-테스트">테스트</a></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-ko">
+          <div class="case-heading"><h2>개요</h2></div>
+          <p class="lead">Arduino와 버튼·LED로 4층 엘리베이터의 호출, 이동, 대기 동작을 구현한 1인 원데이 프로젝트입니다. 이동 중 호출을 추가하거나 취소할 수 있으며, 진행 방향에서 가까운 층부터 처리합니다.</p>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <section class="case-section" id="ko-하드웨어-구성">
           <div class="case-heading"><h2>하드웨어 구성</h2></div>
           <p>빨간 LED 4개는 각 층의 위치, 노란 LED 6개는 층 사이의 이동을 나타냅니다. 층마다 버튼과 초록 LED를 하나씩 두어 호출 여부를 표시했습니다.</p>
@@ -69,13 +70,12 @@
           <p>단일 호출, 이동 중 추가 호출, 호출 취소, 대기 상태 등을 8개 테스트 케이스로 정리했습니다. 아래 표는 각 입력에 대한 기대 동작입니다.</p>
 <div class="media-stack"><figure class="feature-media"><img src="../assets/images/elevator-mcu-test-cases.webp" alt="호출 순서와 취소 여부에 따른 기대 동작을 정리한 8개 테스트 케이스 표" loading="lazy"></figure></div>
         </section>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
     <div class="project-language" data-language-content="en" hidden>
-    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-hardware">Hardware</a></li><li><a href="#en-initial-design-approach">Initial design approach</a></li><li><a href="#en-improved-design-approach">Improved design approach</a></li><li><a href="#en-button-input-and-movement">Button input and movement</a></li><li><a href="#en-tests">Tests</a></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>Arduino Project - LED Elevator</h1>
       <div class="meta"><span><strong>Team:</strong> Solo project</span><span><strong>Period:</strong> Jul 6, 2025</span></div>
@@ -85,13 +85,16 @@
 
     <section class="demo-section" id="demo-en"><figure class="feature-media"><img src="../assets/images/elevator-mcu-demo.gif" alt="Four-floor LED elevator call and movement test running in Tinkercad"></figure></section>
 
-    <section class="project-overview" id="overview-en">
-      <div class="case-heading"><h2>Overview</h2></div>
-      <p class="lead">A solo, one-day project simulating calls, movement, and idle behavior for a four-floor elevator with an Arduino, buttons, and LEDs. Calls can be added or canceled during movement, and the nearest requested floor in the travel direction is served first.</p>
-    </section>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-hardware">Hardware</a></li><li><a href="#en-initial-design-approach">Initial design approach</a></li><li><a href="#en-improved-design-approach">Improved design approach</a></li><li><a href="#en-button-input-and-movement">Button input and movement</a></li><li><a href="#en-tests">Tests</a></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-en">
+          <div class="case-heading"><h2>Overview</h2></div>
+          <p class="lead">A solo, one-day project simulating calls, movement, and idle behavior for a four-floor elevator with an Arduino, buttons, and LEDs. Calls can be added or canceled during movement, and the nearest requested floor in the travel direction is served first.</p>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <section class="case-section" id="en-hardware">
           <div class="case-heading"><h2>Hardware</h2></div>
           <p>Four red LEDs mark the floors, and six yellow LEDs show movement between them. Each floor has a button and a green LED to indicate an active call.</p>
@@ -124,8 +127,9 @@
           <p>I defined eight test cases covering single calls, new calls during movement, cancellations, and idle behavior. The table lists the expected behavior for each input sequence.</p>
 <div class="media-stack"><figure class="feature-media"><img src="../assets/images/elevator-mcu-test-cases.webp" alt="Eight test cases listing expected behavior for call sequences and cancellations" loading="lazy"></figure></div>
         </section>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
   </main>

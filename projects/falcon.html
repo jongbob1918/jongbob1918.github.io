@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-4">
+  <link rel="stylesheet" href="../styles.css?v=20261218-5">
 </head>
 <body data-page="project-detail" data-title-ko="FALCON — 활주로 운항안전서비스 — Jongmyung Kim" data-title-en="FALCON — Runway Operational Safety Service — Jongmyung Kim" data-description-ko="지상 위험요소 탐지와 조류 충돌 위험 분석, 음성 안내로 관제사와 조종사를 지원하는 AI 운항안전서비스" data-description-en="An AI operational safety service supporting controllers and pilots through ground-hazard detection, bird-strike risk analysis, and voice guidance">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -19,8 +19,6 @@
   <main class="wrap case-page">
     <a class="back" href="../index.html#addinedu-projects" aria-label="프로젝트 목록으로 돌아가기" data-label-ko="프로젝트 목록으로 돌아가기" data-label-en="Back to project list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg></a>
     <div class="project-language" data-language-content="ko">
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-위험요소-감지부터-경보까지의-서비스-흐름">위험요소 감지부터 경보까지의 서비스 흐름</a></li><li><a href="#ko-시스템-설계">시스템 설계</a></li><li><a href="#ko-초기-위험요소-객체탐지-모델-학습">초기 위험요소 객체탐지 모델 학습</a></li><li><a href="#ko-합성-실제-데이터를-결합한-모델-개선">합성·실제 데이터를 결합한 모델 개선</a></li><li><a href="#ko-학습-데이터별-탐지-성능">학습 데이터별 탐지 성능</a></li><li><a href="#ko-구역별-출입등급에-따른-위험-알림">구역별 출입등급에 따른 위험 알림</a></li><li><a href="#ko-카메라-영상에서-객체의-구역-판별">카메라 영상에서 객체의 구역 판별</a></li><li><a href="#ko-모형-환경에서-통합-시연">모형 환경에서 통합 시연</a></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>FALCON — 활주로 운항안전서비스</h1>
       <div class="meta"><span><strong>과정:</strong> ADDINEDU · ROS2와 인공지능을 활용한 자율주행 로봇 개발자 양성과정 9기</span><span><strong>팀:</strong> 4명</span><span><strong>기간:</strong> 2025.05.26–07.03</span><span><strong>담당:</strong> 프로젝트 총괄·지상 객체 탐지 시스템 구축·카메라 영상과 실제 구역 위치 정합</span></div>
@@ -30,13 +28,16 @@
 
     <section class="demo-section" id="demo-ko"><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/lctXpBYrVsU" title="FALCON 지상 위험요소 관제 데모" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure></section>
 
-    <section class="project-overview" id="overview-ko">
-      <div class="case-heading"><h2>개요</h2></div>
-      <p class="lead">공군 부사관으로 근무하며 활주로의 새·야생동물과 나사·쓰레기 같은 이물질이 항공기 운항에 큰 위험이 된다는 것을 경험했습니다. 위험요소를 찾아 제거하려면 사람이 계속 점검해야 하지만, 인력 부족과 관리 비용이 부담이었습니다. 이 문제를 해결하기 위해 공항에 설치된 카메라 영상에서 위험요소를 인공지능으로 감지하고 관리자에게 알려주는 서비스를 개발했습니다.</p>
-    </section>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-위험요소-감지부터-경보까지의-서비스-흐름">위험요소 감지부터 경보까지의 서비스 흐름</a></li><li><a href="#ko-시스템-설계">시스템 설계</a></li><li><a href="#ko-초기-위험요소-객체탐지-모델-학습">초기 위험요소 객체탐지 모델 학습</a></li><li><a href="#ko-합성-실제-데이터를-결합한-모델-개선">합성·실제 데이터를 결합한 모델 개선</a></li><li><a href="#ko-학습-데이터별-탐지-성능">학습 데이터별 탐지 성능</a></li><li><a href="#ko-구역별-출입등급에-따른-위험-알림">구역별 출입등급에 따른 위험 알림</a></li><li><a href="#ko-카메라-영상에서-객체의-구역-판별">카메라 영상에서 객체의 구역 판별</a></li><li><a href="#ko-모형-환경에서-통합-시연">모형 환경에서 통합 시연</a></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-ko">
+          <div class="case-heading"><h2>개요</h2></div>
+          <p class="lead">공군 부사관으로 근무하며 활주로의 새·야생동물과 나사·쓰레기 같은 이물질이 항공기 운항에 큰 위험이 된다는 것을 경험했습니다. 위험요소를 찾아 제거하려면 사람이 계속 점검해야 하지만, 인력 부족과 관리 비용이 부담이었습니다. 이 문제를 해결하기 위해 공항에 설치된 카메라 영상에서 위험요소를 인공지능으로 감지하고 관리자에게 알려주는 서비스를 개발했습니다.</p>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <section class="case-section" id="ko-위험요소-감지부터-경보까지의-서비스-흐름">
           <div class="case-heading"><h2>위험요소 감지부터 경보까지의 서비스 흐름</h2></div>
           <p>카메라 영상에서 위험요소를 감지하면 종류와 위치를 분석해 관제 지도에 표시합니다. 관제사는 지도 마커와 팝업으로 위험요소를 확인하고, 조종사는 음성 경보로 위험정보를 전달받습니다.</p>
@@ -91,13 +92,12 @@
           <p>공항 모형에 배치한 객체를 탐지하고, 형광 조끼를 입은 작업자를 구분하는 동작을 확인했습니다. 탐지한 위치를 관제 화면에 표시하고 조종사 음성 경보로 전달하는 흐름까지 연결했습니다.</p>
 <div class="media-grid"><figure class="feature-media"><img src="../assets/images/falcon_ground_detection.webp" alt="공항 모형의 조류·이물질·사람·동물·항공기·차량을 탐지한 화면" loading="lazy"></figure><figure class="feature-media"><img src="../assets/images/falcon_worker_classification.gif" alt="형광 조끼 색상을 분석해 작업자를 구분하는 시연" loading="lazy"></figure></div><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/-si0u8I1h2A" title="FALCON 위험정보를 조종사 음성 경보로 전달하는 통합 시연" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure>
         </section>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
     <div class="project-language" data-language-content="en" hidden>
-    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-service-flow-from-hazard-detection-to-alerts">Service flow from hazard detection to alerts</a></li><li><a href="#en-system-design">System design</a></li><li><a href="#en-training-the-initial-hazard-detection-model">Training the initial hazard detection model</a></li><li><a href="#en-improving-the-model-with-mixed-training-data">Improving the model with mixed training data</a></li><li><a href="#en-detection-performance-by-training-data">Detection performance by training data</a></li><li><a href="#en-hazard-alerts-based-on-zone-access-levels">Hazard alerts based on zone access levels</a></li><li><a href="#en-identifying-an-object-s-zone-from-camera-footage">Identifying an object&#39;s zone from camera footage</a></li><li><a href="#en-demonstrating-the-integrated-system">Demonstrating the integrated system</a></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>FALCON — Runway Operational Safety Service</h1>
       <div class="meta"><span><strong>Program:</strong> ADDINEDU · Autonomous Robot Developer Training with ROS 2 and AI, Cohort 9</span><span><strong>Team:</strong> 4 members</span><span><strong>Period:</strong> May 26–Jul 3, 2025</span><span><strong>Role:</strong> Project leadership · Ground-object detection system development · Camera-to-ground zone mapping</span></div>
@@ -107,13 +107,16 @@
 
     <section class="demo-section" id="demo-en"><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/lctXpBYrVsU" title="FALCON ground-hazard monitoring demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure></section>
 
-    <section class="project-overview" id="overview-en">
-      <div class="case-heading"><h2>Overview</h2></div>
-      <p class="lead">While serving as a noncommissioned officer in the Republic of Korea Air Force, I saw how birds, wild animals, and debris such as screws and litter on a runway can put aircraft at risk. Finding and removing these hazards requires regular inspections, but limited personnel and operating costs made that work burdensome. To address this problem, I developed a service that uses AI to detect hazards in footage from airport cameras and alert the staff responsible for managing them.</p>
-    </section>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-service-flow-from-hazard-detection-to-alerts">Service flow from hazard detection to alerts</a></li><li><a href="#en-system-design">System design</a></li><li><a href="#en-training-the-initial-hazard-detection-model">Training the initial hazard detection model</a></li><li><a href="#en-improving-the-model-with-mixed-training-data">Improving the model with mixed training data</a></li><li><a href="#en-detection-performance-by-training-data">Detection performance by training data</a></li><li><a href="#en-hazard-alerts-based-on-zone-access-levels">Hazard alerts based on zone access levels</a></li><li><a href="#en-identifying-an-object-s-zone-from-camera-footage">Identifying an object&#39;s zone from camera footage</a></li><li><a href="#en-demonstrating-the-integrated-system">Demonstrating the integrated system</a></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-en">
+          <div class="case-heading"><h2>Overview</h2></div>
+          <p class="lead">While serving as a noncommissioned officer in the Republic of Korea Air Force, I saw how birds, wild animals, and debris such as screws and litter on a runway can put aircraft at risk. Finding and removing these hazards requires regular inspections, but limited personnel and operating costs made that work burdensome. To address this problem, I developed a service that uses AI to detect hazards in footage from airport cameras and alert the staff responsible for managing them.</p>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <section class="case-section" id="en-service-flow-from-hazard-detection-to-alerts">
           <div class="case-heading"><h2>Service flow from hazard detection to alerts</h2></div>
           <p>When a camera detects a hazard, the system identifies its type and location and places it on the controller map. Controllers see map markers and popup alerts, while pilots receive the hazard information through voice alerts.</p>
@@ -168,8 +171,9 @@
           <p>We checked object detection on the airport model and identification of workers wearing fluorescent vests. We connected these detections to the controller map and pilot voice alerts.</p>
 <div class="media-grid"><figure class="feature-media"><img src="../assets/images/falcon_ground_detection.webp" alt="Detection of birds, debris, people, animals, aircraft, and vehicles on the airport model" loading="lazy"></figure><figure class="feature-media"><img src="../assets/images/falcon_worker_classification.gif" alt="Demonstration identifying workers by fluorescent vest color" loading="lazy"></figure></div><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/-si0u8I1h2A" title="FALCON integrated demonstration delivering hazard information as pilot voice alerts" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure>
         </section>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
   </main>

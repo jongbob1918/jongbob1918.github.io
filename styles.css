@@ -183,7 +183,7 @@ html[data-theme="dark"] .case-page { --text: #c9d0cd; --accent: var(--project-ac
 .back { width: 42px; height: 42px; display: grid; place-items: center; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 50%; color: var(--muted); transition: color .2s, border-color .2s, transform .2s; }
 .back svg { width: 21px; height: 21px; fill: currentColor; }
 .back:hover { color: var(--ink); border-color: var(--muted); transform: translateX(-3px); }
-.project-header { width: 100%; max-width: var(--case-content-width); margin: 0 auto 28px; }
+.project-header { width: 100%; margin: 0 auto 28px; }
 .project-header h1 { margin-bottom: 16px; color: var(--ink); font-size: clamp(1.75rem, 3.4vw, 2.375rem); line-height: 1.24; text-wrap: balance; }
 
 .meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 14px; }
@@ -205,7 +205,7 @@ html[data-theme="dark"] .case-page { --text: #c9d0cd; --accent: var(--project-ac
 .overview-note h3 { margin: 0 0 10px; font-size: 1rem; }
 .overview-note p { margin: 0; color: var(--text); font-size: .86rem; line-height: 1.75; }
 .overview-note p + p { margin-top: 9px; }
-.demo-section { width: 100%; max-width: var(--case-content-width); margin: 0 auto 52px; }
+.demo-section { width: 100%; margin: 0 auto 52px; }
 .demo-section .feature-media { border-radius: var(--radius-large); }
 .demo-section .feature-media :is(img, video) { max-height: none; height: auto; }
 .header-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
@@ -627,7 +627,7 @@ html[data-theme="dark"] .organization-title { color: var(--category-dark-color, 
 .case-section[id], .case-subdisclosure[id], .case-section h3[id], .project-overview[id] { scroll-margin-top: 84px; }
 @media (min-width: 1200px) {
   .case-page { --max: 1176px; }
-  .project-language { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 56px; align-items: start; }
+  .project-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 56px; align-items: start; }
   .project-main:only-child { grid-column: 1 / -1; }
   .case-toc { position: sticky; top: 96px; display: block; max-height: calc(100vh - 128px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 4px 2px; font-size: .78rem; line-height: 1.5; scrollbar-width: thin; transition: top .22s ease, max-height .22s ease; }
   .header-hidden .case-toc { top: 32px; max-height: calc(100vh - 64px); }

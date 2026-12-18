@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-4">
+  <link rel="stylesheet" href="../styles.css?v=20261218-5">
 </head>
 <body data-page="project-detail" data-title-ko="ROOMIE — 자율주행 호텔 서비스 로봇 — Jongmyung Kim" data-title-en="ROOMIE — Autonomous Hotel Service Robot — Jongmyung Kim" data-description-ko="자율주행, 물품 배송, 사용자 안내와 엘리베이터 연동을 통합한 ROS 2 기반 호텔 서비스 로봇" data-description-en="A ROS 2 hotel service robot integrating navigation, delivery, guidance, and elevator interaction">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -19,8 +19,6 @@
   <main class="wrap case-page">
     <a class="back" href="../index.html#addinedu-projects" aria-label="프로젝트 목록으로 돌아가기" data-label-ko="프로젝트 목록으로 돌아가기" data-label-en="Back to project list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg></a>
     <div class="project-language" data-language-content="ko">
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-엘리베이터를-스스로-이용하는-서비스-흐름">엘리베이터를 스스로 이용하는 서비스 흐름</a></li><li><a href="#ko-시스템-설계">시스템 설계</a></li><li><a href="#ko-arm-controller-하드웨어-구성">Arm Controller 하드웨어 구성</a></li><li><a href="#ko-2d-카메라로-버튼-목표-좌표-계산">2D 카메라로 버튼 목표 좌표 계산</a></li><li><a href="#ko-4축-ik-목표-검증">4축 IK 목표 검증</a></li><li><a href="#ko-관측-자세에서-버튼-누르기">관측 자세에서 버튼 누르기</a></li><li><a href="#ko-gaussian-프로파일-기반-모션-제어">Gaussian 프로파일 기반 모션 제어</a></li><li><a href="#ko-전체-시연">전체 시연</a></li><li><a href="#ko-한계">한계</a></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>ROOMIE — 자율주행 호텔 서비스 로봇</h1>
       <div class="meta"><span><strong>과정:</strong> ADDINEDU · ROS2와 인공지능을 활용한 자율주행 로봇 개발자 양성과정 9기</span><span><strong>팀:</strong> 4명</span><span><strong>기간:</strong> 2025.07.07–08.13</span><span><strong>담당:</strong> 엘리베이터 버튼 조작용 로봇팔 제어</span></div>
@@ -30,13 +28,16 @@
 
     <section class="demo-section" id="demo-ko"><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/CqO3OH661Os" title="ROOMIE 프로젝트 시연 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure></section>
 
-    <section class="project-overview" id="overview-ko">
-      <div class="case-heading"><h2>개요</h2></div>
-      <p class="lead">호텔에서는 룸서비스 배송과 길 안내처럼 층간 이동이 필요한 반복 업무가 발생합니다. ROOMIE는 자율주행, 물품 배송, 사용자 안내와 관리자 모니터링을 ROS 2로 연결한 호텔 서비스 로봇입니다. 엘리베이터 앞까지 이동한 뒤 버튼과 문 상태를 인식하고, 4축 로봇팔로 호출·목적층 버튼을 조작해 사람의 도움 없이 층간 임무를 이어갑니다.</p>
-    </section>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-엘리베이터를-스스로-이용하는-서비스-흐름">엘리베이터를 스스로 이용하는 서비스 흐름</a></li><li><a href="#ko-시스템-설계">시스템 설계</a></li><li><a href="#ko-arm-controller-하드웨어-구성">Arm Controller 하드웨어 구성</a></li><li><a href="#ko-2d-카메라로-버튼-목표-좌표-계산">2D 카메라로 버튼 목표 좌표 계산</a></li><li><a href="#ko-4축-ik-목표-검증">4축 IK 목표 검증</a></li><li><a href="#ko-관측-자세에서-버튼-누르기">관측 자세에서 버튼 누르기</a></li><li><a href="#ko-gaussian-프로파일-기반-모션-제어">Gaussian 프로파일 기반 모션 제어</a></li><li><a href="#ko-전체-시연">전체 시연</a></li><li><a href="#ko-한계">한계</a></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-ko">
+          <div class="case-heading"><h2>개요</h2></div>
+          <p class="lead">호텔에서는 룸서비스 배송과 길 안내처럼 층간 이동이 필요한 반복 업무가 발생합니다. ROOMIE는 자율주행, 물품 배송, 사용자 안내와 관리자 모니터링을 ROS 2로 연결한 호텔 서비스 로봇입니다. 엘리베이터 앞까지 이동한 뒤 버튼과 문 상태를 인식하고, 4축 로봇팔로 호출·목적층 버튼을 조작해 사람의 도움 없이 층간 임무를 이어갑니다.</p>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <section class="case-section" id="ko-엘리베이터를-스스로-이용하는-서비스-흐름">
           <div class="case-heading"><h2>엘리베이터를 스스로 이용하는 서비스 흐름</h2></div>
           <p>ROOMIE는 엘리베이터 앞까지 자율주행한 뒤 외부 호출 버튼을 누르고 문 열림을 확인합니다. 탑승 후에는 내부 목적층 버튼을 조작하고, 층수 표시기의 OCR 결과로 도착을 판단한 다음 하차해 기존 배송·안내 임무를 계속합니다.</p>
@@ -95,13 +96,12 @@
           <p>10회 중 로봇팔 끝단이 버튼에 정확히 닿은 경우는 3회였습니다. 나머지 7회는 목표 위치를 벗어나 버튼에 접촉하지 못했습니다.</p>
 <div class="evidence-grid constraint-grid"><div class="evidence-card"><span class="status-tag warning">PERCEPTION</span><strong>2D 깊이 추정</strong><p>버튼 크기로 거리를 근사했지만 검출 크기와 촬영 각도에 민감했습니다.</p></div><div class="evidence-card"><span class="status-tag warning">MECHANISM</span><strong>백래시·프레임 변형</strong><p>관측 자세를 통일해도 실제 팔끝 위치에는 오차가 남았습니다.</p></div><div class="evidence-card"><span class="status-tag warning">ACTUATION</span><strong>제한적인 누름 힘</strong><p>접촉 정확도와 별개로, 팔을 펼친 자세에서는 토크와 프레임 강성이 제한적이었습니다.</p></div><div class="evidence-card"><span class="status-tag warning">FEEDBACK</span><strong>센서 피드백 부재</strong><p>Encoder와 Force Sensor가 없어 실제 팔끝 위치와 접촉력을 정량 측정하지 못했습니다.</p></div></div>
         </section>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
     <div class="project-language" data-language-content="en" hidden>
-    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-an-end-to-end-elevator-service-flow">An end-to-end elevator service flow</a></li><li><a href="#en-system-design">System design</a></li><li><a href="#en-arm-controller-hardware">Arm controller hardware</a></li><li><a href="#en-estimating-a-button-target-from-a-2d-camera">Estimating a button target from a 2D camera</a></li><li><a href="#en-validating-four-axis-ik-targets">Validating four-axis IK targets</a></li><li><a href="#en-pressing-from-a-repeatable-observation-pose">Pressing from a repeatable observation pose</a></li><li><a href="#en-gaussian-profile-motion-control">Gaussian-profile motion control</a></li><li><a href="#en-full-demonstration">Full demonstration</a></li><li><a href="#en-limitations">Limitations</a></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>ROOMIE — Autonomous Hotel Service Robot</h1>
       <div class="meta"><span><strong>Program:</strong> ADDINEDU · Autonomous Robot Developer Training with ROS 2 and AI, Cohort 9</span><span><strong>Team:</strong> 4 members</span><span><strong>Period:</strong> Jul 7–Aug 13, 2025</span><span><strong>Role:</strong> Arm control for elevator-button interaction</span></div>
@@ -111,13 +111,16 @@
 
     <section class="demo-section" id="demo-en"><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/CqO3OH661Os" title="ROOMIE project demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure></section>
 
-    <section class="project-overview" id="overview-en">
-      <div class="case-heading"><h2>Overview</h2></div>
-      <p class="lead">Hotels have repetitive cross-floor work such as room-service delivery and guest guidance. ROOMIE connects autonomous navigation, delivery, guidance, and staff monitoring through ROS 2. At an elevator, it recognizes buttons and door state, operates the call and destination buttons with a four-axis arm, and continues its mission on another floor without human assistance.</p>
-    </section>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-an-end-to-end-elevator-service-flow">An end-to-end elevator service flow</a></li><li><a href="#en-system-design">System design</a></li><li><a href="#en-arm-controller-hardware">Arm controller hardware</a></li><li><a href="#en-estimating-a-button-target-from-a-2d-camera">Estimating a button target from a 2D camera</a></li><li><a href="#en-validating-four-axis-ik-targets">Validating four-axis IK targets</a></li><li><a href="#en-pressing-from-a-repeatable-observation-pose">Pressing from a repeatable observation pose</a></li><li><a href="#en-gaussian-profile-motion-control">Gaussian-profile motion control</a></li><li><a href="#en-full-demonstration">Full demonstration</a></li><li><a href="#en-limitations">Limitations</a></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-en">
+          <div class="case-heading"><h2>Overview</h2></div>
+          <p class="lead">Hotels have repetitive cross-floor work such as room-service delivery and guest guidance. ROOMIE connects autonomous navigation, delivery, guidance, and staff monitoring through ROS 2. At an elevator, it recognizes buttons and door state, operates the call and destination buttons with a four-axis arm, and continues its mission on another floor without human assistance.</p>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <section class="case-section" id="en-an-end-to-end-elevator-service-flow">
           <div class="case-heading"><h2>An end-to-end elevator service flow</h2></div>
           <p>ROOMIE navigates to the elevator, presses the external call button, and checks that the door has opened. After boarding, it presses the destination-floor button, uses OCR on the floor indicator to determine arrival, exits, and resumes the delivery or guidance mission.</p>
@@ -176,8 +179,9 @@
           <p>The end effector contacted the button accurately in three of ten trials. The remaining seven missed the target.</p>
 <div class="evidence-grid constraint-grid"><div class="evidence-card"><span class="status-tag warning">PERCEPTION</span><strong>2D depth estimate</strong><p>Distance was inferred from button size and was sensitive to detection scale and viewing angle.</p></div><div class="evidence-card"><span class="status-tag warning">MECHANISM</span><strong>Backlash and frame flex</strong><p>Physical end-effector error remained even with a fixed observation pose.</p></div><div class="evidence-card"><span class="status-tag warning">ACTUATION</span><strong>Limited pressing force</strong><p>Torque and frame stiffness were limited when the arm was extended.</p></div><div class="evidence-card"><span class="status-tag warning">FEEDBACK</span><strong>No sensor feedback</strong><p>Without encoders or a force sensor, actual tip position and contact force could not be measured quantitatively.</p></div></div>
         </section>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
   </main>

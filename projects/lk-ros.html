@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-4">
+  <link rel="stylesheet" href="../styles.css?v=20261218-5">
 </head>
 <body data-page="project-detail" data-title-ko="로봇 소프트웨어 ROS 2 전환 — Jongmyung Kim" data-title-en="Robot software migration to ROS 2 — Jongmyung Kim" data-description-ko="ROS 1 Noetic 시스템을 ROS 2 Humble로 전환했습니다. 필요한 알고리즘을 포팅하고 행동 트리 기반 의사결정과 기능별 모듈화를 도입해 여러 로봇에서 재사용할 수 있도록 설계했습니다." data-description-en="Migrated a ROS 1 Noetic system to ROS 2 Humble, ported selected algorithms, and introduced behavior-tree decision-making and functional modules designed for reuse across robots.">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -19,8 +19,6 @@
   <main class="wrap case-page">
     <a class="back" href="../index.html#lk-projects" aria-label="프로젝트 목록으로 돌아가기" data-label-ko="프로젝트 목록으로 돌아가기" data-label-en="Back to project list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg></a>
     <div class="project-language" data-language-content="ko">
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-기존-방식">기존 방식</a></li><li><a href="#ko-개선-방식">개선 방식</a></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>로봇 소프트웨어 ROS 2 전환</h1>
       <div class="meta"></div>
@@ -30,13 +28,16 @@
 
     <section class="demo-section" id="demo-ko"><figure class="feature-media"><img src="../assets/images/ros1-noetic-to-ros2-humble.png" alt="ROS 1 Noetic에서 ROS 2 Humble로의 소프트웨어 전환 방향"></figure></section>
 
-    <section class="project-overview" id="overview-ko">
-      <div class="case-heading"><h2>개요</h2></div>
-      <p class="lead">회사 로봇 소프트웨어의 ROS 2 Humble 기반 전환 작업을 담당했습니다.</p>
-    </section>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-기존-방식">기존 방식</a></li><li><a href="#ko-개선-방식">개선 방식</a></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-ko">
+          <div class="case-heading"><h2>개요</h2></div>
+          <p class="lead">회사 로봇 소프트웨어의 ROS 2 Humble 기반 전환 작업을 담당했습니다.</p>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <details class="case-section case-disclosure" id="ko-기존-방식">
           <summary class="case-heading"><h2>기존 방식</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><p>기존 시스템은 로봇 소프트웨어 프레임워크인 ROS(Robot Operating System) 1 Noetic과 자율주행 패키지 move_base를 사용했습니다. 로봇의 동작은 상태 머신(State Machine)으로 관리했습니다.</p>
@@ -78,13 +79,12 @@
 <p>이 구조를 바탕으로 여러 로봇에서 각 모듈을 재사용할 수 있도록 설계했습니다.</p>
 </div>
         </details>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
     <div class="project-language" data-language-content="en" hidden>
-    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-previous-approach">Previous Approach</a></li><li><a href="#en-improved-approach">Improved Approach</a></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>Robot software migration to ROS 2</h1>
       <div class="meta"></div>
@@ -94,13 +94,16 @@
 
     <section class="demo-section" id="demo-en"><figure class="feature-media"><img src="../assets/images/ros1-noetic-to-ros2-humble.png" alt="Software migration from ROS 1 Noetic on the left to ROS 2 Humble on the right"></figure></section>
 
-    <section class="project-overview" id="overview-en">
-      <div class="case-heading"><h2>Overview</h2></div>
-      <p class="lead">I was responsible for migrating the company’s robot software to ROS 2 Humble.</p>
-    </section>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-previous-approach">Previous Approach</a></li><li><a href="#en-improved-approach">Improved Approach</a></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-en">
+          <div class="case-heading"><h2>Overview</h2></div>
+          <p class="lead">I was responsible for migrating the company’s robot software to ROS 2 Humble.</p>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <details class="case-section case-disclosure" id="en-previous-approach">
           <summary class="case-heading"><h2>Previous Approach</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
           <div class="case-disclosure-body"><p>The existing system used the Robot Operating System (ROS) 1 Noetic framework and the move_base navigation package. A state machine managed robot behavior.</p>
@@ -142,8 +145,9 @@
 <p>The modular structure was designed to support reuse across multiple robots.</p>
 </div>
         </details>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
   </main>

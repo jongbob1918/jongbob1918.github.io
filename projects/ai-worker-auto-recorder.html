@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-4">
+  <link rel="stylesheet" href="../styles.css?v=20261218-5">
 </head>
 <body data-page="project-detail" data-title-ko="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-title-en="ROBOTIS AI Worker: Autonomous Data Collection Pipeline — Jongmyung Kim" data-description-ko="모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터를 자동으로 수집하도록 딥러닝 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공 데이터를 저장하는 자율 데이터 수집 파이프라인을 구축했습니다." data-description-en="I combined deep learning for grasp pose estimation with rule-based motion planning so the ROBOTIS AI Worker could pick up objects and automatically save successful demonstrations for imitation learning and vision-language-action models.">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -19,8 +19,6 @@
   <main class="wrap case-page">
     <a class="back" href="../index.html#physical-ai-projects" aria-label="프로젝트 목록으로 돌아가기" data-label-ko="프로젝트 목록으로 돌아가기" data-label-en="Back to project list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg></a>
     <div class="project-language" data-language-content="ko">
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#ko-gr00t-학습과-추론">GR00T 학습과 추론</a><ol><li><a href="#ko-gr00t-학습과-추론-training">Training</a></li><li><a href="#ko-gr00t-학습과-추론-inference">Inference</a></li></ol></li><li><a href="#ko-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#ko-sim-to-sim-baseline-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</a></li><li><a href="#ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</a></li></ol></li><li><a href="#ko-sim-to-real">Sim-to-Real</a><ol><li><a href="#ko-sim-to-real-1차-테스트">1차 테스트</a></li><li><a href="#ko-sim-to-real-원인-분석-visual-domain-gap">원인 분석 : Visual Domain Gap</a></li><li><a href="#ko-sim-to-real-2차-테스트">2차 테스트</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</a></li><li><a href="#ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</a></li></ol></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>ROBOTIS AI Worker: Autonomous Data Collection Pipeline</h1>
       <div class="meta"><span><strong>팀:</strong> 개인 프로젝트</span><span><strong>기간:</strong> 2026.09–11</span></div>
@@ -30,15 +28,18 @@
 
     <section class="demo-section" id="demo-ko"><figure class="feature-media"><video controls preload="metadata" autoplay muted loop playsinline poster="../assets/images/ai-worker-auto-record-hero-poster.webp" aria-label="자동 수집 화면에서 AI Worker가 Isaac Lab의 병을 집고 RViz에 파지 후보가 표시된다(2배속). 이어 실물 로봇이 서로 다른 세 위치에서 녹차병을 집어 올리는 장면을 나란히 보여준다(4배속)."><source src="../assets/videos/ai-worker-auto-record-hero.mp4">이 브라우저는 동영상 재생을 지원하지 않습니다.</video></figure></section>
 
-    <section class="project-overview" id="overview-ko">
-      <div class="case-heading"><h2>개요</h2></div>
-      <p class="lead">최근 피지컬 AI 분야에서는 VLA 모델과 모방학습을 통해 정교한 로봇 제어가 가능해졌습니다. 하지만 고품질 학습 데이터를 수동 텔레오퍼레이션으로 확보하는 데 막대한 비용과 시간이 소모됩니다.</p>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#ko-gr00t-학습과-추론">GR00T 학습과 추론</a><ol><li><a href="#ko-gr00t-학습과-추론-training">Training</a></li><li><a href="#ko-gr00t-학습과-추론-inference">Inference</a></li></ol></li><li><a href="#ko-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#ko-sim-to-sim-baseline-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</a></li><li><a href="#ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</a></li></ol></li><li><a href="#ko-sim-to-real">Sim-to-Real</a><ol><li><a href="#ko-sim-to-real-1차-테스트">1차 테스트</a></li><li><a href="#ko-sim-to-real-원인-분석-visual-domain-gap">원인 분석 : Visual Domain Gap</a></li><li><a href="#ko-sim-to-real-2차-테스트">2차 테스트</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</a></li><li><a href="#ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</a></li></ol></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-ko">
+          <div class="case-heading"><h2>개요</h2></div>
+          <p class="lead">최근 피지컬 AI 분야에서는 VLA 모델과 모방학습을 통해 정교한 로봇 제어가 가능해졌습니다. 하지만 고품질 학습 데이터를 수동 텔레오퍼레이션으로 확보하는 데 막대한 비용과 시간이 소모됩니다.</p>
 <p class="lead">로보티즈 오픈소스에 파지 자세 추정과 규칙 기반 모션 플래닝을 결합했습니다. ROBOTIS AI Worker가 시뮬레이션에서 병을 집고 성공한 시연만 저장하도록 자동화했습니다.</p>
 <p class="lead">약 6시간 동안 800회 시도해 성공 시연 629개(녹화 2.98시간, 성공률 78.6%)를 확보했습니다. 이후 시뮬레이션에서 자동 수집한 데이터만으로 학습한 모델은 <strong>실물 로봇에서 16회 중 10회(62.5%)</strong> 집어 올렸습니다.</p>
-    </section>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <section class="case-section" id="ko-pipeline">
           <div class="case-heading"><h2>Pipeline</h2></div>
           <p>ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는 자동 수집 파이프라인을 추가했습니다.<br>사용자가 화면에서 원하는 물체를 클릭하면 파이프라인이 파지 자세와 이동 경로를 계산하고, 기존 Cyclo Control에 목표 자세를 전달합니다.<br>로봇이 물체를 집는 동안 카메라 영상과 로봇의 상태·동작을 기록하고, 파지에 성공한 시연만 저장합니다.</p>
@@ -506,13 +507,12 @@
 <p>직선 이동 명령(MoveL)으로 병에 접근하면 그리퍼가 경로에 있는 물체와 부딪힐 수 있습니다. 물체가 밀집한 환경에서도 병에 접근할 수 있도록 충돌이 예상되는 구간에 우회 경로를 추가하려 합니다.</p>
 
         </section>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
     <div class="project-language" data-language-content="en" hidden>
-    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-pipeline">Pipeline</a><ol><li><a href="#en-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#en-gr00t-training-and-inference">GR00T training and inference</a><ol><li><a href="#en-gr00t-training-and-inference-training">Training</a></li><li><a href="#en-gr00t-training-and-inference-inference">Inference</a></li></ol></li><li><a href="#en-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#en-sim-to-sim-baseline-grasp-and-return-success-in-simulation">Grasp-and-return success in simulation</a></li><li><a href="#en-sim-to-sim-baseline-wrist-jitter-and-chunk-smoothing">Wrist jitter and chunk smoothing</a></li></ol></li><li><a href="#en-sim-to-real">Sim-to-Real</a><ol><li><a href="#en-sim-to-real-first-physical-test">First physical test</a></li><li><a href="#en-sim-to-real-investigating-the-visual-domain-gap">Investigating the visual domain gap</a></li><li><a href="#en-sim-to-real-second-physical-test">Second physical test</a></li></ol></li><li><a href="#en-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#en-conclusions-and-next-steps-failure-to-return-after-grasping">Failure to return after grasping</a></li><li><a href="#en-conclusions-and-next-steps-limits-of-automated-data-collection-and-control">Limits of automated data collection and control</a></li></ol></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>ROBOTIS AI Worker: Autonomous Data Collection Pipeline</h1>
       <div class="meta"><span><strong>Team:</strong> Personal project</span><span><strong>Period:</strong> 2026.09–11</span></div>
@@ -522,15 +522,18 @@
 
     <section class="demo-section" id="demo-en"><figure class="feature-media"><video controls preload="metadata" autoplay muted loop playsinline poster="../assets/images/ai-worker-auto-record-hero-poster.webp" aria-label="AI Worker picks up a bottle in Isaac Lab while RViz displays grasp candidates at 2× speed. Three side-by-side views show the physical robot lifting a green tea bottle at different positions at 4× speed."><source src="../assets/videos/ai-worker-auto-record-hero.mp4">Your browser does not support video playback.</video></figure></section>
 
-    <section class="project-overview" id="overview-en">
-      <div class="case-heading"><h2>Overview</h2></div>
-      <p class="lead">Vision-language-action (VLA) models and imitation learning enable precise robot control. Collecting high-quality demonstrations by manually operating the robot is expensive and time-consuming.</p>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-pipeline">Pipeline</a><ol><li><a href="#en-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#en-gr00t-training-and-inference">GR00T training and inference</a><ol><li><a href="#en-gr00t-training-and-inference-training">Training</a></li><li><a href="#en-gr00t-training-and-inference-inference">Inference</a></li></ol></li><li><a href="#en-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#en-sim-to-sim-baseline-grasp-and-return-success-in-simulation">Grasp-and-return success in simulation</a></li><li><a href="#en-sim-to-sim-baseline-wrist-jitter-and-chunk-smoothing">Wrist jitter and chunk smoothing</a></li></ol></li><li><a href="#en-sim-to-real">Sim-to-Real</a><ol><li><a href="#en-sim-to-real-first-physical-test">First physical test</a></li><li><a href="#en-sim-to-real-investigating-the-visual-domain-gap">Investigating the visual domain gap</a></li><li><a href="#en-sim-to-real-second-physical-test">Second physical test</a></li></ol></li><li><a href="#en-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#en-conclusions-and-next-steps-failure-to-return-after-grasping">Failure to return after grasping</a></li><li><a href="#en-conclusions-and-next-steps-limits-of-automated-data-collection-and-control">Limits of automated data collection and control</a></li></ol></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-en">
+          <div class="case-heading"><h2>Overview</h2></div>
+          <p class="lead">Vision-language-action (VLA) models and imitation learning enable precise robot control. Collecting high-quality demonstrations by manually operating the robot is expensive and time-consuming.</p>
 <p class="lead">I added grasp pose estimation and rule-based motion planning to open-source software from ROBOTIS. The AI Worker picks up bottles in simulation and saves only successful demonstrations.</p>
 <p class="lead">In about six hours, the pipeline recorded 629 successful demonstrations in 800 attempts (2.98 hours of footage, 78.6% success). A policy trained entirely on automatically collected simulation data lifted the bottle in <strong>10 of 16 trials on the physical robot (62.5%)</strong>.</p>
-    </section>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <section class="case-section" id="en-pipeline">
           <div class="case-heading"><h2>Pipeline</h2></div>
           <p>I extended the open-source software from ROBOTIS to automate data collection from target selection to saving the recording.<br>When a user clicks an object on screen, the pipeline calculates a grasp pose and motion path, then sends target poses to the existing Cyclo Control system.<br>During the grasp, the pipeline records camera images, robot states and actions. It saves only successful attempts.</p>
@@ -998,8 +1001,9 @@
 <p>A straight-line motion command (MoveL) can bring the gripper into contact with objects along its path. I plan to add detours where collisions are predicted so the gripper can reach the bottle in cluttered scenes.</p>
 
         </section>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
   </main>

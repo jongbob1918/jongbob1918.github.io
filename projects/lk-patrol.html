@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-4">
+  <link rel="stylesheet" href="../styles.css?v=20261218-5">
 </head>
 <body data-page="project-detail" data-title-ko="궁능순찰로봇 — Jongmyung Kim" data-title-en="Royal heritage patrol robot — Jongmyung Kim" data-description-ko="고양 서오릉에서 화재와 쓰러진 사람을 탐지하는 순찰로봇의 자율주행 소프트웨어를 개발했습니다. 2 km 순찰 경로를 반복 주행할 수 있도록 장애물 인지와 주행 제어를 개선했습니다." data-description-en="Developed autonomous navigation software for a robot that patrols Seooreung in Goyang to detect fires and fallen people. Improved obstacle perception and motion control for repeated runs along a 2 km patrol route.">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -19,8 +19,6 @@
   <main class="wrap case-page">
     <a class="back" href="../index.html#lk-projects" aria-label="프로젝트 목록으로 돌아가기" data-label-ko="프로젝트 목록으로 돌아가기" data-label-en="Back to project list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg></a>
     <div class="project-language" data-language-content="ko">
-    <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-system-setup">System Setup</a></li><li><a href="#ko-challenge-1-야외환경에서의-위치-추정-틀어짐">Challenge 1: 야외환경에서의 위치 추정 틀어짐</a></li><li><a href="#ko-challenge-2-맵-전환-후-초기-위치-틀어짐">Challenge 2: 맵 전환 후 초기 위치 틀어짐</a></li><li><a href="#ko-challenge-3-경사-단차-구간의-장애물-인지-한계">Challenge 3: 경사·단차 구간의 장애물 인지 한계</a></li><li><a href="#ko-challenge-4-네비게이션-가감속-불안정">Challenge 4: 네비게이션 가감속 불안정</a></li><li><a href="#ko-challenge-5-방문객을-고려한-안전-규칙">Challenge 5: 방문객을 고려한 안전 규칙</a></li><li><a href="#ko-result">Result</a></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>궁능순찰로봇</h1>
       <div class="meta"><span><strong>담당:</strong> 순찰로봇 자율주행 소프트웨어 개발</span></div>
@@ -30,13 +28,16 @@
 
     <section class="demo-section" id="demo-ko"><figure class="feature-media"><a href="https://www.youtube.com/watch?v=kHgA8jEmoCw&amp;t=22s" target="_blank" rel="noopener noreferrer" class="demo-video-link" aria-label="YouTube에서 보기 (새 탭에서 열기)"><img src="../assets/images/lk-patrol-seooreung-channela.jpg" alt="서오릉 흙길에서 궁능순찰로봇이 주행하는 현장 모습 — 채널A 유튜브 영상 보기"><span class="demo-play" aria-hidden="true"><svg viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="#ff0000"/><path d="M27 14v20l18-10Z" fill="#fff"/></svg></span></a></figure></section>
 
-    <section class="project-overview" id="overview-ko">
-      <div class="case-heading"><h2>개요</h2></div>
-      <p class="lead">국가유산청과 협업하여 고양 서오릉에서 화재와 쓰러진 사람을 탐지하는 바퀴형 이족 로봇(Wheeled Biped) 플랫폼 기반 궁능순찰로봇 개발에 자율주행 소프트웨어 개발로 참여했습니다.</p>
-    </section>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-system-setup">System Setup</a></li><li><a href="#ko-challenge-1-야외환경에서의-위치-추정-틀어짐">Challenge 1: 야외환경에서의 위치 추정 틀어짐</a></li><li><a href="#ko-challenge-2-맵-전환-후-초기-위치-틀어짐">Challenge 2: 맵 전환 후 초기 위치 틀어짐</a></li><li><a href="#ko-challenge-3-경사-단차-구간의-장애물-인지-한계">Challenge 3: 경사·단차 구간의 장애물 인지 한계</a></li><li><a href="#ko-challenge-4-네비게이션-가감속-불안정">Challenge 4: 네비게이션 가감속 불안정</a></li><li><a href="#ko-challenge-5-방문객을-고려한-안전-규칙">Challenge 5: 방문객을 고려한 안전 규칙</a></li><li><a href="#ko-result">Result</a></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-ko">
+          <div class="case-heading"><h2>개요</h2></div>
+          <p class="lead">국가유산청과 협업하여 고양 서오릉에서 화재와 쓰러진 사람을 탐지하는 바퀴형 이족 로봇(Wheeled Biped) 플랫폼 기반 궁능순찰로봇 개발에 자율주행 소프트웨어 개발로 참여했습니다.</p>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <details class="case-section case-disclosure" id="ko-system-setup">
           <summary class="case-heading"><h2>System Setup</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><p>서오릉 순찰로에는 수림·잔디 구간과 경사·요철이 있는 흙길이 있습니다. 비가 오면 흙이 유실돼 지형도 달라집니다. 이 환경에서 위치 추정을 유지하며 2 km 순찰 경로를 반복 주행하도록 개발했습니다.</p>
@@ -116,13 +117,12 @@
           <div class="case-disclosure-body"><p>센서 기록을 재생해 위치 추정 설정과 지도 정합 결과를 확인한 뒤, 고양 서오릉의 2 km 순찰 경로에서 여러 차례 왕복 주행을 완료했습니다.</p>
 </div>
         </details>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
     <div class="project-language" data-language-content="en" hidden>
-    <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-system-setup">System Setup</a></li><li><a href="#en-challenge-1-localization-errors-in-outdoor-environments">Challenge 1: Localization errors in outdoor environments</a></li><li><a href="#en-challenge-2-initial-pose-misalignment-after-map-transitions">Challenge 2: Initial-pose misalignment after map transitions</a></li><li><a href="#en-challenge-3-limits-of-obstacle-perception-on-slopes-and-height-discontinuities">Challenge 3: Limits of obstacle perception on slopes and height discontinuities</a></li><li><a href="#en-challenge-4-unstable-acceleration-and-deceleration-during-navigation">Challenge 4: Unstable acceleration and deceleration during navigation</a></li><li><a href="#en-challenge-5-safety-rules-for-visitors">Challenge 5: Safety rules for visitors</a></li><li><a href="#en-result">Result</a></li></ol></nav>
-    <div class="project-main">
     <header class="project-header">
       <h1>Royal heritage patrol robot</h1>
       <div class="meta"><span><strong>Role:</strong> Autonomous navigation software development for the patrol robot</span></div>
@@ -132,13 +132,16 @@
 
     <section class="demo-section" id="demo-en"><figure class="feature-media"><a href="https://www.youtube.com/watch?v=kHgA8jEmoCw&amp;t=22s" target="_blank" rel="noopener noreferrer" class="demo-video-link" aria-label="Watch on YouTube (opens in a new tab)"><img src="../assets/images/lk-patrol-seooreung-channela.jpg" alt="Patrol robot driving along a dirt path at Seooreung — watch on Channel A YouTube"><span class="demo-play" aria-hidden="true"><svg viewBox="0 0 68 48"><rect width="68" height="48" rx="12" fill="#ff0000"/><path d="M27 14v20l18-10Z" fill="#fff"/></svg></span></a></figure></section>
 
-    <section class="project-overview" id="overview-en">
-      <div class="case-heading"><h2>Overview</h2></div>
-      <p class="lead">I contributed autonomous navigation software to the development of a royal heritage patrol robot in collaboration with the Korea Heritage Service. Built on a wheeled biped platform, the robot detects fires and fallen people at Seooreung in Goyang.</p>
-    </section>
+    <div class="project-body">
+      <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-system-setup">System Setup</a></li><li><a href="#en-challenge-1-localization-errors-in-outdoor-environments">Challenge 1: Localization errors in outdoor environments</a></li><li><a href="#en-challenge-2-initial-pose-misalignment-after-map-transitions">Challenge 2: Initial-pose misalignment after map transitions</a></li><li><a href="#en-challenge-3-limits-of-obstacle-perception-on-slopes-and-height-discontinuities">Challenge 3: Limits of obstacle perception on slopes and height discontinuities</a></li><li><a href="#en-challenge-4-unstable-acceleration-and-deceleration-during-navigation">Challenge 4: Unstable acceleration and deceleration during navigation</a></li><li><a href="#en-challenge-5-safety-rules-for-visitors">Challenge 5: Safety rules for visitors</a></li><li><a href="#en-result">Result</a></li></ol></nav>
+      <div class="project-main">
+        <section class="project-overview" id="overview-en">
+          <div class="case-heading"><h2>Overview</h2></div>
+          <p class="lead">I contributed autonomous navigation software to the development of a royal heritage patrol robot in collaboration with the Korea Heritage Service. Built on a wheeled biped platform, the robot detects fires and fallen people at Seooreung in Goyang.</p>
+        </section>
 
-    <div class="case-layout">
-      <article class="case-study">
+        <div class="case-layout">
+          <article class="case-study">
         <details class="case-section case-disclosure" id="en-system-setup">
           <summary class="case-heading"><h2>System Setup</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
           <div class="case-disclosure-body"><p>Seooreung in Goyang is a <a href="https://heritage.go.kr/heri/cul/culSelectDetail.do?ccbaAsno=0001980000000&ccbaCpno=1333101980000&ccbaCtcd=31&ccbaKdcd=13&pageNo=1_1_1_0">heritage site covering approximately 1.87 million m²</a>, with extensive woodland, undergrowth, and lawns. Most walking trails are dirt paths with slopes and uneven ground. Rain can wash away soil and change the terrain.</p>
@@ -219,8 +222,9 @@
           <div class="case-disclosure-body"><p>After replaying recorded sensor data to check localization settings and map matching, I completed multiple round trips along the 2 km patrol route at Seooreung in Goyang.</p>
 </div>
         </details>
-      </article>
-    </div>
+          </article>
+        </div>
+      </div>
     </div>
   </div>
   </main>

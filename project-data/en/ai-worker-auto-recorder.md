@@ -19,6 +19,7 @@ demo:
   src: ../assets/videos/ai-worker-auto-record-hero.mp4
   poster: ../assets/images/ai-worker-auto-record-hero-poster.webp
   autoplay: true
+  centerAt: 16.633
   alt: AI Worker picks up a bottle in Isaac Lab while RViz displays grasp candidates at 2× speed. Three side-by-side views show the physical robot lifting a green tea bottle at different positions at 4× speed.
 ---
 

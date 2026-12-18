@@ -14,6 +14,13 @@ const socialLinks = `
 const isProjectDetail = document.body.dataset.page === 'project-detail';
 if (isProjectDetail) {
   const header = document.querySelector('.site-header');
+  const heroes = document.querySelectorAll('.demo-hero video');
+  for (const video of heroes) {
+    if (!video.dataset.centerAt) continue;
+    const updateCrop = () => video.classList.toggle('centered', video.currentTime >= Number(video.dataset.centerAt));
+    video.addEventListener('timeupdate', updateCrop);
+    video.addEventListener('seeked', updateCrop);
+  }
   if (header) {
     let lastY = window.scrollY;
     let movement = 0;

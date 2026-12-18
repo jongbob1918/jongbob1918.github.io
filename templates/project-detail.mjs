@@ -28,7 +28,8 @@ const renderDemo = (demo, language) => {
     const poster = demo.poster ? ` poster="${escapeHtml(demo.poster)}"` : '';
     const label = demo.alt ? ` aria-label="${escapeHtml(demo.alt)}"` : '';
     const playback = demo.autoplay ? ' autoplay muted loop playsinline' : '';
-    media = `<video controls preload="metadata"${playback}${poster}${label}><source src="${escapeHtml(demo.src)}">${language === 'ko' ? '이 브라우저는 동영상 재생을 지원하지 않습니다.' : 'Your browser does not support video playback.'}</video>`;
+    const centerAt = demo.centerAt > 0 ? ` data-center-at="${Number(demo.centerAt)}"` : '';
+    media = `<video${centerAt} controls preload="metadata"${playback}${poster}${label}><source src="${escapeHtml(demo.src)}">${language === 'ko' ? '이 브라우저는 동영상 재생을 지원하지 않습니다.' : 'Your browser does not support video playback.'}</video>`;
   } else if (type === 'youtube') {
     media = `<div class="video-embed"><iframe src="${escapeHtml(demo.src)}" title="${escapeHtml(demo.title || demo.alt || (language === 'ko' ? '프로젝트 시연 영상' : 'Project demonstration video'))}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
   } else {
@@ -42,7 +43,8 @@ const renderDemo = (demo, language) => {
     }
   }
 
-  return `<section class="demo-section${type === 'video' ? '' : ' demo-inline'}" id="demo-${language}"><figure class="feature-media">${media}</figure></section>`;
+  const locale = type === 'video' ? ` data-language-content="${language}"${language === 'en' ? ' hidden' : ''}` : '';
+  return `<section${locale} class="demo-section${type === 'video' ? ' demo-hero' : ' demo-inline'}" id="demo-${language}"><figure class="feature-media">${media}</figure></section>`;
 };
 
 const renderOverview = overview => overview.split(/\n\s*\n/).map(paragraph => {
@@ -79,7 +81,7 @@ const renderLocalizedProject = (project, sharedProject, language) => {
   const repositoryLabel = language === 'ko' ? `${sharedProject.shortName} GitHub 저장소 열기` : `Open the ${sharedProject.shortName} GitHub repository`;
   const demo = project.demo ?? sharedProject.demo;
   return `<div class="project-language" data-language-content="${language}"${language === 'en' ? ' hidden' : ''}>
-    ${renderDemo(demo, language)}
+${demo?.type === 'video' ? '' : `    ${renderDemo(demo, language)}`}
 
     <div class="wrap project-body">
       ${renderToc(project, language)}
@@ -117,17 +119,20 @@ export const renderProjectDetail = (project, translations, sourceFile = `${proje
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-9">
+  <link rel="stylesheet" href="../styles.css?v=20261218-10">
 </head>
 <body data-page="project-detail" data-title-ko="${escapeHtml(translations.ko.title)} — Jongmyung Kim" data-title-en="${escapeHtml(translations.en.title)} — Jongmyung Kim" data-description-ko="${escapeHtml(translations.ko.description)}" data-description-en="${escapeHtml(translations.en.description)}">
   <div class="reading-progress" aria-hidden="true"></div>
-  <header class="site-header"><div class="wrap header-inner"><a class="name" href="../index.html">Jongmyung Kim</a><button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button><nav class="nav" aria-label="주요 메뉴"><a href="../index.html#profile" data-copy-ko="소개" data-copy-en="About">About</a><a href="../index.html#key-projects">Projects</a><a href="../index.html#about">Background</a></nav></div></header>
+  ${['ko', 'en'].map(language => {
+    const demo = translations[language].demo ?? project.demo;
+    return demo?.type === 'video' ? `${renderDemo(demo, language)}\n  ` : '';
+  }).join('')}<header class="site-header"><div class="wrap header-inner"><a class="name" href="../index.html">Jongmyung Kim</a><button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button><nav class="nav" aria-label="주요 메뉴"><a href="../index.html#profile" data-copy-ko="소개" data-copy-en="About">About</a><a href="../index.html#key-projects">Projects</a><a href="../index.html#about">Background</a></nav></div></header>
 
   <main class="case-page">
     ${renderLocalizedProject(translations.ko, project, 'ko')}
     ${renderLocalizedProject(translations.en, project, 'en')}
   </main>
-  <script src="../script.js?v=20261218-7"></script>
+  <script src="../script.js?v=20261218-8"></script>
 </body>
 </html>
 `;

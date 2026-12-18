@@ -203,7 +203,14 @@ html[data-theme="dark"] .case-page { --text: #c9d0cd; --accent: var(--project-ac
 .overview-note p + p { margin-top: 9px; }
 .demo-inline { max-width: 1176px; margin-inline: auto; }
 .demo-section .feature-media { border: 0; }
-.demo-section .feature-media :is(img, video) { max-height: calc(100svh - 64px); height: auto; object-fit: contain; }
+.demo-hero .feature-media video { height: 100vh; height: 100dvh; max-height: none; object-fit: cover; }
+.demo-hero .feature-media video:fullscreen { object-fit: contain; }
+/* Keep the simulation panels on the right in view until the physical robot appears. */
+.demo-hero video[data-center-at]:not(.centered) { object-position: 100% center; }
+@media (max-aspect-ratio: 9/10) {
+  .demo-hero video[data-center-at]:not(.centered) { object-position: 89% center; }
+}
+.demo-inline .feature-media :is(img, video) { max-height: calc(100svh - 64px); height: auto; object-fit: contain; }
 .demo-inline .video-embed { max-width: calc((100svh - 64px) * 16 / 9); margin-inline: auto; }
 .header-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 9px 15px; border: 1px solid var(--ink); border-radius: 7px; font-size: .82rem; font-weight: 700; transition: transform .2s, box-shadow .2s, color .2s, background .2s; }

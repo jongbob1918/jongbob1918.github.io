@@ -35,6 +35,7 @@ demo:
   src: ../assets/videos/ai-worker-auto-record-hero.mp4
   poster: ../assets/images/ai-worker-auto-record-hero-poster.webp
   autoplay: true
+  centerAt: 16.633
   alt: 자동 수집 화면에서 AI Worker가 Isaac Lab의 병을 집고 RViz에 파지 후보가 표시된다(2배속). 이어 실물 로봇이 서로 다른 세 위치에서 녹차병을 집어 올리는 장면을 나란히 보여준다(4배속).
 ---
 

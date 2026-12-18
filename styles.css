@@ -617,14 +617,20 @@ html[data-theme="dark"] .organization-title { color: var(--category-dark-color, 
   .profile-identity .profile-role { font-size: .78rem; }
 }
 
-/* Project detail table of contents: a sticky right column on wide screens. */
+/* Keep the article centered independently of the left-hand contents and the hero. */
 .project-language[hidden] { display: none; }
 .case-toc { display: none; }
 .case-section[id], .case-subdisclosure[id], .case-section h3[id], .project-overview[id] { scroll-margin-top: 84px; }
 @media (min-width: 1200px) {
-  .case-page { --max: 1176px; }
-  .project-body { display: grid; grid-template-columns: 220px minmax(0, 1fr); column-gap: 56px; align-items: start; }
-  .project-main:only-child { grid-column: 1 / -1; }
+  .case-page { --max: 1436px; }
+  .project-header, .demo-section { max-width: 1176px; }
+  .project-body {
+    display: grid;
+    grid-template-columns: minmax(164px, 1fr) minmax(0, var(--case-content-width)) minmax(164px, 1fr);
+    column-gap: clamp(28px, 10vw - 92px, 48px);
+    align-items: start;
+  }
+  .project-main { grid-column: 2; }
   .case-toc { position: sticky; top: 96px; display: block; max-height: calc(100vh - 128px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 0 4px 2px; font-size: .78rem; line-height: 1.5; scrollbar-width: thin; transition: top .22s ease, max-height .22s ease; }
   .header-hidden .case-toc { top: 32px; max-height: calc(100vh - 64px); }
   .case-toc-title { margin: 0 0 10px; color: var(--muted); font-size: .72rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }

@@ -444,6 +444,7 @@ details[open] > summary > .case-disclosure-action .when-closed { display: none; 
 .case-info[open] > :last-child,
 .case-info[open] > p:last-child > video { margin-bottom: 0; }
 .case-info > summary {
+  background: #e9eef4;
   position: relative;
   margin-inline: calc(-1 * var(--info-padding));
   padding: 12px var(--info-padding);
@@ -454,6 +455,7 @@ details[open] > summary > .case-disclosure-action .when-closed { display: none; 
   font-weight: 600;
   cursor: pointer;
 }
+html[data-theme="dark"] .case-info > summary { background: #1b1e1d; }
 .case-info > summary > .case-disclosure-action {
   position: absolute;
   right: var(--info-padding);

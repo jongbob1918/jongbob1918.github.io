@@ -34,7 +34,7 @@ During the grasp, the pipeline records camera images, robot states and actions. 
 
 > [!info]- Robot Operating System 2 (ROS 2) nodes and topics
 >
-> ![A click reaches auto_recorder_node in cyclo_intelligence. The ai_worker controller uses GraspNet predictions from grasp_server to execute an eight-stage grasp while cyclo_data records sensor readings and commands.](../assets/images/ai-worker-auto-record-architecture.webp)
+> ![Cyclo UI and robot images with the ROS 2 connections from /auto_pick/execute through /auto_recorder_node to /grasp/generate, arm and gripper controllers, and recording via /task/command and /data/recording.](../assets/images/ai-worker-auto-record-architecture.webp?v=2)
 
 ### Data collection
 

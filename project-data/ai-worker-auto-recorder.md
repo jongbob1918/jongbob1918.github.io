@@ -50,7 +50,7 @@ ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는
 
 > [!info]- ROS 2 노드·토픽 상세 구조
 >
-> ![웹 화면 클릭이 cyclo_intelligence의 auto_recorder_node로 전달되고, grasp_server의 GraspNet 추론 결과로 ai_worker 컨트롤러가 8단계 파지 동작을 실행하며 cyclo_data가 센서·명령을 기록하는 상세 구조](../assets/images/ai-worker-auto-record-architecture.webp)
+> ![Cyclo 화면에서 /auto_pick/execute로 받은 클릭을 /auto_recorder_node가 처리하는 구조. 파지 후보 요청과 응답, 양팔·그리퍼 제어, /task/command와 /data/recording을 통한 녹화 경로를 실물·시뮬레이션 사진과 함께 표시했다.](../assets/images/ai-worker-auto-record-architecture.webp?v=2)
 
 ### Data collection
 Task : pick up greentea on the table

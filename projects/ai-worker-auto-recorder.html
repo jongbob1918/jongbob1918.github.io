@@ -45,7 +45,7 @@
 <p><img src="../assets/images/ai-worker-auto-record-pipeline.webp" alt="위쪽 파란 영역은 직접 구현한 4단계다. 웹 화면 캡처에서 병을 클릭하는 대상 선택, 점군 위 그리퍼로 표시한 파지 자세 결정, 경로 선으로 표시한 파지 동작 생성, 녹화 표시가 붙은 문서로 표시한 데이터 기록·저장이 이어진다. 아래 회색 영역은 ROBOTIS 기존 Cyclo Control·AI Worker·Cyclo Intelligence다. 파지 동작 생성이 Cyclo Control에 목표 자세를, 데이터 기록·저장이 Cyclo Intelligence에 녹화 시작·종료를 명령하며, 기존 입력이던 텔레오퍼레이션은 흐린 점선으로 표시했다"></p>
 <details class="case-info">
 <summary>ROS 2 노드·토픽 상세 구조<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
-<p><img src="../assets/images/ai-worker-auto-record-architecture.webp" alt="웹 화면 클릭이 cyclo_intelligence의 auto_recorder_node로 전달되고, grasp_server의 GraspNet 추론 결과로 ai_worker 컨트롤러가 8단계 파지 동작을 실행하며 cyclo_data가 센서·명령을 기록하는 상세 구조"></p>
+<p><img src="../assets/images/ai-worker-auto-record-architecture.webp?v=2" alt="Cyclo 화면에서 /auto_pick/execute로 받은 클릭을 /auto_recorder_node가 처리하는 구조. 파지 후보 요청과 응답, 양팔·그리퍼 제어, /task/command와 /data/recording을 통한 녹화 경로를 실물·시뮬레이션 사진과 함께 표시했다."></p>
 </details>
 <h3 id="ko-pipeline-data-collection">Data collection</h3>
 <p>Task : pick up greentea on the table</p>
@@ -542,7 +542,7 @@
 <p><img src="../assets/images/ai-worker-auto-record-pipeline.webp" alt="The four stages I implemented appear in blue above the existing Cyclo Control system in gray. A click selects the bottle, a gripper marks the chosen pose in the point cloud, a path shows the planned motion and a recording icon marks the saved demonstration."></p>
 <details class="case-info">
 <summary>Robot Operating System 2 (ROS 2) nodes and topics<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
-<p><img src="../assets/images/ai-worker-auto-record-architecture.webp" alt="A click reaches auto_recorder_node in cyclo_intelligence. The ai_worker controller uses GraspNet predictions from grasp_server to execute an eight-stage grasp while cyclo_data records sensor readings and commands."></p>
+<p><img src="../assets/images/ai-worker-auto-record-architecture.webp?v=2" alt="Cyclo UI and robot images with the ROS 2 connections from /auto_pick/execute through /auto_recorder_node to /grasp/generate, arm and gripper controllers, and recording via /task/command and /data/recording."></p>
 </details>
 <h3 id="en-pipeline-data-collection">Data collection</h3>
 <p>Task — Pick up the green tea bottle on the table.</p>

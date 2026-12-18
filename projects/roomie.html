@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-1">
+  <link rel="stylesheet" href="../styles.css?v=20261218-2">
 </head>
 <body data-page="project-detail" data-title-ko="ROOMIE — 자율주행 호텔 서비스 로봇 — Jongmyung Kim" data-title-en="ROOMIE — Autonomous Hotel Service Robot — Jongmyung Kim" data-description-ko="자율주행, 물품 배송, 사용자 안내와 엘리베이터 연동을 통합한 ROS 2 기반 호텔 서비스 로봇" data-description-en="A ROS 2 hotel service robot integrating navigation, delivery, guidance, and elevator interaction">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -19,6 +19,7 @@
   <main class="wrap case-page">
     <a class="back" href="../index.html#addinedu-projects" aria-label="프로젝트 목록으로 돌아가기" data-label-ko="프로젝트 목록으로 돌아가기" data-label-en="Back to project list"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg></a>
     <div class="project-language" data-language-content="ko">
+    <div class="project-main">
     <header class="project-header">
       <h1>ROOMIE — 자율주행 호텔 서비스 로봇</h1>
       <div class="meta"><span><strong>과정:</strong> ADDINEDU · ROS2와 인공지능을 활용한 자율주행 로봇 개발자 양성과정 9기</span><span><strong>팀:</strong> 4명</span><span><strong>기간:</strong> 2025.07.07–08.13</span><span><strong>담당:</strong> 엘리베이터 버튼 조작용 로봇팔 제어</span></div>
@@ -28,7 +29,6 @@
 
     <section class="demo-section" id="demo-ko"><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/CqO3OH661Os" title="ROOMIE 프로젝트 시연 영상" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure></section>
 
-    <div class="project-main">
     <section class="project-overview" id="overview-ko">
       <div class="case-heading"><h2>개요</h2></div>
       <p class="lead">호텔에서는 룸서비스 배송과 길 안내처럼 층간 이동이 필요한 반복 업무가 발생합니다. ROOMIE는 자율주행, 물품 배송, 사용자 안내와 관리자 모니터링을 ROS 2로 연결한 호텔 서비스 로봇입니다. 엘리베이터 앞까지 이동한 뒤 버튼과 문 상태를 인식하고, 4축 로봇팔로 호출·목적층 버튼을 조작해 사람의 도움 없이 층간 임무를 이어갑니다.</p>
@@ -100,6 +100,7 @@
     <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-엘리베이터를-스스로-이용하는-서비스-흐름">엘리베이터를 스스로 이용하는 서비스 흐름</a></li><li><a href="#ko-시스템-설계">시스템 설계</a></li><li><a href="#ko-arm-controller-하드웨어-구성">Arm Controller 하드웨어 구성</a></li><li><a href="#ko-2d-카메라로-버튼-목표-좌표-계산">2D 카메라로 버튼 목표 좌표 계산</a></li><li><a href="#ko-4축-ik-목표-검증">4축 IK 목표 검증</a></li><li><a href="#ko-관측-자세에서-버튼-누르기">관측 자세에서 버튼 누르기</a></li><li><a href="#ko-gaussian-프로파일-기반-모션-제어">Gaussian 프로파일 기반 모션 제어</a></li><li><a href="#ko-전체-시연">전체 시연</a></li><li><a href="#ko-한계">한계</a></li></ol></nav>
   </div>
     <div class="project-language" data-language-content="en" hidden>
+    <div class="project-main">
     <header class="project-header">
       <h1>ROOMIE — Autonomous Hotel Service Robot</h1>
       <div class="meta"><span><strong>Program:</strong> ADDINEDU · Autonomous Robot Developer Training with ROS 2 and AI, Cohort 9</span><span><strong>Team:</strong> 4 members</span><span><strong>Period:</strong> Jul 7–Aug 13, 2025</span><span><strong>Role:</strong> Arm control for elevator-button interaction</span></div>
@@ -109,7 +110,6 @@
 
     <section class="demo-section" id="demo-en"><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/CqO3OH661Os" title="ROOMIE project demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure></section>
 
-    <div class="project-main">
     <section class="project-overview" id="overview-en">
       <div class="case-heading"><h2>Overview</h2></div>
       <p class="lead">Hotels have repetitive cross-floor work such as room-service delivery and guest guidance. ROOMIE connects autonomous navigation, delivery, guidance, and staff monitoring through ROS 2. At an elevator, it recognizes buttons and door state, operates the call and destination buttons with a four-axis arm, and continues its mission on another floor without human assistance.</p>

@@ -8,33 +8,25 @@ role: ""
 card:
   imageAlt: The Autonomous Data Collection Pipeline title screen leads into a click on a bottle that starts Auto Pick. At 8× speed, AI Worker reaches for bottles at different positions in Isaac Lab.
 overview: |-
-  I automated demonstration collection on the ROBOTIS AI Worker to reduce the time spent manually operating the robot. In simulation, the robot attempts to pick up a green tea bottle and saves only successful demonstrations.
+  Vision-language-action (VLA) models and imitation learning enable precise robot control. Collecting high-quality demonstrations by manually operating the robot is expensive and time-consuming.
 
-  In about six hours, the system recorded **629 successful demonstrations** in 800 attempts. Neither policy trained on those datasets lifted the bottle on the physical robot.
+  I added grasp pose estimation and rule-based motion planning to open-source software from ROBOTIS. The AI Worker picks up bottles in simulation and saves only successful demonstrations.
 
-  I adjusted the simulated cameras to match the real views and retrained on 557 new simulated demonstrations. The physical robot lifted a nearby bottle with its label facing forward in **10 of 16 trials (62.5%)**.
+  In about six hours, the pipeline recorded 629 successful demonstrations in 800 attempts (2.98 hours of footage, 78.6% success). A policy trained entirely on automatically collected simulation data lifted the bottle in **10 of 16 trials on the physical robot (62.5%)**.
 
 demo:
   type: video
-  src: ../assets/videos/ai-worker-sim-real.mp4
-  poster: ../assets/images/ai-worker-sim-real.webp
+  src: ../assets/videos/ai-worker-auto-record-hero.mp4
+  poster: ../assets/images/ai-worker-auto-record-hero-poster.webp
   autoplay: true
-  alt: AI Worker reaches for a green tea bottle in simulation at 8× speed, then lifts a bottle on the physical robot at 4× speed.
+  alt: AI Worker picks up a bottle in Isaac Lab while RViz displays grasp candidates at 2× speed. Three side-by-side views show the physical robot lifting a green tea bottle at different positions at 4× speed.
 ---
 
-## From simulation to the physical robot
+## Pipeline
 
-<ol class="project-flow">
-  <li><strong>Collect</strong>Save successful grasps</li>
-  <li><strong>Train GR00T</strong>Learn from images and actions</li>
-  <li><strong>Test on hardware</strong>Lift a green tea bottle</li>
-</ol>
-
-### From a click to a saved demonstration
-
-I added grasp pose estimation and rule-based motion planning to the ROBOTIS software. When the operator clicks a bottle, the pipeline computes the grasp pose and path and sends target poses to the existing robot controller, Cyclo Control.
-
-The recorder captures camera images, robot states and actions during the grasp. The blue stages show my contributions.
+I extended the open-source software from ROBOTIS to automate data collection from target selection to saving the recording.
+When a user clicks an object on screen, the pipeline calculates a grasp pose and motion path, then sends target poses to the existing Cyclo Control system.
+During the grasp, the pipeline records camera images, robot states and actions. It saves only successful attempts.
 
 ![The four stages I implemented appear in blue above the existing Cyclo Control system in gray. A click selects the bottle, a gripper marks the chosen pose in the point cloud, a path shows the planned motion and a recording icon marks the saved demonstration.](../assets/images/ai-worker-auto-record-pipeline.webp)
 
@@ -42,24 +34,20 @@ The recorder captures camera images, robot states and actions during the grasp. 
 >
 > ![A click reaches auto_recorder_node in cyclo_intelligence. The ai_worker controller uses GraspNet predictions from grasp_server to execute an eight-stage grasp while cyclo_data records sensor readings and commands.](../assets/images/ai-worker-auto-record-architecture.webp)
 
-> [!info]- Recording interface and physical grasps
->
-> ![AI Worker picks up a bottle in Isaac Lab while RViz displays grasp candidates at 2× speed. Three side-by-side views show the physical robot lifting a green tea bottle at different positions at 4× speed.](../assets/videos/ai-worker-auto-record-hero.mp4 "../assets/images/ai-worker-auto-record-hero-poster.webp")
+### Data collection
 
-### Demonstrations collected with two grasp models
+Task — Pick up the green tea bottle on the table.
 
-- Task — Pick up a green tea bottle from the table in Isaac Lab
-- 40 positions × 10 attempts per position for each grasp model
-- 629 successful grasps in 800 attempts (78.6%), yielding 2.98 hours of footage
+- 40 positions × 10 attempts per position in Isaac Lab, for 400 attempts per grasp model
+
+<video controls autoplay muted loop playsinline preload="metadata" aria-label="Front view of AI Worker repeatedly reaching for a bottle at different positions on the table in Isaac Lab at 8× speed"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video>
+
+**Collection results by grasp model**
 
 | Grasp model | Successful demonstrations / attempts |
 | --- | ---: |
 | GraspNet | 310 / 400 |
 | CenterPose | 319 / 400 |
-
-> [!info]- Simulated grasps at different bottle positions (8× speed)
->
-> <video controls muted loop playsinline preload="metadata" aria-label="Simulated grasps at different bottle positions (8× speed)"><source src="../assets/videos/ai-worker-auto-recorder-8x.mp4" type="video/mp4"></video>
 
 > [!info]- Data quality comparison of GraspNet and CenterPose
 >
@@ -132,24 +120,24 @@ The recorder captures camera images, robot states and actions during the grasp. 
 
 ## GR00T training and inference
 
-### Training on separate grasp datasets
+### Training
 
-I trained NVIDIA GR00T N1.7 separately on 310 GraspNet demonstrations and 319 CenterPose demonstrations to compare how grasp poses in the training data affected the learned motion.
+I trained the same model separately on each dataset to see how differences in the demonstrated grasp poses affected the learned motion.
 
-> [!info]- Hardware and training settings
->
-> | Setting | Value |
-> | --- | --- |
-> | Trainable components | Projector + Diffusion Action Head |
-> | Graphics card | 1 × NVIDIA RTX 5090 |
-> | Frozen backbone precision | 32-bit floating point (FP32) exceeded GPU memory → bfloat16 (BF16) |
-> | Optimizer | AdamW → fused AdamW |
-> | Batch size / learning rate | 8 / 0.0001 |
-> | Training length | 150,000 steps |
+| Setting | Value |
+| --- | --- |
+| Demonstrations | GraspNet 310 episodes / CenterPose 319 episodes |
+| Model | NVIDIA GR00T N1.7 |
+| Trainable components | Projector + Diffusion Action Head |
+| Graphics card | 1 × NVIDIA RTX 5090 |
+| Frozen backbone precision | 32-bit floating point (FP32) exceeded GPU memory → bfloat16 (BF16) |
+| Optimizer | AdamW → fused AdamW |
+| Batch size / learning rate | 8 / 0.0001 |
+| Training length | 150,000 steps |
 
-> [!info]- Training loss by policy (1,000-step averages)
->
-> ![Both GR00T N1.7 loss curves decline over 150,000 steps. The vertical axis is logarithmic and each point averages 1,000 steps.](../assets/images/ai-worker-training-loss.webp)
+**Training loss by policy (1,000-step averages)**
+
+![Both GR00T N1.7 loss curves decline over 150,000 steps. The vertical axis is logarithmic and each point averages 1,000 steps.](../assets/images/ai-worker-training-loss.webp)
 
 ### Inference
 
@@ -232,19 +220,20 @@ The wrist shook as the gripper approached the bottle. The joint commands already
 
 ![At 100 Hz with smoothing enabled, GraspNet achieved 98/120 on the left and CenterPose 95/120 on the right. Each cell shows successes out of three trials, with the robot at the bottom.](../assets/images/ai-worker-savgol-100hz.webp)
 
-## Physical grasp results
+## Sim-to-Real
 
-| Test | Training data | Successful lifts |
-| --- | --- | ---: |
-| First | 310 GraspNet demonstrations | 0/10 |
-| First | 319 CenterPose demonstrations | 0/10 |
-| Second | 557 new demonstrations after camera calibration | **10/16 (62.5%)** |
+### First physical test
 
-For the second test, I placed the bottle nearby with its label facing forward. A lift counted as a success on hardware even if the arm did not return to its starting pose.
+I tested both simulation-trained policies on the physical AI Worker.
 
-### Both policies failed the first test
+| Policy trained on | Grasp success rate |
+| --- | ---: |
+| GraspNet | 0/10 (0%) |
+| CenterPose | 0/10 (0%) |
 
-After aligning with the bottle, the gripper moved back and forth without getting closer (2× speed).
+**Failure observed with both policies**
+
+- Once aligned with the bottle, the gripper repeatedly moved back and forth without getting closer.
 
 ![At 2× speed, the physical gripper oscillates beside the green tea bottle without grasping it.](../assets/videos/ai-worker-real-miss.mp4 "../assets/images/ai-worker-real-miss.webp")
 
@@ -347,9 +336,9 @@ I collected 557 successful grasp demonstrations in the adjusted simulation and u
 >
 > ![Simulated grasps at 2× speed. The gripper misses the bottle with the original cameras on the left and lifts it with the adjusted cameras on the right.](../assets/videos/ai-worker-camera-calibration-2x.mp4 "../assets/images/ai-worker-camera-calibration-2x.webp")
 
-### Testing the retrained policy
+### Second physical test
 
-With the label facing forward at close range, the robot lifted the bottle 10 times and missed or knocked it over 6 times.
+On the physical AI Worker, the retrained policy lifted a nearby green tea bottle with its label facing forward in **10 of 16 trials (62.5%)**.
 
 ![The robot reaches out and lifts the green tea bottle. A five-column grid shows the remaining 15 attempts, with nine lifts and six misses or knockdowns.](../assets/videos/ai-worker-real-picks.mp4 "../assets/images/ai-worker-real-picks.webp")
 

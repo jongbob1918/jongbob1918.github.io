@@ -205,6 +205,42 @@ html[data-theme="dark"] .case-page { --text: #c9d0cd; --accent: var(--project-ac
 .demo-section .feature-media { border: 0; }
 .demo-hero .feature-media video { height: 100vh; height: 100dvh; max-height: none; object-fit: cover; }
 .demo-hero .feature-media video:fullscreen { object-fit: contain; }
+.demo-hero .feature-media:has(.hero-scroll)::before {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgb(0 0 0 / 38%));
+  pointer-events: none;
+}
+.hero-scroll {
+  position: absolute;
+  bottom: calc(30px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font: 500 14px/1.5 system-ui, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 12px #000b, 0 0 2px #0008;
+}
+.hero-scroll::after {
+  content: "";
+  display: block;
+  width: 2px;
+  height: 24px;
+  margin: 10px auto 0;
+  border-radius: 2px;
+  background: currentColor;
+  box-shadow: 0 1px 8px #0009;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-scroll:not(:hover, :focus-visible) { animation: hero-scroll 1.8s ease-in-out infinite; }
+}
+@keyframes hero-scroll {
+  0%, 100% { opacity: .75; }
+  50% { transform: translate(-50%, -5px); }
+}
 /* Keep the simulation panels on the right in view until the physical robot appears. */
 .demo-hero video[data-center-at]:not(.centered) { object-position: 100% center; }
 @media (max-aspect-ratio: 9/10) {

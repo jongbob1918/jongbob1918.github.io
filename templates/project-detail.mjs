@@ -29,7 +29,7 @@ const renderDemo = (demo, language) => {
     const label = demo.alt ? ` aria-label="${escapeHtml(demo.alt)}"` : '';
     const playback = demo.autoplay ? ' autoplay muted loop playsinline' : '';
     const centerAt = demo.centerAt > 0 ? ` data-center-at="${Number(demo.centerAt)}"` : '';
-    media = `<video${centerAt} controls preload="metadata"${playback}${poster}${label}><source src="${escapeHtml(demo.src)}">${language === 'ko' ? '이 브라우저는 동영상 재생을 지원하지 않습니다.' : 'Your browser does not support video playback.'}</video>`;
+    media = `<video${centerAt}${demo.autoplay ? '' : ' controls'} preload="metadata"${playback}${poster}${label}><source src="${escapeHtml(demo.src)}">${language === 'ko' ? '이 브라우저는 동영상 재생을 지원하지 않습니다.' : 'Your browser does not support video playback.'}</video>`;
   } else if (type === 'youtube') {
     media = `<div class="video-embed"><iframe src="${escapeHtml(demo.src)}" title="${escapeHtml(demo.title || demo.alt || (language === 'ko' ? '프로젝트 시연 영상' : 'Project demonstration video'))}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
   } else {
@@ -43,6 +43,9 @@ const renderDemo = (demo, language) => {
     }
   }
 
+  if (type === 'video' && demo.autoplay) {
+    media += `<a class="hero-scroll" href="#title-${language}" lang="en">Scroll to explore</a>`;
+  }
   const locale = type === 'video' ? ` data-language-content="${language}"${language === 'en' ? ' hidden' : ''}` : '';
   return `<section${locale} class="demo-section${type === 'video' ? ' demo-hero' : ' demo-inline'}" id="demo-${language}"><figure class="feature-media">${media}</figure></section>`;
 };
@@ -119,7 +122,7 @@ export const renderProjectDetail = (project, translations, sourceFile = `${proje
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-10">
+  <link rel="stylesheet" href="../styles.css?v=20261218-11">
 </head>
 <body data-page="project-detail" data-title-ko="${escapeHtml(translations.ko.title)} — Jongmyung Kim" data-title-en="${escapeHtml(translations.en.title)} — Jongmyung Kim" data-description-ko="${escapeHtml(translations.ko.description)}" data-description-en="${escapeHtml(translations.en.description)}">
   <div class="reading-progress" aria-hidden="true"></div>

@@ -359,10 +359,9 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
 .case-disclosure > summary h2 { min-width: 0; font-size: clamp(1.35rem, 2.5vw, 1.85rem); }
 .case-disclosure > summary:hover h2 { color: var(--accent); }
 .case-disclosure > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
-.case-disclosure-action { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; color: var(--muted); font-size: .72rem; }
-.case-disclosure-action::after { content: '+'; font-size: 1.2rem; }
-.case-disclosure[open] > summary .case-disclosure-action::after { content: '−'; }
-.case-disclosure:not([open]) > summary .when-open, .case-disclosure[open] > summary .when-closed { display: none; }
+.case-disclosure-action { flex: none; color: var(--accent); font-size: .8125rem; font-weight: 600; white-space: nowrap; }
+details:not([open]) > summary > .case-disclosure-action .when-open,
+details[open] > summary > .case-disclosure-action .when-closed { display: none; }
 .case-disclosure-body { padding-bottom: 26px; }
 .case-disclosure-body > :first-child { margin-top: 0; }
 .case-disclosure-body > :last-child { margin-bottom: 0; }
@@ -455,27 +454,18 @@ html:has(.image-lightbox[open]) { overflow: hidden; }
   font-weight: 600;
   cursor: pointer;
 }
-.case-info > summary::after {
-  content: "상세 보기";
+.case-info > summary > .case-disclosure-action {
   position: absolute;
   right: var(--info-padding);
   top: 50%;
   transform: translateY(-50%);
-  color: var(--accent);
-  font-size: .8125rem;
-  white-space: nowrap;
 }
-.case-info[open] > summary::after { content: "접기"; }
 [data-language-content="en"] .case-info > summary { padding-inline-end: calc(var(--info-padding) + 6.5em); }
-[data-language-content="en"] .case-info > summary::after { content: "Show details"; }
-[data-language-content="en"] .case-info[open] > summary::after { content: "Hide details"; }
 .case-info > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .case-subdisclosure { border-top: 1px solid var(--line); }
 .case-subdisclosure:last-child { border-bottom: 1px solid var(--line); }
 .case-subdisclosure > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; cursor: pointer; list-style: none; }
 .case-subdisclosure > summary::-webkit-details-marker { display: none; }
-.case-subdisclosure > summary::after { content: '+'; flex-shrink: 0; color: var(--muted); font-size: 1.1rem; }
-.case-subdisclosure[open] > summary::after { content: '−'; }
 .case-subdisclosure > summary h3 { margin: 0; min-width: 0; }
 .case-subdisclosure > summary:hover h3 { color: var(--accent); }
 .case-subdisclosure > summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 4px; }

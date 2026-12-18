@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import katex from 'katex';
-import { escapeHtml, renderProjectDetail } from '../templates/project-detail.mjs';
+import { escapeHtml, renderDisclosureAction, renderProjectDetail } from '../templates/project-detail.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const dataDirectory = join(root, 'project-data');
@@ -53,20 +53,21 @@ marked.use({ renderer: {
   blockquote({ text }) {
     const match = text.match(/^\[!info\]- +([^\n]+)\n([\s\S]*)$/);
     if (!match) return false;
-    return `<details class="case-info">\n<summary>${marked.parseInline(match[1])}</summary>\n${renderMarkdown(match[2])}</details>\n`;
+    const language = this.options.projectLanguage;
+    return `<details class="case-info">\n<summary>${marked.parseInline(match[1])}${renderDisclosureAction(language)}</summary>\n${renderMarkdown(match[2], language)}</details>\n`;
   },
 } });
 
-const renderMarkdown = source => marked.parse(source, { gfm: true, breaks: true });
+const renderMarkdown = (source, projectLanguage) => marked.parse(source, { gfm: true, breaks: true, projectLanguage });
 
 const plainText = markdown => marked.parseInline(markdown).replace(/<[^>]+>/g, '')
   .replace(/&(amp|lt|gt|quot|#39);/g, (_, entity) => ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'" })[entity]);
 
 // ## 절 본문을 ### 소절 단위로 나눠 목차용 id를 붙인다.
 // collapsible이면 소절마다 접는 상자로 감싸고, 첫 ### 앞의 글은 그대로 둔다.
-const renderSectionBody = (source, idPrefix, collapsible) => {
+const renderSectionBody = (source, idPrefix, collapsible, language) => {
   const subheadings = [...source.matchAll(/^###\s+(.+?)\s*$/gm)];
-  if (!subheadings.length) return { body: renderMarkdown(source), subsections: [] };
+  if (!subheadings.length) return { body: renderMarkdown(source, language), subsections: [] };
   const usedIds = new Set();
   const preamble = source.slice(0, subheadings[0].index).trim();
   const subsections = subheadings.map((heading, index) => {
@@ -78,16 +79,16 @@ const renderSectionBody = (source, idPrefix, collapsible) => {
     let suffix = 2;
     while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
     usedIds.add(id);
-    const content = renderMarkdown(source.slice(start, end).trim());
+    const content = renderMarkdown(source.slice(start, end).trim(), language);
     const html = collapsible ? `<details class="case-subdisclosure" id="${id}">
-<summary><h3>${marked.parseInline(title)}</h3></summary>
+<summary><h3>${marked.parseInline(title)}</h3>${renderDisclosureAction(language)}</summary>
 <div class="case-subdisclosure-body">${content}</div>
 </details>` : `<h3 id="${id}">${marked.parseInline(title)}</h3>
 ${content}`;
     return { id, title: plainText(title), html };
   });
   return {
-    body: (preamble ? renderMarkdown(preamble) : '') + subsections.map(subsection => subsection.html).join('\n'),
+    body: (preamble ? renderMarkdown(preamble, language) : '') + subsections.map(subsection => subsection.html).join('\n'),
     subsections: subsections.map(({ id, title }) => ({ id, title })),
   };
 };
@@ -109,7 +110,7 @@ const parseSections = (markdown, collapsible = false, language = 'ko') => {
     while (usedIds.has(id)) id = `${baseId}-${suffix++}`;
     usedIds.add(id);
 
-    return { id, title, ...renderSectionBody(source, `${language}-${id}`, collapsible) };
+    return { id, title, ...renderSectionBody(source, `${language}-${id}`, collapsible, language) };
   });
 };
 

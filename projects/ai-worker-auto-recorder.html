@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-16">
+  <link rel="stylesheet" href="../styles.css?v=20261218-17">
 </head>
 <body data-page="project-detail" data-title-ko="Autonomous Data Collection Pipeline with ROBOTIS AI Worker — Jongmyung Kim" data-title-en="Autonomous Data Collection Pipeline with ROBOTIS AI Worker — Jongmyung Kim" data-description-ko="모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터를 자동으로 수집하도록 딥러닝 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공 데이터를 저장하는 자율 데이터 수집 파이프라인을 구축했습니다." data-description-en="I combined deep learning for grasp pose estimation with rule-based motion planning so the ROBOTIS AI Worker could pick up objects and automatically save successful demonstrations for imitation learning and vision-language-action models.">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -45,7 +45,7 @@
           <p>ROBOTIS 오픈소스 위에 대상 선택부터 녹화 저장까지 이어지는 자동 수집 파이프라인을 추가했습니다.<br>사용자가 화면에서 원하는 물체를 클릭하면 파이프라인이 파지 자세와 이동 경로를 계산하고, 기존 Cyclo Control에 목표 자세를 전달합니다.<br>로봇이 물체를 집는 동안 카메라 영상과 로봇의 상태·동작을 기록하고, 파지에 성공한 시연만 저장합니다.</p>
 <p><img src="../assets/images/ai-worker-auto-record-pipeline.webp" alt="위쪽 파란 영역은 직접 구현한 4단계다. 웹 화면 캡처에서 병을 클릭하는 대상 선택, 점군 위 그리퍼로 표시한 파지 자세 결정, 경로 선으로 표시한 파지 동작 생성, 녹화 표시가 붙은 문서로 표시한 데이터 기록·저장이 이어진다. 아래 회색 영역은 ROBOTIS 기존 Cyclo Control·AI Worker·Cyclo Intelligence다. 파지 동작 생성이 Cyclo Control에 목표 자세를, 데이터 기록·저장이 Cyclo Intelligence에 녹화 시작·종료를 명령하며, 기존 입력이던 텔레오퍼레이션은 흐린 점선으로 표시했다"></p>
 <details class="case-info">
-<summary>ROS 2 노드·토픽 상세 구조</summary>
+<summary>ROS 2 노드·토픽 상세 구조<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
 <p><img src="../assets/images/ai-worker-auto-record-architecture.webp" alt="웹 화면 클릭이 cyclo_intelligence의 auto_recorder_node로 전달되고, grasp_server의 GraspNet 추론 결과로 ai_worker 컨트롤러가 8단계 파지 동작을 실행하며 cyclo_data가 센서·명령을 기록하는 상세 구조"></p>
 </details>
 <h3 id="ko-pipeline-data-collection">Data collection</h3>
@@ -73,7 +73,7 @@
 </tbody></table>
 </div>
 <details class="case-info">
-<summary>Data Quality: GraspNet vs CenterPose</summary>
+<summary>Data Quality: GraspNet vs CenterPose<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
 <h4>1. 파지 자세를 구하는 두 가지 방식</h4>
 <p><strong>GraspNet (GSNet)</strong><br>3차원 점군에서 그리퍼의 위치와 방향을 포함한 6자유도 파지 자세 예측<br>(그림 출처: GraspNet-1Billion 논문, Fang et al., CVPR 2020)</p>
 <p><img src="../assets/images/ai-worker-graspnet-architecture.webp" alt="GraspNet 구조도. 왼쪽 N×3 점군 입력이 Point Encoder·Decoder를 거쳐 M개 샘플 특징이 되고, ApproachNet이 물체 여부와 접근 방향 점수를 낸다. Group and Align으로 묶은 K개 원통 영역을 OperationNet과 ToleranceNet이 처리해 그리퍼 회전·폭·깊이와 허용 범위를 예측하고, Filtering 뒤 오른쪽 점군 위에 K′개 그리퍼 자세가 출력된다"></p>
@@ -169,7 +169,7 @@
 <p>기존 Cyclo Intelligence는 모델이 한 번에 예측한 관절 명령 16개를 한 묶음(청크)으로 처리합니다. 이전 청크를 실행하는 동안 다음 청크를 예측하고, 두 청크의 명령을 연결합니다.</p>
 <p><img src="../assets/images/ai-worker-inference-setup.webp" alt="GR00T 추론 흐름. GR00T N1.7(VLA)이 작업 지시와 관측값을 받아 15 Hz 간격의 관절 명령 16개를 한 청크로 예측한다. 파란 점선의 제어 루프가 L2 정렬로 접합 지점을 찾고, 100 Hz로 선형 보간한 뒤, 첫 0.2초를 선형 블렌딩한다. 결과 관절 명령은 100 Hz로 ROS 2를 거쳐 Isaac Lab의 AI Worker에 전달된다"></p>
 <details class="case-info">
-<summary>상세 작동방식</summary>
+<summary>상세 작동방식<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
 <p><strong>L2 정렬</strong><br>새 청크를 처음부터 쓰지 않고, 이전 청크의 마지막 명령과 관절값이 가장 가까운 스텝을 찾아 그다음부터 연결합니다.</p>
 <p><img src="../assets/images/ai-worker-chunk-alignment.webp" alt="시간순 명령 16개 중 이전 마지막 명령과 L2 거리가 가장 작은 6번을 찾고, 앞부분을 건너뛴 뒤 7번부터 연결하는 두 장면"></p>
 <p><strong>선형 보간</strong><br>15 Hz 명령 사이(약 66.7 ms)를 선형 보간해, 로봇에 100 Hz(10 ms 간격)로 보냅니다.</p>
@@ -210,7 +210,7 @@
 <h3 id="ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</h3>
 <p>모델 시연으로 학습한 정책에서 병에 접근할 때 손목이 떨리는 현상이 나타났습니다. 100 Hz로 보간하기 전부터 관절 명령이 급격히 바뀌는 구간이 있어, 각 청크에 Savitzky–Golay 필터를 먼저 적용했습니다.</p>
 <details class="case-info">
-<summary>청크 평활화 전/후 비교 분석</summary>
+<summary>청크 평활화 전/후 비교 분석<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
 <p><strong>파지실패 영상</strong></p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-failures-quad.webp" aria-label="GraspNet 재평가 실패 영상 네 개의 접근과 파지 시도 구간을 정상 속도로 동시에 보여주는 7초 영상. 왼쪽 위부터 p00 3회차, p06 1회차, p07 3회차, p22 2회차"><source src="../assets/videos/ai-worker-grasp-failures-quad.mp4" type="video/mp4"></video></p>
 <p><strong>같은 청크에 평활화 적용</strong></p>
@@ -290,7 +290,7 @@
 <p><img src="../assets/images/ai-worker-camera-comparison.png" alt="위는 보정 전, 아래는 보정 후의 왼손목·머리·오른손목 영상이다. 보정 후 머리 영상에서 테이블이 더 크게 보이고 양쪽 손목 영상에서 그리퍼가 더 많이 보인다."></p>
 <p>보정한 환경에서 파지 성공 시연 557개를 수집해 모델을 재학습했습니다.</p>
 <details class="case-info">
-<summary>상세 분석 및 개선 과정</summary>
+<summary>상세 분석 및 개선 과정<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
 <h4>카메라 화각과 자세 보정</h4>
 <p>머리 카메라는 위치와 방향을 바꾸고 화각을 좁혔습니다. 양쪽 손목 카메라는 위치를 유지한 채 방향을 바꾸고 화각을 넓혔습니다.</p>
 <div class="case-table-scroll"><table>
@@ -543,7 +543,7 @@
           <p>I extended the open-source software from ROBOTIS to automate data collection from target selection to saving the recording.<br>When a user clicks an object on screen, the pipeline calculates a grasp pose and motion path, then sends target poses to the existing Cyclo Control system.<br>During the grasp, the pipeline records camera images, robot states and actions. It saves only successful attempts.</p>
 <p><img src="../assets/images/ai-worker-auto-record-pipeline.webp" alt="The four stages I implemented appear in blue above the existing Cyclo Control system in gray. A click selects the bottle, a gripper marks the chosen pose in the point cloud, a path shows the planned motion and a recording icon marks the saved demonstration."></p>
 <details class="case-info">
-<summary>Robot Operating System 2 (ROS 2) nodes and topics</summary>
+<summary>Robot Operating System 2 (ROS 2) nodes and topics<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
 <p><img src="../assets/images/ai-worker-auto-record-architecture.webp" alt="A click reaches auto_recorder_node in cyclo_intelligence. The ai_worker controller uses GraspNet predictions from grasp_server to execute an eight-stage grasp while cyclo_data records sensor readings and commands."></p>
 </details>
 <h3 id="en-pipeline-data-collection">Data collection</h3>
@@ -571,7 +571,7 @@
 </tbody></table>
 </div>
 <details class="case-info">
-<summary>Data quality comparison of GraspNet and CenterPose</summary>
+<summary>Data quality comparison of GraspNet and CenterPose<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
 <h4>1. Two ways to determine a grasp pose</h4>
 <p><strong>GraspNet (GSNet)</strong><br>Predicts a six-degree-of-freedom grasp pose from a 3D point cloud, including the gripper’s position and orientation.<br>(Figure from the GraspNet-1Billion paper, Fang et al., CVPR 2020)</p>
 <p><img src="../assets/images/ai-worker-graspnet-architecture.webp" alt="The network encodes a point cloud, scores approach directions with ApproachNet and groups points into cylindrical regions for OperationNet and ToleranceNet."></p>
@@ -667,7 +667,7 @@
 <p>Cyclo Intelligence groups the 16 joint commands from each prediction into a chunk. It predicts the next chunk while executing the current one, then joins the two command sequences.</p>
 <p><img src="../assets/images/ai-worker-inference-setup.webp" alt="GR00T predicts 16 joint commands at 15 Hz from the instruction and observations. The control loop aligns, interpolates and blends the commands, then sends them to AI Worker in Isaac Lab at 100 Hz via ROS 2."></p>
 <details class="case-info">
-<summary>How the controller joins chunks</summary>
+<summary>How the controller joins chunks<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
 <p><strong>Alignment by Euclidean distance (L2)</strong><br>The controller finds the step in the new chunk whose joint values are closest to the previous chunk’s final command. It resumes at the following step.</p>
 <p><img src="../assets/images/ai-worker-chunk-alignment.webp" alt="Step 6 of 16 has the smallest Euclidean distance to the previous command. The controller skips through step 6 and resumes at step 7."></p>
 <p><strong>Linear interpolation</strong><br>The controller interpolates between 15 Hz commands about 66.7 ms apart and sends commands to the robot at 100 Hz, once every 10 ms.</p>
@@ -708,7 +708,7 @@
 <h3 id="en-sim-to-sim-baseline-wrist-jitter-and-chunk-smoothing">Wrist jitter and chunk smoothing</h3>
 <p>The wrist shook as the gripper approached the bottle. The joint commands already changed abruptly before interpolation to 100 Hz, so I applied a Savitzky–Golay filter to each predicted chunk first.</p>
 <details class="case-info">
-<summary>Comparison with and without chunk smoothing</summary>
+<summary>Comparison with and without chunk smoothing<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
 <p><strong>Failed grasps</strong></p>
 <p><video controls autoplay muted loop playsinline preload="metadata" poster="../assets/images/ai-worker-grasp-failures-quad.webp" aria-label="Four GraspNet attempts play together at normal speed for seven seconds. Clockwise from the top left are p00 trial 3, p06 trial 1, p22 trial 2 and p07 trial 3."><source src="../assets/videos/ai-worker-grasp-failures-quad.mp4" type="video/mp4"></video></p>
 <p><strong>Smoothing a single chunk</strong></p>
@@ -788,7 +788,7 @@
 <p><img src="../assets/images/ai-worker-camera-comparison.png" alt="Left wrist, head and right wrist views before calibration (top) and after (bottom). The table fills more of the head camera view and more of each gripper is visible in the wrist views."></p>
 <p>I collected 557 successful grasp demonstrations in the adjusted simulation and used them to retrain the policy.</p>
 <details class="case-info">
-<summary>Analysis and adjustments</summary>
+<summary>Analysis and adjustments<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">Show details</span><span class="when-open">Hide details</span></span></summary>
 <h4>Camera field of view and pose</h4>
 <p>I repositioned and rotated the head camera and narrowed its field of view. I rotated both wrist cameras and widened their fields of view while keeping their positions fixed.</p>
 <div class="case-table-scroll"><table>

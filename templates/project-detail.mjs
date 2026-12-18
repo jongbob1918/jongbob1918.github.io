@@ -4,9 +4,11 @@ export const escapeHtml = value => String(value).replace(/[&<>"']/g, character =
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
 })[character]);
 
+export const renderDisclosureAction = language => `<span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">${language === 'ko' ? '상세 보기' : 'Show details'}</span><span class="when-open">${language === 'ko' ? '접기' : 'Hide details'}</span></span>`;
+
 const renderSections = (sections, language, collapsible = false) => sections.map(section => collapsible ? `
         <details class="case-section case-disclosure" id="${escapeHtml(`${language}-${section.id}`)}">
-          <summary class="case-heading"><h2>${escapeHtml(section.title)}</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">${language === 'ko' ? '상세 펼치기' : 'Show details'}</span><span class="when-open">${language === 'ko' ? '접기' : 'Hide details'}</span></span></summary>
+          <summary class="case-heading"><h2>${escapeHtml(section.title)}</h2>${renderDisclosureAction(language)}</summary>
           <div class="case-disclosure-body">${section.body}</div>
         </details>` : `
         <section class="case-section" id="${escapeHtml(`${language}-${section.id}`)}">
@@ -124,7 +126,7 @@ export const renderProjectDetail = (project, translations, sourceFile = `${proje
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-16">
+  <link rel="stylesheet" href="../styles.css?v=20261218-17">
 </head>
 <body data-page="project-detail" data-title-ko="${escapeHtml(translations.ko.title)} — Jongmyung Kim" data-title-en="${escapeHtml(translations.en.title)} — Jongmyung Kim" data-description-ko="${escapeHtml(translations.ko.description)}" data-description-en="${escapeHtml(translations.en.description)}">
   <div class="reading-progress" aria-hidden="true"></div>

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-16">
+  <link rel="stylesheet" href="../styles.css?v=20261218-17">
 </head>
 <body data-page="project-detail" data-title-ko="궁능순찰로봇 — Jongmyung Kim" data-title-en="Royal heritage patrol robot — Jongmyung Kim" data-description-ko="고양 서오릉에서 화재와 쓰러진 사람을 탐지하는 순찰로봇의 자율주행 소프트웨어를 개발했습니다. 2 km 순찰 경로를 반복 주행할 수 있도록 장애물 인지와 주행 제어를 개선했습니다." data-description-en="Developed autonomous navigation software for a robot that patrols Seooreung in Goyang to detect fires and fallen people. Improved obstacle perception and motion control for repeated runs along a 2 km patrol route.">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -37,7 +37,7 @@
         <div class="case-layout">
           <article class="case-study">
         <details class="case-section case-disclosure" id="ko-system-setup">
-          <summary class="case-heading"><h2>System Setup</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <summary class="case-heading"><h2>System Setup</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><p>서오릉 순찰로에는 수림·잔디 구간과 경사·요철이 있는 흙길이 있습니다. 비가 오면 흙이 유실돼 지형도 달라집니다. 이 환경에서 위치 추정을 유지하며 2 km 순찰 경로를 반복 주행하도록 개발했습니다.</p>
 <p>바퀴형 이족 로봇에 로봇 소프트웨어 프레임워크인 ROS(Robot Operating System) 2와 자율주행 소프트웨어 Nav2(Navigation2)를 사용했습니다. 3D LiDAR(Light Detection and Ranging)와 카메라를 활용해 지도 작성·동시 위치 추정(SLAM, Simultaneous Localization and Mapping)과 자율주행을 수행했습니다.</p>
 <p>상위 주행 모듈이 속도 명령을 전달하면 강화학습 기반 하위 제어기가 바퀴형 이족 로봇의 이동을 제어하는 구조입니다. 상위 모듈에서는 여러 후보 주행 궤적을 평가해 속도 명령을 만드는 MPPI(Model Predictive Path Integral) 제어기를 사용했습니다.</p>
@@ -47,7 +47,7 @@
         </details>
 
         <details class="case-section case-disclosure" id="ko-challenge-1-야외환경에서의-위치-추정-틀어짐">
-          <summary class="case-heading"><h2>Challenge 1: 야외환경에서의 위치 추정 틀어짐</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <summary class="case-heading"><h2>Challenge 1: 야외환경에서의 위치 추정 틀어짐</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><h4>Problem</h4>
 <p>센서 데이터를 사전 지도와 맞추는 로컬 정합(Local Matching)이 수 m 앞의 위치에 잘못 맞거나 실패하는 경우가 있었습니다. 실패 후 지도 전체에서 위치를 다시 찾는 전역 위치 추정(Global Localization)도 올바른 후보를 찾기 어려웠고, 계산 부하가 커졌습니다.</p>
 <h4>Root Cause</h4>
@@ -63,7 +63,7 @@
         </details>
 
         <details class="case-section case-disclosure" id="ko-challenge-2-맵-전환-후-초기-위치-틀어짐">
-          <summary class="case-heading"><h2>Challenge 2: 맵 전환 후 초기 위치 틀어짐</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <summary class="case-heading"><h2>Challenge 2: 맵 전환 후 초기 위치 틀어짐</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><h4>Problem</h4>
 <p>지도를 분할한 뒤, 맵 전환 후 초기 위치를 정확히 지정하지 않으면 위치 추정이 어긋나는 문제가 발생했습니다.</p>
 <h4>Root Cause</h4>
@@ -76,7 +76,7 @@
         </details>
 
         <details class="case-section case-disclosure" id="ko-challenge-3-경사-단차-구간의-장애물-인지-한계">
-          <summary class="case-heading"><h2>Challenge 3: 경사·단차 구간의 장애물 인지 한계</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <summary class="case-heading"><h2>Challenge 3: 경사·단차 구간의 장애물 인지 한계</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><h4>Problem</h4>
 <p>경사로나 단차 구간에서 주행 가능한 지면까지 장애물로 인식하는 문제가 있었습니다.</p>
 <h4>Root Cause</h4>
@@ -87,7 +87,7 @@
         </details>
 
         <details class="case-section case-disclosure" id="ko-challenge-4-네비게이션-가감속-불안정">
-          <summary class="case-heading"><h2>Challenge 4: 네비게이션 가감속 불안정</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <summary class="case-heading"><h2>Challenge 4: 네비게이션 가감속 불안정</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><h4>Problem</h4>
 <p>강화학습 기반 하위 제어기는 로봇의 과거·현재 상태에 따라 반응하므로, 실제 속도가 상위 주행 모듈의 속도 명령과 다르게 나타났습니다. 특히 출발 시 로봇이 기울어지면서 급격하게 가속하는 현상이 있었습니다.</p>
 <h4>First Approach</h4>
@@ -102,7 +102,7 @@
         </details>
 
         <details class="case-section case-disclosure" id="ko-challenge-5-방문객을-고려한-안전-규칙">
-          <summary class="case-heading"><h2>Challenge 5: 방문객을 고려한 안전 규칙</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <summary class="case-heading"><h2>Challenge 5: 방문객을 고려한 안전 규칙</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><h4>Problem</h4>
 <p>기존 내비게이션 로직은 장애물이 많아도 회피 경로를 만들어 주행을 이어갔습니다. 서오릉에 방문객이 많은 시간대에는 로봇에 관심을 보이며 가까이 다가오거나 둘러싸는 사람들이 있었습니다. 사람의 움직임은 예측하기 어려워, 회피 주행을 하더라도 충돌할 수 있다고 판단했습니다.</p>
 <h4>Solution</h4>
@@ -111,7 +111,7 @@
         </details>
 
         <details class="case-section case-disclosure" id="ko-result">
-          <summary class="case-heading"><h2>Result</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 펼치기</span><span class="when-open">접기</span></span></summary>
+          <summary class="case-heading"><h2>Result</h2><span class="case-disclosure-action" aria-hidden="true"><span class="when-closed">상세 보기</span><span class="when-open">접기</span></span></summary>
           <div class="case-disclosure-body"><p>센서 기록을 재생해 위치 추정 설정과 지도 정합 결과를 확인한 뒤, 고양 서오릉의 2 km 순찰 경로에서 여러 차례 왕복 주행을 완료했습니다.</p>
 </div>
         </details>

@@ -11,11 +11,44 @@ const socialLinks = `
   </span>`;
 
 
+// Reuse the playing frame so the background needs no second video decoder.
+function addHeroBackdrop(video) {
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d', { alpha: false });
+  if (!context) return;
+  canvas.className = 'hero-backdrop';
+  canvas.setAttribute('aria-hidden', 'true');
+  video.before(canvas);
+
+  function paint() {
+    if (video.readyState < 2 || !video.offsetWidth) return;
+    const width = 96;
+    const height = Math.round(width * video.videoHeight / video.videoWidth);
+    if (canvas.width !== width || canvas.height !== height) {
+      canvas.width = width;
+      canvas.height = height;
+    }
+    context.drawImage(video, 0, 0, width, height);
+  }
+
+  let timer;
+  const visibility = new IntersectionObserver(([entry]) => {
+    clearInterval(timer);
+    if (entry.isIntersecting) {
+      paint();
+      timer = setInterval(paint, 100);
+    }
+  });
+  visibility.observe(video);
+  video.addEventListener('loadeddata', paint);
+}
+
 const isProjectDetail = document.body.dataset.page === 'project-detail';
 if (isProjectDetail) {
   const header = document.querySelector('.site-header');
   const heroes = document.querySelectorAll('.demo-hero video');
   for (const video of heroes) {
+    if (video.autoplay) addHeroBackdrop(video);
     const portrait = video.querySelector('source[media]');
     if (!portrait) continue;
     const landscapePoster = video.poster;

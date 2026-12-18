@@ -210,7 +210,25 @@ html[data-theme="dark"] .case-page { --text: #c9d0cd; --accent: var(--project-ac
   display: grid;
   place-items: center;
 }
+.demo-hero .hero-backdrop {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  filter: blur(4vmin) brightness(.52) saturate(1.2);
+  pointer-events: none;
+}
+.demo-hero .feature-media:has(.hero-backdrop)::after {
+  content: "";
+  position: absolute;
+  inset: 65% 0 0;
+  background: linear-gradient(transparent, rgb(6 12 25 / 65%));
+  pointer-events: none;
+}
 .demo-hero .feature-media video {
+  position: relative;
+  z-index: 1;
   height: auto;
   max-height: 100vh;
   max-height: 100dvh;
@@ -224,6 +242,7 @@ html[data-theme="dark"] .case-page { --text: #c9d0cd; --accent: var(--project-ac
 }
 .hero-scroll {
   position: absolute;
+  z-index: 1;
   bottom: calc(18px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);

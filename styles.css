@@ -204,18 +204,27 @@ html[data-theme="dark"] .case-page { --text: #c9d0cd; --accent: var(--project-ac
 .demo-inline { max-width: 1176px; margin-inline: auto; }
 .demo-section .feature-media { border: 0; }
 .demo-hero ~ .site-header { position: fixed; inset-inline: 0; }
-.demo-hero .feature-media video { height: 100vh; height: 100dvh; max-height: none; object-fit: cover; }
-.demo-hero .feature-media video:fullscreen { object-fit: contain; }
-.demo-hero .feature-media:has(.hero-scroll)::before {
-  content: "";
-  position: absolute;
-  inset: 55% 0 0;
-  background: linear-gradient(transparent, rgb(0 0 0 / 38%));
-  pointer-events: none;
+.demo-hero .feature-media {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+.demo-hero .feature-media video {
+  height: auto;
+  max-height: 100vh;
+  max-height: 100dvh;
+  object-fit: contain;
+}
+.demo-hero .feature-media:has(.hero-scroll) video:not(:fullscreen) {
+  max-height: calc(100vh - 92px - env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 92px - env(safe-area-inset-bottom));
+  /* Keep the scroll link below the footage even on short screens. */
+  margin-bottom: calc(84px + env(safe-area-inset-bottom));
 }
 .hero-scroll {
   position: absolute;
-  bottom: calc(30px + env(safe-area-inset-bottom));
+  bottom: calc(18px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   color: white;
@@ -241,11 +250,6 @@ html[data-theme="dark"] .case-page { --text: #c9d0cd; --accent: var(--project-ac
 @keyframes hero-scroll {
   0%, 100% { opacity: .75; }
   50% { transform: translate(-50%, -5px); }
-}
-/* Keep the simulation panels on the right in view until the physical robot appears. */
-.demo-hero video[data-center-at]:not(.centered) { object-position: 100% center; }
-@media (max-aspect-ratio: 9/10) {
-  .demo-hero video[data-center-at]:not(.centered) { object-position: 89% center; }
 }
 .demo-inline .feature-media :is(img, video) { max-height: calc(100svh - 64px); height: auto; object-fit: contain; }
 .demo-inline .video-embed { max-width: calc((100svh - 64px) * 16 / 9); margin-inline: auto; }

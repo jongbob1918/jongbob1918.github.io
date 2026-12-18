@@ -16,10 +16,18 @@ if (isProjectDetail) {
   const header = document.querySelector('.site-header');
   const heroes = document.querySelectorAll('.demo-hero video');
   for (const video of heroes) {
-    if (!video.dataset.centerAt) continue;
-    const updateCrop = () => video.classList.toggle('centered', video.currentTime >= Number(video.dataset.centerAt));
-    video.addEventListener('timeupdate', updateCrop);
-    video.addEventListener('seeked', updateCrop);
+    const portrait = video.querySelector('source[media]');
+    if (!portrait) continue;
+    const landscapePoster = video.poster;
+    const layout = window.matchMedia(portrait.media);
+    const updatePoster = () => { video.poster = layout.matches ? portrait.dataset.poster : landscapePoster; };
+    updatePoster();
+    layout.addEventListener('change', () => {
+      updatePoster();
+      const time = video.currentTime;
+      video.load();
+      video.addEventListener('loadedmetadata', () => { video.currentTime = time; }, { once: true });
+    });
   }
   if (header) {
     let lastY = window.scrollY;

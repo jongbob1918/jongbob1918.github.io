@@ -28,8 +28,10 @@ const renderDemo = (demo, language) => {
     const poster = demo.poster ? ` poster="${escapeHtml(demo.poster)}"` : '';
     const label = demo.alt ? ` aria-label="${escapeHtml(demo.alt)}"` : '';
     const playback = demo.autoplay ? ' autoplay muted loop playsinline' : '';
-    const centerAt = demo.centerAt > 0 ? ` data-center-at="${Number(demo.centerAt)}"` : '';
-    media = `<video${centerAt}${demo.autoplay ? '' : ' controls'} preload="metadata"${playback}${poster}${label}><source src="${escapeHtml(demo.src)}">${language === 'ko' ? '이 브라우저는 동영상 재생을 지원하지 않습니다.' : 'Your browser does not support video playback.'}</video>`;
+    const portrait = demo.portraitSrc
+      ? `<source media="(max-aspect-ratio: 1/1)" src="${escapeHtml(demo.portraitSrc)}" data-poster="${escapeHtml(demo.portraitPoster || demo.poster || '')}">`
+      : '';
+    media = `<video${demo.autoplay ? '' : ' controls'} preload="metadata"${playback}${poster}${label}>${portrait}<source src="${escapeHtml(demo.src)}">${language === 'ko' ? '이 브라우저는 동영상 재생을 지원하지 않습니다.' : 'Your browser does not support video playback.'}</video>`;
   } else if (type === 'youtube') {
     media = `<div class="video-embed"><iframe src="${escapeHtml(demo.src)}" title="${escapeHtml(demo.title || demo.alt || (language === 'ko' ? '프로젝트 시연 영상' : 'Project demonstration video'))}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`;
   } else {
@@ -122,7 +124,7 @@ export const renderProjectDetail = (project, translations, sourceFile = `${proje
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-12">
+  <link rel="stylesheet" href="../styles.css?v=20261218-13">
 </head>
 <body data-page="project-detail" data-title-ko="${escapeHtml(translations.ko.title)} — Jongmyung Kim" data-title-en="${escapeHtml(translations.en.title)} — Jongmyung Kim" data-description-ko="${escapeHtml(translations.ko.description)}" data-description-en="${escapeHtml(translations.en.description)}">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -135,7 +137,7 @@ export const renderProjectDetail = (project, translations, sourceFile = `${proje
     ${renderLocalizedProject(translations.ko, project, 'ko')}
     ${renderLocalizedProject(translations.en, project, 'en')}
   </main>
-  <script src="../script.js?v=20261218-9"></script>
+  <script src="../script.js?v=20261218-10"></script>
 </body>
 </html>
 `;

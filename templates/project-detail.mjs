@@ -42,7 +42,7 @@ const renderDemo = (demo, language) => {
     }
   }
 
-  return `<section class="demo-section" id="demo-${language}"><figure class="feature-media">${media}</figure></section>`;
+  return `<section class="demo-section${type === 'video' ? '' : ' demo-inline'}" id="demo-${language}"><figure class="feature-media">${media}</figure></section>`;
 };
 
 const renderOverview = overview => overview.split(/\n\s*\n/).map(paragraph => {
@@ -65,8 +65,10 @@ const renderToc = (project, language) => {
     items.push(`<li><a href="#${escapeHtml(`${language}-${section.id}`)}">${escapeHtml(section.title)}</a>${children}</li>`);
   }
   if (items.length < 2) return '';
-  const label = language === 'ko' ? '목차' : 'On this page';
-  return `<nav class="case-toc" aria-label="${label}"><ol>${items.join('')}</ol></nav>`;
+  items.unshift(`<li><a href="#title-${language}">${language === 'ko' ? '제목' : 'Title'}</a></li>`);
+  const label = language === 'ko' ? '목차' : 'Contents';
+  return `<button class="toc-toggle" type="button" aria-controls="toc-${language}" aria-expanded="false">${label}</button>
+      <nav id="toc-${language}" class="case-toc" aria-label="${label}"><ol>${items.join('')}</ol></nav>`;
 };
 
 const renderLocalizedProject = (project, sharedProject, language) => {
@@ -77,19 +79,18 @@ const renderLocalizedProject = (project, sharedProject, language) => {
   const repositoryLabel = language === 'ko' ? `${sharedProject.shortName} GitHub 저장소 열기` : `Open the ${sharedProject.shortName} GitHub repository`;
   const demo = project.demo ?? sharedProject.demo;
   return `<div class="project-language" data-language-content="${language}"${language === 'en' ? ' hidden' : ''}>
-    <header class="project-header">
-      <h1>${escapeHtml(project.title)}</h1>
-      <div class="meta">${project.context ? `<span><strong>${contextLabel}:</strong> ${escapeHtml(project.context)}</span>` : ''}${project.team ? `<span><strong>${teamLabel}:</strong> ${escapeHtml(project.team)}</span>` : ''}${project.period ? `<span><strong>${periodLabel}:</strong> ${escapeHtml(project.period)}</span>` : ''}${project.role ? `<span><strong>${roleLabel}:</strong> ${escapeHtml(project.role)}</span>` : ''}</div>
-      ${sharedProject.skills.length ? `<p class="project-skills">${sharedProject.skills.map(skill => `<span>${escapeHtml(skill)}</span>`).join('')}</p>` : ''}
-      ${sharedProject.repository ? `<a class="project-repository" href="${escapeHtml(sharedProject.repository)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(repositoryLabel)}">${githubIcon}</a>` : ''}${project.links?.length ? `
-      <p class="project-links">${project.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : ''}
-    </header>
-
     ${renderDemo(demo, language)}
 
-    <div class="project-body">
+    <div class="wrap project-body">
       ${renderToc(project, language)}
       <div class="project-main">
+        <header class="project-header" id="title-${language}">
+          <h1>${escapeHtml(project.title)}</h1>
+          <div class="meta">${project.context ? `<span><strong>${contextLabel}:</strong> ${escapeHtml(project.context)}</span>` : ''}${project.team ? `<span><strong>${teamLabel}:</strong> ${escapeHtml(project.team)}</span>` : ''}${project.period ? `<span><strong>${periodLabel}:</strong> ${escapeHtml(project.period)}</span>` : ''}${project.role ? `<span><strong>${roleLabel}:</strong> ${escapeHtml(project.role)}</span>` : ''}</div>
+          ${sharedProject.skills.length ? `<p class="project-skills">${sharedProject.skills.map(skill => `<span>${escapeHtml(skill)}</span>`).join('')}</p>` : ''}${sharedProject.repository ? `
+          <a class="project-repository" href="${escapeHtml(sharedProject.repository)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(repositoryLabel)}">${githubIcon}</a>` : ''}${project.links?.length ? `
+          <p class="project-links">${project.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : ''}
+        </header>
         ${project.overview ? `<section class="project-overview" id="overview-${language}">
           <div class="case-heading"><h2>${language === 'ko' ? '개요' : 'Overview'}</h2></div>
           ${renderOverview(project.overview)}${renderOverviewNote(project.overviewNote)}
@@ -116,17 +117,17 @@ export const renderProjectDetail = (project, translations, sourceFile = `${proje
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-8">
+  <link rel="stylesheet" href="../styles.css?v=20261218-9">
 </head>
 <body data-page="project-detail" data-title-ko="${escapeHtml(translations.ko.title)} — Jongmyung Kim" data-title-en="${escapeHtml(translations.en.title)} — Jongmyung Kim" data-description-ko="${escapeHtml(translations.ko.description)}" data-description-en="${escapeHtml(translations.en.description)}">
   <div class="reading-progress" aria-hidden="true"></div>
   <header class="site-header"><div class="wrap header-inner"><a class="name" href="../index.html">Jongmyung Kim</a><button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button><nav class="nav" aria-label="주요 메뉴"><a href="../index.html#profile" data-copy-ko="소개" data-copy-en="About">About</a><a href="../index.html#key-projects">Projects</a><a href="../index.html#about">Background</a></nav></div></header>
 
-  <main class="wrap case-page">
+  <main class="case-page">
     ${renderLocalizedProject(translations.ko, project, 'ko')}
     ${renderLocalizedProject(translations.en, project, 'en')}
   </main>
-  <script src="../script.js?v=20261218-6"></script>
+  <script src="../script.js?v=20261218-7"></script>
 </body>
 </html>
 `;

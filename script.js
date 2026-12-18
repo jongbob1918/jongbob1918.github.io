@@ -274,6 +274,12 @@ if (categoryRoot) {
 
 bindMediaSequences();
 
+document.querySelectorAll('.toc-toggle').forEach(button => {
+  button.addEventListener('click', () => {
+    button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') !== 'true');
+  });
+});
+
 const progress = document.querySelector('.reading-progress');
 const tocs = [...document.querySelectorAll('.case-toc')].map(toc => {
   const links = [...toc.querySelectorAll('a[href^="#"]')];
@@ -330,10 +336,11 @@ const updateToc = () => {
   }
 };
 
-tocs.forEach(({ links, targets }) => links.forEach((link, index) => link.addEventListener('click', event => {
+tocs.forEach(({ toc, links, targets }) => links.forEach((link, index) => link.addEventListener('click', event => {
   const target = targets[index];
   if (!target) return;
   event.preventDefault();
+  toc.previousElementSibling.setAttribute('aria-expanded', 'false');
   revealTarget(target);
   pinnedTarget = target;
   target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });

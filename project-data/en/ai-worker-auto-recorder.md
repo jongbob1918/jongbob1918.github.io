@@ -120,7 +120,7 @@ Task — Pick up the green tea bottle on the table.
 
 ## GR00T training and inference
 
-### Two policies trained on different grasp demonstrations
+### Training
 
 I trained the same model separately on each dataset to see how differences in the demonstrated grasp poses affected the learned motion.
 

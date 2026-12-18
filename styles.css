@@ -591,8 +591,8 @@ html[data-theme="dark"] .organization-title { color: var(--category-dark-color, 
 .side-project-list .project-text-only .project-copy { margin-top: 0; padding-top: 18px; }
 
 .profile-overview { padding: 52px 0 24px; }
-.profile-overview-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 18px 44px; align-items: center; }
-.profile-overview .profile-photo { grid-row: span 2; align-self: start; width: 200px; margin: 0; }
+.profile-overview-grid { display: grid; grid-template-columns: 31fr minmax(0, 112fr); gap: 18px 44px; align-items: center; }
+.profile-overview .profile-photo { grid-row: span 2; width: 100%; margin: 0; }
 .profile-identity h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); letter-spacing: -.04em; }
 .profile-identity { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
 .profile-identity h1, .profile-identity .profile-role { width: 100%; text-align: left; margin-left: 0; padding-left: 0; }

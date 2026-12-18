@@ -32,6 +32,7 @@ overview: |-
 
 demo:
   type: video
+  hero: true
   src: ../assets/videos/ai-worker-auto-record-hero.mp4
   poster: ../assets/images/ai-worker-auto-record-hero-poster.webp
   autoplay: true

@@ -16,7 +16,9 @@ const renderSections = (sections, language, collapsible = false) => sections.map
           ${section.body}
         </section>`).join('\n');
 
-const renderDemo = (demo, language) => {
+const hasHero = project => project.demo?.type === 'video' && project.demo.hero === true;
+
+const renderDemo = (demo, language, hero = false) => {
   if (!demo?.src) return '';
 
   const type = demo.type || 'image';
@@ -47,11 +49,11 @@ const renderDemo = (demo, language) => {
     }
   }
 
-  if (type === 'video' && demo.autoplay) {
+  if (hero && demo.autoplay) {
     media += `<a class="hero-scroll" href="#title-${language}" lang="en">Scroll to explore</a>`;
   }
-  const locale = type === 'video' ? ` data-language-content="${language}"${language === 'en' ? ' hidden' : ''}` : '';
-  return `<section${locale} class="demo-section${type === 'video' ? ' demo-hero' : ' demo-inline'}" id="demo-${language}"><figure class="feature-media">${media}</figure></section>`;
+  const locale = hero ? ` data-language-content="${language}"${language === 'en' ? ' hidden' : ''}` : '';
+  return `<section${locale} class="demo-section${hero ? ' demo-hero' : ' demo-inline'}" id="demo-${language}"><figure class="feature-media">${media}</figure></section>`;
 };
 
 const renderOverview = overview => overview.split(/\n\s*\n/).map(paragraph => {
@@ -88,8 +90,6 @@ const renderLocalizedProject = (project, sharedProject, language) => {
   const repositoryLabel = language === 'ko' ? `${sharedProject.shortName} GitHub 저장소 열기` : `Open the ${sharedProject.shortName} GitHub repository`;
   const demo = project.demo ?? sharedProject.demo;
   return `<div class="project-language" data-language-content="${language}"${language === 'en' ? ' hidden' : ''}>
-${demo?.type === 'video' ? '' : `    ${renderDemo(demo, language)}`}
-
     <div class="wrap project-body">
       ${renderToc(project, language)}
       <div class="project-main">
@@ -100,6 +100,7 @@ ${demo?.type === 'video' ? '' : `    ${renderDemo(demo, language)}`}
           <a class="project-repository" href="${escapeHtml(sharedProject.repository)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(repositoryLabel)}">${githubIcon}</a>` : ''}${project.links?.length ? `
           <p class="project-links">${project.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : ''}
         </header>
+${hasHero(sharedProject) ? '' : `        ${renderDemo(demo, language)}`}
         ${project.overview ? `<section class="project-overview" id="overview-${language}">
           <div class="case-heading"><h2>${language === 'ko' ? '개요' : 'Overview'}</h2></div>
           ${renderOverview(project.overview)}${renderOverviewNote(project.overviewNote)}
@@ -126,14 +127,14 @@ export const renderProjectDetail = (project, translations, sourceFile = `${proje
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-17">
+  <link rel="stylesheet" href="../styles.css?v=20261218-18">
 </head>
 <body data-page="project-detail" data-title-ko="${escapeHtml(translations.ko.title)} — Jongmyung Kim" data-title-en="${escapeHtml(translations.en.title)} — Jongmyung Kim" data-description-ko="${escapeHtml(translations.ko.description)}" data-description-en="${escapeHtml(translations.en.description)}">
   <div class="reading-progress" aria-hidden="true"></div>
-  ${['ko', 'en'].map(language => {
+  ${hasHero(project) ? ['ko', 'en'].map(language => {
     const demo = translations[language].demo ?? project.demo;
-    return demo?.type === 'video' ? `${renderDemo(demo, language)}\n  ` : '';
-  }).join('')}<header class="site-header${project.demo?.type === 'video' ? ' is-hidden' : ''}"><div class="wrap header-inner"><a class="name" href="../index.html">Jongmyung Kim</a><button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button><nav class="nav" aria-label="주요 메뉴"><a href="../index.html#profile" data-copy-ko="소개" data-copy-en="About">About</a><a href="../index.html#key-projects">Projects</a><a href="../index.html#about">Background</a></nav></div></header>
+    return `${renderDemo(demo, language, true)}\n  `;
+  }).join('') : ''}<header class="site-header${hasHero(project) ? ' is-hidden' : ''}"><div class="wrap header-inner"><a class="name" href="../index.html">Jongmyung Kim</a><button class="menu-toggle" type="button" aria-label="메뉴 열기" aria-expanded="false"><span></span></button><nav class="nav" aria-label="주요 메뉴"><a href="../index.html#profile" data-copy-ko="소개" data-copy-en="About">About</a><a href="../index.html#key-projects">Projects</a><a href="../index.html#about">Background</a></nav></div></header>
 
   <main class="case-page">
     ${renderLocalizedProject(translations.ko, project, 'ko')}

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-17">
+  <link rel="stylesheet" href="../styles.css?v=20261218-18">
 </head>
 <body data-page="project-detail" data-title-ko="Autonomous Data Collection Pipeline with ROBOTIS AI Worker — Jongmyung Kim" data-title-en="Autonomous Data Collection Pipeline with ROBOTIS AI Worker — Jongmyung Kim" data-description-ko="모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터를 자동으로 수집하도록 딥러닝 파지 추정 모델과 규칙 기반 모션 플래닝을 결합해, ROBOTIS AI Worker가 스스로 물체를 집고 성공 데이터를 저장하는 자율 데이터 수집 파이프라인을 구축했습니다." data-description-en="I combined deep learning for grasp pose estimation with rule-based motion planning so the ROBOTIS AI Worker could pick up objects and automatically save successful demonstrations for imitation learning and vision-language-action models.">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -20,8 +20,6 @@
 
   <main class="case-page">
     <div class="project-language" data-language-content="ko">
-
-
     <div class="wrap project-body">
       <button class="toc-toggle" type="button" aria-controls="toc-ko" aria-expanded="false">목차</button>
       <nav id="toc-ko" class="case-toc" aria-label="목차"><ol><li><a href="#title-ko">제목</a></li><li><a href="#overview-ko">개요</a></li><li><a href="#ko-pipeline">Pipeline</a><ol><li><a href="#ko-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#ko-gr00t-학습과-추론">GR00T 학습과 추론</a><ol><li><a href="#ko-gr00t-학습과-추론-training">Training</a></li><li><a href="#ko-gr00t-학습과-추론-inference">Inference</a></li></ol></li><li><a href="#ko-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#ko-sim-to-sim-baseline-시뮬레이션-파지-복귀-성공률">시뮬레이션 파지·복귀 성공률</a></li><li><a href="#ko-sim-to-sim-baseline-파지-시-떨림과-청크-평활화">파지 시 떨림과 청크 평활화</a></li></ol></li><li><a href="#ko-sim-to-real">Sim-to-Real</a><ol><li><a href="#ko-sim-to-real-1차-테스트">1차 테스트</a></li><li><a href="#ko-sim-to-real-원인-분석-visual-domain-gap">원인 분석 : Visual Domain Gap</a></li><li><a href="#ko-sim-to-real-2차-테스트">2차 테스트</a></li></ol></li><li><a href="#ko-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#ko-conclusions-and-next-steps-파지-후-초기-자세-복귀-실패">파지 후 초기 자세 복귀 실패</a></li><li><a href="#ko-conclusions-and-next-steps-물체에-따른-파지-모델-선택">물체에 따른 파지 모델 선택</a></li><li><a href="#ko-conclusions-and-next-steps-자동-수집과-제어의-한계">자동 수집과 제어의 한계</a></li></ol></li></ol></nav>
@@ -31,6 +29,7 @@
           <div class="meta"><span><strong>팀:</strong> 개인 프로젝트</span><span><strong>기간:</strong> 2026.09–11</span></div>
           <p class="project-skills"><span>ROS 2</span><span>Isaac Sim</span><span>GraspNet</span><span>CenterPose</span><span>GR00T</span><span>VLA</span><span>AI Worker</span></p>
         </header>
+
         <section class="project-overview" id="overview-ko">
           <div class="case-heading"><h2>개요</h2></div>
           <p class="lead">최근 피지컬 AI 분야에서는 VLA 모델과 모방학습을 통해 정교한 로봇 제어가 가능해졌습니다. 하지만 고품질 학습 데이터를 수동 텔레오퍼레이션으로 확보하는 데 막대한 비용과 시간이 소모됩니다.</p>
@@ -518,8 +517,6 @@
     </div>
   </div>
     <div class="project-language" data-language-content="en" hidden>
-
-
     <div class="wrap project-body">
       <button class="toc-toggle" type="button" aria-controls="toc-en" aria-expanded="false">Contents</button>
       <nav id="toc-en" class="case-toc" aria-label="Contents"><ol><li><a href="#title-en">Title</a></li><li><a href="#overview-en">Overview</a></li><li><a href="#en-pipeline">Pipeline</a><ol><li><a href="#en-pipeline-data-collection">Data collection</a></li></ol></li><li><a href="#en-gr00t-training-and-inference">GR00T training and inference</a><ol><li><a href="#en-gr00t-training-and-inference-training">Training</a></li><li><a href="#en-gr00t-training-and-inference-inference">Inference</a></li></ol></li><li><a href="#en-sim-to-sim-baseline">Sim-to-Sim Baseline</a><ol><li><a href="#en-sim-to-sim-baseline-grasp-and-return-success-in-simulation">Grasp-and-return success in simulation</a></li><li><a href="#en-sim-to-sim-baseline-wrist-jitter-and-chunk-smoothing">Wrist jitter and chunk smoothing</a></li></ol></li><li><a href="#en-sim-to-real">Sim-to-Real</a><ol><li><a href="#en-sim-to-real-first-physical-test">First physical test</a></li><li><a href="#en-sim-to-real-investigating-the-visual-domain-gap">Investigating the visual domain gap</a></li><li><a href="#en-sim-to-real-second-physical-test">Second physical test</a></li></ol></li><li><a href="#en-conclusions-and-next-steps">Conclusions and Next Steps</a><ol><li><a href="#en-conclusions-and-next-steps-failure-to-return-after-grasping">Failure to return after grasping</a></li><li><a href="#en-conclusions-and-next-steps-choosing-a-grasp-model-for-each-object">Choosing a grasp model for each object</a></li><li><a href="#en-conclusions-and-next-steps-limits-of-automated-data-collection-and-control">Limits of automated data collection and control</a></li></ol></li></ol></nav>
@@ -529,6 +526,7 @@
           <div class="meta"><span><strong>Team:</strong> Personal project</span><span><strong>Period:</strong> 2026.09–11</span></div>
           <p class="project-skills"><span>ROS 2</span><span>Isaac Sim</span><span>GraspNet</span><span>CenterPose</span><span>GR00T</span><span>VLA</span><span>AI Worker</span></p>
         </header>
+
         <section class="project-overview" id="overview-en">
           <div class="case-heading"><h2>Overview</h2></div>
           <p class="lead">Vision-language-action (VLA) models and imitation learning enable precise robot control. Collecting high-quality demonstrations by manually operating the robot is expensive and time-consuming.</p>

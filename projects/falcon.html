@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=20261218-7">
+  <link rel="stylesheet" href="../styles.css?v=20261218-8">
 </head>
 <body data-page="project-detail" data-title-ko="FALCON — 활주로 운항안전서비스 — Jongmyung Kim" data-title-en="FALCON — Runway Operational Safety Service — Jongmyung Kim" data-description-ko="지상 위험요소 탐지와 조류 충돌 위험 분석, 음성 안내로 관제사와 조종사를 지원하는 AI 운항안전서비스" data-description-en="An AI operational safety service supporting controllers and pilots through ground-hazard detection, bird-strike risk analysis, and voice guidance">
   <div class="reading-progress" aria-hidden="true"></div>
@@ -28,7 +28,7 @@
     <section class="demo-section" id="demo-ko"><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/lctXpBYrVsU" title="FALCON 지상 위험요소 관제 데모" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure></section>
 
     <div class="project-body">
-      <nav class="case-toc" aria-label="목차"><p class="case-toc-title">목차</p><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-위험요소-감지부터-경보까지의-서비스-흐름">위험요소 감지부터 경보까지의 서비스 흐름</a></li><li><a href="#ko-시스템-설계">시스템 설계</a></li><li><a href="#ko-초기-위험요소-객체탐지-모델-학습">초기 위험요소 객체탐지 모델 학습</a></li><li><a href="#ko-합성-실제-데이터를-결합한-모델-개선">합성·실제 데이터를 결합한 모델 개선</a></li><li><a href="#ko-학습-데이터별-탐지-성능">학습 데이터별 탐지 성능</a></li><li><a href="#ko-구역별-출입등급에-따른-위험-알림">구역별 출입등급에 따른 위험 알림</a></li><li><a href="#ko-카메라-영상에서-객체의-구역-판별">카메라 영상에서 객체의 구역 판별</a></li><li><a href="#ko-모형-환경에서-통합-시연">모형 환경에서 통합 시연</a></li></ol></nav>
+      <nav class="case-toc" aria-label="목차"><ol><li><a href="#overview-ko">개요</a></li><li><a href="#ko-위험요소-감지부터-경보까지의-서비스-흐름">위험요소 감지부터 경보까지의 서비스 흐름</a></li><li><a href="#ko-시스템-설계">시스템 설계</a></li><li><a href="#ko-초기-위험요소-객체탐지-모델-학습">초기 위험요소 객체탐지 모델 학습</a></li><li><a href="#ko-합성-실제-데이터를-결합한-모델-개선">합성·실제 데이터를 결합한 모델 개선</a></li><li><a href="#ko-학습-데이터별-탐지-성능">학습 데이터별 탐지 성능</a></li><li><a href="#ko-구역별-출입등급에-따른-위험-알림">구역별 출입등급에 따른 위험 알림</a></li><li><a href="#ko-카메라-영상에서-객체의-구역-판별">카메라 영상에서 객체의 구역 판별</a></li><li><a href="#ko-모형-환경에서-통합-시연">모형 환경에서 통합 시연</a></li></ol></nav>
       <div class="project-main">
         <section class="project-overview" id="overview-ko">
           <div class="case-heading"><h2>개요</h2></div>
@@ -107,7 +107,7 @@
     <section class="demo-section" id="demo-en"><figure class="feature-media"><div class="video-embed"><iframe src="https://www.youtube.com/embed/lctXpBYrVsU" title="FALCON ground-hazard monitoring demonstration" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></figure></section>
 
     <div class="project-body">
-      <nav class="case-toc" aria-label="On this page"><p class="case-toc-title">On this page</p><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-service-flow-from-hazard-detection-to-alerts">Service flow from hazard detection to alerts</a></li><li><a href="#en-system-design">System design</a></li><li><a href="#en-training-the-initial-hazard-detection-model">Training the initial hazard detection model</a></li><li><a href="#en-improving-the-model-with-mixed-training-data">Improving the model with mixed training data</a></li><li><a href="#en-detection-performance-by-training-data">Detection performance by training data</a></li><li><a href="#en-hazard-alerts-based-on-zone-access-levels">Hazard alerts based on zone access levels</a></li><li><a href="#en-identifying-an-object-s-zone-from-camera-footage">Identifying an object&#39;s zone from camera footage</a></li><li><a href="#en-demonstrating-the-integrated-system">Demonstrating the integrated system</a></li></ol></nav>
+      <nav class="case-toc" aria-label="On this page"><ol><li><a href="#overview-en">Overview</a></li><li><a href="#en-service-flow-from-hazard-detection-to-alerts">Service flow from hazard detection to alerts</a></li><li><a href="#en-system-design">System design</a></li><li><a href="#en-training-the-initial-hazard-detection-model">Training the initial hazard detection model</a></li><li><a href="#en-improving-the-model-with-mixed-training-data">Improving the model with mixed training data</a></li><li><a href="#en-detection-performance-by-training-data">Detection performance by training data</a></li><li><a href="#en-hazard-alerts-based-on-zone-access-levels">Hazard alerts based on zone access levels</a></li><li><a href="#en-identifying-an-object-s-zone-from-camera-footage">Identifying an object&#39;s zone from camera footage</a></li><li><a href="#en-demonstrating-the-integrated-system">Demonstrating the integrated system</a></li></ol></nav>
       <div class="project-main">
         <section class="project-overview" id="overview-en">
           <div class="case-heading"><h2>Overview</h2></div>

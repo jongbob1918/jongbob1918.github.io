@@ -25,10 +25,10 @@ $24 \times 24$ 크기의 흑백 고양이 사진을 예로 들어 봅시다.
 픽셀 576개의 밝기값을 왼쪽 위부터 한 행씩 읽어 입력 노드에 순서대로 하나씩 넣습니다.
 
 <figure class="motion-figure">
-<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-input.webp" aria-label="실제 고양이 사진을 흑백 픽셀 24행 24열로 바꾼 뒤 576개 값을 동시에 한 줄로 펼쳐 MLP의 입력 노드에 연결합니다.">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-input.webp" aria-label="실제 고양이 사진을 흑백 픽셀 24행 24열로 바꾼 뒤 576개 값을 가로 한 줄로 펼쳐 MLP의 입력 노드에 연결합니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/mlp-input.mp4" type="video/mp4" />
 </video>
-<img width="800" height="432" src="../../../../public/images/notes/cnn/mlp-input.webp" alt="고양이 사진의 픽셀값 576개를 세로로 펼쳐 입력층에 연결한 MLP 구조" />
+<img width="800" height="432" src="../../../../public/images/notes/cnn/mlp-input.webp" alt="고양이 사진의 픽셀값 576개를 가로 한 줄로 펼쳐 가운데를 생략하고 입력층에 연결한 MLP 구조" />
 </figure>
 
 ### 위치 불변성 학습의 어려움

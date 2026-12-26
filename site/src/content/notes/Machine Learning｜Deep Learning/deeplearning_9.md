@@ -27,7 +27,7 @@ $24 \times 24$ 크기의 흑백 고양이 사진을 예로 들어 봅시다.
 완전연결층에서는 각 은닉 노드가 576개의 입력 노드와 모두 연결됩니다.
 
 <figure class="motion-figure">
-<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-input.webp" aria-label="실제 고양이 사진을 흑백 픽셀 24행 24열로 바꾼 뒤 576개 값을 세로로 펼친 뒤 각 값을 오른쪽 같은 높이의 입력 노드로 옮깁니다.">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-input.webp" aria-label="고양이 사진의 흑백 픽셀을 24개 행으로 나눠 위에서부터 가로로 이어 붙입니다. 576개 값 중 가운데를 생략해 표시하고, 한 줄로 펼친 값을 시계 방향으로 90도 돌려 입력 노드에 연결합니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/mlp-input.mp4" type="video/mp4" />
 </video>
 </figure>

@@ -36,9 +36,15 @@ $24 \times 24$ 크기의 흑백 고양이 사진을 예로 들어 봅시다.
 
 고양이 귀 끝이 오른쪽으로 한 칸, 아래로 한 칸 움직이면 이 픽셀의 밝기값은 몇 번째 입력으로 들어갈까요?
 
-위 사진에서 귀 끝에 해당하는 9번째 입력을 기준으로 계산해 봅시다.
-한 행에 픽셀이 24개이므로 오른쪽으로 한 칸 가면 입력 번호가 1만큼, 아래로 한 칸 가면 24만큼 늘어납니다.
-따라서 귀 끝의 밝기값은 9번째 입력 $x_{9}$에서 34번째 입력 $x_{34}$로 옮겨갑니다.
+<figure class="motion-figure">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/ear-position.webp" aria-label="고양이 사진이 고정된 격자에서 오른쪽과 아래로 한 칸씩 움직입니다. 귀 끝이 9번에서 10번을 거쳐 34번으로 이동하면 같은 은닉 노드에 연결되는 가중치가 w₉에서 w₃₄로 바뀝니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/ear-position.mp4" type="video/mp4" />
+</video>
+<img width="800" height="432" src="../../../../public/images/notes/cnn/ear-position.webp" alt="24열 격자에서 귀 끝이 오른쪽으로 한 칸, 아래로 한 칸 이동하면 입력 번호가 9에서 34로 바뀝니다. 두 입력은 각각 가중치 w₉와 w₃₄를 통해 같은 은닉 노드에 연결됩니다." />
+</figure>
+
+한 행에 픽셀이 24개이므로 아래로 한 칸 이동하면 입력 번호가 24만큼 늘어납니다.
+귀 끝의 밝기값은 9번째 입력 $x_{9}$에서 34번째 입력 $x_{34}$로 옮겨갑니다.
 
 완전연결층에서는 각 연결의 가중치를 따로 학습합니다.
 그래서 같은 은닉 노드에서도 귀 끝의 밝기값에 이동 전에는 $w_{9}$를, 이동 후에는 $w_{34}$를 곱합니다.

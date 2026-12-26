@@ -114,11 +114,8 @@ function frame(t) {
   group(1 - ramp(1.6, 0.35));
   text(800, 68, "Image");
   close();
-  group(ramp(2, 0.4) * (1 - ramp(9.2, 0.3)));
+  group(ramp(2, 0.4));
   text(800 - 46 * turn, 68, "Flatten");
-  close();
-  group(ramp(9.5, 0.45));
-  text(754, 68, "Pixel values");
   close();
   group(1 - ramp(7.3, 0.55));
   text(800, 821, "24 × 24 = 576", 42);

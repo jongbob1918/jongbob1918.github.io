@@ -36,7 +36,7 @@ RGB 이미지에서는 픽셀 하나의 색을 빨강(R), 초록(G), 파랑(B) �
 고양이 사진을 $24 \times 24$ 크기의 회색조 이미지로 바꿔 봅시다.
 각 픽셀의 자리에 밝기값을 적으면 576개의 숫자가 **하나의 행렬**을 이룹니다.
 
-<img src="../../../../public/images/notes/cnn/pixel-values.gif" alt="고양이 사진 전체가 24×24 회색조 이미지로 바뀌고, 576개 픽셀이 각자의 위치에서 0부터 255 사이의 밝기값으로 바뀌어 행렬을 이룹니다." width="760" height="760" loading="lazy" />
+<img src="../../../../public/images/notes/cnn/pixel-values.gif" alt="고양이 사진 전체가 24×24 회색조 이미지로 바뀌고, 576개 픽셀이 각자의 위치에서 0부터 255 사이의 밝기값으로 바뀌어 행렬을 이룹니다." width="800" height="432" loading="lazy" />
 
 ## 2. 이미지 분류에서 완전연결층(FC Layer)의 한계
 

@@ -183,9 +183,6 @@ function frame(t) {
       1.5,
     );
   path("M60 192h480v480H60Z", "#bbb", 2);
-  group(numbers);
-  path("M60 192h80v20H60ZM460 652h80v20h-80Z", accent, 3);
-  close();
   path("M572 432h92m-14 -14l14 14 -14 14");
   close();
   group(nodes);
@@ -209,6 +206,7 @@ function frame(t) {
   layer(1254, hidden, 1484, outputs, op, "Output");
   group(hp);
   for (const y of hidden) circle(1254, y, 26);
+  text(1254, 821, "FC Layer", 42);
   close();
   group(op);
   for (const y of outputs) circle(1484, y, 27);

@@ -16,15 +16,22 @@ featured: false
 
 ## 2. 이미지 분류에서 MLP의 한계
 
-먼저 앞에서 공부한 MLP로 두 동물을 분류해 봅시다.
-사진의 픽셀값을 한 줄로 펼쳐 완전연결층(FC layer)에 입력하면 됩니다.
+먼저 [2장에서 살펴본 다층 퍼셉트론(MLP)](/notes/deep-learning/easy-deep-learning-ch02/#신경망의-핵심-요소)으로 고양이와 강아지를 분류해 봅시다.
+가로 10칸, 세로 8칸인 흑백 사진을 왼쪽 위부터 한 행씩 읽으면 픽셀값 80개가 한 줄로 이어집니다.
+이렇게 한 줄로 펼치는 과정을 **Flatten**이라고 합니다.
 
-그런데 사진 속 고양이가 오른쪽으로 이동하면 어떻게 될까요?
+고양이가 오른쪽 아래로 이동하면 귀 끝의 픽셀값은 어떤 가중치와 곱해질까요?
 
-<img src="../../../../public/images/notes/cnn/position.svg" alt="고양이가 왼쪽 위에서 오른쪽 아래로 이동해도 노란 상자 안의 귀 모양은 같습니다." width="640" height="216" />
+<picture style="display:block;margin-block:var(--reading-figure-gap)">
+  <source media="(prefers-reduced-motion: reduce)" srcset="../../../../public/images/notes/cnn/position.svg#still" />
+  <img style="display:block;margin:0 auto" src="../../../../public/images/notes/cnn/position.svg" alt="사진을 행마다 펼쳐 80개 입력으로 만듭니다. 귀 끝이 12번째에서 36번째 픽셀로 이동합니다. 같은 은닉 노드로 이어지는 두 경로에 각각 가중치 w₁₂와 w₃₆이 표시됩니다." width="800" height="432" />
+</picture>
 
-귀의 모양은 그대로인데 귀를 나타내는 픽셀의 위치가 달라졌습니다.
-FC 층의 노드 하나는 입력 위치마다 별도의 가중치를 사용합니다.
+귀 끝이 네 번째 행의 여섯 번째 칸으로 이동하면 36번째 입력이 됩니다.
+같은 은닉 노드에서도 이동 전에는 귀 끝의 픽셀값에 $w_{12}$를 곱하고, 이동 후에는 $w_{36}$을 곱합니다.
+귀가 움직여도 가중치는 각 입력 위치에 그대로 남습니다.
+
+완전연결층(FC layer)에서는 이 두 가중치를 따로 학습합니다.
 그래서 왼쪽 위에서 귀를 찾도록 학습한 가중치가 오른쪽 아래에도 자동으로 적용되지는 않습니다.
 
 사진이 커지면 필요한 가중치도 늘어납니다.

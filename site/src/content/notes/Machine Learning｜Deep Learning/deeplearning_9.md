@@ -24,6 +24,26 @@ featured: false
 
 먼저 이미지의 픽셀값을 완전연결층에 바로 입력하면 어떤 점이 불편할까요?
 
+#### 이미지는 픽셀 값으로 이루어진 행렬입니다
+
+RGB 이미지에서는 픽셀 하나의 색을 빨강(R), 초록(G), 파랑(B) 세 값으로 나타냅니다.
+각 픽셀의 자리에 빨강 값만 적으면 빨강 [채널](https://en.wikipedia.org/wiki/Channel_\(digital_image\))이 됩니다.
+초록과 파랑도 이렇게 나누면 RGB 이미지 한 장을 행렬 세 개로 표현할 수 있습니다.
+
+이 글에서 사용할 [회색조 이미지](https://en.wikipedia.org/wiki/Grayscale)는 밝기만 나타내므로 채널이 하나입니다.
+픽셀당 8비트를 쓰면 밝기값은 0(검은색)부터 255(흰색)까지입니다.
+
+고양이 사진을 $24 \times 24$ 크기의 회색조 이미지로 바꿔 봅시다.
+코 주변을 확대해 각 픽셀의 밝기값을 그 자리에 적으면 어떻게 될까요?
+
+<figure class="motion-figure">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/pixel-values.webp" aria-label="고양이 사진을 24×24 회색조 이미지로 바꾼 뒤 코 주변 4×4 영역을 확대합니다. 각 칸에 밝기값이 나타나고, 배경이 사라지면 같은 위치에 숫자만 남아 행렬을 이룹니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/pixel-values.mp4" type="video/mp4" />
+</video>
+</figure>
+
+사진 전체에 같은 방법을 적용하면 밝기값 576개가 **하나의 행렬**을 이룹니다.
+
 ## 2. 이미지 분류에서 완전연결층(FC Layer)의 한계
 
 #### 완전연결층의 이미지 입력 방식

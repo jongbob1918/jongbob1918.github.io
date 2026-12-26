@@ -40,20 +40,28 @@ featured: false
 
 ### 주변 픽셀 간의 관계를 학습하기 어려운 구조
 
-고양이 귀의 윤곽은 이웃한 픽셀의 밝기 차이로 찾을 수 있습니다.
-이미지에서는 대체로 가까운 픽셀끼리 연관성이 높습니다. 이를 **지역성**(Locality)이라고 합니다.
+이미지에서 물체를 분류하거나 특징을 추출하기 위해서는 픽셀 간의 관계를 통해 다양한 패턴을 학습해야 합니다.
 
-FC Layer의 각 은닉 노드는 픽셀 간 거리에 관계없이 모든 픽셀값을 입력받습니다.
-귀의 윤곽 같은 **지역적 특징**(Local Features)을 찾으려면 어떤 픽셀을 함께 봐야 하는지도 학습해야 합니다.
+예를 들어 고양이의 귀를 인식하기 위해서는 주변 픽셀들의 밝기 변화와 배열을 통해 선, 모서리, 경계 등의 특징을 추출해야 합니다.
 
-CNN의 합성곱층은 출력 하나를 계산할 때 필터(Filter)가 덮는 영역의 픽셀만 사용합니다.
-이처럼 이웃한 픽셀만 연결하는 방식을 **지역 연결**(Local Connectivity)이라고 합니다.
+일반적으로 이미지에서는 멀리 떨어진 픽셀보다 서로 인접한 픽셀 간의 연관성이 높은 경우가 많습니다. 이러한 특성을 **지역성**(Locality)이라고 합니다.
+
+하지만 FC Layer에서는 모든 입력 노드가 각 은닉 노드와 완전 연결되어 있기 때문에, 서로 인접한 픽셀과 멀리 떨어진 픽셀을 구분하지 않고 동일한 방식으로 연결합니다.
+
+따라서 이미지의 공간적 구조가 연결 방식에 반영되지 않으며, 주변 픽셀 간의 관계까지 학습을 통해 스스로 파악해야 합니다.
+
+이로 인해 **선, 모서리, 경계와 같은 지역적인 특징(Local Features)을 효율적으로 학습하기 어렵습니다.**
+
+CNN의 합성곱층에서는 필터(Filter)가 덮는 영역의 픽셀만 출력 한 칸에 연결합니다. 이를 **지역 연결**(Local Connectivity)이라고 합니다.
+완전연결층과 $3 \times 3$ 필터를 쓰는 합성곱층에서 출력 하나에 연결되는 픽셀의 범위를 비교해 봅시다.
 
 <figure class="motion-figure">
-<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/pixel-locality.webp" aria-label="같은 고양이 사진에서 값 하나를 계산할 때 쓰는 픽셀을 강조합니다. 왼쪽 완전연결층은 24×24 전체를 사용하고, 오른쪽 합성곱층은 귀 주변의 3×3 영역을 한 칸씩 오른쪽으로 옮깁니다.">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/pixel-locality.webp" aria-label="같은 24×24 고양이 사진에서 연결 범위를 비교합니다. 왼쪽 완전연결층은 어느 은닉 노드를 선택해도 사진 전체와 연결됩니다. 오른쪽 합성곱층은 옆 출력 칸을 선택할 때마다 귀 주변의 3×3 영역이 한 칸씩 오른쪽으로 이동합니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/pixel-locality.mp4" type="video/mp4" />
 </video>
 </figure>
+
+이를 통해 주변 픽셀 간의 공간적 관계를 효과적으로 학습할 수 있습니다.
 
 ### 이미지 크기에 따른 파라미터 수 급증
 

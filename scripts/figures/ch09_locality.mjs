@@ -2,7 +2,9 @@
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import sharp from "sharp";
-import { cat, dir } from "./ch09_cat.mjs";
+import { cat } from "./ch09_cat.mjs";
+
+const dir = "site/src/assets/diagrams/archive/cnn";
 
 const fps = 30, duration = 8;
 const cells = 24, pitch = 22, side = cells * pitch;

@@ -1,6 +1,8 @@
 // Run from the repository root with Node, sharp and Liberation Serif.
 import sharp from "sharp";
-import { cat, dir } from "./ch09_cat.mjs";
+import { cat } from "./ch09_cat.mjs";
+
+const dir = "site/src/assets/diagrams/archive/cnn";
 
 // One-based row-major positions in the 24 × 24 photo, not pixel intensities.
 const columns = 24, ear = 9, below = ear + columns;

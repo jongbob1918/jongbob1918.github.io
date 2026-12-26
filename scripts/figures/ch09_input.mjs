@@ -4,6 +4,8 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { cat, small, dir } from "./ch09_cat.mjs";
 const tones = await sharp(small).greyscale().raw().toBuffer();
+const values = [...tones.slice(0, 4), ...tones.slice(-4)];
+const accent = "#ffda84";
 const photo = (await sharp(cat).jpeg({ quality: 95 }).toBuffer()).toString(
   "base64",
 );
@@ -23,8 +25,11 @@ function frame(t) {
   const omit = ramp(5.15, 1.65),
     turn = ramp(7.3, 1.35);
   const show = ramp(8.65, 0.55),
-    input = ramp(9.25, 0.95);
-  const end = ramp(13.2, 0.4);
+    numbers = ramp(9.35, 0.6),
+    nodes = ramp(10.45, 0.45),
+    input = ramp(11.05, 1.1),
+    labels = ramp(12.15, 0.35);
+  const end = ramp(16.4, 0.4);
   let svg =
     '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="864"><rect width="1600" height="864" fill="black"/>';
   function group(op, transform = "") {
@@ -109,8 +114,11 @@ function frame(t) {
   group(1 - ramp(1.6, 0.35));
   text(800, 68, "Image");
   close();
-  group(ramp(2, 0.4));
+  group(ramp(2, 0.4) * (1 - ramp(9.2, 0.3)));
   text(800 - 46 * turn, 68, "Flatten");
+  close();
+  group(ramp(9.5, 0.45));
+  text(754, 68, "Pixel values");
   close();
   group(1 - ramp(7.3, 0.55));
   text(800, 821, "24 × 24 = 576", 42);
@@ -129,6 +137,7 @@ function frame(t) {
     gray,
     "translate(" + (800 - 46 * turn) + " 432) rotate(" + turn * 90 + ")",
   );
+  group(1 - numbers);
   for (let row = 0; row < 24; row++) {
     const left = (row - 11.5) * dx,
       y = (row - 11.5) * dy;
@@ -158,6 +167,7 @@ function frame(t) {
       }
     }
   }
+  close();
   if (omit > 0.9)
     for (let j = -1; j <= 1; j++)
       circle(j * 15, 0, 4 * (omit - 0.9) * 10, "white", "none", 0);
@@ -176,7 +186,12 @@ function frame(t) {
       1.5,
     );
   path("M60 192h480v480H60Z", "#bbb", 2);
+  group(numbers);
+  path("M60 192h80v20H60ZM460 652h80v20h-80Z", accent, 3);
+  close();
   path("M572 432h92m-14 -14l14 14 -14 14");
+  close();
+  group(nodes);
   text(1010, 68, "Input");
   close();
   function layer(x, rows, X, next, p, title) {
@@ -191,8 +206,8 @@ function frame(t) {
         );
     close();
   }
-  const hp = ramp(10.25, 0.85),
-    op = ramp(11.1, 0.8);
+  const hp = ramp(12.65, 0.85),
+    op = ramp(13.5, 0.8);
   layer(1010, scales, 1254, hidden, hp, "Hidden");
   layer(1254, hidden, 1484, outputs, op, "Output");
   group(hp);
@@ -201,27 +216,23 @@ function frame(t) {
   group(op);
   for (const y of outputs) circle(1484, y, 27);
   close();
-  group(show);
-  for (const [i, y] of scales.entries()) {
-    const k = i < 4 ? i : i + 568;
-    const v = Math.round(36 + tones[k] * 0.86);
-    path("M813 " + y + "h60m-12 -12l12 12 -12 12", "#ccc", 2.5);
-    circle(1010, y, 24, "black");
-    if (input > 0)
-      svg +=
-        '<rect x="' +
-        (734 + 256 * input) +
-        '" y="' +
-        (y - 20) +
-        '" width="40" height="40" rx="' +
-        20 * input +
-        '" fill="rgb(' +
-        [v, v, v] +
-        ')"/>';
-  }
+  group(nodes);
+  for (const y of scales) circle(1010, y, 32, "black");
   for (let i = -1; i <= 1; i++)
-    circle(754 + 256 * input, 432 + i * 15, 4, "white", "none", 0);
-  group(input);
+    circle(1010, 432 + i * 15, 4, "white", "none", 0);
+  close();
+  // Replace the squares in place, then send all eight values together.
+  group(numbers);
+  for (const [i, y] of scales.entries()) {
+    group(input);
+    text(754, y + 13, values[i], 40);
+    close();
+    text(mix(754, 1010, input), y + 13, values[i], 40, accent);
+  }
+  close();
+  group(labels);
+  for (const y of scales)
+    path("M813 " + y + "h60m-12 -12l12 12 -12 12", "#ccc", 2.5);
   for (const [y, n] of [
     [144, "₁"],
     [225, "₂"],
@@ -230,8 +241,7 @@ function frame(t) {
     text(920, y, "x" + n, 40);
   close();
   close();
-  close();
-  const restart = ramp(13.6, 0.4);
+  const restart = ramp(16.8, 0.4);
   picture(800, 576, restart);
   group(restart);
   text(800, 68, "Image");
@@ -239,7 +249,7 @@ function frame(t) {
   close();
   return sharp(Buffer.from(svg + "</svg>"));
 }
-await frame(12.5)
+await frame(15)
   .webp({ quality: 95 })
   .toFile(dir + "/mlp-input.webp");
 const video = spawn(
@@ -275,7 +285,7 @@ const video = spawn(
   { stdio: ["pipe", "ignore", "inherit"] },
 );
 const exit = once(video, "close");
-for (let i = 0; i < 420; i += 4) {
+for (let i = 0; i < 516; i += 4) {
   const frames = await Promise.all(
     [0, 1, 2, 3].map((offset) =>
       frame((i + offset) / 30)

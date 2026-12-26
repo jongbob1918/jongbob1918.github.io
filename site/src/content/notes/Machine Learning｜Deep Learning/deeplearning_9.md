@@ -32,13 +32,8 @@ featured: false
 이렇게 펼친 576개의 값을 완전연결층(Fully Connected Layer)에 입력합니다.
 각 은닉 노드는 576개의 입력값에 서로 독립적인 가중치를 하나씩 곱한 뒤, 그 합에 편향을 더합니다.
 
-<!-- 시각화 검토안 | 픽셀에서 밝기값으로
-한 줄로 펼친 픽셀을 세로로 돌린 뒤, 앞 네 칸과 끝 네 칸을 실제 밝기값 1, 0, 9, 20, …, 75, 85, 65, 55로 바꾼다.
-숫자가 각 입력 노드로 동시에 이동한 뒤 은닉층과의 연결선을 표시한다.
--->
-
 <figure class="motion-figure">
-<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-input.webp" aria-label="고양이 사진의 흑백 픽셀을 24개 행으로 나눠 위에서부터 가로로 이어 붙입니다. 576개 값 중 가운데를 생략해 표시하고, 한 줄로 펼친 값을 시계 방향으로 90도 돌려 입력 노드에 연결합니다.">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-input.webp" aria-label="24×24 흑백 고양이 사진을 한 줄로 펼쳐 세로로 돌립니다. 첫 네 픽셀과 마지막 네 픽셀을 밝기값 1, 0, 9, 20, …, 75, 85, 65, 55로 표시합니다. 숫자들이 각 입력 노드로 동시에 이동한 뒤 은닉층과의 연결선이 나타납니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/mlp-input.mp4" type="video/mp4" />
 </video>
 </figure>

@@ -132,8 +132,13 @@ function frame(t, poster = false) {
         ? "9 + 1 = 10"
         : "9 + 1 + 24 = 34";
   text(352, 814, calc, 43, white, grid);
-  for (const y0 of [148, 302, 548, 702])
-    path("M968 " + y0 + "L1440 425", "#505456", 2.5);
+  const hidden = [216, 324, 432, 540, 648];
+  const target = hidden[2];
+  for (const y0 of [148, 302, 548, 702]) {
+    for (const y1 of hidden) {
+      path(`M968 ${y0}L1440 ${y1}`, "#45494c", 2);
+    }
+  }
   for (const [y0, label] of [
     [148, "x₁"],
     [702, "x₅₇₆"],
@@ -178,16 +183,19 @@ function frame(t, poster = false) {
       3,
       op * ease((progress - 0.8) / 0.2),
     );
-    path("M968 " + cy + "L1440 425", mint, 4, op, reveal(weight * 0.38));
+    path(`M968 ${cy}L1440 ${target}`, mint, 4, op, reveal(weight * 0.38));
     circle(968, cy, 26, "black", gray);
     circle(968, cy, 26, "#163a34", mint, op * progress);
     text(862, cy - 19, "x" + num, 43, gray);
     text(862, cy - 19, "x" + num, 43, mint, op * progress);
-    const ty = cy === 302 ? 331 : 530;
-    text(1204, ty, "w" + num, 46, gray);
-    text(1204, ty, "w" + num, 46, mint, op * weight);
+    const ty = cy === 302 ? 386 : 483;
+    s += `<rect x="1192" y="${ty - 34}" width="86" height="51" rx="10" fill="black"/>`;
+    text(1235, ty, "w" + num, 46, gray);
+    text(1235, ty, "w" + num, 46, mint, op * weight);
   }
-  circle(1440, 425, 43, "black", white);
+  for (const y1 of hidden) {
+    circle(1440, y1, 26, "#171717", white);
+  }
   return sharp(Buffer.from(s + "</svg>"));
 }
 await frame(8, true)
@@ -226,12 +234,15 @@ const video = spawn(
   { stdio: ["pipe", "ignore", "inherit"] },
 );
 const exit = once(video, "close");
-for (let i = 0; i < 360; i++) {
-  const rgb = await frame(i / 30)
-    .removeAlpha()
-    .raw()
-    .toBuffer();
-  if (!video.stdin.write(rgb)) await once(video.stdin, "drain");
+for (let i = 0; i < 360; i += 4) {
+  const frames = await Promise.all(
+    [0, 1, 2, 3].map((offset) =>
+      frame((i + offset) / 30).removeAlpha().raw().toBuffer(),
+    ),
+  );
+  for (const rgb of frames) {
+    if (!video.stdin.write(rgb)) await once(video.stdin, "drain");
+  }
 }
 video.stdin.end();
 if ((await exit)[0]) throw Error("ffmpeg failed");

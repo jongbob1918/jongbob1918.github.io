@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 224" font-family="Arial, sans-serif" text-anchor="middle" fill="#23324a">
+  <defs>
+    <path id="arrow" d="M-10 0H10M5-5l5 5-5 5" stroke="#78879b" stroke-width="2" fill="none"/>
+    <g id="maps" stroke="currentColor" stroke-width="1.6">
+      <rect x="-21" y="-33" width="54" height="54" rx="3"/>
+      <rect x="-27" y="-27" width="54" height="54" rx="3"/>
+      <rect x="-33" y="-21" width="54" height="54" rx="3"/>
+      <path d="M-15-21V33M3-21V33M-33-3H21M-33 15H21" opacity=".45"/>
+    </g>
+    <g id="nodes">
+      <circle cy="-30" r="6"/><circle cy="-14" r="6"/>
+      <circle cy="-4" r="1.6"/><circle r="1.6"/><circle cy="4" r="1.6"/>
+      <circle cy="14" r="6"/><circle cy="30" r="6"/>
+    </g>
+  </defs>
+  <rect width="800" height="224" rx="14" fill="#f8fafc"/>
+  <g font-size="17" font-weight="bold">
+    <text x="52" y="30">Input</text>
+    <text x="166" y="30" fill="#175db3">C1</text>
+    <text x="270" y="30" fill="#087564">S2</text>
+    <text x="374" y="30" fill="#175db3">C3</text>
+    <text x="475" y="30" fill="#087564">S4</text>
+    <text x="572" y="30" fill="#175db3">C5</text>
+    <text x="658" y="30" fill="#7445ad">F6</text>
+    <text x="746" y="30">Output</text>
+  </g>
+  <g transform="translate(0 87)">
+    <rect x="17" y="-35" width="70" height="70" rx="5" fill="white" stroke="#a9b6c8"/>
+    <path d="M39-15 Q66-30 65-15 Q64-7 49-2 Q73-8 59 12 Q47 27 35 17" fill="none" stroke="#23324a" stroke-width="5" stroke-linecap="round"/>
+    <use xlink:href="#arrow" x="109"/>
+    <g color="#256bc1" fill="#dcecff">
+      <use xlink:href="#maps" x="166"/>
+      <use xlink:href="#maps" transform="translate(374 0) scale(.72)"/>
+    </g>
+    <g color="#098571" fill="#c8f4e8">
+      <use xlink:href="#maps" transform="translate(270 0) scale(.8)"/>
+      <use xlink:href="#maps" transform="translate(475 0) scale(.56)"/>
+    </g>
+    <use xlink:href="#arrow" x="220"/><use xlink:href="#arrow" x="322"/>
+    <use xlink:href="#arrow" x="426"/><use xlink:href="#arrow" x="526"/>
+    <use xlink:href="#arrow" x="615"/><use xlink:href="#arrow" x="700"/>
+    <use xlink:href="#nodes" x="572" fill="#256bc1"/>
+    <use xlink:href="#nodes" x="658" fill="#8551c4"/>
+    <use xlink:href="#nodes" x="746"/>
+  </g>
+  <g font-size="16">
+    <text x="52" y="151">32×32</text><text x="166" y="151">6 × 28×28</text>
+    <text x="270" y="151">6 × 14×14</text><text x="374" y="151">16 × 10×10</text>
+    <text x="475" y="151">16 × 5×5</text><text x="572" y="151">120</text>
+    <text x="658" y="151">84</text><text x="746" y="151">10</text>
+  </g>
+  <path d="M22 172H778" stroke="#dce3ec"/>
+  <g font-size="16" text-anchor="start">
+    <circle cx="131" cy="198" r="6" fill="#256bc1"/><text x="145" y="204">Convolution</text>
+    <circle cx="324" cy="198" r="6" fill="#098571"/><text x="338" y="204">Subsampling</text>
+    <circle cx="524" cy="198" r="6" fill="#8551c4"/><text x="538" y="204">Fully connected</text>
+  </g>
+</svg>

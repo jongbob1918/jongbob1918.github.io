@@ -113,6 +113,17 @@ MLP의 완전연결층에서 은닉 노드 하나는 사진 전체의 픽셀값�
 귀 끝이 필터의 위쪽 가운데 칸에 오면 사진 속 위치가 달라도 같은 가중치 $k_2$가 곱해집니다.
 이처럼 필터의 가중치를 여러 위치에서 그대로 사용하는 것을 **가중치 공유**(Weight Sharing)라고 합니다.
 
+귀 끝이 9번에서 21번으로 옮겨가면 필터의 출력은 어떻게 될까요?
+예시로 각 행에서 가운데 픽셀값과 왼쪽 픽셀값의 차이를 구한 뒤, 세 행의 차이를 더하는 필터를 써 봅시다.
+
+<figure class="motion-figure">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/weight-sharing.webp" aria-label="고양이 귀 끝이 9번에 있을 때와 21번에 있을 때의 3×3 영역을 확대합니다. 같은 필터로 각 행의 가운데 값에서 왼쪽 값을 빼면 두 위치 모두 60, 8, 16이 나오고 합은 84입니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/weight-sharing.mp4" type="video/mp4" />
+</video>
+</figure>
+
+사진을 옮겨도 귀 주변의 밝기와 배열은 그대로여서 **같은 값이 다른 위치에서 나옵니다.**
+
 ## 3. CNN의 구성
 
 손글씨 숫자 분류를 위해 개발된 초기 CNN 아키텍처인 [LeNet-5](https://doi.org/10.1109/5.726791)를 예로 들어 봅시다.

@@ -4,25 +4,25 @@ import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { dir, cat, pixels } from "./ch09_cat.mjs";
 const mint = "#83efda",
+  gold = "#ffda84",
   white = "#f5f5f5",
   gray = "#92979b";
 function ease(x) {
   x = Math.min(1, Math.max(0, x));
   return x * x * (3 - 2 * x);
 }
+const first = 9, distance = 12, last = first + distance;
+const cellX = n => 64 + (n - 0.5) * 24;
+const subscript = n => String(n).replace(/\d/g, d => "₀₁₂₃₄₅₆₇₈₉"[d]);
+
 function frame(t, poster = false) {
   const ramp = (start, duration) => ease((t - start) / duration);
-  const right =
-    ramp(4, 0.7) - ramp(9, 0.42) + ramp(10.35, 0.42) - ramp(11.55, 0.45);
-  const down =
-    ramp(5.35, 0.7) - ramp(9, 0.42) + ramp(10.35, 0.42) - ramp(11.55, 0.45);
-  const before = poster
-    ? 1
-    : ramp(1, 0.45) - ramp(3.95, 0.36) + ramp(9.06, 0.36) - ramp(10.35, 0.36);
-  const after = poster
-    ? 1
-    : ramp(5.88, 0.42) - ramp(9, 0.36) + ramp(10.42, 0.36) - ramp(11.55, 0.45);
-  const grid = poster ? 1 : ramp(0.3, 0.8) - ramp(11.55, 0.45);
+  const right = poster ? 1 : ramp(3.8, 1.95) - ramp(10.45, 1.55);
+  const offset = distance * right;
+  const before = poster ? 1 : ramp(0.75, 0.45) - ramp(3.55, 0.35)
+    + ramp(8.25, 0.5) - ramp(10.35, 0.35);
+  const after = poster ? 1 : ramp(5.65, 0.4) - ramp(10.35, 0.35);
+  const grid = poster ? 1 : ramp(0.25, 0.65) - ramp(11.55, 0.45);
   let s =
     '<svg width="1600" height="864" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><rect width="1600" height="864" fill="black"/><defs><clipPath id="photo"><rect x="64" y="176" width="576" height="576"/></clipPath></defs>';
   function text(x, y, str, size = 46, color = white, opacity = 1) {
@@ -74,64 +74,42 @@ function frame(t, poster = false) {
   text(352, 66, "Image");
   text(968, 66, "Input");
   text(1440, 66, "Hidden");
-  s += '<g clip-path="url(#photo)">';
+  s += '<g clip-path="url(#photo)"><rect x="64" y="176" width="576" height="576" fill="#151a20"/>';
   for (const [im, opacity] of [
     [cat, 1],
-    [pixels, poster ? 0.45 : grid * 0.88],
+    [pixels, grid * 0.48],
   ]) {
     s +=
       '<image x="' +
-      (64 + 24 * right) +
+      (64 + 24 * offset) +
       '" y="' +
-      (176 + 24 * down) +
+      176 +
       '" width="576" height="576" opacity="' +
       opacity +
       '" xlink:href="data:image/png;base64,' +
       im.toString("base64") +
       '"/>';
   }
-  for (let i = 1; i < 24; i++)
-    path(
-      "M64 " + (176 + i * 24) + "h576M" + (64 + i * 24) + " 176v576",
-      "#111",
-      1.4,
-      0.65 * grid,
-    );
+  for (let i = 1; i < 24; i++) {
+    const x = 64 + 24 * i, y = 176 + 24 * i;
+    path(`M64 ${y}h576M${x} 176v576`, "#111", 1.4, 0.65 * grid);
+    path(`M64 ${y}h${24 * offset}`, "#49545f", 1.4, 0.65 * grid);
+    if (i <= offset) path(`M${x} 176v576`, "#49545f", 1.4, 0.65 * grid);
+  }
   s += "</g>";
   path("M64 176h576v576H64Z", gray, 2);
-  const x = 268 + 24 * right,
-    y = 188 + 24 * down;
-  function cell(cx, cy, opacity) {
-    s +=
-      '<rect x="' +
-      (cx - 12) +
-      '" y="' +
-      (cy - 12) +
-      '" width="24" height="24" fill="#83efda" fill-opacity=".28" stroke="' +
-      mint +
-      '" stroke-width="4" opacity="' +
-      opacity +
-      '"/>';
+  function cell(n, color, opacity) {
+    s += `<rect x="${cellX(n) - 12}" y="176" width="24" height="24" fill="${color}" fill-opacity=".32" stroke="${color}" stroke-width="4" opacity="${opacity}"/>`;
   }
-  cell(268, 188, (poster ? 0.85 : 0.36) * right * grid);
-  cell(x, y, grid);
-  if (poster) {
-    text(213, 144, "9", 40, mint);
-    path("M226 135L268 171", mint, 2);
-    text(366, 144, "34", 40, mint);
-    path("M341 137L295 196", mint, 2);
-  } else {
-    text(x, 146, right < 0.5 ? "9" : down < 0.5 ? "10" : "34", 42, mint, grid);
-  }
+  // Keep the original pixel marked while the ear moves across the fixed grid.
+  const moved = ease(offset);
+  cell(first, gold, grid);
+  cell(first + offset, mint, grid * moved);
+  text(cellX(first), 125, first, 44, gold, grid);
+  text(cellX(first + offset), 125, first + Math.round(offset), 44, mint, grid * ease((offset - 2) / 2));
   text(352, 814, "24 × 24", 40, white, 1 - grid);
-  const calc = poster
-    ? "9 + 1 + 24 = 34"
-    : right < 0.5
-      ? "9"
-      : down < 0.5
-        ? "9 + 1 = 10"
-        : "9 + 1 + 24 = 34";
-  text(352, 814, calc, 43, white, grid);
+  const n = Math.round(offset);
+  text(352, 814, n ? `${first} + ${n} = ${first + n}` : first, 43, white, grid);
   const hidden = [216, 324, 432, 540, 648];
   const target = hidden[2];
   for (const y0 of [148, 302, 548, 702]) {
@@ -148,50 +126,31 @@ function frame(t, poster = false) {
   }
   for (const y0 of [225, 425, 625])
     for (let j = -1; j <= 1; j++) circle(968, y0 + j * 14, 2.3, white, white);
-  for (const [cy, py, px, op, start, num] of [
-    [302, 188, 268, before, 1.45, "₉"],
-    [548, 212, 292, after, 6.25, "₃₄"],
+  for (const [cy, index, color, op, start] of [
+    [302, first, gold, before, 1.2],
+    [548, last, mint, after, 5.95],
   ]) {
-    const progress = poster || t >= 9 ? 1 : ramp(start, 0.92);
-    const weight = poster || t >= 9 ? 1 : ramp(start + 0.92, 0.7);
-    const route =
-      "M" +
-      (px + 16) +
-      " " +
-      py +
-      "H668Q700 " +
-      py +
-      " 700 " +
-      (py + 32) +
-      "V" +
-      (cy - 32) +
-      "Q700 " +
-      cy +
-      " 732 " +
-      cy +
-      "H928";
-    const line =
-      cy === 302
-        ? route
-        : "M308 212H642Q670 212 670 240V520Q670 548 698 548H928";
-    const reveal = (p) => 'stroke-dasharray="' + p * 1300 + ' 1600"';
-    path(line, "black", 7, op, reveal(progress * (cy === 302 ? 0.575 : 0.73)));
-    path(line, mint, 3, op, reveal(progress * (cy === 302 ? 0.575 : 0.73)));
-    path(
-      "M913 " + (cy - 11) + "l15 11 -15 11",
-      mint,
-      3,
-      op * ease((progress - 0.8) / 0.2),
-    );
-    path(`M968 ${cy}L1440 ${target}`, mint, 4, op, reveal(weight * 0.38));
+    const progress = poster || t >= 8.25 ? 1 : ramp(start, 0.82);
+    const weight = poster || t >= 8.25 ? 1 : ramp(start + 0.82, 0.6);
+    const px = cellX(index);
+    const num = subscript(index);
+    const line = index === first
+      ? `M${px} 172V166Q${px} 148 ${px + 18} 148H676Q708 148 708 180V270Q708 302 740 302H928`
+      : `M${px + 16} 188H646Q674 188 674 216V520Q674 548 702 548H928`;
+    const reveal = len => `stroke-dasharray="${len} 1600"`;
+    const dash = reveal(progress * (index === first ? 810 : 700));
+    path(line, "black", 7, op, dash);
+    path(line, color, 3.5, op, dash);
+    path(`M913 ${cy - 11}l15 11 -15 11`, color, 3, op * ease((progress - 0.94) / 0.06));
+    path(`M968 ${cy}L1440 ${target}`, color, 4, op, reveal(weight * 490));
     circle(968, cy, 26, "black", gray);
-    circle(968, cy, 26, "#163a34", mint, op * progress);
+    circle(968, cy, 26, index === first ? "#3c3018" : "#163a34", color, op * progress);
     text(862, cy - 19, "x" + num, 43, gray);
-    text(862, cy - 19, "x" + num, 43, mint, op * progress);
+    text(862, cy - 19, "x" + num, 43, color, op * progress);
     const ty = cy === 302 ? 386 : 483;
     s += `<rect x="1192" y="${ty - 34}" width="86" height="51" rx="10" fill="black"/>`;
     text(1235, ty, "w" + num, 46, gray);
-    text(1235, ty, "w" + num, 46, mint, op * weight);
+    text(1235, ty, "w" + num, 46, color, op * weight);
   }
   for (const y1 of hidden) {
     circle(1440, y1, 26, "#171717", white);

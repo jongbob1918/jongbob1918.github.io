@@ -80,7 +80,7 @@ FC Layer(Fully Connected Layer)에서는 입력 이미지의 모든 픽셀이 �
 귀 끝의 픽셀 하나를 따라가 보면, 사진을 옮겼을 때 어떤 가중치가 곱해지는지 알 수 있습니다.
 
 <figure class="motion-figure">
-<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/ear-position.webp" aria-label="고양이 사진이 고정된 격자에서 오른쪽과 아래로 한 칸씩 움직입니다. 귀 끝이 9번에서 10번을 거쳐 34번으로 이동하면 같은 은닉 노드에 연결되는 가중치가 w₉에서 w₃₄로 바뀝니다.">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/ear-position.webp" aria-label="24×24 격자에서 고양이 사진을 오른쪽으로 12칸 옮깁니다. 귀 끝이 9번에서 21번으로 이동하면 같은 은닉 노드에서 귀 끝의 픽셀값에 곱하는 가중치가 w₉에서 w₂₁로 바뀝니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/ear-position.mp4" type="video/mp4" />
 </video>
 </figure>
@@ -91,8 +91,8 @@ FC Layer(Fully Connected Layer)에서는 입력 이미지의 모든 픽셀이 �
 
 **② 고양이 귀의 위치가 이동했을 경우**
 
-사진을 오른쪽으로 한 칸, 아래로 한 칸 옮기면 귀 끝은 $9 + 1 + 24 = 34$번째 칸에 놓입니다.
-같은 은닉 노드에서도 이제 귀 끝의 픽셀값에 $w_{34}$가 곱해집니다.
+사진을 오른쪽으로 12칸 옮기면 귀 끝은 $9 + 12 = 21$번째 칸에 놓입니다.
+같은 은닉 노드에서도 이제 귀 끝의 픽셀값에 $w_{21}$이 곱해집니다.
 기존 위치에서 학습한 $w_9$는 여전히 9번째 칸에 적용됩니다.
 
 즉, FC Layer는 **위치에 따라 서로 다른 가중치를 사용하기 때문에 동일한 특징이라도 여러 위치에서 반복적으로 학습해야 할 수 있습니다.**

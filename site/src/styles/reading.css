@@ -54,6 +54,12 @@
 .article :where(figure, p) img { display: block; margin: 0 auto; }
 .article > img { display: block; margin-inline: auto; }
 .article figure img { background: #fff; }
+.article .motion-figure video { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+.article .motion-figure > img { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .article .motion-figure video { display: none; }
+  .article .motion-figure > img { display: block; }
+}
 .article figure > p { margin: 0; }
 .article figcaption { margin-top: var(--reading-caption-gap); color: var(--muted); font-size: var(--reading-caption-size); line-height: var(--reading-toc-line-height); }
 .article .katex-display { margin: var(--reading-math-gap) 0; overflow-x: auto; overflow-y: hidden; padding: .5em 0; }

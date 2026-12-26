@@ -16,23 +16,39 @@ featured: false
 
 ## 2. 이미지 분류에서 MLP의 한계
 
-먼저 [2장에서 살펴본 다층 퍼셉트론(MLP)](/notes/deep-learning/easy-deep-learning-ch02/#신경망의-핵심-요소)으로 고양이와 강아지를 분류해 봅시다.
-가로 10칸, 세로 8칸인 흑백 사진을 왼쪽 위부터 한 행씩 읽으면 픽셀값 80개가 한 줄로 이어집니다.
-이렇게 한 줄로 펼치는 과정을 **Flatten**이라고 합니다.
+### MLP의 이미지 입력 방식
 
-고양이가 오른쪽 아래로 이동하면 귀 끝의 픽셀값은 어떤 가중치와 곱해질까요?
+[2장에서 살펴본 다층 퍼셉트론(MLP)](/notes/deep-learning/easy-deep-learning-ch02/#신경망의-핵심-요소)에 고양이 사진을 넣어 봅시다.
+사진을 $24 \times 24$ 크기의 흑백 이미지로 바꾸면 픽셀마다 밝기값이 하나씩, 총 576개가 됩니다.
+
+이 값들을 왼쪽 위부터 행 순서대로 한 줄로 펼치는 연산을 **Flatten**이라고 합니다.
+펼친 값은 순서대로 입력 노드에 하나씩 대응합니다.
+
+<figure class="motion-figure">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-input.webp" aria-label="실제 고양이 사진을 흑백 픽셀 24행 24열로 바꾼 뒤 576개 값을 동시에 한 줄로 펼쳐 MLP의 입력 노드에 연결합니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/mlp-input.mp4" type="video/mp4" />
+</video>
+<img width="800" height="432" src="../../../../public/images/notes/cnn/mlp-input.webp" alt="고양이 사진의 픽셀값 576개를 세로로 펼쳐 입력층에 연결한 MLP 구조" />
+</figure>
+
+### 위치에 따라 달라지는 가중치
+
+이번에는 픽셀의 위치를 쉽게 셀 수 있도록 가로 10칸, 세로 8칸으로 줄여 봅시다.
+고양이가 오른쪽 아래로 이동하면 귀 끝의 픽셀값은 같은 은닉 노드에서 어떤 가중치와 곱해질까요?
 
 <picture style="display:block;margin-block:var(--reading-figure-gap)">
   <source media="(prefers-reduced-motion: reduce)" srcset="../../../../public/images/notes/cnn/position.svg#still" />
-  <img style="display:block;margin:0 auto" src="../../../../public/images/notes/cnn/position.svg" alt="사진을 행마다 펼쳐 80개 입력으로 만듭니다. 귀 끝이 12번째에서 36번째 픽셀로 이동합니다. 같은 은닉 노드로 이어지는 두 경로에 각각 가중치 w₁₂와 w₃₆이 표시됩니다." width="800" height="432" />
+  <img style="display:block;margin:0 auto" src="../../../../public/images/notes/cnn/position.svg" alt="10열 8행의 그림에서 귀 끝이 12번째에서 36번째 픽셀로 이동합니다. 같은 은닉 노드로 이어지는 두 경로에 각각 가중치 w₁₂와 w₃₆이 표시됩니다." width="800" height="432" />
 </picture>
 
-귀 끝이 네 번째 행의 여섯 번째 칸으로 이동하면 36번째 입력이 됩니다.
+귀 끝이 두 번째 행의 두 번째 칸에서 네 번째 행의 여섯 번째 칸으로 이동하면 입력 순서도 12번째에서 36번째로 바뀝니다.
 같은 은닉 노드에서도 이동 전에는 귀 끝의 픽셀값에 $w_{12}$를 곱하고, 이동 후에는 $w_{36}$을 곱합니다.
 귀가 움직여도 가중치는 각 입력 위치에 그대로 남습니다.
 
 완전연결층(FC layer)에서는 이 두 가중치를 따로 학습합니다.
 그래서 왼쪽 위에서 귀를 찾도록 학습한 가중치가 오른쪽 아래에도 자동으로 적용되지는 않습니다.
+
+### 입력 크기와 가중치 수
 
 사진이 커지면 필요한 가중치도 늘어납니다.
 $256 \times 256$ 크기의 RGB 사진 한 장에는 빨강, 초록, 파랑 세 채널을 합쳐 $256 \times 256 \times 3 = 196{,}608$개의 입력값이 있습니다.

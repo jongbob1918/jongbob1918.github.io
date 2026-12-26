@@ -24,8 +24,7 @@ featured: false
 
 #### LeNet 아키텍처(1990년대)
 
-LeNet은 얀 르쿤(Yann LeCun) 연구팀이 개발한 초기 CNN 아키텍처 중 하나입니다.
-그중 1998년에 발표한 [LeNet-5](https://doi.org/10.1109/5.726791)는 이미지에서 특징을 찾고, 그 결과를 줄인 뒤, 분류에 활용하는 과정이 한눈에 보입니다.
+[LeNet-5](https://doi.org/10.1109/5.726791)는 얀 르쿤(Yann LeCun) 연구팀이 개발한 초기 CNN 아키텍처 중 하나입니다.
 
 <img src="../../../../public/images/notes/cnn/lenet-5.svg" alt="LeNet-5는 32×32 손글씨 이미지에서 합성곱과 서브샘플링을 두 차례 반복한 뒤 합성곱층 C5와 완전연결층 F6을 거쳐 숫자 10개에 대한 결과를 출력합니다." width="800" height="224" />
 

@@ -34,15 +34,9 @@ RGB 이미지에서는 픽셀 하나의 색을 빨강(R), 초록(G), 파랑(B) �
 픽셀당 8비트를 쓰면 밝기값은 0(검은색)부터 255(흰색)까지입니다.
 
 고양이 사진을 $24 \times 24$ 크기의 회색조 이미지로 바꿔 봅시다.
-코 주변을 확대해 각 픽셀의 밝기값을 그 자리에 적으면 어떻게 될까요?
+각 픽셀의 자리에 밝기값을 적으면 576개의 숫자가 **하나의 행렬**을 이룹니다.
 
-<figure class="motion-figure">
-<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/pixel-values.webp" aria-label="고양이 사진을 24×24 회색조 이미지로 바꾼 뒤 코 주변 4×4 영역을 확대합니다. 각 칸에 밝기값이 나타나고, 배경이 사라지면 같은 위치에 숫자만 남아 행렬을 이룹니다.">
-  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/pixel-values.mp4" type="video/mp4" />
-</video>
-</figure>
-
-사진 전체에 같은 방법을 적용하면 밝기값 576개가 **하나의 행렬**을 이룹니다.
+<img src="../../../../public/images/notes/cnn/pixel-values.gif" alt="고양이 사진 전체가 24×24 회색조 이미지로 바뀌고, 576개 픽셀이 각자의 위치에서 0부터 255 사이의 밝기값으로 바뀌어 행렬을 이룹니다." width="760" height="760" loading="lazy" />
 
 ## 2. 이미지 분류에서 완전연결층(FC Layer)의 한계
 

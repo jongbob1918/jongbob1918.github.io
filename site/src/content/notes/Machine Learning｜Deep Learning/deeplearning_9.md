@@ -5,7 +5,7 @@ description: CNN의 국소 연결과 위치별 특징 추출을 정리합니다.
 publishedAt: 2026-10-24
 tags:
   - Deep learning
-draft: true
+draft: false
 featured: false
 ---
 

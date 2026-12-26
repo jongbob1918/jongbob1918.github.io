@@ -95,15 +95,23 @@ FC Layer(Fully Connected Layer)에서는 입력 이미지의 모든 픽셀이 �
 같은 은닉 노드에서도 이제 귀 끝의 픽셀값에 $w_{21}$이 곱해집니다.
 기존 위치에서 학습한 $w_9$는 여전히 9번째 칸에 적용됩니다.
 
-즉, FC Layer는 **위치에 따라 서로 다른 가중치를 사용하기 때문에 동일한 특징이라도 여러 위치에서 반복적으로 학습해야 할 수 있습니다.**
-
-이러한 구조적 특성으로 인해 위치 변화에 대한 불변성을 효율적으로 학습하기 어렵습니다.
+완전연결층은 위치마다 독립적인 가중치를 쓰므로 같은 귀 모양도 여러 위치에서 따로 학습해야 할 수 있습니다.
 
 ---
 
-이러한 문제를 해결하기 위해 CNN(Convolutional Neural Network)에서는 **가중치 공유**(Weight Sharing) 방식을 사용합니다.
+MLP와 CNN은 **출력값 하나를 계산할 때** 사진의 어디까지 볼까요?
 
-하나의 필터(Filter)를 이미지의 여러 위치에 동일하게 적용함으로써, 특정 위치에서 학습한 고양이 귀의 특징을 다른 위치에서도 탐지할 수 있습니다.
+MLP의 완전연결층에서 은닉 노드 하나는 사진 전체의 픽셀값을 입력받습니다.
+이번에는 CNN의 합성곱층에서 $3 \times 3$ 필터를 돋보기처럼 옮겨 가며 아홉 칸씩 살펴봅시다.
+
+<figure class="motion-figure">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-cnn.webp" aria-label="왼쪽 MLP는 24×24칸 전체에 연결되고, 귀 끝이 9번에서 21번으로 옮겨가면 귀 끝에 곱하는 가중치가 w₉에서 w₂₁로 바뀝니다. 오른쪽 CNN은 같은 3×3 필터를 한 칸씩 옮깁니다. 돋보기의 위쪽 가운데 칸에 귀 끝이 오면 두 위치에서 모두 k₂를 곱합니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/mlp-cnn.mp4" type="video/mp4" />
+</video>
+</figure>
+
+귀 끝이 필터의 위쪽 가운데 칸에 오면 사진 속 위치가 달라도 같은 가중치 $k_2$가 곱해집니다.
+이처럼 필터의 가중치를 여러 위치에서 그대로 사용하는 것을 **가중치 공유**(Weight Sharing)라고 합니다.
 
 ## 3. CNN의 구성
 

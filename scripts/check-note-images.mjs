@@ -22,6 +22,7 @@ for (const note of filesIn(notesDirectory).filter(path => /\.mdx?$/.test(path)))
     errors.push(`${location}: replace Obsidian embeds with a file-relative Markdown image or img tag: ${match[0]}`);
   }
   const references = [
+    ...source.matchAll(/<video\b[^>]*\sposter\s*=\s*["']([^"']+)["'][^>]*>/gi),
     ...source.matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi),
     ...source.matchAll(/!\[[^\]]*\]\(([^\s)]+)(?:\s+[^)]*)?\)/g)
   ];

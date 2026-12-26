@@ -105,7 +105,7 @@ MLP의 완전연결층에서 은닉 노드 하나는 사진 전체의 픽셀값�
 이번에는 CNN의 합성곱층에서 $3 \times 3$ 필터를 돋보기처럼 옮겨 가며 아홉 칸씩 살펴봅시다.
 
 <figure class="motion-figure">
-<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-cnn.webp" aria-label="왼쪽 MLP는 24×24칸 전체에 연결되고, 귀 끝이 9번에서 21번으로 옮겨가면 귀 끝에 곱하는 가중치가 w₉에서 w₂₁로 바뀝니다. 오른쪽 CNN은 같은 3×3 필터를 한 칸씩 옮깁니다. 돋보기의 위쪽 가운데 칸에 귀 끝이 오면 두 위치에서 모두 k₂를 곱합니다.">
+<video width="800" height="640" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-cnn.webp" aria-label="고양이 귀 끝이 9번에서 21번으로 이동합니다. 위쪽 MLP에서는 은닉 노드 하나의 가중치 576개 중 귀 끝에 곱하는 가중치가 w₉에서 w₂₁로 바뀝니다. 아래쪽 CNN에서는 3×3 필터를 옮겨 귀 끝을 위쪽 가운데 칸에 맞추면 두 위치에서 모두 k₂가 곱해집니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/mlp-cnn.mp4" type="video/mp4" />
 </video>
 </figure>

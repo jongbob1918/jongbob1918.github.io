@@ -1,33 +1,8 @@
 // Run from the repository root with Node, sharp, ffmpeg and Liberation Serif.
 import sharp from "sharp";
-import { execFileSync, spawn } from "node:child_process";
+import { spawn } from "node:child_process";
 import { once } from "node:events";
-const dir = "site/public/images/notes/cnn";
-const photo = execFileSync("ffmpeg", [
-  "-loglevel",
-  "error",
-  "-i",
-  dir + "/mlp-input.mp4",
-  "-vf",
-  "crop=480:480:60:192",
-  "-frames:v",
-  "1",
-  "-f",
-  "image2pipe",
-  "-vcodec",
-  "png",
-  "-",
-]);
-const cat = await sharp(photo)
-  .extract({ left: 1, top: 1, width: 478, height: 478 })
-  .resize(576, 576)
-  .png()
-  .toBuffer();
-const small = await sharp(cat).greyscale().resize(24, 24).png().toBuffer();
-const pixels = await sharp(small)
-  .resize(576, 576, { kernel: "nearest" })
-  .png()
-  .toBuffer();
+import { dir, cat, pixels } from "./ch09_cat.mjs";
 const mint = "#83efda",
   white = "#f5f5f5",
   gray = "#92979b";

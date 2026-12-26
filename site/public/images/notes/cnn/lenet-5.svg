@@ -1,58 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 224" font-family="Arial, sans-serif" text-anchor="middle" fill="#23324a">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 800 224" fill="#17232e" font-family="Arial, sans-serif" text-anchor="middle">
+  <title>LeNet-5</title>
+  <desc>A handwritten digit passes through C1, S2, C3, S4, C5 and F6 to ten radial basis function outputs. Stacks and connections are schematic.</desc>
   <defs>
-    <path id="arrow" d="M-10 0H10M5-5l5 5-5 5" stroke="#78879b" stroke-width="2" fill="none"/>
-    <g id="maps" stroke="currentColor" stroke-width="1.6">
-      <rect x="-21" y="-33" width="54" height="54" rx="3"/>
-      <rect x="-27" y="-27" width="54" height="54" rx="3"/>
-      <rect x="-33" y="-21" width="54" height="54" rx="3"/>
-      <path d="M-15-21V33M3-21V33M-33-3H21M-33 15H21" opacity=".45"/>
+    <g id="six" stroke="#253544" stroke-width="1.15">
+      <rect y="15" width="66" height="94"/>
+      <rect x="6" y="12" width="66" height="94"/>
+      <rect x="12" y="9" width="66" height="94"/>
+      <rect x="18" y="6" width="66" height="94"/>
+      <rect x="24" y="3" width="66" height="94"/>
+      <rect x="30" width="66" height="94"/>
+    </g>
+    <g id="stack" stroke="#253544">
+      <rect y="20" width="34" height="48"/>
+      <rect x="5" y="18" width="34" height="48"/>
+      <rect x="10" y="16" width="34" height="48"/>
+      <rect x="15" y="14" width="34" height="48"/>
+      <rect x="20" y="12" width="34" height="48"/>
+      <rect x="25" y="10" width="34" height="48"/>
+      <rect x="30" y="8" width="34" height="48"/>
+      <rect x="35" y="6" width="34" height="48"/>
+      <rect x="40" y="4" width="34" height="48"/>
+      <rect x="45" y="2" width="34" height="48"/>
+      <rect x="50" width="34" height="48"/>
     </g>
     <g id="nodes">
-      <circle cy="-30" r="6"/><circle cy="-14" r="6"/>
-      <circle cy="-4" r="1.6"/><circle r="1.6"/><circle cy="4" r="1.6"/>
-      <circle cy="14" r="6"/><circle cy="30" r="6"/>
+      <g stroke="#182a39" stroke-width="1.2">
+        <circle cy="-40" r="5"/><circle cy="-26" r="5"/><circle cy="-12" r="5"/>
+        <circle cy="12" r="5"/><circle cy="26" r="5"/><circle cy="40" r="5"/>
+      </g>
+      <g fill="#17232e"><circle cy="-4" r="1.1"/><circle r="1.1"/><circle cy="4" r="1.1"/></g>
     </g>
   </defs>
-  <rect width="800" height="224" rx="14" fill="#f8fafc"/>
+  <rect width="800" height="224" fill="white"/>
   <g font-size="17" font-weight="bold">
-    <text x="52" y="30">Input</text>
-    <text x="166" y="30" fill="#175db3">C1</text>
-    <text x="270" y="30" fill="#087564">S2</text>
-    <text x="374" y="30" fill="#175db3">C3</text>
-    <text x="475" y="30" fill="#087564">S4</text>
-    <text x="572" y="30" fill="#175db3">C5</text>
-    <text x="658" y="30" fill="#7445ad">F6</text>
-    <text x="746" y="30">Output</text>
+    <text x="52" y="22">Input</text><text x="178" y="22">C1</text>
+    <text x="299" y="22">S2</text><text x="410" y="22">C3</text>
+    <text x="510" y="22">S4</text><text x="596" y="22">C5</text>
+    <text x="678" y="22">F6</text><text x="758" y="22">Output</text>
   </g>
-  <g transform="translate(0 87)">
-    <rect x="17" y="-35" width="70" height="70" rx="5" fill="white" stroke="#a9b6c8"/>
-    <path d="M39-15 Q66-30 65-15 Q64-7 49-2 Q73-8 59 12 Q47 27 35 17" fill="none" stroke="#23324a" stroke-width="5" stroke-linecap="round"/>
-    <use xlink:href="#arrow" x="109"/>
-    <g color="#256bc1" fill="#dcecff">
-      <use xlink:href="#maps" x="166"/>
-      <use xlink:href="#maps" transform="translate(374 0) scale(.72)"/>
-    </g>
-    <g color="#098571" fill="#c8f4e8">
-      <use xlink:href="#maps" transform="translate(270 0) scale(.8)"/>
-      <use xlink:href="#maps" transform="translate(475 0) scale(.56)"/>
-    </g>
-    <use xlink:href="#arrow" x="220"/><use xlink:href="#arrow" x="322"/>
-    <use xlink:href="#arrow" x="426"/><use xlink:href="#arrow" x="526"/>
-    <use xlink:href="#arrow" x="615"/><use xlink:href="#arrow" x="700"/>
-    <use xlink:href="#nodes" x="572" fill="#256bc1"/>
-    <use xlink:href="#nodes" x="658" fill="#8551c4"/>
-    <use xlink:href="#nodes" x="746"/>
+  <g font-size="15">
+    <text x="52" y="43">32×32</text><text x="178" y="43">6 × 28×28</text>
+    <text x="299" y="43">6 × 14×14</text><text x="410" y="43">16 × 10×10</text>
+    <text x="510" y="43">16 × 5×5</text><text x="596" y="43">120</text>
+    <text x="678" y="43">84</text><text x="758" y="43">10</text>
   </g>
-  <g font-size="16">
-    <text x="52" y="151">32×32</text><text x="166" y="151">6 × 28×28</text>
-    <text x="270" y="151">6 × 14×14</text><text x="374" y="151">16 × 10×10</text>
-    <text x="475" y="151">16 × 5×5</text><text x="572" y="151">120</text>
-    <text x="658" y="151">84</text><text x="746" y="151">10</text>
+  <g transform="translate(14 49) skewY(12)">
+    <rect width="76" height="108" fill="#fafbfc" stroke="#253544" stroke-width="1.3"/>
+    <path d="M18 30C38 7 81 17 34 51C76 40 43 103 14 84" fill="none" stroke="#17232e" stroke-width="7" stroke-linecap="round"/>
   </g>
-  <path d="M22 172H778" stroke="#dce3ec"/>
-  <g font-size="16" text-anchor="start">
-    <circle cx="131" cy="198" r="6" fill="#256bc1"/><text x="145" y="204">Convolution</text>
-    <circle cx="324" cy="198" r="6" fill="#098571"/><text x="338" y="204">Subsampling</text>
-    <circle cx="524" cy="198" r="6" fill="#8551c4"/><text x="538" y="204">Fully connected</text>
+  <use xlink:href="#six" transform="translate(130 49) skewY(12)" fill="#c4d8e7"/>
+  <use xlink:href="#six" transform="translate(268 73) scale(.65) skewY(12)" fill="#f6f7f8"/>
+  <use xlink:href="#stack" transform="translate(368 68) skewY(12)" fill="#c4d8e7"/>
+  <use xlink:href="#stack" transform="translate(479 79) scale(.74) skewY(12)" fill="#f6f7f8"/>
+  <!-- Representative local connections -->
+  <g stroke="#233d52" stroke-width="1.1" fill="#395e79">
+    <path d="M68 83l13 3v17l-13-3Z M207 122l7 1.5v9l-7-1.5Z M307 92l15 3v21l-15-3Z M438 111l7 1.5v9l-7-1.5Z"/>
+    <path fill="none" d="M81 86L174 93L81 103 M214 123.5L297 122L214 132.5 M322 95L425 103L322 116 M445 112.5L522 118L445 121.5"/>
+    <circle cx="174" cy="93" r="2"/><circle cx="297" cy="122" r="2"/>
+    <circle cx="425" cy="103" r="2"/><circle cx="522" cy="118" r="2"/>
+  </g>
+  <g stroke="#536573" stroke-width=".85" fill="none">
+    <path d="M516 87L596 71L541 128 M516 87L596 99L541 128 M516 87L596 151L541 128"/>
+    <path d="M596 71L678 79 M596 151L678 143 M678 79L758 87 M678 143L758 135"/>
+    <path d="M596 85L678 79 M596 85L678 90 M596 85L678 101 M596 85L678 121 M596 85L678 132 M596 85L678 143"/>
+    <path d="M596 137L678 79 M596 137L678 90 M596 137L678 101 M596 137L678 121 M596 137L678 132 M596 137L678 143"/>
+    <path d="M678 90L758 87 M678 90L758 95 M678 90L758 104 M678 90L758 118 M678 90L758 127 M678 90L758 135"/>
+    <path d="M678 132L758 87 M678 132L758 95 M678 132L758 104 M678 132L758 118 M678 132L758 127 M678 132L758 135"/>
+  </g>
+  <use xlink:href="#nodes" x="596" y="111" fill="#c4d8e7"/>
+  <use xlink:href="#nodes" transform="translate(678 111) scale(.8)" fill="white"/>
+  <use xlink:href="#nodes" transform="translate(758 111) scale(.65 .6)" fill="#253544"/>
+  <g font-size="14">
+    <text x="52" y="193">Digit</text><text x="178" y="193">Conv<tspan x="178" dy="18">5×5</tspan></text>
+    <text x="299" y="193">Subsampling<tspan x="299" dy="18">2×2</tspan></text><text x="410" y="193">Conv<tspan x="410" dy="18">5×5</tspan></text>
+    <text x="510" y="193">Subsampling<tspan x="510" dy="18">2×2</tspan></text><text x="596" y="193">Conv<tspan x="596" dy="18">5×5</tspan></text>
+    <text x="678" y="193">Dense</text><text x="758" y="193">RBF</text>
   </g>
 </svg>

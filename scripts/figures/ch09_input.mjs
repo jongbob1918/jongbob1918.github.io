@@ -247,6 +247,8 @@ function frame(t) {
 await frame(15)
   .webp({ quality: 95 })
   .toFile(dir + "/mlp-input.webp");
+const timelineFps = 30;
+const playbackRate = 2;
 const video = spawn(
   "ffmpeg",
   [
@@ -260,7 +262,7 @@ const video = spawn(
     "-video_size",
     "1600x864",
     "-framerate",
-    "30",
+    String(timelineFps * playbackRate),
     "-i",
     "pipe:0",
     "-metadata",
@@ -283,7 +285,7 @@ const exit = once(video, "close");
 for (let i = 0; i < 516; i += 4) {
   const frames = await Promise.all(
     [0, 1, 2, 3].map((offset) =>
-      frame((i + offset) / 30)
+      frame((i + offset) / timelineFps)
         .removeAlpha()
         .raw()
         .toBuffer(),

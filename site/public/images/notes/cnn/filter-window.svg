@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#f6f6f6" font-size="28">
+  <rect width="720" height="360" fill="#090e14"/>
+  <text x="155" y="43" font-size="24" fill="#83efda">Filter (3 × 3)</text>
+  <text x="513" y="43" font-size="24">Input (5 × 5)</text>
+  <path d="M233 72H383 M233 228H383" stroke="#83efda" stroke-dasharray="7 6" stroke-width="2"/>
+  <defs>
+    <g id="window">
+      <rect width="156" height="156" fill="#133c39"/>
+      <path d="M52 0V156 M104 0V156 M0 52H156 M0 104H156" stroke="#53847d"/>
+      <rect width="156" height="156" fill="none" stroke="#83efda" stroke-width="3"/>
+    </g>
+  </defs>
+  <g transform="translate(77 72)" fill="#83efda">
+    <use href="#window"/>
+    <g transform="translate(0 36)"><text x="16">−</text><text x="36">1</text><text x="78">0</text><text x="130">1</text></g>
+    <g transform="translate(0 88)"><text x="16">−</text><text x="36">1</text><text x="78">0</text><text x="130">1</text></g>
+    <g transform="translate(0 140)"><text x="16">−</text><text x="36">1</text><text x="78">0</text><text x="130">1</text></g>
+  </g>
+  <g transform="translate(383 72)">
+    <rect width="260" height="260" fill="#223142" stroke="#627284"/>
+    <path d="M52 0V260 M104 0V260 M156 0V260 M208 0V260 M0 52H260 M0 104H260 M0 156H260 M0 208H260" stroke="#627284"/>
+    <use href="#window"/>
+    <g transform="translate(0 36)"><text x="26">1</text><text x="78">2</text><text x="130">3</text><text x="182">0</text><text x="234">1</text></g>
+    <g transform="translate(0 88)"><text x="26">0</text><text x="78">1</text><text x="130">1</text><text x="182">1</text><text x="234">2</text></g>
+    <g transform="translate(0 140)"><text x="26">1</text><text x="78">2</text><text x="130">2</text><text x="182">1</text><text x="234">3</text></g>
+    <g transform="translate(0 192)"><text x="26">2</text><text x="78">0</text><text x="130">1</text><text x="182">3</text><text x="234">1</text></g>
+    <g transform="translate(0 244)"><text x="26">3</text><text x="78">1</text><text x="130">0</text><text x="182">2</text><text x="234">2</text></g>
+  </g>
+</svg>

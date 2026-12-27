@@ -15,7 +15,7 @@
     <path d="M92 0v135 M0 90h138" fill="none"/>
     <rect width="138" height="135" fill="none" stroke="#18633e" stroke-width="2.5"/>
   </g>
-  <g stroke="#25784d" stroke-dasharray="5 5" fill="none">
+  <g stroke="#90969c" stroke-dasharray="5 5" fill="none">
     <path d="M108 106H505"/>
     <path d="M154 91H555"/>
     <path d="M200 76H601"/>
@@ -26,25 +26,17 @@
     <path d="M154 181H555"/>
     <path d="M200 166H601"/>
   </g>
-  <g fill="#17623d">
-    <circle cx="108" cy="106" r="3"/>
-    <circle cx="505" cy="106" r="3"/>
-    <circle cx="154" cy="91" r="3"/>
-    <circle cx="555" cy="91" r="3"/>
-    <circle cx="200" cy="76" r="3"/>
-    <circle cx="601" cy="76" r="3"/>
-    <circle cx="108" cy="151" r="3"/>
-    <circle cx="505" cy="151" r="3"/>
-    <circle cx="154" cy="136" r="3"/>
-    <circle cx="555" cy="136" r="3"/>
-    <circle cx="200" cy="121" r="3"/>
-    <circle cx="601" cy="121" r="3"/>
-    <circle cx="108" cy="196" r="3"/>
-    <circle cx="505" cy="196" r="3"/>
-    <circle cx="154" cy="181" r="3"/>
-    <circle cx="555" cy="181" r="3"/>
-    <circle cx="200" cy="166" r="3"/>
-    <circle cx="601" cy="166" r="3"/>
+  <g transform="translate(401 76)" stroke="#535b64" stroke-width="1.6">
+    <rect x="-10" y="-7" width="20" height="134" fill="white" stroke="none"/>
+    <path transform="translate(0 0)" d="M-4 -4L4 4M-4 4L4 -4"/>
+    <path transform="translate(0 15)" d="M-4 -4L4 4M-4 4L4 -4"/>
+    <path transform="translate(0 30)" d="M-4 -4L4 4M-4 4L4 -4"/>
+    <path transform="translate(0 45)" d="M-4 -4L4 4M-4 4L4 -4"/>
+    <path transform="translate(0 60)" d="M-4 -4L4 4M-4 4L4 -4"/>
+    <path transform="translate(0 75)" d="M-4 -4L4 4M-4 4L4 -4"/>
+    <path transform="translate(0 90)" d="M-4 -4L4 4M-4 4L4 -4"/>
+    <path transform="translate(0 105)" d="M-4 -4L4 4M-4 4L4 -4"/>
+    <path transform="translate(0 120)" d="M-4 -4L4 4M-4 4L4 -4"/>
   </g>
   <g font-size="21" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
     <text x="95" y="113" fill="#202932" stroke="#d0d6db">1</text>

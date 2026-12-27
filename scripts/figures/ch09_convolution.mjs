@@ -61,15 +61,19 @@ function frame(index, phase, t=0, active=-1) {
   }).join("");
   s += tile(filterPlane,0,0,3,"none",green,2.5);
   if(phase!=="slide") s+=tile(outputPlane,row,col,1,"none",blue,2.5);
-  // Signals travel between corresponding entries, three at a time.
+  // Keep each multiplication sign in the gap between the planes.
+  const signs = [];
   s += cells(3,(r,c)=>{
     const [a,b]=point(inputPlane,top+r+.5,left+c+.5);
     const [x,y]=point(filterPlane,r+.5,c+.5);
     const on=active===r;
-    return `<g opacity="${on?1:active<0 ? .53 : .15}"><path d="M${a+13} ${b}L${x-18} ${y}" stroke="${green}" stroke-width="${on?2:1.2}" stroke-dasharray="4 5"/>`
-      +dot(a+13,b,2.6,green)+dot(x-18,y,2.6,green)
-      +(on?dot(mix(a+13,x-18,ease(Math.min(1,t*2))),mix(b,y,ease(Math.min(1,t*2))),4,green):"")+"</g>";
+    const opacity=on?1:active<0 ? .82 : .2;
+    const u=286+27*c, v=mix(b,y,(u-a-13)/(x-18-a-13));
+    signs.push(`<g transform="translate(${u} ${v})"><rect x="-8" y="-6" width="16" height="12" fill="white"/>
+      <path d="M-4 -4L4 4M-4 4L4 -4" stroke="#535b64" stroke-width="1.6" opacity="${opacity}"/></g>`);
+    return `<path d="M${a+13} ${b}L${x-18} ${y}" stroke="${on?"#565d65":"#858c93"}" opacity="${opacity}" stroke-width="${on?1.7:1}" stroke-dasharray="4 5"/>`;
   }).join("");
+  s += signs.join("");
   s += cells(5,(r,c,i)=>{
     const [x,y]=point(inputPlane,r+.5,c+.5);
     const on=r===row+active && active>=0 && c>=col && c<col+3;

@@ -240,6 +240,12 @@ RGB 사진에서 $3 \times 3$ 영역을 보면 채널마다 값이 9개씩 있�
 한 위치에서 27개의 값에 각각 가중치를 곱해 모두 더하고 편향을 더하면 값이 하나 나옵니다.
 이렇게 사진 전체를 훑으면 특징 맵이 한 장 만들어지므로 **출력은 1채널**입니다.
 
+<figure class="motion-figure">
+<video width="760" height="500" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/rgb-convolution.webp" aria-label="고양이 사진의 R, G, B 채널에서 같은 위치의 3×3 영역을 확대합니다. 필터 하나의 가중치 27개와 각 입력값을 곱한 뒤 모두 더하고 편향 0을 더해 특징 맵 한 칸을 채웁니다. 반응의 절댓값이 클수록 밝게 표시합니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/rgb-convolution.mp4" type="video/mp4" />
+</video>
+</figure>
+
 #### Multiple Filters
 
 같은 RGB 사진에 필터 세 개를 적용하면 어떻게 될까요?

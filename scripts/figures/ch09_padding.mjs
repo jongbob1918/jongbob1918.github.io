@@ -79,17 +79,6 @@ hits += grid(5,(x,y,i)=>{
 });
 await writeFile(dir+"/filter-coverage.svg",hits+"</svg>\n");
 
-// A valid window includes the original corner when its origin is at or before it.
-const coversCorner = (col,row,pad) => col<=pad && row<=pad;
-function featureMap(left,top,d,pad) {
-  const n=3+2*pad;
-  return grid(n,(c,r)=>{
-    const marked = coversCorner(c,r,pad);
-    const fill = marked ? "#78b1ef" : "#c8e2ff";
-    return box(left+c*d,top+r*d,d,fill,"#91accb");
-  });
-}
-
 let comparison = start(436);
 for (const pad of [0,1]) {
   const cy=109+218*pad, n=5+2*pad, out=n-2;
@@ -105,6 +94,6 @@ for (const pad of [0,1]) {
   comparison+=box(left,top,84,"none","#f2b600",4);
   comparison+=grid(3,(c,r)=>box(451+20*c,cy-48+20*r,20,"#b7e5c4","#36825a"));
   comparison+=arrow(445,cy+32,ink);
-  comparison+=featureMap(641-14*out,cy-14*out,28,pad);
+  comparison+=grid(out,(c,r)=>box(641-14*out+28*c,cy-14*out+28*r,28,"#c8e2ff","#91accb"));
 }
 await writeFile(dir+"/padding-comparison.svg",comparison+"</svg>\n");

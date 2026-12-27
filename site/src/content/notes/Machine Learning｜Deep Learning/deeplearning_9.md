@@ -128,10 +128,10 @@ cnn이 이미지를 인식하는 과정은 **특징 추출**과 **분류**로 �
 합성곱층은 작은 창을 왼쪽에서 오른쪽으로 옮기고, 한 줄이 끝나면 아래로 내려가 같은 과정을 반복합니다.
 이때 창 안에서 특정 패턴을 찾는 데 쓰는 가중치 행렬을 **필터(Filter)** 또는 **커널(Kernel)**이라고 합니다.
 
-고양이 귀와 배경 사이의 경계를 찾는 **합성곱(Convolution)** 과정을 살펴봅시다.
+$5 \times 5$ 행렬에 $3 \times 3$ 필터를 한 칸씩 옮겨 가며 **합성곱(Convolution)**을 계산해 봅시다.
 
 <figure class="motion-figure">
-<video width="800" height="480" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/convolution.webp" aria-label="고양이 귀 주변 5×5 영역에 3×3 필터를 적용합니다. 첫 위치에서 세 행의 좌우 밝기 차이 26, −31, 5를 더하면 0이고, 오른쪽으로 한 칸 옮기면 −40입니다. 아홉 위치의 결과가 3×3 특징 맵을 이룹니다.">
+<video width="800" height="480" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/convolution.webp" aria-label="5×5 행렬에 3×3 필터를 적용합니다. 첫 위치에서 각 행의 계산 결과 2, 1, 1을 더해 4를 얻습니다. 필터를 한 칸씩 옮겨 3×3 특징 맵을 완성합니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/convolution.mp4" type="video/mp4" />
 </video>
 </figure>
@@ -178,7 +178,7 @@ cnn이 이미지를 인식하는 과정은 **특징 추출**과 **분류**로 �
 합성곱으로 얻은 특징 맵에 활성화 함수 **ReLU**를 적용하면 어떻게 될까요?
 
 ReLU는 음수를 0으로 바꾸고 나머지 값은 그대로 둡니다.
-앞에서 구한 특징 맵의 첫 행 $[0, -40, 6]$은 $[0, 0, 6]$이 됩니다.
+앞에서 구한 특징 맵의 첫 행 $[4, -3, 0]$은 $[4, 0, 0]$이 됩니다.
 
 #### Padding과 Stride
 

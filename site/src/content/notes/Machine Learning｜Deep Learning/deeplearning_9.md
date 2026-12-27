@@ -321,6 +321,15 @@ S2는 각 특징 맵에서 $2 \times 2$ 영역의 합을 이용해 가로와 세
 이렇게 $2 \times 2$씩 겹치지 않게 묶으면 다음 층에서 처리할 값이 네 개에서 하나로 줄어듭니다.
 대신 어느 칸에서 가장 강하게 반응했는지는 알 수 없습니다.
 
+앞에서 합성곱에 사용한 $5 \times 5$ 입력에 최대 풀링을 적용해 봅시다.
+패딩 없이 $2 \times 2$ 구역을 두 칸씩 옮기면 마지막 행과 열은 어느 구역에도 들어가지 않아 $2 \times 2$ 출력이 나옵니다.
+
+<figure class="motion-figure">
+<video width="760" height="360" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/max-pooling-scan.webp" aria-label="5×5 입력의 네 구역에서 최댓값을 골라 2×2 출력을 채웁니다. 왼쪽 아래 구역에는 최댓값 2가 두 개 있지만 하나만 출력합니다. 출력의 두 행은 모두 2, 3입니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/max-pooling-scan.mp4" type="video/mp4" />
+</video>
+</figure>
+
 ## 5. 분류
 
 ### Fully Connected Layer

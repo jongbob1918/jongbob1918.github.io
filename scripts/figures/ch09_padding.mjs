@@ -5,34 +5,49 @@ import sharp from "sharp";
 
 const dir = "site/public/images/notes/cnn";
 const gold = "#ffda84", mint = "#83efda", white = "#f1f5f9";
-const start = h => `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="${h}" viewBox="0 0 760 ${h}">
-<rect width="760" height="${h}" fill="#090e14"/>`;
+const start = (h,background="#090e14") => `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="${h}" viewBox="0 0 760 ${h}">
+<rect width="760" height="${h}" fill="${background}"/>`;
 const text = (x,y,str,color=white,size=30) =>
   `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-family="DejaVu Sans, sans-serif" text-anchor="middle">${str}</text>`;
 const box = (x,y,d,fill="#223142",stroke="#627284",width=1) =>
   `<rect x="${x}" y="${y}" width="${d}" height="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
 const line = (path,color="#adbbca") => `<path d="${path}" stroke="${color}" stroke-width="3" fill="none"/>`;
-const arrow = (x,y) => line(`M${x} ${y}h72m-12 -12l12 12 -12 12`);
+const arrow = (x,y,color) => line(`M${x} ${y}h72m-12 -12l12 12 -12 12`,color);
 function grid(n, draw) {
   return Array.from({length:n*n}, (_,i)=>draw(i%n, Math.floor(i/n), i)).join("\n");
 }
 
+// Use the projection of filter-window.svg and keep labels upright.
+const ink = "#202c38", green = "#12653e", blue = "#185baf";
+function plane(cx,cy,n,d,draw,window) {
+  const half = n*d/2;
+  const tiles = grid(n,(x,y,i)=>draw(x*d,y*d,i));
+  const border = window ? box(window[0]*d,window[1]*d,3*d,"none",green,d<20?2:2.5) : "";
+  return `<g transform="translate(${cx} ${cy}) matrix(1 -0.326087 0 0.978261 0 0) translate(${-half} ${-half})" stroke-linejoin="round">${tiles}${border}</g>`;
+}
+function inputPlane(cx,cy,d,window,mark=()=>"") {
+  return plane(cx,cy,5,d,(x,y,i)=>{
+    const col = i%5, row = Math.floor(i/5);
+    const covered = window && col>=window[0] && col<window[0]+3 && row>=window[1] && row<window[1]+3;
+    return box(x,y,d,covered?"#b7e5c4":"#edf0f2",covered?"#36825a":"#87919b")
+      +mark(x+d/2,y+d/2,i,covered);
+  },window);
+}
+
 // Each valid placement contributes one cell to the next layer.
 function scan(step) {
-  let s = start(300);
-  s += grid(5,(x,y)=>box(36+44*x,66+44*y,44));
-  s += grid(3,(x,y,i)=>{
-    const fill = i === step ? mint : i < step ? "#18524d" : "#101820";
-    return box(394+44*x,110+44*y,44,fill,i<=step ? mint : "#536577");
-  });
-  s += box(664,154,44,step===9 ? mint : "#101820",step===9 ? mint : "#536577");
-  if (step<9) {
-    s += box(36+44*(step%3),66+44*Math.floor(step/3),132,"#ffda8426",gold,4);
-  } else {
-    s += box(394,110,132,"#ffda8426",gold,4);
-  }
-  return s + text(146,42,"5 × 5")+text(460,42,"3 × 3")+text(686,42,"1 × 1")
-    +arrow(289,176)+arrow(559,176)+'</svg>';
+  const output = (cx,n,index) => {
+    const filtered = n===3 && step===9;
+    return plane(cx,168,n,36,(x,y,i)=>{
+      if (filtered) return box(x,y,36,"#b7e5c4","#36825a");
+      return box(x,y,36,i===index?blue:i<index?"#c8e2ff":"#f5f8fc","#91accb");
+    },filtered ? [0,0] : null);
+  };
+  return start(300,"white")
+    +inputPlane(146,168,36,step<9 ? [step%3,Math.floor(step/3)] : null)
+    +output(460,3,step)+output(686,1,step-9)
+    +text(146,34,"5 × 5",ink,26)+text(460,34,"3 × 3",ink,26)+text(686,34,"1 × 1",ink,26)
+    +arrow(279,168,ink)+arrow(553,168,ink)+'</svg>';
 }
 const raster = i => sharp(Buffer.from(scan(i)), {density:144});
 await raster(9).webp({lossless:true}).toFile(dir+"/shrink.webp");
@@ -47,26 +62,20 @@ execFileSync("ffmpeg",["-loglevel","error","-y","-framerate","5/3","-f","image2p
 
 // Show the nine windows and tally exactly the cells shaded in each one.
 const counts = Array(25).fill(0);
-let hits = start(380);
-hits += grid(3,(col,row)=>{
-  const left = 40+116*col, top = 24+116*row;
-  const cells = grid(5,(x,y,i)=>{
-    const covered = x>=col && x<col+3 && y>=row && y<row+3;
-    if (covered) counts[i]++;
-    const a = left+x*20, b = top+y*20;
-    const mark = i===0 ? gold : i===12 ? mint : null;
-    return box(a,b,20,covered ? "#466582" : "#182431","#0a111b",1.5)
-      + (mark ? `<circle cx="${a+10}" cy="${b+10}" r="6" fill="${covered ? mark : "none"}" stroke="${mark}" stroke-width="2"/>` : "");
-  });
-  return cells+box(left+20*col,top+20*row,60,"none","#c2dcf4",2);
-});
-hits += line("M393 190h46m-12 -12l12 12 -12 12");
-const shades = {1:"#1c2939",2:"#23354a",3:"#2b425b",4:"#344f6b",6:"#466582"};
+let hits = start(380,"white");
+hits += grid(3,(col,row)=>inputPlane(73+116*col,70+120*row,16,[col,row],(x,y,i,covered)=>{
+  if (covered) counts[i]++;
+  if (i!==0 && i!==12) return "";
+  const color = i===0 ? gold : green;
+  return `<circle transform="translate(${x} ${y}) matrix(1 0.333333 0 1.022222 0 0)" r="5.5" fill="${covered ? color : "white"}" stroke="${i===0?"#996700":"white"}" stroke-width="1.5"/>`;
+}));
+hits += line("M382 190h56m-12 -12l12 12 -12 12",ink);
+const shades = {1:"#f5f8fc",2:"#e6f2ff",3:"#d5e9ff",4:"#c2deff",6:"#98c6fb"};
 hits += grid(5,(x,y,i)=>{
   const n = counts[i], a = 462+54*x, b = 55+54*y;
-  const accent = i===0 ? gold : i===12 ? mint : null;
-  return box(a,b,54,accent || shades[n],"#090e14",2)
-    +text(a+27,b+37,n,accent ? "#090e14" : white);
+  const accent = i===0 ? gold : i===12 ? green : null;
+  return box(a,b,54,accent || shades[n],"#91accb")
+    +text(a+27,b+37,n,i===12 ? white : ink);
 });
 await writeFile(dir+"/filter-coverage.svg",hits+"</svg>\n");
 

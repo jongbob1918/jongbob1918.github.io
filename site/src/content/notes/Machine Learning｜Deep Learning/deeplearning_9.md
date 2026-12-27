@@ -218,7 +218,7 @@ ReLU는 음수를 0으로 바꾸고 나머지 값은 그대로 둡니다.
 
 진한 파란색은 원래 입력의 왼쪽 위 모서리 픽셀이 계산에 쓰인 칸입니다.
 
-<img src="../../../../public/images/notes/cnn/padding-comparison.svg" alt="3×3 필터를 한 칸씩 옮길 때 패딩이 없으면 3×3 특징 맵의 한 칸에, 패딩이 한 칸이면 5×5 특징 맵의 네 칸에 원래 입력의 왼쪽 위 모서리가 반영됩니다." width="760" height="436" loading="lazy" />
+<img src="../../../../public/images/notes/cnn/padding-comparison.svg" alt="노란 테두리는 초록색 3×3 필터가 처음 덮는 영역입니다. 필터를 한 칸씩 옮길 때 패딩이 없으면 3×3 특징 맵의 한 칸에, 패딩이 한 칸이면 5×5 특징 맵의 네 칸에 원래 입력의 왼쪽 위 모서리가 반영됩니다." width="760" height="436" loading="lazy" />
 
 그렇다면 특징 맵의 크기를 의도적으로 줄이려면 어떻게 해야 할까요?
 

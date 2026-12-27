@@ -102,9 +102,9 @@ for (const pad of [0,1]) {
       +(edge?text(a+14,b+20,"0","#526577",17):"");
   });
   comparison+=box(232,cy-70,140,"none","#536577",1.5);
-  comparison+=text(461,cy-16,"3 × 3",green,21)+arrow(425,cy,ink);
-  comparison+=featureMap(601-14*out,cy-14*out,28,pad);
-  comparison+=text(601,cy+14*out+28,out+" × "+out,ink,22);
-  comparison+=text(714,cy+8,(pad+1)**2+"×",blue,24);
+  comparison+=box(left,top,84,"none","#f2b600",4);
+  comparison+=grid(3,(c,r)=>box(451+20*c,cy-48+20*r,20,"#b7e5c4","#36825a"));
+  comparison+=arrow(445,cy+32,ink);
+  comparison+=featureMap(641-14*out,cy-14*out,28,pad);
 }
 await writeFile(dir+"/padding-comparison.svg",comparison+"</svg>\n");

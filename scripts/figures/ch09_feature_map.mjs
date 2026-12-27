@@ -41,22 +41,47 @@ const ff = spawn("ffmpeg",["-loglevel","error","-y","-f","rawvideo","-pix_fmt","
   "-movflags","+faststart",stem+".mp4"],{stdio:["pipe","inherit","inherit"]});
 const done = once(ff,"close");
 const pixels = await sharp(frame).removeAlpha().raw().toBuffer();
-for (let row=0; row<142+45; row++) {
-  const image = Buffer.from(pixels);
-  // Advance by one output row per frame. Highlight the three input rows used.
-  if (row<142) {
-    for(let y=112+4*row;y<680;y++) image.fill(0,3*(y*width+984),3*(y*width+1552));
-    for(const [x,y,w,h] of [[44,108+row*4,576,12],[984,112+row*4,568,4]]) {
-      for(let j=0;j<h;j++) for(let k=0;k<w;k++) {
-        const p=3*((y+j)*width+x+k);
-        const alpha=j<2 || j>=h-2 ? 1 : 0.22;
-        image[p]*=1-alpha;
-        image[p+1]=image[p+1]*(1-alpha)+235*alpha;
-        image[p+2]=image[p+2]*(1-alpha)+143*alpha;
-      }
+const scanning = Buffer.from(pixels);
+// While the filter is on the photo, replace the central diagram with an arrow.
+for (let y=210;y<500;y++) scanning.fill(255,3*(y*width+625),3*(y*width+980));
+const arrow = svg('<path d="M342 198H460l-12 -12m12 12-12 12" fill="none" stroke="#198453" stroke-width="3"/>');
+const background = await sharp(scanning,{raw:{width,height,channels:3}})
+  .composite([{input:arrow}]).removeAlpha().raw().toBuffer();
+const ease = t => t*t*(3-2*t);
+const mix = (a,b,t) => Math.round(a+(b-a)*t);
+async function render(base, rows, end=rows, cols=0, cursor=null) {
+  const image=Buffer.from(base);
+  for(let y=rows*4;y<568;y++) {
+    const offset=3*((112+y)*width+984);
+    image.fill(0,offset+(y<end*4 ? 12*cols : 0),offset+568*3);
+    if(y<end*4 && cols<142) image.set([0,238,152,0,238,152,0,238,152,0,238,152],offset+12*cols);
+  }
+  if(cursor) {
+    const [x,y,size]=cursor;
+    for(let j=0;j<size;j++) for(let i=0;i<size;i++) {
+      const p=3*((y+j)*width+x+i);
+      const edge=Math.min(i,j,size-1-i,size-1-j);
+      const grid=[i,j].some(k=>Math.abs(k-size/3)<1.5 || Math.abs(k-2*size/3)<1.5);
+      const value=[17,133,255][Math.floor(i*3/size)];
+      image.set(edge<2 ? [255,255,255] : edge<5 || grid ? [0,183,106] : [value,value,value],p);
     }
   }
   if(!ff.stdin.write(image)) await once(ff.stdin,"drain");
 }
+for(let i=0;i<18;i++) await render(pixels,0);
+for(let i=0;i<=33;i++) {
+  const t=ease(i/33);
+  await render(background,0,0,0,[mix(718,44,t),mix(312,108,t),mix(168,52,t)]);
+}
+// Group output rows for playback only. The visible grid is a magnified cursor.
+for(let row=0;row<142;row+=12) {
+  const end=Math.min(row+12,142);
+  const frames=row===0 ? 44 : 22;
+  for(let i=0;i<=frames;i++) {
+    const t=i/frames;
+    await render(background,row,end,Math.round(142*t),[mix(44,568,t),Math.min(632,108+4*row),52]);
+  }
+}
+for(let i=0;i<45;i++) await render(pixels,142);
 ff.stdin.end();
 if ((await done)[0]!==0) throw Error("Video encoding failed");

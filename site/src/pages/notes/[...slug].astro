@@ -56,3 +56,20 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('ko-KR', {
     </main>
   </div>
 </BaseLayout>
+
+<script>
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-play-on-view]');
+  if (videos.length && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio < 0.6) continue;
+        const video = entry.target as HTMLVideoElement;
+        observer.unobserve(video);
+        if (!video.played.length) video.play().catch(() => {
+          // Native controls remain available when autoplay is blocked.
+        });
+      }
+    }, { threshold: 0.6 });
+    videos.forEach(video => observer.observe(video));
+  }
+</script>

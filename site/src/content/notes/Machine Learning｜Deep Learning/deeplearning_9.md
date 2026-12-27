@@ -143,7 +143,7 @@ $5 \times 5$ 행렬에 $3 \times 3$ 필터를 적용하는 **합성곱(Convoluti
 필터의 가중치는 검정(−1), 회색(0), 흰색(+1)으로, 특징 맵은 반응의 절댓값이 클수록 밝게 표시했습니다.
 
 <figure class="motion-figure">
-<video width="800" height="380" autoplay muted playsinline controls poster="../../../../public/images/notes/cnn/feature-scan.webp" aria-label="고양이 사진에서 필터가 보는 세 줄을 초록색으로 표시합니다. 오른쪽 특징 맵이 한 줄씩 채워지며 귀와 눈 주변의 세로 경계가 밝게 나타납니다.">
+<video width="800" height="380" data-play-on-view muted playsinline controls poster="../../../../public/images/notes/cnn/feature-scan.webp" aria-label="가운데 필터가 고양이 사진의 왼쪽 위로 이동해 왼쪽에서 오른쪽으로 훑습니다. 필터는 확대하고 여러 행을 묶어 보여 줍니다. 오른쪽 특징 맵이 채워지며 귀와 눈 주변의 세로 경계가 밝게 나타납니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/feature-scan.mp4" type="video/mp4" />
 </video>
 </figure>

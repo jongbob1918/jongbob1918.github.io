@@ -219,7 +219,7 @@ ReLU는 음수를 0으로 바꾸고 나머지 값은 그대로 둡니다.
 이번에는 $5 \times 5$ 입력 둘레에 0을 한 줄씩 채워 봅시다.
 
 <figure class="motion-figure">
-<video width="760" height="416" data-play-on-view muted playsinline controls poster="../../../../public/images/notes/cnn/zero-padding.webp" aria-label="3×3 필터를 한 칸씩 옮깁니다. 패딩 전에는 5×5 입력에서 3×3 특징 맵이 생기고 왼쪽 위 모서리를 한 번 덮습니다. 둘레에 0을 채워 7×7로 만들면 5×5 특징 맵이 생기고 원래 모서리를 네 번 덮습니다. 노란 점은 그 네 위치를 표시합니다.">
+<video width="760" height="416" data-play-on-view muted playsinline controls poster="../../../../public/images/notes/cnn/zero-padding.webp" aria-label="5×5 입력 둘레에 0을 한 줄씩 채운 7×7 격자에서 3×3 필터를 한 칸씩 옮깁니다. 원래 입력의 왼쪽 위 모서리가 필터에 포함되는 네 위치를 5×5 특징 맵에 노란 점으로 표시합니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/zero-padding.mp4" type="video/mp4" />
 </video>
 </figure>

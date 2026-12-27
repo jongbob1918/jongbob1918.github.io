@@ -257,7 +257,11 @@ RGB 입력은 채널이 3개이므로 필터 하나의 크기는 $3 \times 3 \ti
 
 이처럼 **입력 채널 수는 필터의 깊이**를, **필터 개수는 출력 채널 수**를 결정합니다.
 
-<img src="../../../../public/images/notes/cnn/filter-maps.webp" alt="왼쪽은 고양이 사진의 R, G, B 채널을 쌓은 144×144×3 입력입니다. 가운데 합성곱층에서 3×3×3 필터 세 개를 패딩 없이 한 칸씩 옮기면 오른쪽처럼 142×142 특징 맵 세 장이 나옵니다. 필터 응답의 절댓값이 클수록 밝게 표시했습니다." width="760" height="320" loading="lazy" />
+<figure class="motion-figure">
+<video width="760" height="592" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/filter-maps.webp" aria-label="세로로 배치한 세 필터가 RGB 사진의 같은 위치에서 3×3×3 영역을 받아 각각 특징 맵 한 칸을 채웁니다. 계산값의 절댓값이 클수록 밝게 표시합니다. 완성된 142×142 특징 맵 세 장을 쌓으면 3채널 출력이 됩니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/filter-maps.mp4" type="video/mp4" />
+</video>
+</figure>
 
 #### 1×1 Convolution
 

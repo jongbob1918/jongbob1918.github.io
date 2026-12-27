@@ -34,7 +34,7 @@ const text = (x,y,str,color=ink,size=24,bold=false) =>
   `<text x="${x}" y="${y+size*.34}" fill="${color}" font-size="${size}" font-weight="${bold?700:400}">${str}</text>`;
 const dot = (x,y,r,color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
 // Match the projection and cell pitch of filter-window.svg. Keep numerals upright.
-const inputPlane = [24,108], filterPlane = [371,138], outputPlane = [629,138];
+const inputPlane = [12,108], filterPlane = [390,138], outputPlane = [629,138];
 function point([x,y],r,c) { return [x+46*c, y+45*r-15*c]; }
 function tile(plane,r,c,n,fill,stroke,width=1) {
   const [x,y] = point(plane,r,c);
@@ -61,14 +61,17 @@ function frame(index, phase, t=0, active=-1) {
   }).join("");
   s += tile(filterPlane,0,0,3,"none",green,2.5);
   if(phase!=="slide") s+=tile(outputPlane,row,col,1,"none",blue,2.5);
-  // Keep each multiplication sign in the gap between the planes.
+  // The same interpolation fraction on all nine links preserves the grid projection.
+  const [first] = point(inputPlane,top+.5,left+.5);
+  const [last] = point(filterPlane,.5,.5);
+  const fraction = (270-first-13)/(last-18-first-13);
   const signs = [];
   s += cells(3,(r,c)=>{
     const [a,b]=point(inputPlane,top+r+.5,left+c+.5);
     const [x,y]=point(filterPlane,r+.5,c+.5);
     const on=active===r;
     const opacity=on?1:active<0 ? .82 : .2;
-    const u=286+27*c, v=mix(b,y,(u-a-13)/(x-18-a-13));
+    const u=mix(a+13,x-18,fraction), v=mix(b,y,fraction);
     signs.push(`<g transform="translate(${u} ${v})"><rect x="-8" y="-6" width="16" height="12" fill="white"/>
       <path d="M-4 -4L4 4M-4 4L4 -4" stroke="#535b64" stroke-width="1.6" opacity="${opacity}"/></g>`);
     return `<path d="M${a+13} ${b}L${x-18} ${y}" stroke="${on?"#565d65":"#858c93"}" opacity="${opacity}" stroke-width="${on?1.7:1}" stroke-dasharray="4 5"/>`;
@@ -85,9 +88,9 @@ function frame(index, phase, t=0, active=-1) {
     return text(x,y,num(horizontal[i]),green,22,active===r)
       +(i<index || (i===index && written) ? text(u,v,num(map[i].result),i===index?"white":blue,23,true):"");
   }).join("");
-  s+=text(139,24,"Input (5 × 5)",ink,21)+text(440,54,"Filter (3 × 3)",green,21)
+  s+=text(127,24,"Input (5 × 5)",ink,21)+text(459,54,"Filter (3 × 3)",green,21)
     +text(698,54,"Feature map",blue,21);
-  s+='<path d="M533 183h69m-10 -9 10 9 -10 9" fill="none" stroke="#8295a7" stroke-width="2.5"/>';
+  s+='<path d="M544 183h58m-10 -9 10 9 -10 9" fill="none" stroke="#8295a7" stroke-width="2.5"/>';
   if(active>=0) {
     for(let r=0;r<=active;r++) {
       const y=342+r*48;

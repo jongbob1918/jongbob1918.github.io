@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="364" viewBox="0 0 760 364" font-family="DejaVu Sans, sans-serif" font-size="21" text-anchor="middle" fill="#202c38">
+  <title>두 특징 맵에서 고양이와 강아지의 분류 확률까지</title>
+  <desc>두 격자의 값을 행 순서로 펼쳐 두 점수에 모두 연결합니다. 예시 점수 3과 1에 softmax를 적용하면 확률은 각각 약 88.1%와 11.9%입니다.</desc>
+  <defs>
+    <path id="map" d="M0 0H100V100H0Z M50 0V100 M0 50H100" stroke-width="1.6"/>
+    <path id="vector" d="M0 0H42V144H0Z M0 36H42 M0 72H42 M0 108H42" stroke-width="1.6"/>
+    <path id="arrow" d="M0 0H41m-8-8 8 8-8 8" fill="none" stroke="#526577" stroke-width="2.4" stroke-linejoin="round"/>
+    <path id="links" d="M237 70L385 124 M237 106L385 124 M237 142L385 124 M237 178L385 124 M237 214L385 124 M237 250L385 124 M237 286L385 124 M237 322L385 124"/>
+  </defs>
+  <rect width="760" height="364" fill="white"/>
+  <text x="76" y="31">Feature maps</text>
+  <text x="216" y="31">Flatten</text>
+  <text x="365" y="31">Fully connected</text>
+  <text x="682" y="31">Probability</text>
+  <g stroke-width="1.6" fill="none">
+    <use href="#links" stroke="#4584c5"/>
+    <use href="#links" transform="translate(0 392) scale(1 -1)" stroke="#91a2b3"/>
+  </g>
+  <g fill="#c8e2ff" stroke="#185baf">
+    <use href="#map" x="26" y="74"/>
+    <use href="#vector" x="195" y="52"/>
+  </g>
+  <g fill="#b7e5c4" stroke="#12653e">
+    <use href="#map" x="26" y="218"/>
+    <use href="#vector" x="195" y="196"/>
+  </g>
+  <g font-size="25">
+    <text x="51" y="108">6</text><text x="101" y="108">2</text>
+    <text x="51" y="158">0</text><text x="101" y="158">4</text>
+    <text x="51" y="252">1</text><text x="101" y="252">3</text>
+    <text x="51" y="302">5</text><text x="101" y="302">0</text>
+  </g>
+  <use href="#arrow" x="140" y="124"/><use href="#arrow" x="140" y="268"/>
+  <text x="216" y="78">6</text><text x="216" y="114">2</text>
+  <text x="216" y="150">0</text><text x="216" y="186">4</text>
+  <text x="216" y="222">1</text><text x="216" y="258">3</text>
+  <text x="216" y="294">5</text><text x="216" y="330">0</text>
+  <text x="407" y="81" font-size="19">Cat score</text><text x="413" y="225" font-size="19">Dog score</text>
+  <circle cx="399" cy="124" r="29" fill="#edf5ff" stroke="#185baf" stroke-width="2"/>
+  <circle cx="399" cy="268" r="29" fill="#f1f4f6" stroke="#87919b" stroke-width="2"/>
+  <g font-size="26" font-weight="600">
+    <text x="399" y="133">3</text><text x="399" y="277">1</text>
+  </g>
+  <use href="#arrow" x="437" y="124"/><use href="#arrow" x="437" y="268"/>
+  <rect x="486" y="96" width="105" height="200" rx="8" fill="#f1f4f6" stroke="#87919b" stroke-width="1.5"/>
+  <text x="538" y="204">Softmax</text>
+  <use href="#arrow" x="599" y="124"/><use href="#arrow" x="599" y="268"/>
+  <g font-size="26">
+    <text x="697" y="133" fill="#185baf" font-weight="700">88.1%</text>
+    <text x="697" y="277">11.9%</text>
+  </g>
+</svg>

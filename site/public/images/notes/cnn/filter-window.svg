@@ -1,29 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="DejaVu Sans, sans-serif" text-anchor="middle">
-  <style>
-    @media (prefers-reduced-motion: no-preference) {
-      #links { animation: flow 1.2s linear infinite }
-      @keyframes flow { to { stroke-dashoffset: -20 } }
-    }
-  </style>
   <rect width="720" height="360" fill="white"/>
   <g transform="translate(72 91) matrix(1 -0.326087 0 1 0 0)" stroke="#87919b" stroke-linejoin="round">
-    <path d="M0 225l8 9h230V9l-8 -9H0Z" fill="#b6bdc4"/>
     <rect width="230" height="225" fill="#edf0f2"/>
     <rect width="138" height="135" fill="#d0d6db"/>
-    <path d="M46 0v225l8 9 M0 45h230l8 9" fill="none"/>
-    <path d="M92 0v225l8 9 M0 90h230l8 9" fill="none"/>
-    <path d="M138 0v225l8 9 M0 135h230l8 9" fill="none"/>
-    <path d="M184 0v225l8 9 M0 180h230l8 9" fill="none"/>
+    <path d="M46 0v225 M0 45h230" fill="none"/>
+    <path d="M92 0v225 M0 90h230" fill="none"/>
+    <path d="M138 0v225 M0 135h230" fill="none"/>
+    <path d="M184 0v225 M0 180h230" fill="none"/>
     <rect width="138" height="135" fill="none" stroke="#18633e" stroke-width="2.5"/>
   </g>
   <g transform="translate(500 91) matrix(1 -0.326087 0 1 0 0)" stroke="#36825a" stroke-linejoin="round">
-    <path d="M0 135l8 9h138V9l-8 -9H0Z" fill="#64aa81"/>
     <rect width="138" height="135" fill="#b7e5c4"/>
-    <path d="M46 0v135l8 9 M0 45h138l8 9" fill="none"/>
-    <path d="M92 0v135l8 9 M0 90h138l8 9" fill="none"/>
+    <path d="M46 0v135 M0 45h138" fill="none"/>
+    <path d="M92 0v135 M0 90h138" fill="none"/>
     <rect width="138" height="135" fill="none" stroke="#18633e" stroke-width="2.5"/>
   </g>
-  <g id="links" stroke="#25784d" stroke-width="1.5" stroke-dasharray="5 5" fill="none">
+  <g stroke="#25784d" stroke-dasharray="5 5" fill="none">
     <path d="M108 106H505"/>
     <path d="M154 91H555"/>
     <path d="M200 76H601"/>

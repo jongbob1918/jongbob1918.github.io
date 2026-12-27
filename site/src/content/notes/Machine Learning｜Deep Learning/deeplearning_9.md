@@ -232,16 +232,16 @@ ReLU는 음수를 0으로 바꾸고 나머지 값은 그대로 둡니다.
 #### Multi-channel Input
 
 앞에서 흑백으로 바꿔 쓰던 고양이 사진을 이번에는 RGB 그대로 사용해 봅시다.
-빨강, 초록, 파랑 세 채널에 필터 하나를 적용하면 출력도 3채널일까요?
+빨강, 초록, 파랑 세 채널에 $3 \times 3$ 필터 하나를 적용하면 출력도 3채널일까요?
 
 일반적인 합성곱층에서는 **필터의 깊이가 입력 채널 수와 같습니다.**
-RGB 사진에서 $3 \times 3$ 영역을 보면 채널마다 값이 9개씩 있으므로 필터 하나의 크기는 $3 \times 3 \times 3$입니다.
+RGB 입력은 채널이 3개이므로 필터 하나의 크기는 $3 \times 3 \times 3$입니다.
 
 한 위치에서 27개의 값에 각각 가중치를 곱해 모두 더하고 편향을 더하면 값이 하나 나옵니다.
 이렇게 사진 전체를 훑으면 특징 맵이 한 장 만들어지므로 **출력은 1채널**입니다.
 
 <figure class="motion-figure">
-<video width="760" height="500" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/rgb-convolution.webp" aria-label="고양이 사진의 R, G, B 채널에서 같은 위치의 3×3 영역을 확대합니다. 필터 하나의 가중치 27개와 각 입력값을 곱한 뒤 모두 더하고 편향 0을 더해 특징 맵 한 칸을 채웁니다. 반응의 절댓값이 클수록 밝게 표시합니다.">
+<video width="760" height="500" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/rgb-convolution.webp" aria-label="노란 선이 고양이 사진의 R, G, B 채널에서 같은 위치의 3×3 영역을 필터의 해당 채널과 연결합니다. 필터 하나의 가중치 27개와 각 입력값을 곱한 뒤 모두 더하고 편향 0을 더해 특징 맵 한 칸을 채웁니다. 반응의 절댓값이 클수록 밝게 표시합니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/rgb-convolution.mp4" type="video/mp4" />
 </video>
 </figure>

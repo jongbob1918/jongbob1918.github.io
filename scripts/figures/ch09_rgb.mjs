@@ -30,23 +30,23 @@ const dot = (x,y,r,fill) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"
 const plane = (data,width,channels,scale) => sharp(data,{raw:{width,height:width,channels}})
   .resize(width*scale,width*scale,{kernel:"nearest"}).png().toBuffer();
 const layers = [];
-let base = box(0,0,760,500,"white")+text(100,32,"RGB input")+text(242,32,"3 × 3")
-  +text(378,32,"1 filter",green)+text(655,32,"Feature map",blue)
-  +text(100,481,"60 × 60 × 3",ink,21)+text(378,481,"3 × 3 × 3",green,21)
+let base = box(0,0,760,500,"white")+text(124,32,"RGB input")
+  +text(350,32,"3 × 3 · 1 filter",green)+text(655,32,"Feature map",blue)
+  +text(124,481,"60 × 60 × 3",ink,21)+text(350,481,"3 × 3 × 3",green,21)
   +text(655,390,"58 × 58 × 1",blue,21)+box(567,162,176,176,"#edf4fc",blue,2);
 for (const [c,color] of colors.entries()) {
   const y = 110+c*140;
   const tinted = rgb.map((_,i)=>Math.round(rgb[3*Math.floor(i/3)+c]*(i%3===c?1:0.36)));
-  layers.push({input:await plane(tinted,n,3,4),left:80,top:2*(y-60)});
-  base += text(20,y+8,"RGB"[c],color,24)+text(308,y+8,"×",ink,26);
+  layers.push({input:await plane(tinted,n,3,4),left:128,top:2*(y-60)});
+  base += text(42,y+8,"RGB"[c],color,24);
   for (const [k,w] of weights.entries()) {
-    const x = 333+30*(k%3), top = y-45+30*Math.floor(k/3);
+    const x = 305+30*(k%3), top = y-45+30*Math.floor(k/3);
     base += box(x,top,30,30,["#e2f5e8","white","#a5dfb7"][w+1],"#57966f")
       +text(x+15,top+22,w<0?"−1":w,green,19);
   }
-  base += line(`M435 ${y}Q465 ${y} 499 250`);
+  base += line(`M407 ${y}Q451 ${y} 499 250`);
 }
-base += line("M326 53h-5v394h5 M430 53h5v394h-5",green)
+base += line("M298 53h-5v394h5 M402 53h5v394h-5",green)
   +line("M499 185v35m-6 -7 6 7 6 -7 M525 250h32m-8 -8 8 8 -8 8",ink)
   +text(525,177,`b = ${bias}`,ink,20)+dot(499,250,25,blue)+dot(499,250,23,"white")+text(499,259,"+",blue,29);
 layers.push({input:await plane(map,m,1,6),left:1136,top:326});
@@ -56,18 +56,14 @@ async function frame(i, progress=1, complete=false) {
   const col=i%m, row=Math.floor(i/m), written=progress===1;
   let body="";
   for (const [c,color] of colors.entries()) {
-    const y=110+c*140, x=40+col*2, top=y-60+row*2;
+    const y=110+c*140, x=64+col*2, top=y-60+row*2;
     if (!complete) {
-      body+=line(`M${x+6} ${top}L197 ${y-45} M${x+6} ${top+6}L197 ${y+45}`,gold,1.4)
+      body+=line(`M${x+6} ${top}L305 ${y-45} M${x+6} ${top+6}L305 ${y+45}`,"#eab337",1.6)
         +box(x,top,6,6,"none","#151922",4)+box(x,top,6,6,"none",gold,2);
     }
-    patch(i,c).forEach((v,k)=>{
-      const fill=[0,1,2].map(j=>Math.round(v*(j===c?1:0.36)));
-      body+=box(197+30*(k%3),y-45+30*Math.floor(k/3),30,30,`rgb(${fill})`,"white");
-    });
     if (!written) {
       const t=Math.min(1,progress*1.5);
-      if (t<1) body+=dot(435+60*t+4*t*t,y+(250-y)*t*t,6,color);
+      if (t<1) body+=dot(407+88*t+4*t*t,y+(250-y)*t*t,6,color);
     }
   }
   const count = i+Number(written), u=568+3*(count%m), v=163+3*Math.floor(count/m);

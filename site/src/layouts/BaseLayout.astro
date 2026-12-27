@@ -1,6 +1,7 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
+import HeaderLinks from '../components/HeaderLinks.astro';
 import '../styles/reading.css';
 import { readingStyles } from '../config/reading.mjs';
 
@@ -72,6 +73,7 @@ const structuredData = article ? {
         <button class="search-toggle icon-button" type="button" aria-label="검색 열기" aria-controls="header-search" aria-expanded="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" /></svg>
         </button>
+        <HeaderLinks />
       </div>
       <form id="header-search" class="sidebar-search header-search" action="/notes/" method="get" role="search" hidden>
         <label class="sr-only" for="note-search">글 검색</label>

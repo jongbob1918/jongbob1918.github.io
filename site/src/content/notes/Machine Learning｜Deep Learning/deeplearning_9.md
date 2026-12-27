@@ -347,4 +347,4 @@ S2는 각 특징 맵에서 $2 \times 2$ 영역의 합을 이용해 가로와 세
 완전연결층은 이 값들을 서로 다른 가중치로 조합해 고양이와 강아지의 점수를 하나씩 계산합니다.
 6편에서 본 softmax로 두 점수를 확률로 바꾸고, 확률이 높은 쪽을 고릅니다.
 
-<img src="../../../../public/images/notes/cnn/fc-classification.svg" alt="두 2×2 특징 맵을 6, 2, 0, 4, 1, 3, 5, 0 순으로 펼칩니다. 여덟 값은 고양이와 강아지 점수에 모두 연결됩니다. 예시 점수 3과 1에 softmax를 적용하면 확률은 각각 약 88.1%와 11.9%입니다." width="760" height="364" loading="lazy" />
+<img src="../../../../public/images/notes/cnn/fc-classification.svg" alt="두 2×2 특징 맵을 6, 2, 0, 4, 1, 3, 5, 0 순으로 펼칩니다. 여덟 값은 고양이와 강아지 점수에 모두 연결됩니다. 예시 점수 3과 1에 softmax를 적용하면 확률은 각각 약 88.1%와 11.9%입니다." width="760" height="432" loading="lazy" />

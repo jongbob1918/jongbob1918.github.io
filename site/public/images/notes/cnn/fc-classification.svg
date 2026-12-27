@@ -1,52 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="364" viewBox="0 0 760 364" font-family="DejaVu Sans, sans-serif" font-size="21" text-anchor="middle" fill="#202c38">
-  <title>두 특징 맵에서 고양이와 강아지의 분류 확률까지</title>
-  <desc>두 격자의 값을 행 순서로 펼쳐 두 점수에 모두 연결합니다. 예시 점수 3과 1에 softmax를 적용하면 확률은 각각 약 88.1%와 11.9%입니다.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="432" viewBox="0 0 760 432" font-family="DejaVu Sans, sans-serif" font-size="20" text-anchor="middle" fill="#202c38">
+  <title>특징 맵 두 장을 펼쳐 완전연결층에서 두 점수 계산하기</title>
+  <desc>파란색과 초록색 특징 맵을 각각 행 순서로 펼칩니다. 입력 여덟 개가 두 출력 노드에 모두 연결됩니다. 예시 점수 3과 1에 softmax를 적용하면 고양이와 강아지의 확률은 각각 약 88.1%와 11.9%입니다.</desc>
   <defs>
-    <path id="map" d="M0 0H100V100H0Z M50 0V100 M0 50H100" stroke-width="1.6"/>
-    <path id="vector" d="M0 0H42V144H0Z M0 36H42 M0 72H42 M0 108H42" stroke-width="1.6"/>
-    <path id="arrow" d="M0 0H41m-8-8 8 8-8 8" fill="none" stroke="#526577" stroke-width="2.4" stroke-linejoin="round"/>
-    <path id="links" d="M237 70L385 124 M237 106L385 124 M237 142L385 124 M237 178L385 124 M237 214L385 124 M237 250L385 124 M237 286L385 124 M237 322L385 124"/>
+    <g id="plane" stroke-width="1.6">
+      <path d="M0 0H108V96H0Z M54 0V96 M0 48H108"/>
+    </g>
+    <path id="arrow" d="M0 0H47m-9-8 9 8-9 8" stroke="#526577" stroke-width="2.2" stroke-linejoin="round" fill="none"/>
+    <path id="fan" d="M237 71L434 146 M237 113L434 146 M237 155L434 146 M237 197L434 146 M237 239L434 146 M237 281L434 146 M237 323L434 146 M237 365L434 146"/>
+    <circle id="node" r="17" stroke-width="1.7"/>
   </defs>
-  <rect width="760" height="364" fill="white"/>
-  <text x="76" y="31">Feature maps</text>
-  <text x="216" y="31">Flatten</text>
-  <text x="365" y="31">Fully connected</text>
-  <text x="682" y="31">Probability</text>
-  <g stroke-width="1.6" fill="none">
-    <use href="#links" stroke="#4584c5"/>
-    <use href="#links" transform="translate(0 392) scale(1 -1)" stroke="#91a2b3"/>
+  <rect width="760" height="432" fill="white"/>
+  <g font-size="19">
+    <text x="79" y="30">Feature maps</text>
+    <text x="237" y="30">Flatten</text>
+    <text x="393" y="30">Fully connected</text>
+
+    <text x="683" y="30">Probability</text>
   </g>
+
+  <g fill="none" stroke-width="1.5" stroke="#7c91a4">
+    <use href="#fan"/>
+    <use href="#fan" transform="translate(0 436) scale(1 -1)"/>
+  </g>
+  <!-- The two planes retain their colors and row-major order after flattening. -->
   <g fill="#c8e2ff" stroke="#185baf">
-    <use href="#map" x="26" y="74"/>
-    <use href="#vector" x="195" y="52"/>
+    <use href="#plane" transform="translate(25 103) skewY(-18)"/>
+    <use href="#node" x="237" y="71"/>
+    <use href="#node" x="237" y="113"/>
+    <use href="#node" x="237" y="155"/>
+    <use href="#node" x="237" y="197"/>
   </g>
   <g fill="#b7e5c4" stroke="#12653e">
-    <use href="#map" x="26" y="218"/>
-    <use href="#vector" x="195" y="196"/>
+    <use href="#plane" transform="translate(25 271) skewY(-18)"/>
+    <use href="#node" x="237" y="239"/>
+    <use href="#node" x="237" y="281"/>
+    <use href="#node" x="237" y="323"/>
+    <use href="#node" x="237" y="365"/>
   </g>
-  <g font-size="25">
-    <text x="51" y="108">6</text><text x="101" y="108">2</text>
-    <text x="51" y="158">0</text><text x="101" y="158">4</text>
-    <text x="51" y="252">1</text><text x="101" y="252">3</text>
-    <text x="51" y="302">5</text><text x="101" y="302">0</text>
+  <g font-size="24">
+    <text x="52" y="127">6</text><text x="106" y="109">2</text>
+    <text x="52" y="175">0</text><text x="106" y="157">4</text>
+    <text x="52" y="295">1</text><text x="106" y="277">3</text>
+    <text x="52" y="343">5</text><text x="106" y="325">0</text>
   </g>
-  <use href="#arrow" x="140" y="124"/><use href="#arrow" x="140" y="268"/>
-  <text x="216" y="78">6</text><text x="216" y="114">2</text>
-  <text x="216" y="150">0</text><text x="216" y="186">4</text>
-  <text x="216" y="222">1</text><text x="216" y="258">3</text>
-  <text x="216" y="294">5</text><text x="216" y="330">0</text>
-  <text x="407" y="81" font-size="19">Cat score</text><text x="413" y="225" font-size="19">Dog score</text>
-  <circle cx="399" cy="124" r="29" fill="#edf5ff" stroke="#185baf" stroke-width="2"/>
-  <circle cx="399" cy="268" r="29" fill="#f1f4f6" stroke="#87919b" stroke-width="2"/>
-  <g font-size="26" font-weight="600">
-    <text x="399" y="133">3</text><text x="399" y="277">1</text>
+  <use href="#arrow" x="153" y="134"/>
+  <use href="#arrow" x="153" y="302"/>
+
+  <g font-size="20">
+    <text x="237" y="78">6</text><text x="237" y="120">2</text>
+    <text x="237" y="162">0</text><text x="237" y="204">4</text>
+    <text x="237" y="246">1</text><text x="237" y="288">3</text>
+    <text x="237" y="330">5</text><text x="237" y="372">0</text>
   </g>
-  <use href="#arrow" x="437" y="124"/><use href="#arrow" x="437" y="268"/>
-  <rect x="486" y="96" width="105" height="200" rx="8" fill="#f1f4f6" stroke="#87919b" stroke-width="1.5"/>
-  <text x="538" y="204">Softmax</text>
-  <use href="#arrow" x="599" y="124"/><use href="#arrow" x="599" y="268"/>
-  <g font-size="26">
-    <text x="697" y="133" fill="#185baf" font-weight="700">88.1%</text>
-    <text x="697" y="277">11.9%</text>
+  <g fill="#fff1cd" stroke="#996700" stroke-width="1.8">
+    <circle cx="434" cy="146" r="25"/>
+    <circle cx="434" cy="290" r="25"/>
+  </g>
+  <g font-size="24">
+    <text x="434" y="154">3</text><text x="434" y="298">1</text>
+  </g>
+  <g font-size="17">
+    <text x="434" y="103">Cat score</text><text x="434" y="338">Dog score</text>
+  </g>
+  <!-- Softmax normalizes the pair jointly. -->
+  <path d="M468 146H493Q503 146 511 159L534 196 M468 290H493Q503 290 511 277L534 240
+           M576 196L599 159Q607 146 617 146H632m-8-7 8 7-8 7
+           M576 240L599 277Q607 290 617 290H632m-8-7 8 7-8 7"
+        fill="none" stroke="#526577" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="506" y="190" width="98" height="56" rx="8" fill="#edf0f2" stroke="#687987" stroke-width="1.6"/>
+  <text x="555" y="225" font-size="19">Softmax</text>
+  <text x="687" y="123">Cat</text><text x="687" y="267">Dog</text>
+  <text x="687" y="155" fill="#185baf" font-weight="700" font-size="25">88.1%</text>
+  <text x="687" y="299" font-size="25">11.9%</text>
+  <g font-size="19" fill="#465768">
+    <text x="79" y="416">2 × 2 × 2</text>
+    <text x="237" y="416">8</text>
+    <text x="393" y="416">8 → 2</text>
   </g>
 </svg>

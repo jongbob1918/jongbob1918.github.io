@@ -316,13 +316,7 @@ S2는 각 특징 맵에서 $2 \times 2$ 영역의 합을 이용해 가로와 세
 
 같은 구역 안에서 6의 위치가 바뀌어도 결과는 같습니다.
 
-$$
-\begin{bmatrix}1 & 6 \\ 2 & 3\end{bmatrix}
-\rightarrow 6
-\qquad
-\begin{bmatrix}1 & 3 \\ 2 & 6\end{bmatrix}
-\rightarrow 6
-$$
+<img src="../../../../public/images/notes/cnn/max-pooling.svg" alt="2×2 구역의 오른쪽 위와 아래에 있는 6과 3의 자리를 바꿔도 최대 풀링 결과는 6으로 같습니다." width="760" height="192" loading="lazy" />
 
 이렇게 $2 \times 2$씩 겹치지 않게 묶으면 다음 층에서 처리할 값이 네 개에서 하나로 줄어듭니다.
 대신 어느 칸에서 가장 강하게 반응했는지는 알 수 없습니다.

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="192" viewBox="0 0 760 192" font-family="DejaVu Sans, sans-serif" font-size="34" text-anchor="middle" fill="#202c38">
+  <defs>
+    <g id="pool">
+      <path d="M0 0H128V128H0Z M64 0V128 M0 64H128" fill="#edf0f2" stroke="#87919b" stroke-width="1.5"/>
+      <text x="32" y="44">1</text>
+      <text x="32" y="108">2</text>
+      <text x="190" y="48" font-size="23">max</text>
+      <path d="M152 64H228m-12-12 12 12-12 12" fill="none" stroke="#202c38" stroke-width="3"/>
+      <rect x="252" y="32" width="64" height="64" fill="#c8e2ff" stroke="#185baf" stroke-width="2.5"/>
+      <text x="284" y="76" fill="#185baf" font-weight="700">6</text>
+    </g>
+    <g id="maximum">
+      <rect x="64" width="64" height="64" fill="#b7e5c4" stroke="#12653e" stroke-width="2.5"/>
+      <text x="96" y="44" fill="#12653e" font-weight="700">6</text>
+    </g>
+  </defs>
+  <rect width="760" height="192" fill="white"/>
+  <g transform="translate(32 32)">
+    <use href="#pool"/>
+    <use href="#maximum"/>
+    <text x="96" y="108">3</text>
+  </g>
+  <g transform="translate(412 32)">
+    <use href="#pool"/>
+    <use href="#maximum" y="64"/>
+    <text x="96" y="44">3</text>
+  </g>
+</svg>

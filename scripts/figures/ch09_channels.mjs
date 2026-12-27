@@ -49,12 +49,18 @@ const center=310;
 const row=i=>center+170*(i-1);
 let base = rect(0,0,760,height,"white")
   + label(117,34,"RGB input",ink)+label(377,34,"3×3, 3",green)+label(640,34,"Feature maps",blue)
-  + label(117,451,"144 × 144 × 3",ink,21)+label(377,60,"3 × 3 × 3",green,19);
-for(let i=2;i>=0;i--) base+=tile(15+30*i,268-30*i,photos[i],colors[i],"RGB"[i],144);
-base+=path("M221 310H258 M258 140V480");
+  + label(117,60,"144 × 144 × 3",ink,19)+label(377,60,"3 × 3 × 3",green,19);
+const inputX=43;
+const junction=225;
+for(let c=0;c<3;c++){
+  const y=row(c);
+  base+=tile(inputX,y-72,photos[c],colors[c],"RGB"[c],144);
+  base+=path(`M189 ${y}H${junction}V${center}`);
+}
+base+=path("M225 310H264 M264 140V480");
 for(const [i,weights] of filters.entries()){
   const y=row(i);
-  base+=path(`M258 ${y}H309m-9 -8l9 8 -9 8`);
+  base+=path(`M264 ${y}H309m-9 -8l9 8 -9 8`);
   for (const shift of [18,9,0]) {
     weights.forEach((w,k)=>{
       const x=326+shift+28*(k%3), top=y-33-shift+28*Math.floor(k/3);
@@ -70,19 +76,20 @@ function frame(active,rows,stack=0) {
   let s=base;
   if(active<3){
     const y=row(active);
-    // Two output rows use four overlapping rows of the input.
-    s+=rect(15,268+rows-2,144,4,"none","#ffda84");
-    s+=`<path d="M221 310H258V${y}H309m-9 -8l9 8 -9 8" stroke="${green}" stroke-width="3" fill="none"/>`;
+    // Each pair of output rows uses the same four input rows in all three channels.
+    for(let c=0;c<3;c++){
+      const cy=row(c);
+      s+=rect(inputX,cy-72+rows-2,144,4,"#ffda8440","#ffda84");
+      s+=`<path d="M189 ${cy}H${junction}V${center}" stroke="${colors[c]}" stroke-width="3" fill="none"/>`;
+    }
+    s+=`<path d="M225 310H264V${y}H309m-9 -8l9 8 -9 8" stroke="${green}" stroke-width="3" fill="none"/>`;
     s+=rect(321,y-56,112,112,"none",green);
     const t=(rows/2%24)/24;
-    for(let c=0;c<3;c++){
-      const pos=(t+.04*c)*(1/1.08);
-      const span=Math.abs(y-center);
-      const d=pos*(88+span);
-      const a=221+Math.min(d,37)+Math.max(0,d-37-span);
-      const b=center+Math.sign(y-center)*Math.min(span,Math.max(0,d-37));
-      s+=rect(a-3,b-3,6,6,colors[c]);
-    }
+    const span=Math.abs(y-center);
+    const d=t*(84+span);
+    const a=junction+Math.min(d,39)+Math.max(0,d-39-span);
+    const b=center+Math.sign(y-center)*Math.min(span,Math.max(0,d-39));
+    for(let c=0;c<3;c++) s+=rect(a-4,b-9+6*c,8,6,colors[c]);
   }
   for(let i=2;i>=0;i--){
     const y=row(i), x=mix(569,541+28*i,stack), top=mix(y-71,267-28*i,stack);

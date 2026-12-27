@@ -63,22 +63,22 @@ async function encodeScan(name, render, steps, rate, holds) {
 }
 await encodeScan("shrink", raster, 10, "5/3", i => i===9 ? 5 : i===8 ? 3 : 1);
 
-// Advance all three filters together, then leave completed maps visible.
+// Advance both filters on identical zero-padded inputs together, then leave completed maps visible.
 function strideScan(step) {
   let svg = start(546);
-  for (const [cx,pad,stride] of [[130,0,1],[380,1,1],[630,1,2]]) {
-    const n = 5 + 2*pad, count = Math.floor((n-3)/stride)+1;
+  for (const [cx,stride] of [[200,1],[560,2]]) {
+    const n = 7, count = Math.floor((n-3)/stride)+1;
     const left = cx - 14*n, top = 179 - 14*n;
     const dx = (step%count)*stride, dy = Math.floor(step/count)*stride;
-    svg += text(cx,31,"Padding "+pad,ink,27) + text(cx,59,"Stride "+stride,ink,27);
+    svg += text(cx,48,"Stride "+stride,ink,30);
     svg += grid(n,(x,y)=>{
-      const border = pad && (x===0 || y===0 || x===n-1 || y===n-1);
+      const border = (x===0 || y===0 || x===n-1 || y===n-1);
       const a = left+28*x, b = top+28*y;
       const inside = step<count*count && x>=dx && x<dx+3 && y>=dy && y<dy+3;
       return box(a,b,28,inside?"#b7e5c4":border?"white":"#edf0f2",inside?"#36825a":"#87919b")
         + (border ? text(a+14,b+20,"0","#526577",17) : "");
     });
-    if (pad) svg += box(left+28,top+28,140,"none","#536577",1.5);
+    svg += box(left+28,top+28,140,"none","#536577",1.5);
     if (step<count*count) svg += box(left+28*dx,top+28*dy,84,"none",green,3);
     svg += grid(count,(x,y,i)=>box(cx+26*(x-count/2),399+26*(y-count/2),26,
       i===step?blue:i<step?"#c8e2ff":"#f5f8fc","#91accb"));

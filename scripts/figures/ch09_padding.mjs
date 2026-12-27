@@ -51,14 +51,43 @@ function scan(step) {
 }
 const raster = i => sharp(Buffer.from(scan(i)), {density:144});
 await raster(9).webp({lossless:true}).toFile(dir+"/shrink.webp");
-const frames = [];
-for (let i=0;i<10;i++) {
-  const png = await raster(i).png().toBuffer();
-  for (let j=0;j<(i===9 ? 5 : i===8 ? 3 : 1);j++) frames.push(png);
+async function encodeScan(name, render, steps, rate, holds) {
+  const frames = [];
+  for (let i=0;i<steps;i++) {
+    const png = await render(i).png().toBuffer();
+    for (let j=0;j<holds(i);j++) frames.push(png);
+  }
+  execFileSync("ffmpeg",["-loglevel","error","-y","-framerate",rate,"-f","image2pipe","-i","pipe:0",
+    "-r","30","-c:v","libx264","-pix_fmt","yuv420p","-crf","16","-movflags","+faststart",dir+"/"+name+".mp4"],
+    {input:Buffer.concat(frames)});
 }
-execFileSync("ffmpeg",["-loglevel","error","-y","-framerate","5/3","-f","image2pipe","-i","pipe:0",
-  "-r","30","-c:v","libx264","-pix_fmt","yuv420p","-crf","16","-movflags","+faststart",dir+"/shrink.mp4"],
-  {input:Buffer.concat(frames)});
+await encodeScan("shrink", raster, 10, "5/3", i => i===9 ? 5 : i===8 ? 3 : 1);
+
+// Advance all three filters together, then leave completed maps visible.
+function strideScan(step) {
+  let svg = start(546);
+  for (const [cx,pad,stride] of [[130,0,1],[380,1,1],[630,1,2]]) {
+    const n = 5 + 2*pad, count = Math.floor((n-3)/stride)+1;
+    const left = cx - 14*n, top = 179 - 14*n;
+    const dx = (step%count)*stride, dy = Math.floor(step/count)*stride;
+    svg += text(cx,31,"Padding "+pad,ink,27) + text(cx,59,"Stride "+stride,ink,27);
+    svg += grid(n,(x,y)=>{
+      const border = pad && (x===0 || y===0 || x===n-1 || y===n-1);
+      const a = left+28*x, b = top+28*y;
+      const inside = step<count*count && x>=dx && x<dx+3 && y>=dy && y<dy+3;
+      return box(a,b,28,inside?"#b7e5c4":border?"white":"#edf0f2",inside?"#36825a":"#87919b")
+        + (border ? text(a+14,b+20,"0","#526577",17) : "");
+    });
+    if (pad) svg += box(left+28,top+28,140,"none","#536577",1.5);
+    if (step<count*count) svg += box(left+28*dx,top+28*dy,84,"none",green,3);
+    svg += grid(count,(x,y,i)=>box(cx+26*(x-count/2),399+26*(y-count/2),26,
+      i===step?blue:i<step?"#c8e2ff":"#f5f8fc","#91accb"));
+    svg += text(cx,510,count+" × "+count,ink,28);
+  }
+  return sharp(Buffer.from(svg+"</svg>"), {density:144});
+}
+await strideScan(25).webp({lossless:true}).toFile(dir+"/padding-stride.webp");
+await encodeScan("padding-stride", strideScan, 26, "10/3", i => i===25 ? 5 : 1);
 
 // Show the nine windows and tally exactly the cells shaded in each one.
 const counts = Array(25).fill(0);

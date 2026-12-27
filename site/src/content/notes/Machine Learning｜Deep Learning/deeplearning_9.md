@@ -225,7 +225,11 @@ ReLU는 음수를 0으로 바꾸고 나머지 값은 그대로 둡니다.
 
 노란 테두리는 필터가 처음 덮는 영역이고, 노란 점은 필터의 중심이 놓이는 위치입니다.
 
-<img src="../../../../public/images/notes/cnn/padding-stride.svg" alt="5×5 입력에 3×3 필터를 적용합니다. 한 칸씩 이동할 때 패딩이 없으면 3×3, 한 칸 패딩을 두면 5×5가 됩니다. 같은 패딩에서 두 칸씩 이동하면 3×3이 됩니다." width="760" height="546" loading="lazy" />
+<figure class="motion-figure">
+<video width="760" height="546" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/padding-stride.webp" aria-label="5×5 입력 위에서 3×3 필터를 옮길 때마다 특징 맵이 한 칸씩 채워집니다. 한 칸씩 이동하면 패딩이 없을 때는 3×3, 한 칸 패딩을 두면 5×5가 됩니다. 같은 패딩에서 두 칸씩 이동하면 3×3이 됩니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/padding-stride.mp4" type="video/mp4" />
+</video>
+</figure>
 
 #### 다채널 입력과 출력
 

@@ -16,28 +16,6 @@ function grid(n, cell) {
 }
 
 const ink = "#202c38";
-let s = start(546,"white");
-for (const [cx,pad,stride] of [[130,0,1],[380,1,1],[630,1,2]]) {
-  const n = 5 + 2*pad, count = Math.floor((n-3)/stride)+1;
-  const left = cx - 14*n, top = 179 - 14*n;
-  s += label(cx,31,'Padding '+pad,ink) + label(cx,59,'Stride '+stride,ink);
-  s += grid(n, (x,y)=>{
-    const border = pad && (x===0 || y===0 || x===n-1 || y===n-1);
-    const a = left+28*x, b = top+28*y;
-    const inside = x<3 && y<3;
-    return rect(a,b,28,28,inside?'#b7e5c4':border?'white':'#edf0f2',inside?'#36825a':'#87919b')
-      + (border ? label(a+14,b+20,'0','#526577',17) : '');
-  });
-  if (pad) s += rect(left+28,top+28,140,140,'none','#536577',1.5);
-  s += rect(left,top,84,84,'none','#12653e',3);
-  // Show one horizontal stride, measured from the kernel's right edge.
-  s += `<path d="M${left+84} ${top+42}h${28*stride}m-8 -7l8 7 -8 7" fill="none" stroke="#12653e" stroke-width="3" stroke-linejoin="round"/>`;
-  s += line(`M${cx} 296v36m-9 -9l9 9 9 -9`,ink);
-  s += grid(count,(x,y)=>rect(cx+26*(x-count/2),416+26*(y-count/2),26,26,'#c8e2ff','#91accb'));
-  s += label(cx,524,count+' × '+count,ink,28);
-}
-await writeFile(dir+'/padding-stride.svg',s+'</svg>\n');
-
 const green = '#12653e', blue = '#185baf';
 const edges = [
   {name:'Vertical', weights:[-1,0,1, -1,0,1, -1,0,1], angle:90, point:[44,10]},

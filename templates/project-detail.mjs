@@ -88,6 +88,15 @@ const renderLocalizedProject = (project, sharedProject, language) => {
   const roleLabel = language === 'ko' ? '담당' : 'Role';
   const contextLabel = language === 'ko' ? '과정' : 'Program';
   const repositoryLabel = language === 'ko' ? `${sharedProject.shortName} GitHub 저장소 열기` : `Open the ${sharedProject.shortName} GitHub repository`;
+  const modelLabel = language === 'ko' ? 'Hugging Face에서 모델 열기' : 'Open model on Hugging Face';
+  const repository = sharedProject.repository ? `<a class="project-repository" href="${escapeHtml(sharedProject.repository)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(repositoryLabel)}">${githubIcon}</a>` : '';
+  const model = sharedProject.huggingFaceModel;
+  const resources = model ? `
+          <div class="project-resources">
+            ${repository}
+            <a class="project-repository" href="https://huggingface.co/${escapeHtml(model)}" target="_blank" rel="noopener noreferrer" aria-label="${modelLabel}" title="${modelLabel}"><img src="../assets/images/huggingface.svg" alt="" width="22" height="21"></a>
+          </div>` : repository ? `
+          ${repository}` : '';
   const demo = project.demo ?? sharedProject.demo;
   return `<div class="project-language" data-language-content="${language}"${language === 'en' ? ' hidden' : ''}>
     <div class="wrap project-body">
@@ -96,8 +105,7 @@ const renderLocalizedProject = (project, sharedProject, language) => {
         <header class="project-header" id="title-${language}">
           <h1>${escapeHtml(project.title)}</h1>
           <div class="meta">${project.context ? `<span><strong>${contextLabel}:</strong> ${escapeHtml(project.context)}</span>` : ''}${project.team ? `<span><strong>${teamLabel}:</strong> ${escapeHtml(project.team)}</span>` : ''}${project.period ? `<span><strong>${periodLabel}:</strong> ${escapeHtml(project.period)}</span>` : ''}${project.role ? `<span><strong>${roleLabel}:</strong> ${escapeHtml(project.role)}</span>` : ''}</div>
-          ${sharedProject.skills.length ? `<p class="project-skills">${sharedProject.skills.map(escapeHtml).join(' · ')}</p>` : ''}${sharedProject.repository ? `
-          <a class="project-repository" href="${escapeHtml(sharedProject.repository)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(repositoryLabel)}">${githubIcon}</a>` : ''}${project.links?.length ? `
+          ${sharedProject.skills.length ? `<p class="project-skills">${sharedProject.skills.map(escapeHtml).join(' · ')}</p>` : ''}${resources}${project.links?.length ? `
           <p class="project-links">${project.links.map(link => `<a href="${escapeHtml(link.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)}</a>`).join(' · ')}</p>` : ''}
         </header>
 ${hasHero(sharedProject) ? '' : `        ${renderDemo(demo, language, sharedProject.demo)}`}

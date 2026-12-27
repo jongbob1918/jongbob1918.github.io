@@ -10,6 +10,8 @@ description: 모방학습이나 VLA에 필요한 텔레오퍼레이션 데이터
 period: 2026.09–11
 team: 개인 프로젝트
 role: ""
+repository: https://github.com/jongbob1918/cyclo-auto-pick.git
+huggingFaceModel: jongbob1918/ai_worker-green_tea_bottle_pick-real_camera_cali-groot-step150000
 skills:
   - ROS 2
   - Isaac Sim

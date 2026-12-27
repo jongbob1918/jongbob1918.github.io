@@ -64,6 +64,7 @@ title: 로봇 프로젝트
 | 카드 이미지 / 대체 텍스트 | `card.image` / `card.imageAlt` |
 | 이미지 표시 방식 | `card.imageFit`: `cover` 또는 `contain` |
 | GitHub 링크 | `repository`; 없으면 링크 숨김 |
+| Hugging Face 모델 | `huggingFaceModel`에 `계정/모델명` 입력 |
 | 상세 본문 | `##` 제목과 그 아래 Markdown |
 
 예전 `group`, `card.titleEn`, `card.descriptionKo/En`, `card.contributionKo/En`, `card.keywords`는 사용하지 않습니다. LK도 다른 프로젝트와 동일하게 MD에서 관리합니다.

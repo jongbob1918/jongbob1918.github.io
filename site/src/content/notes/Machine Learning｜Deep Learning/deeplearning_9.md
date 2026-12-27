@@ -218,10 +218,11 @@ ReLU는 음수를 0으로 바꾸고 나머지 값은 그대로 둡니다.
 
 이번에는 $5 \times 5$ 입력 둘레에 0을 한 줄씩 채워 봅시다.
 
-<img src="../../../../public/images/notes/cnn/zero-padding.svg" alt="원래 5×5 숫자 행렬의 위아래와 양옆에 0을 한 줄씩 추가해 7×7로 만든 모습입니다. 추가한 0은 노란색으로 표시했습니다." width="760" height="360" loading="lazy" />
-
-이제 $7 \times 7$ 입력에 같은 필터를 한 칸씩 옮기면 원래 크기인 $5 \times 5$ 특징 맵이 나옵니다.
-모서리 픽셀을 덮는 횟수도 한 번에서 네 번으로 늘어납니다.
+<figure class="motion-figure">
+<video width="760" height="416" data-play-on-view muted playsinline controls poster="../../../../public/images/notes/cnn/zero-padding.webp" aria-label="3×3 필터를 한 칸씩 옮깁니다. 패딩 전에는 5×5 입력에서 3×3 특징 맵이 생기고 왼쪽 위 모서리를 한 번 덮습니다. 둘레에 0을 채워 7×7로 만들면 5×5 특징 맵이 생기고 원래 모서리를 네 번 덮습니다. 노란 점은 그 네 위치를 표시합니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/zero-padding.mp4" type="video/mp4" />
+</video>
+</figure>
 
 그렇다면 특징 맵의 크기를 의도적으로 줄이려면 어떻게 해야 할까요?
 

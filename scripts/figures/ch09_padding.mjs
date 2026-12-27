@@ -70,17 +70,57 @@ hits += grid(5,(x,y,i)=>{
 });
 await writeFile(dir+"/filter-coverage.svg",hits+"</svg>\n");
 
-// Match the numeric input in ch09_convolution.mjs.
+// The original top-left pixel stays in place as the zero border appears.
 const values = ["12301","01112","12213","20131","31022"];
-let pad = start(360);
-for (const [cx,p] of [[174,0],[569,1]]) {
-  const n=5+2*p;
-  pad += text(cx,40,n+" × "+n);
-  pad += grid(n,(x,y)=>{
-    const a=cx+(x-n/2)*42, b=203+(y-n/2)*42;
-    const value=values[y-p]?.[x-p];
-    return box(a,b,42,value===undefined ? "#403422" : "#223142")
-      +text(a+21,b+30,value??"0",value===undefined ? gold : white,26);
+function paddingFrame(pad, step, borderOpacity=1) {
+  const n = 5 + 2*pad, out = n-2;
+  const x = step%out, y = Math.floor(step/out);
+  const covers = i => i%out<=pad && Math.floor(i/out)<=pad;
+  const hits = Array.from({length:Math.min(step+1,out*out)},(_,i)=>covers(i)).filter(Boolean).length;
+  const done = step===out*out;
+  const active = step>=0 && !done;
+  const corner = active && covers(step);
+  let s = start(416);
+  s += text(172,41,n+" × "+n)+text(598,41,out+" × "+out,mint);
+  s += grid(n,(c,r)=>{
+    const a=67+(c-pad)*42,b=105+(r-pad)*42;
+    const v=values[r-pad]?.[c-pad], edge=v===undefined;
+    const mark=c===pad && r===pad;
+    const inside=active && c>=x && c<x+3 && r>=y && r<y+3;
+    const color=mark?gold:inside?"#355a75":edge?"#111b27":"#223142";
+    return `<g opacity="${edge?borderOpacity:1}">`+box(a,b,42,color)
+      +text(a+21,b+30,v??"0",mark?"#101820":edge?"#a7c9ec":white,25)+"</g>";
   });
+  s+=box(67,105,210,"none","#94acc4",2);
+  if(active) s+=box(67+(x-pad)*42,105+(y-pad)*42,126,"none",corner?gold:"#bcddff",4);
+  s+=text(395,114,"Padding "+pad,white,23);
+  s+=text(395,185,"3 × 3","#bcddff",26)+arrow(359,208);
+  s+=grid(out,(c,r,i)=>{
+    const filled=i<=step, now=active && i===step;
+    const a=598+(c-out/2)*42, b=210+(r-out/2)*42;
+    return box(a,b,42,now?mint:filled?"#18524d":"#111b27",filled?mint:"#536577")
+      + (filled && covers(i) ? `<circle cx="${a+21}" cy="${b+21}" r="7" fill="${gold}" stroke="#5f4717" stroke-width="1.5"/>`:"");
+  });
+  s+=text(395,287,"Corner",gold,23);
+  s+=text(395,332,pad && done ? "1× → 4×" : hits+"×",gold,31);
+  return s+"</svg>";
 }
-await writeFile(dir+"/zero-padding.svg",pad+arrow(314,203)+"</svg>\n");
+const render = (...args) => sharp(Buffer.from(paddingFrame(...args)),{density:144});
+await render(1,25).webp({lossless:true}).toFile(dir+"/zero-padding.webp");
+const steps = [];
+async function hold(pad,step,ticks,opacity) {
+  const image = await render(pad,step,opacity).png().toBuffer();
+  for(let i=0;i<ticks;i++) steps.push(image);
+}
+for(let pad=0;pad<=1;pad++) {
+  const out=3+2*pad;
+  if(pad) for(let i=1;i<=6;i++) await hold(1,-1,1,i/6);
+  for(let i=0;i<out*out;i++) {
+    const covers=i%out<=pad && Math.floor(i/out)<=pad;
+    await hold(pad,i,covers ? (pad?8:12) : 3);
+  }
+  await hold(pad,out*out,pad?24:12);
+}
+execFileSync("ffmpeg",["-loglevel","error","-y","-framerate","10","-f","image2pipe","-i","pipe:0",
+  "-r","30","-c:v","libx264","-pix_fmt","yuv420p","-crf","16","-movflags","+faststart",dir+"/zero-padding.mp4"],
+  {input:Buffer.concat(steps)});

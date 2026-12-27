@@ -81,7 +81,37 @@ await writeFile(dir+"/filter-coverage.svg",hits+"</svg>\n");
 
 // The original top-left pixel is at (1,1) inside the padded input.
 const values = ["12301","01112","12213","20131","31022"];
-const coversCorner = i => i%5<2 && Math.floor(i/5)<2;
+// A valid window includes the original corner when its origin is at or before it.
+const coversCorner = (col,row,pad) => col<=pad && row<=pad;
+function featureMap(left,top,d,pad,step) {
+  const n=3+2*pad;
+  return grid(n,(c,r,i)=>{
+    const marked = coversCorner(c,r,pad);
+    const fill = i===step ? blue : i>step ? "#f5f8fc" : marked ? "#78b1ef" : "#c8e2ff";
+    return box(left+c*d,top+r*d,d,fill,"#91accb");
+  });
+}
+
+let comparison = start(436);
+for (const pad of [0,1]) {
+  const cy=109+218*pad, n=5+2*pad, out=n-2;
+  const left=302-14*n, top=cy-14*n;
+  comparison+=text(98,cy+8,"Padding "+pad,ink,23);
+  comparison+=grid(n,(c,r)=>{
+    const a=left+c*28, b=top+r*28;
+    const edge=values[r-pad]?.[c-pad]===undefined;
+    const corner=c===pad && r===pad;
+    return box(a,b,28,corner?gold:edge?"white":"#edf0f2","#87919b")
+      +(edge?text(a+14,b+20,"0","#526577",17):"");
+  });
+  comparison+=box(232,cy-70,140,"none","#536577",1.5);
+  comparison+=text(461,cy-16,"3 × 3",green,21)+arrow(425,cy,ink);
+  comparison+=featureMap(601-14*out,cy-14*out,28,pad,out*out);
+  comparison+=text(601,cy+14*out+28,out+" × "+out,ink,22);
+  comparison+=text(714,cy+8,(pad+1)**2+"×",blue,24);
+}
+await writeFile(dir+"/padding-comparison.svg",comparison+"</svg>\n");
+
 function paddingFrame(step) {
   const x = step%5, y = Math.floor(step/5);
   const active = step<25;
@@ -97,16 +127,17 @@ function paddingFrame(step) {
   });
   s+=box(67,105,210,"none","#536577",2);
   if(active) s+=box(25+x*42,63+y*42,126,"none",green,3);
+  if(active && x<4) {
+    const path = `M${151+x*42} ${105+y*42}h42m-10 -8l10 8 -10 8`;
+    s+=line(path,green);
+  }
   s+=text(404,114,"Padding 1",ink,22);
   s+=text(404,185,"3 × 3",green,26)+arrow(368,208,ink);
+  s+=featureMap(493,105,42,1,step);
   let hits=0;
-  s+=grid(5,(c,r,i)=>{
-    const a=493+c*42, b=105+r*42;
-    const marked=i<=step && coversCorner(i);
-    if(marked) hits++;
-    return box(a,b,42,i===step?blue:i<step?"#c8e2ff":"#f5f8fc","#91accb")
-      + (marked ? `<circle cx="${a+21}" cy="${b+21}" r="7" fill="${gold}" stroke="#996700" stroke-width="1.5"/>`:"");
-  });
+  for(let i=0;i<=step && i<25;i++) {
+    if(coversCorner(i%5,Math.floor(i/5),1)) hits++;
+  }
   s+=text(404,287,"Corner",ink,22)+text(404,327,hits+"×","#885900",30);
   return s+"</svg>";
 }
@@ -115,9 +146,9 @@ await render(0).webp({lossless:true}).toFile(dir+"/zero-padding.webp");
 const steps = [];
 for(let step=0;step<=25;step++) {
   const image = await render(step).png().toBuffer();
-  const ticks = step===25 ? 24 : step===0 ? 15 : coversCorner(step) ? 8 : 3;
+  const ticks = step===25 ? 24 : step===0 ? 15 : coversCorner(step%5,Math.floor(step/5),1) ? 8 : 3;
   for(let i=0;i<ticks;i++) steps.push(image);
 }
-execFileSync("ffmpeg",["-loglevel","error","-y","-framerate","10","-f","image2pipe","-i","pipe:0",
-  "-r","30","-c:v","libx264","-pix_fmt","yuv420p","-crf","16","-movflags","+faststart",dir+"/zero-padding.mp4"],
+execFileSync("ffmpeg",["-loglevel","error","-y","-framerate","20","-f","image2pipe","-i","pipe:0",
+  "-r","60","-c:v","libx264","-pix_fmt","yuv420p","-crf","16","-movflags","+faststart",dir+"/zero-padding.mp4"],
   {input:Buffer.concat(steps)});

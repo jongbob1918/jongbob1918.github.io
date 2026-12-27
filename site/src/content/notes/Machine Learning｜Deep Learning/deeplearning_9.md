@@ -123,49 +123,67 @@ CNN은 $3 \times 3$ 필터를 이미지 전체에 옮겨 가며 같은 가중치
 
 ### Convolutional Layer
 
-앞에서 고양이 귀 위에 놓았던 필터는 어떻게 귀와 배경의 경계를 찾을까요?
-귀 끝을 포함한 $5 \times 5$ 영역에서 좌우로 밝기가 크게 달라지는 곳을 찾아봅시다.
+이미지 전체를 한 번에 보는 대신, 작은 영역을 살펴보면서 특징을 찾아낼 수는 없을까요?
 
-convolution 연산을 사용하는 레이어입니다. 입력데이터를 전체 연결하지않고 부분적인 가중치 노드인 필터 (커널)을 사용하여 특징맵을 추출합니다.
+합성곱층은 작은 창을 왼쪽에서 오른쪽으로 옮기고, 한 줄이 끝나면 아래로 내려가 같은 과정을 반복합니다.
+이때 창 안에서 특정 패턴을 찾는 데 쓰는 가중치 행렬을 **필터**(filter) 또는 **커널**(kernel)이라고 합니다.
 
-#### 국소 연결(Local Connectivity)
+고양이 귀와 배경 사이의 수직 경계를 찾기 위해 다음 $3 \times 3$ 필터를 써 봅시다.
 
-$3 \times 3$ 필터를 왼쪽 위에 놓으면 첫 번째 출력값을 계산할 때 필터가 덮은 아홉 픽셀만 사용합니다.
-이처럼 출력 한 칸이 입력의 일부 영역에만 연결되는 방식을 **국소 연결**이라고 합니다.
+$$
+K =
+\begin{bmatrix}
+-1 & 0 & 1 \\
+-1 & 0 & 1 \\
+-1 & 0 & 1
+\end{bmatrix}
+$$
 
-#### 가중치 공유(Weight Sharing)
+창 안의 픽셀값에 같은 자리에 있는 가중치를 곱한 뒤 모두 더합니다.
+이 필터는 오른쪽 열의 밝기 합에서 왼쪽 열의 밝기 합을 뺍니다.
+따라서 좌우 밝기 차이가 큰 수직 경계에서 결과의 절댓값이 커집니다.
 
-필터의 각 칸에는 가중치가 하나씩 있습니다.
-필터를 오른쪽으로 한 칸 옮기면 덮는 영역은 달라져도 각 칸에 곱하는 가중치는 그대로입니다.
-이렇게 가중치를 공유하므로 사진이 커져도 이 필터가 학습할 가중치는 아홉 개입니다.
-
-#### Filter와 Feature Map
-
-가중치를 모아 놓은 행렬을 **필터**(filter) 또는 **커널**(kernel)이라고 합니다.
-합성곱층에서는 같은 자리에 있는 픽셀값과 가중치를 각각 곱한 뒤 모두 더합니다.
-이 계산을 여러 위치에서 반복하는 것이 CNN의 **합성곱**(convolution) 연산입니다.
-
-각 행의 가중치가 $[-1, 1, 0]$인 필터를 써 봅시다.
-한 행씩 가운데 값에서 왼쪽 값을 빼고, 세 행의 결과를 더합니다.
+고양이 귀 끝을 포함한 $5 \times 5$ 영역에 이 필터를 한 칸씩 옮겨 가며 **합성곱**(convolution)을 계산해 봅시다.
 편향은 0으로 두겠습니다.
 
 <figure class="motion-figure">
-<video width="800" height="480" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/convolution.webp" aria-label="고양이 귀 끝 주변 5×5 영역에 3×3 필터를 적용합니다. 첫 위치에서 세 행의 밝기 차이 60, 8, 16을 더해 84를 얻습니다. 오른쪽으로 한 칸 옮기면 −84가 나오고, 같은 계산을 반복하면 3×3 특징 맵이 완성됩니다.">
+<video width="800" height="480" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/convolution.webp" aria-label="고양이 귀 주변 5×5 영역에 3×3 필터를 적용합니다. 첫 위치에서 세 행의 좌우 밝기 차이 26, −31, 5를 더하면 0이고, 오른쪽으로 한 칸 옮기면 −40입니다. 아홉 위치의 결과가 3×3 특징 맵을 이룹니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/convolution.mp4" type="video/mp4" />
 </video>
 </figure>
 
-첫 위치에서는 가운데 열이 왼쪽 열보다 밝아 $60 + 8 + 16 = 84$가 나옵니다.
-오른쪽으로 한 칸 옮기면 가운데 열이 더 어두워져 결과가 $-84$로 바뀝니다.
-
 이렇게 각 위치에서 계산한 값을 그 위치에 맞춰 배열한 결과가 **특징 맵**(feature map)입니다.
+특징 맵의 한 칸을 계산할 때는 필터가 덮은 아홉 픽셀만 사용합니다.
+이처럼 출력 한 칸이 입력의 일부 영역에만 연결되는 방식을 **국소 연결**이라고 합니다.
 
-필터를 바꾸면 같은 사진에서 어떤 특징을 찾을 수 있을까요?
-이번에는 각 열의 가운데 값에서 위쪽 값을 빼도록 필터를 바꿔 봅시다.
+같은 고양이 사진에 서로 다른 필터를 적용하면 어떤 특징이 두드러질까요?
+경계선 필터는 반응의 절댓값이 클수록 밝게 표시했습니다.
 
-<img src="../../../../public/images/notes/cnn/filter.svg" alt="같은 고양이 귀 영역에서 좌우 밝기 차이를 구하는 필터와 위아래 밝기 차이를 구하는 필터를 비교합니다. 두 특징 맵의 왼쪽 위 값은 각각 84와 29입니다." width="800" height="405" loading="lazy" />
-
-왼쪽 위 영역에서는 위아래보다 좌우로 밝기가 더 크게 달라집니다.
+<table class="filter-examples">
+<thead><tr><th scope="col">필터</th><th scope="col">특징</th><th scope="col">적용 결과</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row">Vertical Edge Filter</th>
+<td>좌우 밝기 차이가 큰 수직 경계선</td>
+<td><img src="../../../../public/images/notes/cnn/filter-vertical.webp" alt="고양이 얼굴 양옆의 세로 윤곽이 밝게 나타난 결과" width="142" height="142" loading="lazy" /></td>
+</tr>
+<tr>
+<th scope="row">Horizontal Edge Filter</th>
+<td>위아래 밝기 차이가 큰 수평 경계선</td>
+<td><img src="../../../../public/images/notes/cnn/filter-horizontal.webp" alt="고양이 눈과 턱 주변의 가로 윤곽이 밝게 나타난 결과" width="142" height="142" loading="lazy" /></td>
+</tr>
+<tr>
+<th scope="row">Diagonal Edge Filter</th>
+<td>왼쪽 아래에서 오른쪽 위로 뻗은 대각선 경계선</td>
+<td><img src="../../../../public/images/notes/cnn/filter-diagonal.webp" alt="고양이 귀와 얼굴에서 비스듬한 윤곽이 밝게 나타난 결과" width="142" height="142" loading="lazy" /></td>
+</tr>
+<tr>
+<th scope="row">Blur Filter</th>
+<td>아홉 픽셀의 밝기를 평균 내 잔무늬를 흐리게 표현</td>
+<td><img src="../../../../public/images/notes/cnn/filter-blur.webp" alt="주변 밝기를 평균 내 고양이의 털과 수염이 흐려진 결과" width="142" height="142" loading="lazy" /></td>
+</tr>
+</tbody>
+</table>
 
 #### 필터의 학습과 활성화 함수
 
@@ -175,8 +193,8 @@ $3 \times 3$ 필터를 왼쪽 위에 놓으면 첫 번째 출력값을 계산할
 분류 결과를 정답과 비교해 손실을 계산하고, 역전파로 구한 기울기를 이용해 필터의 가중치를 조정합니다.
 
 합성곱 결과에 활성화 함수인 ReLU를 적용하면 음수는 0이 됩니다.
-앞에서 좌우 밝기를 비교한 특징 맵의 첫 행은 $[84, -84, 44]$에서 $[84, 0, 44]$로 바뀝니다.
-이제 가운데 열의 밝기 합이 왼쪽 열보다 큰 곳에서만 양수가 남습니다.
+앞에서 좌우 밝기를 비교한 특징 맵의 첫 행은 $[0, -40, 6]$에서 $[0, 0, 6]$로 바뀝니다.
+이제 오른쪽 열의 밝기 합이 왼쪽 열보다 큰 곳에서만 양수가 남습니다.
 
 #### Padding과 Stride
 

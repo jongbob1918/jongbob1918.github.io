@@ -75,3 +75,10 @@
   margin-top: var(--preceding-heading-gap);
 }
 .article > :first-child { margin-top: 0; }
+
+.article .filter-examples { display: table; table-layout: fixed; width: 100%; font-size: clamp(14px, 2vw, 16px); line-height: 1.5; }
+.article .filter-examples :is(th, td) { min-width: 0; padding: 8px; border-width: 0 0 1px; vertical-align: middle; word-break: keep-all; overflow-wrap: anywhere; }
+.article .filter-examples th[scope="row"] { background: transparent; }
+.article .filter-examples thead th:first-child { width: 32%; }
+.article .filter-examples thead th:last-child { width: min(33%, 158px); text-align: center; }
+.article .filter-examples img { display: block; margin: auto; }

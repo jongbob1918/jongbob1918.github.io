@@ -2,7 +2,6 @@
 // Requires sharp, ffmpeg, Noto Sans CJK KR and Liberation Serif.
 import { spawn } from "node:child_process";
 import { once } from "node:events";
-import { writeFile } from "node:fs/promises";
 import sharp from "sharp";
 import { cat, dir, small } from "./ch09_cat.mjs";
 
@@ -10,8 +9,8 @@ const photo = cat.toString("base64");
 const gray = await sharp(small).greyscale().raw().toBuffer();
 const cells = (n, fn) => Array.from({length: n*n}, (_, i) => fn(Math.floor(i/n), i%n, i));
 const input = cells(5, (r, c) => gray[r*24 + 7 + c]);
-const horizontal = cells(3, (_, c) => [-1, 1, 0][c]);
-const vertical = cells(3, r => [-1, 1, 0][r]);
+const horizontal = cells(3, (_, c) => [-1, 0, 1][c]);
+const vertical = cells(3, r => [-1, 0, 1][r]);
 const sum = numbers => numbers.reduce((a,b) => a+b, 0);
 function convolve(kernel) {
   return cells(3, (row, col) => {
@@ -21,7 +20,7 @@ function convolve(kernel) {
     return {row, col, patch, sums, result: sum(sums)};
   });
 }
-const map = convolve(horizontal), other = convolve(vertical);
+const map = convolve(horizontal);
 const gold = "#ffda84", mint = "#83efda", white = "#f6f6f6", dim = "#9ba5ad";
 const number = n => String(n).replaceAll("-", "−");
 const paren = n => n < 0 ? "(" + number(n) + ")" : String(n);
@@ -84,7 +83,7 @@ function frame(index, row = null, poster = false, zoom = 0) {
     s += text(310,751,"5 × 5",62,gold,true);
   } else if (row !== null) {
     const [a,b,c] = patch.slice(3*row,3*row+3);
-    s += text(800,751,`${a} × (−1) + ${b} × 1 + ${c} × 0 = ${number(sums[row])}`,64,gold,true);
+    s += text(800,751,`${a} × (−1) + ${b} × 0 + ${c} × 1 = ${number(sums[row])}`,64,gold,true);
   } else {
     const expression = `${number(sums[0])} + ${paren(sums[1])} + ${paren(sums[2])}`;
     s += text(800,751,`${expression} = <tspan fill="${mint}">${number(result)}</tspan>`,64,white,true);
@@ -92,22 +91,25 @@ function frame(index, row = null, poster = false, zoom = 0) {
   return sharp(Buffer.from(s+"</svg>"));
 }
 
-// Compare just the filter and the resulting map for the same crop.
-function comparison() {
-  let s = start(810);
-  for (const [i, kernel, responses] of [[0,horizontal,map],[1,vertical,other]]) {
-    const y = 42 + 395*i;
-    s += text(302,y+186,i ? "위아래 밝기 차이" : "좌우 밝기 차이",48);
-    s += matrix(610,y,3,110,kernel,() => ["#221e14",gold,"#b99b60"]);
-    s += arrow(1006,y+165);
-    s += matrix(1160,y,3,110,responses.map(p=>p.result),(_,__,j) =>
-      j === 0 ? [mint,"#07251f","#37776b"] : ["#0a1918",mint,"#376961"]);
-  }
-  return s.replaceAll("><",">\n<")+"</svg>\n";
+// Display the magnitude of each signed edge response on the same scale.
+const size = 144;
+const source = await sharp(cat).greyscale().resize(size, size).raw().toBuffer();
+const diagonal = [-1,-1,0, -1,0,1, 0,1,1];
+for (const [name, kernel, divisor] of [
+  ["vertical", horizontal, 3], ["horizontal", vertical, 3],
+  ["diagonal", diagonal, 3], ["blur", Array(9).fill(1), 9],
+]) {
+  const width = size - 2;
+  const pixels = cells(width, (y, x) => {
+    const response = sum(kernel.map((weight, i) =>
+      weight * source[(y + Math.floor(i/3))*size + x + i%3]));
+    return Math.round(Math.abs(response) / divisor);
+  });
+  await sharp(Buffer.from(pixels), {raw: {width, height: width, channels: 1}})
+    .webp({lossless: true}).toFile(dir + "/filter-" + name + ".webp");
 }
 
 const output = dir + "/convolution";
-await writeFile(dir+"/filter.svg",comparison());
 await frame(0,null,true).webp({lossless:true}).toFile(output+".webp");
 const fps = 30;
 const video = spawn("ffmpeg",[

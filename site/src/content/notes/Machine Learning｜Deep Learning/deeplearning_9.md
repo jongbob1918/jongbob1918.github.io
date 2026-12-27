@@ -128,7 +128,7 @@ cnn이 이미지를 인식하는 과정은 **특징 추출**과 **분류**로 �
 합성곱층은 작은 창을 왼쪽에서 오른쪽으로 옮기고, 한 줄이 끝나면 아래로 내려가 같은 과정을 반복합니다.
 이때 창 안에서 특정 패턴을 찾는 데 쓰는 가중치 행렬을 **필터(Filter)** 또는 **커널(Kernel)**이라고 합니다.
 
-<img src="../../../../public/images/notes/cnn/filter-window.svg" alt="3×3 필터의 각 행은 −1, 0, 1입니다. 점선은 필터가 처음 놓이는 5×5 입력 행렬의 왼쪽 위 3×3 영역을 연결합니다." width="720" height="360" loading="lazy" />
+<img src="../../../../public/images/notes/cnn/filter-window.svg" alt="왼쪽 회색 5×5 입력 행렬의 왼쪽 위 아홉 칸이 오른쪽 초록색 3×3 필터의 같은 위치에 있는 가중치와 점선으로 연결됩니다. 필터의 각 행은 −1, 0, 1입니다." width="720" height="360" loading="lazy" />
 
 $5 \times 5$ 행렬에 $3 \times 3$ 필터를 한 칸씩 옮겨 가며 **합성곱(Convolution)**을 계산해 봅시다.
 

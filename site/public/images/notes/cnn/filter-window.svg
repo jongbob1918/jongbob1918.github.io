@@ -1,29 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="DejaVu Sans, sans-serif" text-anchor="middle" fill="#f6f6f6" font-size="28">
-  <rect width="720" height="360" fill="#090e14"/>
-  <text x="155" y="43" font-size="24" fill="#83efda">Filter (3 × 3)</text>
-  <text x="513" y="43" font-size="24">Input (5 × 5)</text>
-  <path d="M233 72H383 M233 228H383" stroke="#83efda" stroke-dasharray="7 6" stroke-width="2"/>
-  <defs>
-    <g id="window">
-      <rect width="156" height="156" fill="#133c39"/>
-      <path d="M52 0V156 M104 0V156 M0 52H156 M0 104H156" stroke="#53847d"/>
-      <rect width="156" height="156" fill="none" stroke="#83efda" stroke-width="3"/>
-    </g>
-  </defs>
-  <g transform="translate(77 72)" fill="#83efda">
-    <use href="#window"/>
-    <g transform="translate(0 36)"><text x="16">−</text><text x="36">1</text><text x="78">0</text><text x="130">1</text></g>
-    <g transform="translate(0 88)"><text x="16">−</text><text x="36">1</text><text x="78">0</text><text x="130">1</text></g>
-    <g transform="translate(0 140)"><text x="16">−</text><text x="36">1</text><text x="78">0</text><text x="130">1</text></g>
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360" font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #links { animation: flow 1.2s linear infinite }
+      @keyframes flow { to { stroke-dashoffset: -20 } }
+    }
+  </style>
+  <rect width="720" height="360" fill="white"/>
+  <g transform="translate(72 91) matrix(1 -0.326087 0 1 0 0)" stroke="#87919b" stroke-linejoin="round">
+    <path d="M0 225l8 9h230V9l-8 -9H0Z" fill="#b6bdc4"/>
+    <rect width="230" height="225" fill="#edf0f2"/>
+    <rect width="138" height="135" fill="#d0d6db"/>
+    <path d="M46 0v225l8 9 M0 45h230l8 9" fill="none"/>
+    <path d="M92 0v225l8 9 M0 90h230l8 9" fill="none"/>
+    <path d="M138 0v225l8 9 M0 135h230l8 9" fill="none"/>
+    <path d="M184 0v225l8 9 M0 180h230l8 9" fill="none"/>
+    <rect width="138" height="135" fill="none" stroke="#18633e" stroke-width="2.5"/>
   </g>
-  <g transform="translate(383 72)">
-    <rect width="260" height="260" fill="#223142" stroke="#627284"/>
-    <path d="M52 0V260 M104 0V260 M156 0V260 M208 0V260 M0 52H260 M0 104H260 M0 156H260 M0 208H260" stroke="#627284"/>
-    <use href="#window"/>
-    <g transform="translate(0 36)"><text x="26">1</text><text x="78">2</text><text x="130">3</text><text x="182">0</text><text x="234">1</text></g>
-    <g transform="translate(0 88)"><text x="26">0</text><text x="78">1</text><text x="130">1</text><text x="182">1</text><text x="234">2</text></g>
-    <g transform="translate(0 140)"><text x="26">1</text><text x="78">2</text><text x="130">2</text><text x="182">1</text><text x="234">3</text></g>
-    <g transform="translate(0 192)"><text x="26">2</text><text x="78">0</text><text x="130">1</text><text x="182">3</text><text x="234">1</text></g>
-    <g transform="translate(0 244)"><text x="26">3</text><text x="78">1</text><text x="130">0</text><text x="182">2</text><text x="234">2</text></g>
+  <g transform="translate(500 91) matrix(1 -0.326087 0 1 0 0)" stroke="#36825a" stroke-linejoin="round">
+    <path d="M0 135l8 9h138V9l-8 -9H0Z" fill="#64aa81"/>
+    <rect width="138" height="135" fill="#b7e5c4"/>
+    <path d="M46 0v135l8 9 M0 45h138l8 9" fill="none"/>
+    <path d="M92 0v135l8 9 M0 90h138l8 9" fill="none"/>
+    <rect width="138" height="135" fill="none" stroke="#18633e" stroke-width="2.5"/>
+  </g>
+  <g id="links" stroke="#25784d" stroke-width="1.5" stroke-dasharray="5 5" fill="none">
+    <path d="M108 106H505"/>
+    <path d="M154 91H555"/>
+    <path d="M200 76H601"/>
+    <path d="M108 151H505"/>
+    <path d="M154 136H555"/>
+    <path d="M200 121H601"/>
+    <path d="M108 196H505"/>
+    <path d="M154 181H555"/>
+    <path d="M200 166H601"/>
+  </g>
+  <g fill="#17623d">
+    <circle cx="108" cy="106" r="3"/>
+    <circle cx="505" cy="106" r="3"/>
+    <circle cx="154" cy="91" r="3"/>
+    <circle cx="555" cy="91" r="3"/>
+    <circle cx="200" cy="76" r="3"/>
+    <circle cx="601" cy="76" r="3"/>
+    <circle cx="108" cy="151" r="3"/>
+    <circle cx="505" cy="151" r="3"/>
+    <circle cx="154" cy="136" r="3"/>
+    <circle cx="555" cy="136" r="3"/>
+    <circle cx="200" cy="121" r="3"/>
+    <circle cx="601" cy="121" r="3"/>
+    <circle cx="108" cy="196" r="3"/>
+    <circle cx="505" cy="196" r="3"/>
+    <circle cx="154" cy="181" r="3"/>
+    <circle cx="555" cy="181" r="3"/>
+    <circle cx="200" cy="166" r="3"/>
+    <circle cx="601" cy="166" r="3"/>
+  </g>
+  <g font-size="21" stroke-width="4" paint-order="stroke" stroke-linejoin="round">
+    <text x="95" y="113" fill="#202932" stroke="#d0d6db">1</text>
+    <text x="141" y="98" fill="#202932" stroke="#d0d6db">2</text>
+    <text x="187" y="83" fill="#202932" stroke="#d0d6db">3</text>
+    <text x="233" y="68" fill="#202932" stroke="#edf0f2">0</text>
+    <text x="279" y="53" fill="#202932" stroke="#edf0f2">1</text>
+    <text x="95" y="158" fill="#202932" stroke="#d0d6db">0</text>
+    <text x="141" y="143" fill="#202932" stroke="#d0d6db">1</text>
+    <text x="187" y="128" fill="#202932" stroke="#d0d6db">1</text>
+    <text x="233" y="113" fill="#202932" stroke="#edf0f2">1</text>
+    <text x="279" y="98" fill="#202932" stroke="#edf0f2">2</text>
+    <text x="95" y="203" fill="#202932" stroke="#d0d6db">1</text>
+    <text x="141" y="188" fill="#202932" stroke="#d0d6db">1</text>
+    <text x="187" y="173" fill="#202932" stroke="#d0d6db">2</text>
+    <text x="233" y="158" fill="#202932" stroke="#edf0f2">1</text>
+    <text x="279" y="143" fill="#202932" stroke="#edf0f2">3</text>
+    <text x="95" y="248" fill="#202932" stroke="#edf0f2">2</text>
+    <text x="141" y="233" fill="#202932" stroke="#edf0f2">0</text>
+    <text x="187" y="218" fill="#202932" stroke="#edf0f2">1</text>
+    <text x="233" y="203" fill="#202932" stroke="#edf0f2">3</text>
+    <text x="279" y="188" fill="#202932" stroke="#edf0f2">1</text>
+    <text x="95" y="293" fill="#202932" stroke="#edf0f2">3</text>
+    <text x="141" y="278" fill="#202932" stroke="#edf0f2">1</text>
+    <text x="187" y="263" fill="#202932" stroke="#edf0f2">0</text>
+    <text x="233" y="248" fill="#202932" stroke="#edf0f2">2</text>
+    <text x="279" y="233" fill="#202932" stroke="#edf0f2">2</text>
+    <text x="526" y="113" fill="#093e24" stroke="#b7e5c4">−1</text>
+    <text x="569" y="98" fill="#093e24" stroke="#b7e5c4">0</text>
+    <text x="615" y="83" fill="#093e24" stroke="#b7e5c4">1</text>
+    <text x="526" y="158" fill="#093e24" stroke="#b7e5c4">−1</text>
+    <text x="569" y="143" fill="#093e24" stroke="#b7e5c4">0</text>
+    <text x="615" y="128" fill="#093e24" stroke="#b7e5c4">1</text>
+    <text x="526" y="203" fill="#093e24" stroke="#b7e5c4">−1</text>
+    <text x="569" y="188" fill="#093e24" stroke="#b7e5c4">0</text>
+    <text x="615" y="173" fill="#093e24" stroke="#b7e5c4">1</text>
+  </g>
+  <g font-size="20">
+    <text x="187" y="349" fill="#303942">Input (5 × 5)</text>
+    <text x="573" y="269" fill="#16613b">Filter (3 × 3)</text>
   </g>
 </svg>

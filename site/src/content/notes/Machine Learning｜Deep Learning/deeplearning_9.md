@@ -258,7 +258,7 @@ RGB 입력은 채널이 3개이므로 필터 하나의 크기는 $3 \times 3 \ti
 이처럼 **입력 채널 수는 필터의 깊이**를, **필터 개수는 출력 채널 수**를 결정합니다.
 
 <figure class="motion-figure">
-<video width="760" height="592" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/filter-maps.webp" aria-label="세로로 배치한 세 필터가 RGB 사진의 같은 위치에서 3×3×3 영역을 받아 각각 특징 맵 한 칸을 채웁니다. 계산값의 절댓값이 클수록 밝게 표시합니다. 완성된 142×142 특징 맵 세 장을 쌓으면 3채널 출력이 됩니다.">
+<video width="760" height="592" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/filter-maps.webp" aria-label="같은 RGB 사진에 필터 세 개를 적용하는 과정을 한 필터씩 보여줍니다. 계산값의 절댓값이 클수록 밝게 표시합니다. 완성된 142×142 특징 맵 세 장을 쌓으면 3채널 출력이 됩니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/filter-maps.mp4" type="video/mp4" />
 </video>
 </figure>

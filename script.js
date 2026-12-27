@@ -108,7 +108,9 @@ const utilityControls = `
   </span>`;
 
 if (nav) {
-  nav.insertAdjacentHTML('beforeend', `<span class="nav-links"><a class="blog-link" href="${isProjectDetail ? '../notes/' : 'notes/'}">Blog</a>${socialLinks}</span>`);
+  const links = nav.querySelector('.nav-links');
+  if (links) links.insertAdjacentHTML('beforeend', socialLinks);
+  else nav.insertAdjacentHTML('beforeend', `<span class="nav-links"><a class="blog-link" href="${isProjectDetail ? '../notes/' : 'notes/'}">Blog</a>${socialLinks}</span>`);
   document.querySelector('.header-inner')?.insertAdjacentHTML('beforeend', utilityControls);
 }
 

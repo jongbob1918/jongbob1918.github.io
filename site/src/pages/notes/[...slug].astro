@@ -2,18 +2,26 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NotesSidebar from '../../components/NotesSidebar.astro';
-import { noteFolder, folderTitle, folderUrl } from '../../data/folders';
+import { modifiedAt } from '../../data/modifiedAt';
+import { compareNotes, noteFolder, folderTitle, folderUrl } from '../../data/folders';
 
 export async function getStaticPaths() {
   const notes = await getCollection('notes', ({ data }) => !data.draft);
-  return notes.map(note => ({ params: { slug: note.id }, props: { note } }));
+  const groups = Map.groupBy(notes, noteFolder);
+  return Array.from(groups.values()).flatMap(group =>
+    group.sort(compareNotes).map((note, i) => ({
+      params: { slug: note.id },
+      props: { note, previous: group[i - 1], next: group[i + 1] }
+    }))
+  );
 }
 
-const { note } = Astro.props;
+const { note, previous, next } = Astro.props;
 const { Content, headings } = await render(note);
 const folder = noteFolder(note);
+const lastEdit = modifiedAt(note);
 const formatDate = (date: Date) => new Intl.DateTimeFormat('ko-KR', {
-  year: 'numeric', month: 'long', day: 'numeric'
+  year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Seoul'
 }).format(date);
 ---
 
@@ -22,7 +30,7 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('ko-KR', {
   description={note.data.description}
   article={{
     publishedAt: note.data.publishedAt,
-    updatedAt: note.data.updatedAt,
+    updatedAt: lastEdit,
     tags: note.data.tags
   }}
 >
@@ -34,7 +42,9 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('ko-KR', {
         <h1>{note.data.title}</h1>
         <div class="article-meta">
           <span><time datetime={note.data.publishedAt.toISOString()}>{formatDate(note.data.publishedAt)}</time></span>
-          {note.data.updatedAt && <span>수정 {formatDate(note.data.updatedAt)}</span>}
+          {formatDate(lastEdit) !== formatDate(note.data.publishedAt) && (
+            <span>수정 <time datetime={lastEdit.toISOString()}>{formatDate(lastEdit)}</time></span>
+          )}
           {note.data.tags.length > 0 && <span>{note.data.tags.join(' · ')}</span>}
         </div>
       </header>
@@ -53,9 +63,24 @@ const formatDate = (date: Date) => new Intl.DateTimeFormat('ko-KR', {
           </aside>
         )}
       </div>
+      {(previous || next) && (
+        <nav class="note-neighbors" aria-label="같은 폴더의 글">
+          {previous && <a rel="prev" href={`/notes/${previous.id}/`}><span>← 이전 글</span>{previous.data.title}</a>}
+          {next && <a rel="next" href={`/notes/${next.id}/`}><span>다음 글 →</span>{next.data.title}</a>}
+        </nav>
+      )}
     </main>
   </div>
 </BaseLayout>
+
+<style>
+  .note-neighbors { display: flex; gap: 24px; border-top: 1px solid var(--line); padding-top: 24px; }
+  .note-neighbors a { flex: 1; min-width: 0; overflow-wrap: anywhere; font-weight: 600; }
+  .note-neighbors span { display: block; color: var(--muted); font-size: 14px; margin-bottom: 6px; }
+  .note-neighbors a[rel="next"] { text-align: right; }
+  .note-neighbors a:hover { color: var(--accent); }
+  @media (max-width: 600px) { .note-neighbors { flex-direction: column; } }
+</style>
 
 <script>
   const videos = document.querySelectorAll<HTMLVideoElement>('video[data-play-on-view]');

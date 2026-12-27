@@ -1,4 +1,5 @@
 import { getCollection } from 'astro:content';
+import { modifiedAt } from '../data/modifiedAt';
 import { buildFolders, flattenFolders, folderUrl } from '../data/folders';
 
 export const prerender = true;
@@ -22,7 +23,7 @@ export async function GET({ site }: { site: URL }) {
     })),
     ...notes.map(note => ({
       path: `/notes/${note.id}/`,
-      lastmod: (note.data.updatedAt ?? note.data.publishedAt).toISOString(),
+      lastmod: modifiedAt(note).toISOString(),
       changefreq: 'monthly',
       priority: '0.8'
     }))

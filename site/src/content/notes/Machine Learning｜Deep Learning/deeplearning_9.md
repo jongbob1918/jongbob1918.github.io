@@ -130,10 +130,10 @@ cnn이 이미지를 인식하는 과정은 **특징 추출**과 **분류**로 �
 
 <img src="../../../../public/images/notes/cnn/filter-window.svg" alt="왼쪽 회색 5×5 입력 행렬의 왼쪽 위 아홉 칸이 오른쪽 초록색 3×3 필터의 같은 위치에 있는 가중치와 점선으로 연결됩니다. 필터의 각 행은 −1, 0, 1입니다." width="720" height="360" loading="lazy" />
 
-$5 \times 5$ 행렬에 $3 \times 3$ 필터를 한 칸씩 옮겨 가며 **합성곱(Convolution)**을 계산해 봅시다.
+$5 \times 5$ 행렬에 $3 \times 3$ 필터를 적용하는 **합성곱(Convolution)** 계산 과정을 보겠습니다.
 
 <figure class="motion-figure">
-<video width="800" height="480" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/convolution.webp" aria-label="5×5 행렬에 3×3 필터를 적용합니다. 첫 위치에서 각 행의 계산 결과 2, 1, 1을 더해 4를 얻습니다. 필터를 한 칸씩 옮겨 3×3 특징 맵을 완성합니다.">
+<video width="800" height="480" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/convolution.webp" aria-label="5×5 입력과 3×3 필터에서 점선으로 연결된 값끼리 곱합니다. 각 행의 합 2, 1, 1을 더한 4가 특징 맵의 왼쪽 위 칸으로 이동합니다. 필터를 한 칸씩 옮겨 3×3 특징 맵을 완성합니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/convolution.mp4" type="video/mp4" />
 </video>
 </figure>

@@ -1,5 +1,5 @@
 // From the repository root: node scripts/figures/ch09_convolution.mjs
-// Requires sharp, ffmpeg, Noto Sans CJK KR and Liberation Serif.
+// Requires sharp, ffmpeg, DejaVu Sans.
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import sharp from "sharp";
@@ -25,55 +25,87 @@ function convolve(kernel) {
   });
 }
 const map = convolve(horizontal);
-const gold = "#ffda84", mint = "#83efda", white = "#f6f6f6", dim = "#9ba5ad";
-const number = n => String(n).replaceAll("-", "−");
-const paren = n => n < 0 ? "(" + number(n) + ")" : String(n);
-const start = h => `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="${h}" viewBox="0 0 1600 ${h}"><rect width="100%" height="100%" fill="black"/>`;
-const text = (x,y,str,size,color=white,math=false) =>
-  `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="middle" font-family="${math ? 'Liberation Serif' : 'Noto Sans CJK KR'}">${str}</text>`;
-const box = (x,y,w,h,fill,stroke="none",line=2) =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}" stroke-width="${line}"/>`;
-const arrow = (x,y) => `<path d="M${x} ${y}h80m-20 -20l20 20 -20 20" stroke="${white}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-
-function matrix(x,y,n,size,values,style) {
-  return cells(n, (r,c,i) => {
-    const [bg,fg,stroke] = style(r,c,i);
-    const value = values[i];
-    const left = x+c*size, top = y+r*size;
-    return box(left,top,size,size,bg,stroke) + (value == null ? "" :
-      text(left+size/2,top+size*0.65,number(value),Math.min(size*0.48, 58),fg,true));
-  }).join("");
+const ink = "#202c38", green = "#12653e", blue = "#185baf";
+const num = n => String(n).replaceAll("-", "−");
+const term = n => n < 0 ? "(" + num(n) + ")" : num(n);
+const ease = t => t*t*(3-2*t);
+const mix = (a,b,t) => a+(b-a)*t;
+const text = (x,y,str,color=ink,size=24,bold=false) =>
+  `<text x="${x}" y="${y+size*.34}" fill="${color}" font-size="${size}" font-weight="${bold?700:400}">${str}</text>`;
+const dot = (x,y,r,color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
+// Match the projection and cell pitch of filter-window.svg. Keep numerals upright.
+const inputPlane = [24,108], filterPlane = [371,138], outputPlane = [629,138];
+function point([x,y],r,c) { return [x+46*c, y+45*r-15*c]; }
+function tile(plane,r,c,n,fill,stroke,width=1) {
+  const [x,y] = point(plane,r,c);
+  return `<path d="M${x} ${y}l${46*n} ${-15*n}v${45*n}l${-46*n} ${15*n}Z" fill="${fill}" stroke="${stroke}" stroke-width="${width}"/>`;
 }
 
-// The same three regions stay in place as the input, weights and output are explained.
-function frame(index, row = null, poster = false) {
-  const {patch, sums, result, col, row: top} = map[index];
-  let s = start(960);
-  s += text(310,83,"입력  5 × 5",46);
-  s += text(840,83,"필터  3 × 3",46,gold);
-  s += text(1360,83,"특징 맵  3 × 3",46,mint);
-  s += matrix(50,130,5,104,input,(r,c) => {
-    const inWindow = r >= top && r < top+3 && c >= col && c < col+3;
-    if (!inWindow) return ["#101419",dim,"#394048"];
-    return row === r-top ? [gold,"#161200","#6d5733"] : ["#302818",white,"#917649"];
-  });
-  s += box(50+104*col,130+104*top,312,312,"none",gold,7);
-  s += matrix(660,210,3,120,horizontal,r => row === r ?
-    [gold,"#161200","#6d5733"] : ["#221e14",gold,"#b99b60"]);
-  s += arrow(1060,390);
-  const outputs = map.map((item,i) => poster || i<index || (i===index && row===null) ? item.result : null);
-  s += matrix(1162,192,3,132,outputs,(_,__,i) => {
-    if (i===index && row===null) return [mint,"#07251f","#37776b"];
-    return ["#0a1918",mint,"#376961"];
-  });
-  if (row !== null)
-    s += box(1162+132*col,192+132*top,132,132,"none",mint,6);
-  if (row !== null) {
-    const [a,b,c] = patch.slice(3*row,3*row+3);
-    s += text(800,751,`${a} × (−1) + ${b} × 0 + ${c} × 1 = ${number(sums[row])}`,64,gold,true);
-  } else {
-    const expression = `${number(sums[0])} + ${paren(sums[1])} + ${paren(sums[2])}`;
-    s += text(800,751,`${expression} = <tspan fill="${mint}">${number(result)}</tspan>`,64,white,true);
+function frame(index, phase, t=0, active=-1) {
+  const {row,col,patch,sums,result} = map[index];
+  const prior = map[Math.max(index-1,0)];
+  const move = phase==="slide" ? ease(t) : 1;
+  const top = mix(prior.row,row,move), left = mix(prior.col,col,move);
+  const written = phase==="written";
+  let s = '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 800 480" text-anchor="middle" font-family="DejaVu Sans, sans-serif"><rect width="800" height="480" fill="white"/>';
+  s += cells(5,(r,c)=>tile(inputPlane,r,c,1,"#edf0f2","#87919b")).join("");
+  s += tile(inputPlane,top,left,3,"#18633e20",green,2.5);
+  if(active>=0) s += tile(inputPlane,row+active,col,1,"#bbeaca",green)
+    +tile(inputPlane,row+active,col+1,1,"#bbeaca",green)
+    +tile(inputPlane,row+active,col+2,1,"#bbeaca",green);
+  s += cells(3,(r,c,i)=>{
+    const focus = active===r || active<0;
+    const out = i===index && phase!=="slide";
+    return tile(filterPlane,r,c,1,focus?"#b5eaca":"#e4f6eb","#39875e")
+      +tile(outputPlane,r,c,1,out ? (written?blue:"#dbecff") : i<index?"#e6f2ff":"#f5f8fc","#91accb");
+  }).join("");
+  s += tile(filterPlane,0,0,3,"none",green,2.5);
+  if(phase!=="slide") s+=tile(outputPlane,row,col,1,"none",blue,2.5);
+  // Signals travel between corresponding entries, three at a time.
+  s += cells(3,(r,c)=>{
+    const [a,b]=point(inputPlane,top+r+.5,left+c+.5);
+    const [x,y]=point(filterPlane,r+.5,c+.5);
+    const on=active===r;
+    return `<g opacity="${on?1:active<0 ? .53 : .15}"><path d="M${a+13} ${b}L${x-18} ${y}" stroke="${green}" stroke-width="${on?2:1.2}" stroke-dasharray="4 5"/>`
+      +dot(a+13,b,2.6,green)+dot(x-18,y,2.6,green)
+      +(on?dot(mix(a+13,x-18,ease(Math.min(1,t*2))),mix(b,y,ease(Math.min(1,t*2))),4,green):"")+"</g>";
+  }).join("");
+  s += cells(5,(r,c,i)=>{
+    const [x,y]=point(inputPlane,r+.5,c+.5);
+    const on=r===row+active && active>=0 && c>=col && c<col+3;
+    return text(x,y,input[i],on?green:ink,23,on);
+  }).join("");
+  s += cells(3,(r,c,i)=>{
+    const [x,y]=point(filterPlane,r+.5,c+.5);
+    const [u,v]=point(outputPlane,r+.5,c+.5);
+    return text(x,y,num(horizontal[i]),green,22,active===r)
+      +(i<index || (i===index && written) ? text(u,v,num(map[i].result),i===index?"white":blue,23,true):"");
+  }).join("");
+  s+=text(139,24,"Input (5 × 5)",ink,21)+text(440,54,"Filter (3 × 3)",green,21)
+    +text(698,54,"Feature map",blue,21);
+  s+='<path d="M533 183h69m-10 -9 10 9 -10 9" fill="none" stroke="#8295a7" stroke-width="2.5"/>';
+  if(active>=0) {
+    for(let r=0;r<=active;r++) {
+      const y=342+r*48;
+      const parts=patch.slice(3*r,3*r+3);
+      const color=r===active?ink:"#71808d";
+      for(let c=0;c<3;c++) {
+        const x=167+153*c;
+        s+=text(x,y,parts[c],color,27)+text(x+32,y,"×",color,25)
+          +text(x+77,y,term(horizontal[3*r+c]),r===active?green:color,26);
+        s+=text(x+125,y,c===2?"=":"+",color,26);
+      }
+      if(r<active || t>.46) s+=text(640,y,num(sums[r]),blue,29,true);
+    }
+  } else if(phase!=="slide") {
+    const [x,y]=point(outputPlane,row+.5,col+.5);
+    const p=phase==="fly"?ease(t):0;
+    s+=text(369,378,`${num(sums[0])} + ${term(sums[1])} + ${term(sums[2])} =`,ink,32);
+    s+=text(522,378,num(result),blue,32,true);
+    if(phase==="fly") {
+      const u=mix(522,x,p)+50*Math.sin(Math.PI*p), v=mix(378,y,p);
+      s+=dot(u,v,23-5*p,blue)+text(u,v,num(result),"white",30-7*p,true);
+    }
   }
   return sharp(Buffer.from(s+"</svg>"));
 }
@@ -97,7 +129,7 @@ for (const [name, kernel, divisor] of [
 }
 
 const output = dir + "/convolution";
-await frame(0,null,true).webp({lossless:true}).toFile(output+".webp");
+await frame(0,"written").webp({lossless:true}).toFile(output+".webp");
 const fps = 30;
 const video = spawn("ffmpeg",[
   "-loglevel","error","-y","-f","rawvideo","-pixel_format","rgb24","-video_size","1600x960",
@@ -105,15 +137,22 @@ const video = spawn("ffmpeg",[
   "-c:v","libx264","-threads","5","-crf","16","-pix_fmt","yuv420p","-movflags","+faststart",output+".mp4",
 ], {stdio:["pipe","ignore","inherit"]});
 const exit = once(video,"close");
-async function hold(index,row,seconds) {
-  const rgb = await frame(index,row).removeAlpha().raw().toBuffer();
-  for (let i=0;i<Math.round(fps*seconds);i++) {
-    if (!video.stdin.write(rgb)) await once(video.stdin,"drain");
+async function play(index, phase, seconds, active=-1) {
+  const count = Math.round(fps*seconds);
+  let rgb;
+  for(let i=0;i<count;i++) {
+    const t=i/(count-1);
+    if(!rgb || phase==="slide" || phase==="fly" || (active>=0 && t<.55))
+      rgb=await frame(index,phase,t,active).removeAlpha().raw().toBuffer();
+    if(!video.stdin.write(rgb)) await once(video.stdin,"drain");
   }
 }
-for (const r of [0,1,2]) await hold(0,r,1.8);
-await hold(0,null,2.4);
-await hold(1,null,2.2);
-for (let i=2;i<9;i++) await hold(i,null,i===8 ? 3 : 1.1);
+for(let r=0;r<3;r++) await play(0,"pair",1.4,r);
+for(let i=0;i<9;i++) {
+  if(i) await play(i,"slide",i%3===0 ? .33 : .2);
+  await play(i,"sum",i===0 ? 1.2 : i===1 ? .8 : .3);
+  await play(i,"fly",i===0 ? .8 : .33);
+  await play(i,"written",i===8 ? 1.6 : i===0 ? .6 : .13);
+}
 video.stdin.end();
 if ((await exit)[0]) throw Error("ffmpeg failed");

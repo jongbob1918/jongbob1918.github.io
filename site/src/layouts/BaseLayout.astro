@@ -1,6 +1,7 @@
 ---
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
+import '../../../assets/theme-switch.css';
 import HeaderLinks from '../components/HeaderLinks.astro';
 import '../styles/reading.css';
 import { readingStyles } from '../config/reading.mjs';
@@ -155,10 +156,13 @@ const structuredData = article ? {
       try { savedTheme = localStorage.getItem('portfolio-theme') || localStorage.getItem('notes-theme'); } catch {}
       const preferredDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
       if (savedTheme === 'dark' || (!savedTheme && preferredDark)) document.documentElement.dataset.theme = 'dark';
-      document.querySelector('.theme-toggle')?.addEventListener('click', () => {
+      const themeToggle = document.querySelector('.theme-toggle');
+      themeToggle?.setAttribute('aria-checked', String(document.documentElement.dataset.theme === 'dark'));
+      themeToggle?.addEventListener('click', () => {
         const dark = document.documentElement.dataset.theme !== 'dark';
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
         const nextTheme = dark ? 'dark' : 'light';
+        document.documentElement.dataset.theme = nextTheme;
+        themeToggle.setAttribute('aria-checked', String(dark));
         try {
           localStorage.setItem('portfolio-theme', nextTheme);
           localStorage.setItem('notes-theme', nextTheme);

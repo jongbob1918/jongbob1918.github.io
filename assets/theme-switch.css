@@ -1,0 +1,46 @@
+/* Shared by the portfolio and the notes header. */
+.site-header .theme-toggle {
+  display: inline-grid;
+  grid-template-columns: 26px 26px;
+  place-items: center;
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 60px;
+  height: 34px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  cursor: pointer;
+}
+.site-header .theme-toggle:hover { border-color: var(--muted); }
+.site-header .theme-toggle:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.theme-toggle::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+.theme-toggle[aria-checked="true"]::before { transform: translateX(26px); }
+.site-header .theme-toggle svg {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.theme-toggle[aria-checked="false"] .sun-icon,
+.theme-toggle[aria-checked="true"] .moon-icon { color: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  .theme-toggle::before { transition: transform .18s ease; }
+  .theme-toggle svg { transition: color .18s ease; }
+}

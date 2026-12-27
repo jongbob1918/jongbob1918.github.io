@@ -45,29 +45,38 @@ const edges = [
   {name:'Diagonal', weights:[-1,-1,0, -1,0,1, 0,1,1], angle:-45, point:[106,53]},
 ];
 let flow = start(562,'white');
-flow += label(117,36,'Input',ink,25) + label(408,36,'Edge filters',green,25)
-  + label(657,36,'Feature maps',blue,25);
-flow += line('M218 304H252 M252 134V474','#687987');
-const layers = [{input:await sharp(cat).greyscale().resize(202).png().toBuffer(),left:16,top:203}];
+flow += label(80,36,'Input',ink,23) + label(241,36,'Edge filters',green,23)
+  + label(409,36,'Feature maps',blue,23) + label(650,36,'Output',blue,23);
+flow += line('M152 304H167 M167 134V474 M482 134H501V474H482 M482 304H539m-9 -8l9 8 -9 8','#687987');
+flow += label(80,405,'144 × 144 × 1',ink,20) + label(650,432,'142 × 142 × 3',blue,21);
+const layers = [{input:await sharp(cat).greyscale().resize(144).png().toBuffer(),left:8,top:232}];
+const stack = [];
 let markers = '';
-const ring = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="${gold}" stroke-width="2.5"/>`;
+const ring = (x,y) => `<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="${gold}" stroke-width="2.5"/>`;
+const badge = (x,y,n) => rect(x,y,24,24,blue,'none') + label(x+12,y+19,n,'white',19);
 for (const [i,{name,weights,angle,point:[u,v]}] of edges.entries()) {
   const y = 134 + i*170;
-  flow += line(`M252 ${y}h28m-9 -8l9 8 -9 8 M532 ${y}h34m-9 -8l9 8 -9 8`,'#687987');
+  flow += line(`M167 ${y}h18m-7 -7l7 7 -7 7 M297 ${y}h31m-8 -7l8 7 -8 7`,'#687987');
   flow += grid(3,(c,r)=>{
-    const w = weights[3*r+c], x = 296+34*c, top = y-51+34*r;
-    return rect(x,top,34,34,['#e2f5e8','white','#a5dfb7'][w+1],'#57966f')
-      + label(x+17,top+24,w<0?'−1':w,green,21);
+    const w = weights[3*r+c], x = 193+32*c, top = y-59+32*r;
+    return rect(x,top,32,32,['#e2f5e8','white','#a5dfb7'][w+1],'#57966f')
+      + label(x+16,top+23,w<0?'−1':w,green,21);
   });
-  flow += `<path d="M447 ${y-24}h34" stroke="${green}" stroke-width="5" stroke-linecap="round" transform="rotate(${angle} 464 ${y-24})"/>`;
-  flow += label(464,y+20,name,green,22)+label(464,y+44,'edge',green,22);
-  flow += rect(584,y-73,146,146,'none',blue,2);
+  flow += `<path d="M177 ${y+59}h18" stroke="${green}" stroke-width="3" stroke-linecap="round" transform="rotate(${angle} 186 ${y+59})"/>`;
+  flow += label(262,y+65,name+' edge',green,18);
+  flow += rect(336,y-73,146,146,'none',blue,2);
   // Same brightness gain for all three absolute responses.
   const input = await sharp(dir+'/filter-'+name.toLowerCase()+'.webp').linear(2).png().toBuffer();
-  layers.push({input,left:586,top:y-71});
+  layers.push({input,left:338,top:y-71});
   // Valid convolution crops one pixel on every side of the 144 px input.
-  markers += ring(16+(u+1.5)*202/144,203+(v+1.5)*202/144,13)
-    + ring(586+u+.5,y-71+v+.5,10);
+  markers += ring(9.5+u,233.5+v) + ring(338.5+u,y-70.5+v) + badge(458,y-73,i+1);
+
+  // Draw the last channel first so each opaque plane keeps its own values.
+  const left = 550+26*i, top = 256-26*i;
+  const frame = await sharp(input).extend({top:3,bottom:3,left:3,right:3,background:blue})
+    .png().toBuffer();
+  stack.unshift({input:frame,left,top});
+  markers += badge(left+124,top,i+1);
 }
-layers.push({input:Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="760" height="562">${markers}</svg>`),left:0,top:0});
+layers.push(...stack,{input:Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="760" height="562">${markers}</svg>`),left:0,top:0});
 await sharp(Buffer.from(flow+'</svg>')).composite(layers).webp({lossless:true}).toFile(dir+'/filter-maps.webp');

@@ -30,9 +30,8 @@ const rect = (x,y,w,h,fill,stroke="none") =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" stroke="${stroke}"/>`;
 let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1520" height="640" viewBox="0 0 760 320" font-family="DejaVu Sans" text-anchor="middle">`;
 svg += rect(0,0,760,320,"white");
-svg += label(115,35,"RGB input",ink)+label(380,35,"Conv layer",green)+label(645,35,"Feature maps",blue);
+svg += label(115,35,"RGB input",ink)+label(380,35,"3×3, 3",green)+label(645,35,"Feature maps",blue);
 svg += label(115,300,"144 × 144 × 3",ink)+label(380,300,"3 × 3 × 3",green)+label(645,300,"142 × 142 × 3",blue);
-svg += label(380,101,"3 filters",green,21);
 svg += '<path d="M228 165h37m-9 -9l9 9 -9 9 M495 165h37m-9 -9l9 9 -9 9" fill="none" stroke="#526577" stroke-width="2.5"/>';
 
 // Display three distinct kernels, each with three planes of weights.

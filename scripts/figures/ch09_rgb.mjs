@@ -31,7 +31,7 @@ const plane = (data,width,channels,scale) => sharp(data,{raw:{width,height:width
   .resize(width*scale,width*scale,{kernel:"nearest"}).png().toBuffer();
 const layers = [];
 let base = box(0,0,760,500,"white")+text(124,32,"RGB input")
-  +text(350,32,"3 × 3 · 1 filter",green)+text(655,32,"Feature map",blue)
+  +text(350,32,"3×3, 1",green)+text(655,32,"Feature map",blue)
   +text(124,481,"60 × 60 × 3",ink,21)+text(350,481,"3 × 3 × 3",green,21)
   +text(655,390,"58 × 58 × 1",blue,21)+box(567,162,176,176,"#edf4fc",blue,2);
 for (const [c,color] of colors.entries()) {

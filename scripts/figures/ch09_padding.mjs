@@ -45,16 +45,29 @@ execFileSync("ffmpeg",["-loglevel","error","-y","-framerate","5/3","-f","image2p
   "-r","30","-c:v","libx264","-pix_fmt","yuv420p","-crf","16","-movflags","+faststart",dir+"/shrink.mp4"],
   {input:Buffer.concat(frames)});
 
+// Show the nine windows and tally exactly the cells shaded in each one.
 const counts = Array(25).fill(0);
-grid(3,(x,y)=>grid(3,(u,v)=>{ counts[(y+v)*5+x+u]++; }));
-let hits = start(300);
-hits += grid(5,(x,y,i)=>{
-  const n = counts[i], a=245+54*x, b=15+54*y;
-  const fill = n===1 ? gold : n===9 ? mint : n===6 ? "#205451" : "#223142";
-  return box(a,b,54,fill,"#0d151f",2)+text(a+27,b+37,n,n===1||n===9 ? "#090e14" : white);
+let hits = start(380);
+hits += grid(3,(col,row)=>{
+  const left = 40+116*col, top = 24+116*row;
+  const cells = grid(5,(x,y,i)=>{
+    const covered = x>=col && x<col+3 && y>=row && y<row+3;
+    if (covered) counts[i]++;
+    const a = left+x*20, b = top+y*20;
+    const mark = i===0 ? gold : i===12 ? mint : null;
+    return box(a,b,20,covered ? "#466582" : "#182431","#0a111b",1.5)
+      + (mark ? `<circle cx="${a+10}" cy="${b+10}" r="6" fill="${covered ? mark : "none"}" stroke="${mark}" stroke-width="2"/>` : "");
+  });
+  return cells+box(left+20*col,top+20*row,60,"none","#c2dcf4",2);
 });
-hits += line("M108 88V42H245",gold)+text(108,131,"Corner",gold)+text(108,183,"1×",gold,40);
-hits += line("M407 177H568V88H651",mint)+text(651,131,"Center",mint)+text(651,183,"9×",mint,40);
+hits += line("M393 190h46m-12 -12l12 12 -12 12");
+const shades = {1:"#1c2939",2:"#23354a",3:"#2b425b",4:"#344f6b",6:"#466582"};
+hits += grid(5,(x,y,i)=>{
+  const n = counts[i], a = 462+54*x, b = 55+54*y;
+  const accent = i===0 ? gold : i===12 ? mint : null;
+  return box(a,b,54,accent || shades[n],"#090e14",2)
+    +text(a+27,b+37,n,accent ? "#090e14" : white);
+});
 await writeFile(dir+"/filter-coverage.svg",hits+"</svg>\n");
 
 // Match the numeric input in ch09_convolution.mjs.

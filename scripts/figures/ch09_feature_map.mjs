@@ -37,7 +37,7 @@ const frame = await sharp({create:{width,height,channels:3,background:"white"}})
   .removeAlpha().png().toBuffer();
 await sharp(frame).webp({quality:95}).toFile(stem+".webp");
 const ff = spawn("ffmpeg",["-loglevel","error","-y","-f","rawvideo","-pix_fmt","rgb24",
-  "-s","1600x760","-r","30","-i","-","-c:v","libx264","-crf","15","-pix_fmt","yuv420p",
+  "-s","1600x760","-r","60","-i","-","-c:v","libx264","-crf","15","-pix_fmt","yuv420p",
   "-movflags","+faststart",stem+".mp4"],{stdio:["pipe","inherit","inherit"]});
 const done = once(ff,"close");
 const pixels = await sharp(frame).removeAlpha().raw().toBuffer();

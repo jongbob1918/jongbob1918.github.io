@@ -138,11 +138,20 @@ $5 \times 5$ 행렬에 $3 \times 3$ 필터를 적용하는 **합성곱(Convoluti
 </video>
 </figure>
 
-이렇게 각 위치에서 계산한 값을 그 위치에 맞춰 배열한 결과가 **특징 맵(Feature Map)** 입니다.
+이렇게 각 위치에서 계산한 값을 그 위치에 맞춰 배열한 결과가 **특징 맵(Feature Map)**입니다.
+앞의 필터를 고양이 사진에 적용하면 좌우 밝기 차이가 큰 곳에서 반응이 큽니다.
+필터의 가중치는 검정(−1), 회색(0), 흰색(+1)으로, 특징 맵은 반응의 절댓값이 클수록 밝게 표시했습니다.
+
+<figure class="motion-figure">
+<video width="800" height="380" autoplay muted playsinline controls poster="../../../../public/images/notes/cnn/feature-scan.webp" aria-label="고양이 사진에서 필터가 보는 세 줄을 초록색으로 표시합니다. 오른쪽 특징 맵이 한 줄씩 채워지며 귀와 눈 주변의 세로 경계가 밝게 나타납니다.">
+  <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/feature-scan.mp4" type="video/mp4" />
+</video>
+</figure>
+
 특징 맵의 한 칸을 계산할 때는 필터가 덮은 아홉 픽셀만 사용합니다.
 이처럼 출력 한 칸이 입력의 일부 영역에만 연결되는 방식을 **국소 연결**이라고 합니다.
 
-같은 고양이 사진에 서로 다른 필터를 적용하면 어떤 특징이 두드 러질까요?
+같은 고양이 사진에 서로 다른 필터를 적용하면 어떤 특징이 두드러질까요?
 경계선 필터는 반응의 절댓값이 클수록 밝게 표시했습니다.
 
 <table class="filter-examples">

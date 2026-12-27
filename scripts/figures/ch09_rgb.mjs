@@ -12,10 +12,9 @@ const weights = [-1,0,1,-1,0,1,-1,0,1];
 const patch = (i,c) => weights.map((_,k) =>
   rgb[3*((Math.floor(i/m)+Math.floor(k/3))*n+i%m+k%3)+c]);
 // Repeat the vertical edge kernel across RGB, as in ch09_channels.mjs.
-const bias = 0;
 const map = Buffer.alloc(m*m);
 for (let i=0;i<map.length;i++) {
-  let sum = bias;
+  let sum = 0;
   for (let c=0;c<3;c++) patch(i,c).forEach((v,k)=>sum+=v*weights[k]);
   map[i] = Math.min(255,Math.round(2*Math.abs(sum)/9));
 }
@@ -47,8 +46,8 @@ for (const [c,color] of colors.entries()) {
   base += line(`M407 ${y}Q451 ${y} 499 250`);
 }
 base += line("M298 53h-5v394h5 M402 53h5v394h-5",green)
-  +line("M499 185v35m-6 -7 6 7 6 -7 M525 250h32m-8 -8 8 8 -8 8",ink)
-  +text(525,177,`b = ${bias}`,ink,20)+dot(499,250,25,blue)+dot(499,250,23,"white")+text(499,259,"+",blue,29);
+  +line("M525 250h32m-8 -8 8 8 -8 8",ink)
+  +dot(499,250,25,blue)+dot(499,250,23,"white")+text(499,259,"+",blue,29);
 layers.push({input:await plane(map,m,1,6),left:1136,top:326});
 const background = await sharp(svg(base)).composite(layers).png().toBuffer();
 
@@ -70,7 +69,6 @@ async function frame(i, progress=1, complete=false) {
   if (!complete) {
     body+=box(u,v,742-u,3,"#edf4fc")+box(568,v+3,174,Math.max(0,334-v),"#edf4fc");
     const a=569.5+3*col, b=164.5+3*row;
-    if (!written && progress<2/3) body+=dot(499,190+90*progress,5,ink);
     if (written) body+=dot(a,b,5,blue)+dot(a,b,3,gold);
     else if (progress>=2/3) {
       const t=progress*3-2;
@@ -86,18 +84,14 @@ async function show(i,repeat=1,t=1,done=false) {
 }
 const focus=21*m+44;
 await sharp(await frame(focus)).webp({lossless:true}).toFile(stem+".webp");
-// Slow down for individual values, skipping ahead between sampled scan positions.
-async function detail(i) {
-  await show(i,6,0);
-  for(let j=1;j<18;j++) await show(i,1,j/18);
-  await show(i,9);
+// Demonstrate the first two sums, then scan continuously at four frames per row.
+for (const i of [0,1]) {
+  for (let j=0;j<18;j++) await show(i,1,j/18);
+  await show(i,4);
 }
-await detail(0);
-await detail(1);
-for(let i=2;i<focus;i+=41) await show(i,2);
-await detail(focus);
-for(let i=focus+1;i<m*m-1;i+=41) await show(i,2);
-await show(m*m-1,30,1,true);
-execFileSync("ffmpeg",["-loglevel","error","-y","-framerate","24","-f","image2pipe","-i","pipe:0",
+const steps = 4*m;
+for (let j=1;j<=steps;j++) await show(1+Math.round(j*(map.length-2)/steps));
+await show(map.length-1,16,1,true);
+execFileSync("ffmpeg",["-loglevel","error","-y","-framerate","48","-f","image2pipe","-i","pipe:0",
   "-c:v","libx264","-pix_fmt","yuv420p","-crf","16","-movflags","+faststart",stem+".mp4"],
   {input:Buffer.concat(frames)});

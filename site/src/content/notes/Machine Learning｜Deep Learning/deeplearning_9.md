@@ -78,22 +78,26 @@ RGB 이미지에서는 픽셀 하나의 색을 빨강(R), 초록(G), 파랑(B) �
 
 고양이가 사진 속 어디에 있든 고양이로 분류하는 성질을 **위치 불변성**이라고 합니다.
 완전연결층의 한 은닉 노드가 고양이 귀의 모양을 학습했다고 해 봅시다.
-사진을 오른쪽으로 옮기면 귀 끝의 픽셀값에 곱하는 가중치는 어떻게 달라질까요?
+
+고양이 귀 끝은 1행 9열에 있습니다.
+사진을 오른쪽으로 12칸 옮기면 귀 끝의 픽셀값에 곱하는 가중치는 어떻게 달라질까요?
 
 <figure class="motion-figure">
-<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/ear-position.webp" aria-label="24×24 격자에서 고양이 사진을 오른쪽으로 12칸 옮깁니다. 귀 끝이 9번에서 21번으로 이동하면 같은 은닉 노드에서 귀 끝의 픽셀값에 곱하는 가중치가 w₉에서 w₂₁로 바뀝니다.">
+<video width="800" height="432" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/ear-position.webp" aria-label="24×24 격자에서 고양이 사진을 오른쪽으로 12칸 옮깁니다. 귀 끝이 1행 9열에서 1행 21열로 이동하면 같은 은닉 노드에서 귀 끝의 픽셀값에 곱하는 가중치가 w₉에서 w₂₁로 바뀝니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/ear-position.mp4" type="video/mp4" />
 </video>
 </figure>
 
-귀 끝이 9번에서 21번으로 옮겨가면 같은 은닉 노드에서도 $w_9$ 대신 $w_{21}$이 곱해집니다.
+픽셀값을 왼쪽 위부터 한 행씩 펼치면 1행 9열의 픽셀값은 $x_9$, 1행 21열의 픽셀값은 $x_{21}$이 됩니다.
+따라서 같은 은닉 노드에서도 이동 후에는 귀 끝의 픽셀값에 $w_9$ 대신 $w_{21}$이 곱해집니다.
+
 MLP는 픽셀의 위치마다 독립적인 가중치를 사용하므로 원래 위치에서 학습한 가중치를 다른 위치에서 그대로 활용하기 어렵습니다.
 
 그렇다면 CNN은 고양이의 위치가 달라져도 어떻게 같은 귀 모양을 찾을까요?
 원래 사진과 오른쪽으로 옮긴 사진에 같은 $3 \times 3$ 필터를 적용해 봅시다.
 
 <figure class="motion-figure">
-<video width="800" height="640" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-cnn.webp" aria-label="위쪽 MLP에서는 576개 입력이 한 은닉 노드에 연결됩니다. 고양이 귀 끝의 밝기값 91이 9번에서 21번으로 옮겨가도 9번에는 항상 w₉, 21번에는 항상 w₂₁이 곱해집니다. 아래쪽 CNN에서는 같은 3×3 필터의 위쪽 가운데 칸에 귀 끝이 오면 두 위치 모두 k₂가 곱해집니다.">
+<video width="800" height="640" autoplay muted loop playsinline controls poster="../../../../public/images/notes/cnn/mlp-cnn.webp" aria-label="위쪽 MLP에서는 576개 입력이 한 은닉 노드에 연결됩니다. 고양이 귀 끝의 밝기값 91이 1행 9열에서 1행 21열로 옮겨가도 1행 9열에는 항상 w₉, 1행 21열에는 항상 w₂₁이 곱해집니다. 아래쪽 CNN에서는 같은 3×3 필터의 위쪽 가운데 칸에 귀 끝이 오면 두 위치 모두 k₂가 곱해집니다.">
   <source media="(prefers-reduced-motion: no-preference)" src="../../../../public/images/notes/cnn/mlp-cnn.mp4" type="video/mp4" />
 </video>
 </figure>

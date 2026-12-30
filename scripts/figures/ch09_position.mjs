@@ -105,11 +105,16 @@ function frame(t, poster = false) {
   const moved = ease(offset);
   cell(first, gold, grid);
   cell(first + offset, mint, grid * moved);
+  const column = first + offset;
+  text(32, 200, 1, 38, white, grid);
+  for (const tick of [1, 5, 13, 17, 21, 24]) {
+    const visible = ease((Math.abs(tick - column) - 1.7) / 1.1);
+    text(cellX(tick), 125, tick, 33, gray, grid * visible);
+  }
   text(cellX(first), 125, first, 44, gold, grid);
-  text(cellX(first + offset), 125, first + Math.round(offset), 44, mint, grid * ease((offset - 2) / 2));
+  text(cellX(column), 125, Math.round(column), 44, mint, grid * ease((offset - 2) / 2));
   text(352, 814, "24 × 24", 40, white, 1 - grid);
-  const n = Math.round(offset);
-  text(352, 814, n ? `${first} + ${n} = ${first + n}` : first, 43, white, grid);
+  text(352, 814, `Row 1, Column ${Math.round(column)}`, 43, white, grid);
   const hidden = [216, 324, 432, 540, 648];
   const target = hidden[2];
   for (const y0 of [148, 302, 548, 702]) {
